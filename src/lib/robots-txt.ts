@@ -77,6 +77,7 @@ const STAR_DISALLOW = [
   "/planes2",
   "/planes-usuario",
   "/contrata",
+  "/contrata-mx",
   "/kimi-gratis",
   "/prueba-gratis",
   "/oferta-clinicas-esteticas",
