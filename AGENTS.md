@@ -1768,3 +1768,11 @@ la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera
 Agenda, fichas, recetas y consentimientos van una sola vez («Todos los planes incluyen»), no en cada tarjeta.
 `planes-nuevos.ts` y `PlanesNuevos` siguen: los usan `/planes`, `/contrata` y otros.
 Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`.
+
+# `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
+
+Copia de `public/kimi-gratis/index.html` (lo que sirve `/contrata`) en `public/contrata-mx/index.html`, con rewrite en
+`next.config.ts`. Español neutro mexicano, celular por defecto +52 (10 dígitos), precios en USD (Flux 79 · Hex 129 · Xcale 149),
+mismo pixel `2251201709002818` y registro directo a app.clinera.io. Sin lógica de días hábiles de Chile ni banner de noviembre.
+Mantiene el WhatsApp de ventas de Chile y los testimonios chilenos. `noindex` en tres capas (meta, `robots-txt.ts`, fuera del sitemap).
+Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `tests/contrata-mx.spec.ts`.

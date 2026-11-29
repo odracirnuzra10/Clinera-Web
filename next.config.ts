@@ -330,6 +330,11 @@ const nextConfig: NextConfig = {
         source: '/kimi-gratis',
         destination: '/kimi-gratis/index.html',
       },
+      // Landing para México (28-nov-2026), noindex.
+      {
+        source: '/contrata-mx',
+        destination: '/contrata-mx/index.html',
+      },
       // URL principal de la prueba gratis desde el 7-nov-2026 (Ricardo). /contrata sigue sirviéndola
       // para los anuncios y links que ya circulan.
       {
