@@ -14,16 +14,18 @@ test.describe("/planes2", () => {
     await page.goto("/planes2", { waitUntil: "load" });
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
     await expect(page.locator("[data-plan-card]")).toHaveCount(4);
-    const pro = page.locator('[data-plan-card="pro"] [data-precio]');
-    await expect(pro).toContainText("23");
+    const vertex = page.locator('[data-plan-card="vertex"] [data-precio]');
+    await expect(vertex).toContainText("23");
+    await expect(page.locator('[data-plan-card="lux"]')).toContainText("Lux");
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Vertex");
     // Reintenta el clic por si llega antes de que React hidrate.
     await expect(async () => {
       await page.locator("[data-toggle-anual] button", { hasText: "Mensual" }).click();
-      await expect(pro).toContainText("29", { timeout: 2000 });
+      await expect(vertex).toContainText("29", { timeout: 2000 });
     }).toPass({ timeout: 20000 });
     await expect(page.locator("[data-incluye-todos]")).toHaveCount(1);
     // Nada del modelo anterior de /planes2.
-    await expect(page.locator("main")).not.toContainText(/Ecosistema|Vortex|Hex\b/);
+    await expect(page.locator("main")).not.toContainText(/Ecosistema|Vortex|Hex\b|Esencial|\bPro\b/);
   });
 
   test("/planes-usuario redirige a /planes2", async ({ page }) => {

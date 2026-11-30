@@ -1761,7 +1761,8 @@ ni al contacto de Clinera. Antes, Loops y el contacto de Clinera se procesaban d
 
 # `/planes2`: planes por profesional, estilo Notion (Ricardo, 25-nov-2026)
 
-Gratis 0 · Esencial 15 · Pro 29 · Clínicas grandes a medida, por profesional con agenda; anual −20 %.
+Gratis 0 · Lux 15 · Vertex 29 · Clínicas grandes a medida, por profesional con agenda; anual −20 %.
+Nombres (Ricardo, 30-nov-2026): Lux era «Esencial» y Vertex era «Pro»; los ids internos son `lux` y `vertex`.
 Reemplaza en `/planes2` a Hex · Flux · Vortex · Ecosistema. **`/planes` no cambia.** `/planes-usuario` (donde nació
 la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera del sitemap.
 **Confirmado por Ricardo (25-nov):** sólo cobran los profesionales con agenda; recepción, administración y gerencia no pagan.
