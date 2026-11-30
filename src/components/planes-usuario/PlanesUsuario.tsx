@@ -23,10 +23,10 @@ function Check() {
 export default function PlanesUsuario() {
   const [anual, setAnual] = useState(true);
   const [profesionales, setProfesionales] = useState(5);
-  const pro = PLANES_USUARIO.find((p) => p.id === "pro")!;
-  const esencial = PLANES_USUARIO.find((p) => p.id === "esencial")!;
-  const totalPro = precioPorProfesional(pro.mensualUsd!, anual) * profesionales;
-  const totalEsencial = precioPorProfesional(esencial.mensualUsd!, anual) * profesionales;
+  const vertex = PLANES_USUARIO.find((p) => p.id === "vertex")!;
+  const lux = PLANES_USUARIO.find((p) => p.id === "lux")!;
+  const totalVertex = precioPorProfesional(vertex.mensualUsd!, anual) * profesionales;
+  const totalLux = precioPorProfesional(lux.mensualUsd!, anual) * profesionales;
 
   return (
     <div className={s.page}>
@@ -78,7 +78,7 @@ export default function PlanesUsuario() {
             ) : (
               <CtaAsistencia tam="md" style={{ width: "100%", justifyContent: "center" }} />
             )}
-            <p className={s.sumaTit}>{p.id === "gratis" ? "Incluye" : p.id === "esencial" ? "Todo lo de Gratis, más" : p.id === "pro" ? "Todo lo de Esencial, más" : "Todo lo de Pro, más"}</p>
+            <p className={s.sumaTit}>{p.id === "gratis" ? "Incluye" : p.id === "lux" ? "Todo lo de Gratis, más" : p.id === "vertex" ? "Todo lo de Lux, más" : "Todo lo de Vertex, más"}</p>
             <ul className={s.lista}>
               {p.suma.map((x) => (
                 <li key={x}>
@@ -119,13 +119,13 @@ export default function PlanesUsuario() {
         />
         <div className={s.calcRes}>
           <div>
-            <span className={s.calcPlan}>Esencial</span>
-            <span className={s.calcMonto} data-calc-esencial>US$ {totalEsencial}</span>
+            <span className={s.calcPlan}>{lux.nombre}</span>
+            <span className={s.calcMonto} data-calc-lux>US$ {totalLux}</span>
             <span className={s.unidad}>al mes</span>
           </div>
           <div>
-            <span className={s.calcPlan}>Pro</span>
-            <span className={s.calcMonto} data-calc-pro>US$ {totalPro}</span>
+            <span className={s.calcPlan}>{vertex.nombre}</span>
+            <span className={s.calcMonto} data-calc-vertex>US$ {totalVertex}</span>
             <span className={s.unidad}>al mes</span>
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function PlanesUsuario() {
           <dd>Quien tiene agenda propia y atiende pacientes. Recepción, administración y gerencia entran sin costo.</dd>
           <dt>¿Qué pasa si se acaban las conversaciones de IA?</dt>
           <dd>
-            Las conversaciones del plan Pro se suman entre todos los profesionales. Si faltan, agregas{" "}
+            Las conversaciones del plan Vertex se suman entre todos los profesionales. Si faltan, agregas{" "}
             {EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL")} por US$ {EXTRA_CONVERSACIONES.usd}.
           </dd>
           <dt>¿Puedo cambiar de plan?</dt>

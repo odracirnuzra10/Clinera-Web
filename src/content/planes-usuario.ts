@@ -1,11 +1,12 @@
 // Propuesta de planes por profesional (Ricardo, 25-nov-2026). Vista previa en /planes-usuario.
 // Se cobra solo al profesional con agenda propia: recepción y administración no pagan (supuesto, sin confirmar).
 // Los planes vigentes siguen en planes-trial.ts.
+// Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
 
 export const ANUAL_DESCUENTO = 0.2;
 
 export type PlanUsuario = {
-  id: "gratis" | "esencial" | "pro" | "grandes";
+  id: "gratis" | "lux" | "vertex" | "grandes";
   nombre: string;
   /** US$ por profesional al mes, pago mensual. null = a medida. */
   mensualUsd: number | null;
@@ -26,8 +27,8 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     cta: "registro",
   },
   {
-    id: "esencial",
-    nombre: "Esencial",
+    id: "lux",
+    nombre: "Lux",
     mensualUsd: 15,
     bajada: "Para clínicas que ordenan su operación.",
     suma: [
@@ -39,8 +40,8 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     cta: "registro",
   },
   {
-    id: "pro",
-    nombre: "Pro",
+    id: "vertex",
+    nombre: "Vertex",
     mensualUsd: 29,
     bajada: "Para clínicas que quieren que la IA agende.",
     recomendado: true,
