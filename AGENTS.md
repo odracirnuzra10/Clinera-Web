@@ -1777,3 +1777,18 @@ Copia de `public/kimi-gratis/index.html` (lo que sirve `/contrata`) en `public/c
 mismo pixel `2251201709002818` y registro directo a app.clinera.io. Sin lógica de días hábiles de Chile ni banner de noviembre.
 Mantiene el WhatsApp de ventas de Chile y los testimonios chilenos. `noindex` en tres capas (meta, `robots-txt.ts`, fuera del sitemap).
 Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `tests/contrata-mx.spec.ts`.
+
+# Comparativas y fichas clínicas: SEO de diciembre (Ricardo, 3-dic-2026)
+
+- **`/comparativas` es la landing «Clinera vs la competencia»** y apunta a «agenda médica» y «sistema de
+  agendamiento» (title, H1, apertura, tabla resumen, FAQ con `FAQPage`). La tabla resumen sale de las tablas de
+  cada comparativa (materiales públicos de abril 2026): si cambias una, cambia la otra.
+- **Las comparativas directas titulan «Clinera vs X»** (Reservo, AgendaPro, Medilink, Dentalink) y toman el precio de
+  `planes-trial.ts` (`DESDE_USD`, `PLANES_PROSA`); el banner de migración usa Xcale (ex Vortex). Quedan con USD 279
+  sin tocar: `manual`, `sacmed`, `medifolios`, `saludtools`, `doctocliq` y la descripción por defecto del layout.
+- **Bloque «Ficha clínica de Clinera»** (`src/components/ficha/FichaClineraBloque.tsx`, contenido en
+  `src/content/ficha-clinera.ts`): en `/novedades/fichas-clinicas`, `/comparativas` y cada comparativa directa (no en
+  `manual`). La comparación con la competencia es una lista de preguntas para cualquier proveedor con la respuesta
+  de Clinera; no afirma nada de otros productos. «Servidores físicos en la Octava Región» y «Ley Marco de
+  Ciberseguridad» los pidió Ricardo y no estaban en `/seguridad`: si cambian, se cambian en los dos lados.
+- Guardián: `tests/seo-comparativas-fichas.spec.ts`.

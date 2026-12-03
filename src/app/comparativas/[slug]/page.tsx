@@ -11,6 +11,12 @@ import MigrationCompareBanner, {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { orgSchema, webPageSchema } from "@/components/seo/schemas";
 import { cruzadas, getCruzadasForCompetitor } from "@/content/comparativas-cross";
+import { PLANES_TRIAL } from "@/content/planes-trial";
+import FichaClineraBloque from "@/components/ficha/FichaClineraBloque";
+
+/** Precio público más bajo de /planes (fuente: planes-trial.ts). */
+const DESDE_USD = Math.min(...PLANES_TRIAL.map((p) => p.monthlyUsd));
+const PLANES_PROSA = PLANES_TRIAL.map((p) => `${p.name} USD ${p.monthlyUsd}`).join(", ");
 
 type Slug =
   | "reservo"
@@ -136,6 +142,9 @@ const competitors: Record<Slug, Competitor> = {
     name: "Reservo",
     siteLabel: "reservo.cl",
     title: "Clinera vs Reservo: ¿cuál es mejor para tu clínica en 2026?",
+    metaTitle: "Clinera vs Reservo 2026: alternativa al software Reservo",
+    metaDescription:
+      "Clinera vs Reservo: agenda médica, ficha clínica personalizable y agente IA en WhatsApp 24/7. Precios públicos, migración de datos y cuándo conviene cada uno.",
     intro:
       "Reservo es un software chileno tradicional para gestionar agenda, ficha clínica y finanzas. Clinera es un software con IA conversacional que atiende WhatsApp 24/7. Aquí la comparativa honesta, con tabla, precios y casos de migración.",
     tldr: {
@@ -152,7 +161,7 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución de ventas a campañas (Meta/Google → conversación → cita → venta).",
       "Webhooks y API pública (n8n, Make, Zapier) para conectar tus otras herramientas.",
       "Derivación automática a humano cuando la conversación lo requiere.",
-      "Precios públicos desde USD 279/mes.",
+      `Precios públicos desde USD ${DESDE_USD}/mes.`,
       "Setup en menos de 1 hora, sin programador.",
       "Reducción típica de no-shows del 30% al 5-10% en el primer mes.",
     ],
@@ -183,7 +192,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "App móvil nativa", clinera: "yes", them: "no" },
       { feature: "Panel de ventas / trazabilidad", clinera: "yes", them: "partial" },
       { feature: "Precios públicos", clinera: "yes", them: "no" },
-      { feature: "Plan desde USD", clinera: "$279", them: "consulta" },
+      { feature: "Plan desde USD", clinera: `$${DESDE_USD}`, them: "consulta" },
     ],
     dimensions: [
       {
@@ -228,7 +237,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Puedo mantener Reservo y sumar Clinera solo para la IA?",
-        a: "No. Clinera no se sincroniza con Reservo: opera sobre su propia agenda, ficha clínica y módulo de pagos, así que usarla implica migrar tus datos, algo que hacemos en el onboarding. Vortex (USD 279/mes) es la opción de software con IA.",
+        a: "No. Clinera no se sincroniza con Reservo: opera sobre su propia agenda, ficha clínica y módulo de pagos, así que usarla implica migrar tus datos, algo que hacemos en el onboarding.",
       },
       {
         q: "¿Cuánto cuesta Reservo vs Clinera?",
@@ -245,14 +254,14 @@ const competitors: Record<Slug, Competitor> = {
     name: "AgendaPro",
     siteLabel: "agendapro.com",
     title: "Alternativa a AgendaPro: Clinera vs AgendaPro para clínicas (2026)",
-    metaTitle: "Alternativa a AgendaPro 2026: Clinera vs AgendaPro",
+    metaTitle: "Clinera vs AgendaPro 2026: alternativa, planes y precios",
     metaDescription:
-      "Clinera como alternativa a AgendaPro para clínicas: IA en WhatsApp 24/7, ficha clínica y precios desde USD 279/mes. Cuándo conviene cada una, con datos.",
+      `Clinera vs AgendaPro para clínicas: agente IA en WhatsApp 24/7, ficha clínica personalizable y planes públicos desde USD ${DESDE_USD}/mes. Cuándo conviene cada una.`,
     intro:
-      "Clinera es una alternativa a AgendaPro pensada solo para clínicas: AURA agenda y responde por WhatsApp 24/7 sobre la agenda y la ficha clínica de Clinera, con planes desde USD 279/mes. AgendaPro conviene si tu negocio mezcla estética, spa o peluquería y quieres apps nativas. Esta es la comparativa honesta.",
+      `Clinera es una alternativa a AgendaPro pensada solo para clínicas: AURA agenda y responde por WhatsApp 24/7 sobre la agenda y la ficha clínica de Clinera, con planes públicos desde USD ${DESDE_USD}/mes. AgendaPro conviene si tu negocio mezcla estética, spa o peluquería y quieres apps nativas. Esta es la comparativa honesta.`,
     tldr: {
       clinera:
-        "Clinera es mejor si necesitas profundidad clínica real (ficha médica, consentimientos, memoria contextual en WhatsApp) y precios transparentes desde USD 279/mes.",
+        `Clinera es mejor si necesitas profundidad clínica real (ficha médica, consentimientos, memoria contextual en WhatsApp) y precios transparentes desde USD ${DESDE_USD}/mes.`,
       them:
         "AgendaPro es mejor si tu negocio mezcla varios verticales (estética + spa + peluquería + gym) y necesitas escala comprobada con apps móviles nativas y pasarela de pagos pulida.",
     },
@@ -264,7 +273,7 @@ const competitors: Record<Slug, Competitor> = {
       "Landing pages de conversión con analítica medible.",
       "Atribución de ventas a campañas de marketing (campaña → cita → venta).",
       "Foco 100% clínico: ficha por especialidad, consentimientos, telemedicina.",
-      "Precio plano USD 279/mes (plan VORTEX), sin sumar por usuario.",
+      `Planes publicados en la web (${PLANES_PROSA} al mes), sin cotización.`,
       "Integración MCP con cualquier stack existente.",
       "Setup en menos de 1 hora y onboarding asistido por una persona.",
     ],
@@ -295,7 +304,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Recordatorios automáticos", clinera: "yes", them: "yes" },
       { feature: "Cobertura LATAM", clinera: "yes", them: "yes" },
       { feature: "Precio publicado", clinera: "yes", them: "partial" },
-      { feature: "Plan base (USD/mes)", clinera: "$279 · VORTEX", them: "$19/usuario" },
+      { feature: "Plan base (USD/mes)", clinera: `$${DESDE_USD}`, them: "$19/usuario" },
     ],
     dimensions: [
       {
@@ -344,7 +353,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuál es más barato para mi clínica?",
-        a: "Depende del tamaño y de cuánto valores la IA. AgendaPro (USD 19/usuario) suele salir más barato en precio nominal para equipos chicos. Clinera VORTEX es precio plano USD 279/mes con IA conversacional incluida; AgendaPro cobra por usuario y suma add-ons de pagos y recepcionista aparte.",
+        a: `Depende del tamaño y de cuánto valores la IA. AgendaPro (USD 19/usuario) suele salir más barato en precio nominal para equipos chicos. Clinera publica sus planes (${PLANES_PROSA} al mes); AgendaPro cobra por usuario y suma add-ons de pagos y recepcionista aparte.`,
       },
       {
         q: "¿Clinera sirve si tengo spa además de mi clínica?",
@@ -361,14 +370,14 @@ const competitors: Record<Slug, Competitor> = {
     name: "Medilink",
     siteLabel: "softwaremedilink.com",
     title: "Alternativa a Medilink: Clinera vs Medilink para clínicas (2026)",
-    metaTitle: "Alternativa a Medilink 2026: Clinera vs Medilink",
+    metaTitle: "Clinera vs Medilink 2026: alternativa a Medilink",
     metaDescription:
-      "Clinera como alternativa a Medilink: agente IA que ya agenda por WhatsApp 24/7, precios públicos desde USD 279/mes y migración de tus datos. Comparativa honesta.",
+      `Clinera vs Medilink: agente IA que agenda por WhatsApp 24/7, ficha clínica personalizable, precios públicos desde USD ${DESDE_USD}/mes y migración de tus datos.`,
     intro:
-      "Clinera es una alternativa a Medilink si quieres un agente de IA que ya agenda por WhatsApp 24/7, con precios públicos desde USD 279/mes y migración de tus datos en el onboarding. Medilink conviene si necesitas llamadas telefónicas con IA o integraciones con BSale, Nubox y Kame. Esta es la comparativa honesta.",
+      `Clinera es una alternativa a Medilink si quieres un agente de IA que ya agenda por WhatsApp 24/7, con precios públicos desde USD ${DESDE_USD}/mes y migración de tus datos en el onboarding. Medilink conviene si necesitas llamadas telefónicas con IA o integraciones con BSale, Nubox y Kame. Esta es la comparativa honesta.`,
     tldr: {
       clinera:
-        "Clinera es mejor si quieres IA conversacional que YA está operando en producción, con coexistencia con WhatsApp Business, difusiones masivas, landing pages de conversión y atribución de ventas — todo en un mismo panel. Precios desde USD 279/mes.",
+        `Clinera es mejor si quieres IA conversacional que YA está operando en producción, con coexistencia con WhatsApp Business, difusiones masivas, landing pages de conversión y atribución de ventas — todo en un mismo panel. Precios desde USD ${DESDE_USD}/mes.`,
       them:
         "Medilink es mejor si necesitas integraciones profundas en Chile (integraciones con BSale, Nubox, Kame, DTE completo) y llamadas telefónicas con IA, y no te importa esperar a que su agente WhatsApp entre en producción general.",
     },
@@ -412,7 +421,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Multi-sede", clinera: "yes", them: "yes" },
       { feature: "Panel ventas y trazabilidad", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "no" },
-      { feature: "Plan base (USD/mes)", clinera: "$279", them: "consulta" },
+      { feature: "Plan base (USD/mes)", clinera: `$${DESDE_USD}`, them: "consulta" },
     ],
     dimensions: [
       {
@@ -586,6 +595,9 @@ const competitors: Record<Slug, Competitor> = {
     name: "Dentalink",
     siteLabel: "softwaredentalink.com",
     title: "Clinera vs Dentalink: ¿cuál es mejor para tu clínica en 2026?",
+    metaTitle: "Clinera vs Dentalink 2026: alternativa para clínicas",
+    metaDescription:
+      `Clinera vs Dentalink: agenda, ficha clínica personalizable y agente IA en WhatsApp para clínicas que atienden más de una especialidad. Desde USD ${DESDE_USD}/mes.`,
     intro:
       "Dentalink es el software dental más usado en LATAM (15.000+ clientes), 100% vertical en odontología, con odontograma maduro, agenda y asistente IA propio. Clinera es agnóstico de vertical, con AURA atendiendo WhatsApp 24/7 sobre su propia agenda y ficha. Comparativa honesta para una clínica que considera ambos.",
     tldr: {
@@ -601,7 +613,7 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución real de ventas a campañas Meta y Google Ads — Dentalink no tiene panel de marketing.",
       "Memoria contextual entre conversaciones (LangChain).",
       "Difusiones masivas de WhatsApp marketing desde el panel.",
-      "Precios públicos desde USD 279/mes.",
+      `Precios públicos desde USD ${DESDE_USD}/mes.`,
       "Setup en menos de 1 hora.",
     ],
     themWins: [
@@ -632,7 +644,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Financiamiento de pacientes", clinera: "partial", them: "yes" },
       { feature: "Telemedicina integrada", clinera: "partial", them: "yes" },
       { feature: "Precios públicos en web", clinera: "yes", them: "no" },
-      { feature: "Plan inicial USD/mes", clinera: "$279 (VORTEX)", them: "consultar" },
+      { feature: "Plan inicial USD/mes", clinera: `$${DESDE_USD}`, them: "consultar" },
     ],
     dimensions: [
       {
@@ -676,7 +688,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuál es más caro?",
-        a: "Dentalink no publica precios, así que es difícil comparar — la cotización depende del tamaño de la clínica y los módulos contratados. Clinera publica VORTEX desde USD 279/mes. Para una clínica dental pequeña-mediana, Dentalink suele cotizarse en el rango USD 100-250/mes.",
+        a: `Dentalink no publica precios, así que es difícil comparar — la cotización depende del tamaño de la clínica y los módulos contratados. Clinera publica sus planes desde USD ${DESDE_USD}/mes. Para una clínica dental pequeña-mediana, Dentalink suele cotizarse en el rango USD 100-250/mes.`,
       },
       {
         q: "¿Migrar de Dentalink a Clinera tiene sentido?",
@@ -1735,6 +1747,9 @@ export default async function ComparativaPage({
           </div>
         </section>
 
+        {/* FICHA CLÍNICA: personalizable y protegida (Ricardo, 3-dic-2026) */}
+        {slug !== "manual" && <FichaClineraBloque competidor={data.name} />}
+
         {/* FAQ */}
         <section className="section" style={{ paddingTop: 40 }}>
           <div className="container">
@@ -1928,7 +1943,7 @@ export default async function ComparativaPage({
                       fontWeight: 500,
                     }}
                   >
-                    Ver planes desde USD 279/mes →
+                    Ver planes desde USD {DESDE_USD}/mes →
                   </Link>
                 </li>
               </ul>
