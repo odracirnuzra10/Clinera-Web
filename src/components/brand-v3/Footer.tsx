@@ -204,7 +204,11 @@ export default function FooterV3() {
         }}
       >
         <div>
-          © 2026 Clinera SpA · OACG Group · Santiago, Chile · CDMX, México ·{" "}
+          © 2026 Clinera SpA ·{" "}
+          <a href="https://oacg.cl" style={{ color: "inherit" }}>
+            OACG Group
+          </a>{" "}
+          · Santiago, Chile · CDMX, México ·{" "}
           <Link href="/terminos" style={{ color: "inherit" }}>
             Términos
           </Link>{" "}
