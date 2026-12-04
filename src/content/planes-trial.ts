@@ -99,7 +99,7 @@ export const PLANES_TRIAL_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: "¿Qué incluye cada plan?",
-    a: "Flux (US$ 49/mes): 2 profesionales, 1 sucursal, WhatsApp, 300 conversaciones y Clinera Intelligence. Hex (US$ 129/mes): 5 profesionales, 2 sucursales, WhatsApp, Instagram y Facebook, 600 conversaciones y Clinera Intelligence. Xcale (US$ 149/mes): 10 profesionales, 3 sucursales, WhatsApp, Instagram y Facebook, 2000 conversaciones, Clinera Intelligence, agente IA y onboarding humano.",
+    a: "Flux (US$ 79/mes): 3 profesionales, 1 sucursal, WhatsApp, 300 conversaciones y Clinera Intelligence. Hex (US$ 129/mes): 5 profesionales, 2 sucursales, WhatsApp, Instagram y Facebook, 600 conversaciones y Clinera Intelligence. Xcale (US$ 149/mes): 10 profesionales, 3 sucursales, WhatsApp, Instagram y Facebook, 2000 conversaciones, Clinera Intelligence, agente IA y onboarding humano.",
   },
   {
     q: "¿Puedo sumar más después?",
