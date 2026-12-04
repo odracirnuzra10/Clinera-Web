@@ -26,6 +26,15 @@ test.describe("/planes2", () => {
     await expect(page.locator("[data-incluye-todos]")).toHaveCount(1);
     // Ricardo, 4-dic-2026: Intelligence va en todos los planes y Vertex trae 2.000 créditos IA por profesional.
     await expect(page.locator("[data-incluye-todos]")).toContainText("Clinera Intelligence");
+    // Lo clínico va arriba de las tarjetas y en todos los planes (Ricardo, 4-dic-2026).
+    const clinico = page.locator("[data-clinico-todos]");
+    for (const f of ["Agenda por profesional", "Fichas clínicas", "Recetas", "Consentimientos informados"]) {
+      await expect(clinico).toContainText(f);
+    }
+    const yClinico = (await clinico.boundingBox())!.y;
+    const yCards = (await page.locator("[data-plan-card]").first().boundingBox())!.y;
+    expect(yClinico).toBeLessThan(yCards);
+    await expect(page.locator('[data-plan-card="gratis"]')).toContainText("Agenda, fichas clínicas y recetas");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("2.000 créditos IA por profesional");
     await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
     // Gratis conecta los tres canales; su único límite es 1 profesional (Ricardo, 4-dic-2026).

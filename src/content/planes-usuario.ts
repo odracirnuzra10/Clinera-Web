@@ -25,7 +25,12 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     nombre: "Gratis",
     mensualUsd: 0,
     bajada: "Para el profesional que parte solo.",
-    suma: ["Solo 1 profesional", "Bandeja de WhatsApp, Instagram y Facebook", "Recordatorios de cita por WhatsApp"],
+    suma: [
+      "Agenda, fichas clínicas y recetas",
+      "Solo 1 profesional",
+      "Bandeja de WhatsApp, Instagram y Facebook",
+      "Recordatorios de cita por WhatsApp",
+    ],
     cta: "registro",
   },
   {
@@ -63,16 +68,14 @@ export const PLANES_USUARIO: PlanUsuario[] = [
   },
 ];
 
-/** Lo que trae todo plan. Va una sola vez, no repetido en cada tarjeta. */
-export const INCLUYE_TODOS = [
-  "Clinera Intelligence: ventas y agenda al día",
-  "Agenda por profesional",
-  "Fichas clínicas editables",
-  "Recetas",
-  "Consentimientos informados",
-  "Cobros y pagos",
-  "Datos alojados en Chile",
-];
+/**
+ * Lo clínico que trae todo plan, también Gratis (Ricardo, 4-dic-2026: más énfasis en lo médico).
+ * Va arriba de las tarjetas, una sola vez. Solo funciones que ya existen; no agregar sin confirmar.
+ */
+export const CLINICO_TODOS = ["Agenda por profesional", "Fichas clínicas editables", "Recetas", "Consentimientos informados"];
+
+/** El resto de lo que trae todo plan. Va bajo lo clínico, en una línea. */
+export const INCLUYE_TODOS = ["Clinera Intelligence: ventas y agenda al día", "Cobros y pagos", "Datos alojados en Chile"];
 
 /** Créditos IA que trae cada profesional en Vertex, y cuántas conversaciones rinden aprox. */
 export const CREDITOS_VERTEX = { porProfesional: 2000, conversacionesMin: 100, conversacionesMax: 200 };

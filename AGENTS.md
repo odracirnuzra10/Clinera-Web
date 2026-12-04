@@ -1767,6 +1767,8 @@ Ricardo, 4-dic-2026: Clinera Intelligence va en «Todos los planes incluyen» (n
 2.000 créditos IA por profesional (unas 100 a 200 conversaciones), en vez de «100 conversaciones por profesional, compartidas».
 Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal). La bandeja ya no
 aparece como algo que Lux suma.
+Énfasis médico (Ricardo, 4-dic-2026): «Todo lo clínico, desde el plan Gratis» va ARRIBA de las tarjetas (`CLINICO_TODOS`:
+agenda, fichas, recetas, consentimientos), con borde en degradado; Intelligence, cobros y datos en Chile van debajo (`INCLUYE_TODOS`).
 Reemplaza en `/planes2` a Hex · Flux · Vortex · Ecosistema. **`/planes` no cambia.** `/planes-usuario` (donde nació
 la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera del sitemap.
 **Confirmado por Ricardo (25-nov):** sólo cobran los profesionales con agenda; recepción, administración y gerencia no pagan.
