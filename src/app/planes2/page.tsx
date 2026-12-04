@@ -16,7 +16,8 @@ export default function Planes2Page() {
   return (
     <>
       <NavV3 />
-      <main style={{ paddingTop: 72, background: "#fff" }}>
+      {/* Sin paddingTop: NavV3 es sticky y ocupa su alto en el flujo; el 72 px de antes era aire muerto. */}
+      <main style={{ background: "#fff" }}>
         <PlanesUsuario />
       </main>
       <FooterV3 />

@@ -1776,6 +1776,14 @@ la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera
 Agenda, fichas, recetas y consentimientos van una sola vez («Todos los planes incluyen»), no en cada tarjeta.
 `planes-nuevos.ts` y `PlanesNuevos` siguen: los usan `/planes`, `/contrata` y otros.
 Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`.
+**Rediseño (dic-2026), mismas cifras:** tarjetas con subgrid (precio y botón a la misma altura en las cuatro, regla
+«Tarjetas en fila»), solo Vertex con el degradado y las demás con el botón secundario, lo clínico como banda compacta
+(sigue arriba de las tarjetas), franja de logos reales (`clinicas-logos.ts`), calculadora que avisa desde 15
+profesionales y cierre con `CtaPar`. **Trampa de espacio:** `globals.css` pone `padding-top:112px` a
+`main > div:first-child` (era para el header fijo viejo) y `NavV3` es sticky en el flujo: con el `paddingTop: 72` de
+`<main>` el h1 quedaba a ~330 px del borde. `.page.page` del módulo gana por especificidad y `<main>` ya no lleva padding.
+Lo que el registro NO hace: `RegistroModal` solo conoce `flux`/`hex`/`xcale`; desde `/planes2` todo «Prueba 7 días
+gratis» manda `plan=xcale` a app.clinera.io (sin cambiar hasta que la app reconozca `lux`/`vertex`).
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 
