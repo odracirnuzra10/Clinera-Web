@@ -50,6 +50,38 @@ test.describe("/planes2", () => {
     await expect(page.locator("main")).not.toContainText(/Ecosistema|Vortex|Hex\b|Esencial|\bPro\b/);
   });
 
+  // Rediseño (dic-2026): tarjetas alineadas fila por fila, un solo CTA con degradado, prueba social y cierre.
+  test("las cuatro tarjetas alinean precio y botón, y solo Vertex lleva el degradado", async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.goto("/planes2", { waitUntil: "load" });
+    const cards = page.locator("[data-plan-card]");
+    await expect(cards).toHaveCount(4);
+    const ys = async (sel: string) => {
+      const out: number[] = [];
+      for (let i = 0; i < 4; i++) out.push((await cards.nth(i).locator(sel).first().boundingBox())!.y);
+      return out;
+    };
+    for (const sel of ["[data-precio]", "a[data-cta-registro], a[data-cta-asistencia]"]) {
+      const y = await ys(sel);
+      for (const v of y) expect(Math.abs(v - y[0])).toBeLessThanOrEqual(1);
+    }
+    // Sin el aire muerto de antes (main paddingTop 72 + `main > div:first-child` 112 px): el h1 quedaba a ~330 px.
+    expect((await page.locator("h1").boundingBox())!.y).toBeLessThan(240);
+    const fondo = (sel: string) => page.locator(sel).evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(await fondo('[data-plan-card="vertex"] a[data-cta-registro]')).toContain("gradient");
+    expect(await fondo('[data-plan-card="lux"] a[data-cta-registro]')).toBe("none");
+    expect(await fondo('[data-plan-card="gratis"] a[data-cta-registro]')).toBe("none");
+    // Prueba social (logos reales) y cierre con los dos CTA del sitio.
+    await expect(page.locator("[data-clinicas-logos] img")).toHaveCount(6);
+    await expect(page.locator('section[aria-labelledby="cierre-tit"] [data-cta-par]')).toBeVisible();
+    // La calculadora avisa cuando conviene Clínicas grandes.
+    const rango = page.locator("#calc-prof");
+    await rango.fill("15");
+    await expect(page.locator("[data-calc-n]")).toHaveText("15");
+    await expect(page.locator("[data-calc-grandes]")).toContainText("precio por volumen");
+    await expect(page.locator("[data-calc-vertex]")).toContainText(String(precioPorProfesional(29, true) * 15));
+  });
+
   test("/planes-usuario redirige a /planes2", async ({ page }) => {
     await page.goto("/planes-usuario", { waitUntil: "domcontentloaded" });
     await expect(page).toHaveURL(/\/planes2$/);
