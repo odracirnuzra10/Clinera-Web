@@ -34,6 +34,17 @@ for (const slug of DIRECTAS) {
   });
 }
 
+// Las demás comparativas también toman el precio de planes-trial.ts (Ricardo, 4-dic-2026).
+for (const slug of ["manual", "sacmed", "medifolios", "saludtools", "doctocliq"]) {
+  test(`/comparativas/${slug}: sin el precio viejo USD 279 ni VORTEX`, async ({ page }) => {
+    await page.goto(`/comparativas/${slug}`);
+    const texto = await page.locator("main").innerText();
+    expect(texto).not.toContain("USD 279");
+    expect(texto).not.toContain("$279");
+    expect(texto).not.toContain("VORTEX");
+  });
+}
+
 test("/comparativas/manual no lleva el bloque de ficha", async ({ page }) => {
   await page.goto("/comparativas/manual");
   await expect(page.getByTestId("ficha-clinera")).toHaveCount(0);

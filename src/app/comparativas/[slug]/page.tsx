@@ -17,6 +17,8 @@ import FichaClineraBloque from "@/components/ficha/FichaClineraBloque";
 /** Precio público más bajo de /planes (fuente: planes-trial.ts). */
 const DESDE_USD = Math.min(...PLANES_TRIAL.map((p) => p.monthlyUsd));
 const PLANES_PROSA = PLANES_TRIAL.map((p) => `${p.name} USD ${p.monthlyUsd}`).join(", ");
+/** Xcale = ex Vortex: el plan con agente IA (planes-trial.ts). */
+const XCALE_USD = PLANES_TRIAL.find((p) => p.id === "xcale")?.monthlyUsd ?? 149;
 
 type Slug =
   | "reservo"
@@ -491,7 +493,7 @@ const competitors: Record<Slug, Competitor> = {
       "La decisión más cara que muchas clínicas toman es no decidir nada — seguir con una recepción manual contestando mensajes y llamando pacientes. Aquí los números reales de lo que cuesta quedarse así.",
     tldr: {
       clinera:
-        "Clinera se paga sola en menos de un mes: recupera revenue perdido por no-shows, libera 2h diarias de recepción y responde a pacientes fuera de horario. Precio USD 279-529/mes.",
+        `Clinera se paga sola en menos de un mes: recupera revenue perdido por no-shows, libera 2h diarias de recepción y responde a pacientes fuera de horario. Planes desde USD ${DESDE_USD}/mes.`,
       them:
         "Seguir manual tiene sentido solo si atiendes menos de 30 citas al mes, no piensas crecer y tu recepción tiene capacidad sobrada. Para el resto, los números no dan.",
     },
@@ -506,7 +508,7 @@ const competitors: Record<Slug, Competitor> = {
       "Landing pages y difusiones masivas incluidas — marketing medible.",
       "Escalas sin aumentar costo operativo proporcional.",
       "Datos centralizados en la nube (sin Excel ni cuadernos).",
-      "ROI típico en menos de 30 días (USD 279/mes vs USD 2.000+ recuperados).",
+      `ROI típico en menos de 30 días (USD ${XCALE_USD}/mes del plan Xcale vs USD 2.000+ recuperados).`,
     ],
     themWins: [
       "Cero costo de software mensual (pero pagas con tiempo y revenue perdido).",
@@ -521,7 +523,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Landing pages de conversión con analítica medible", clinera: "yes", them: "no", clineraHighlight: true },
       { feature: "Atribución de ventas a campañas de marketing", clinera: "yes", them: "no", clineraHighlight: true },
       // Operational reality
-      { feature: "Costo mensual directo", clinera: "$279-529 USD", them: "$0 (aparente)" },
+      { feature: "Costo mensual directo", clinera: `$${DESDE_USD}-${XCALE_USD} USD`, them: "$0 (aparente)" },
       { feature: "Horas/día de recepción en mensajes", clinera: "< 30 min", them: "2-4 horas" },
       { feature: "Tasa de no-shows típica", clinera: "5-10%", them: "25-35%" },
       { feature: "Tiempo medio de primera respuesta", clinera: "< 1 min", them: "30 min – 2 h" },
@@ -539,7 +541,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "El costo real de no automatizar",
         body:
-          "El número más importante: la tasa de no-shows promedio en clínicas LATAM es ~30%. Si facturas USD 10.000/mes en citas agendadas, estás perdiendo ~USD 3.000/mes por citas que no llegan. Clinera baja eso típicamente a 5-10% — recuperas USD 2.000/mes solo en reducción de no-shows. El plan VORTEX cuesta USD 279/mes. El retorno es obvio.",
+          `El número más importante: la tasa de no-shows promedio en clínicas LATAM es ~30%. Si facturas USD 10.000/mes en citas agendadas, estás perdiendo ~USD 3.000/mes por citas que no llegan. Clinera baja eso típicamente a 5-10% — recuperas USD 2.000/mes solo en reducción de no-shows. El plan Xcale, con agente IA, cuesta USD ${XCALE_USD}/mes. El retorno es obvio.`,
       },
       {
         title: "Tiempo de recepción",
@@ -570,7 +572,7 @@ const competitors: Record<Slug, Competitor> = {
     faqs: [
       {
         q: "¿Cuánto me ahorro pasando de manual a Clinera?",
-        a: "Depende del tamaño. Clínicas típicas de 1-3 profesionales recuperan USD 1.500-3.000/mes solo en reducción de no-shows + horas de recepción recuperadas. El plan VORTEX cuesta USD 279/mes. El payback suele ser de semanas, no meses.",
+        a: `Depende del tamaño. Clínicas típicas de 1-3 profesionales recuperan USD 1.500-3.000/mes solo en reducción de no-shows + horas de recepción recuperadas. El plan Xcale, con agente IA, cuesta USD ${XCALE_USD}/mes. El payback suele ser de semanas, no meses.`,
       },
       {
         q: "¿Qué pasa si mis pacientes prefieren hablar con una persona?",
@@ -745,7 +747,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Recordatorios automáticos", clinera: "yes", them: "yes" },
       { feature: "Cobertura LATAM (no solo Chile)", clinera: "yes", them: "no" },
       { feature: "Precios públicos en web", clinera: "yes", them: "yes" },
-      { feature: "Plan inicial mensual", clinera: "$279 (VORTEX)", them: "$26.000 CLP (~$27)" },
+      { feature: "Plan inicial mensual", clinera: `$${DESDE_USD}`, them: "$26.000 CLP (~$27)" },
     ],
     dimensions: [
       {
@@ -785,7 +787,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuál es más caro?",
-        a: "En precio nominal, Sacmed es más barato (~USD 27/mes vs USD 279 de Clinera VORTEX). Clinera incluye IA conversacional, atribución de marketing y difusiones WhatsApp. Para clínicas que invierten en marketing digital, el delta se paga solo con la atribución.",
+        a: `En precio nominal, Sacmed es más barato (~USD 27/mes vs USD ${DESDE_USD} del plan de entrada de Clinera y USD ${XCALE_USD} de Xcale, con agente IA). Clinera incluye IA conversacional, atribución de marketing y difusiones WhatsApp. Para clínicas que invierten en marketing digital, el delta se paga solo con la atribución.`,
       },
       {
         q: "¿Sacmed cubre clínicas fuera de Chile?",
@@ -840,7 +842,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Ficha clínica digital", clinera: "yes", them: "yes" },
       { feature: "Multi-sede", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "yes" },
-      { feature: "Plan desde", clinera: "USD 279/mes", them: "COP $1.670.000/año (~USD 35/mes)" },
+      { feature: "Plan desde", clinera: `USD ${DESDE_USD}/mes`, them: "COP $1.670.000/año (~USD 35/mes)" },
       { feature: "Permanencia", clinera: "no", them: "anual (precio año 1 vs año 2+)" },
     ],
     dimensions: [
@@ -892,7 +894,7 @@ const competitors: Record<Slug, Competitor> = {
     },
     clineraWins: [
       "AURA: agente IA conversacional autónomo (no solo asistente de triaje como el de Saludtools).",
-      "IA conversacional incluida en las dos opciones, desde USD 279/mes (vs Premium-only en Saludtools).",
+      `Planes públicos desde USD ${DESDE_USD}/mes; el agente IA viene en Xcale (USD ${XCALE_USD}/mes) (vs Premium-only en Saludtools).`,
       "Coexistencia con WhatsApp Business — mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
@@ -921,7 +923,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Ficha clínica digital", clinera: "yes", them: "yes" },
       { feature: "Multi-especialidad", clinera: "yes", them: "yes" },
       { feature: "Precios públicos en home", clinera: "yes", them: "no", themNote: "ver /precios" },
-      { feature: "Plan desde", clinera: "USD 279/mes", them: "consulta /precios" },
+      { feature: "Plan desde", clinera: `USD ${DESDE_USD}/mes`, them: "consulta /precios" },
       { feature: "Permanencia", clinera: "no", them: "consulta" },
     ],
     dimensions: [
@@ -1001,14 +1003,14 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Cobertura LATAM", clinera: "yes", them: "yes", themNote: "20+ países" },
       { feature: "Setup en menos de 1 hora", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "yes" },
-      { feature: "Plan desde", clinera: "USD 279/mes", them: "USD 0 (gratis) / USD 19/mes" },
+      { feature: "Plan desde", clinera: `USD ${DESDE_USD}/mes`, them: "USD 0 (gratis) / USD 19/mes" },
       { feature: "Permanencia", clinera: "no", them: "no" },
     ],
     dimensions: [
       {
-        title: "Plan gratis + USD 19/mes vs USD 279/mes con IA conversacional autónoma",
+        title: `Plan gratis + USD 19/mes vs USD ${XCALE_USD}/mes con IA conversacional autónoma`,
         body:
-          "La diferencia de precio es real: Doctocliq tiene plan gratis y plan pago desde USD 19/mes; Clinera arranca en USD 279/mes. Pero lo que cambia entre los dos no es 'más features por más precio' — es **agente vs asistente**. Doctocliq tiene asistente IA que ayuda con recordatorios y tareas específicas. Clinera tiene AURA: agente IA conversacional autónomo que entiende lo que el paciente quiere, ofrece horarios reales de la agenda, cierra el agendamiento, confirma, deriva si es necesario. Para una clínica que paga publicidad en Meta/Google y pierde pacientes porque nadie contesta el WhatsApp a las 22:00, AURA cierra el ROI en menos de 1 mes. Para una clínica que recién empieza y solo necesita ordenar la agenda + recordatorios, Doctocliq gratis es el punto de entrada correcto.",
+          `La diferencia de precio es real: Doctocliq tiene plan gratis y plan pago desde USD 19/mes; Clinera arranca en USD ${DESDE_USD}/mes y el agente IA viene en Xcale (USD ${XCALE_USD}/mes). Pero lo que cambia entre los dos no es 'más features por más precio' — es **agente vs asistente**. Doctocliq tiene asistente IA que ayuda con recordatorios y tareas específicas. Clinera tiene AURA: agente IA conversacional autónomo que entiende lo que el paciente quiere, ofrece horarios reales de la agenda, cierra el agendamiento, confirma, deriva si es necesario. Para una clínica que paga publicidad en Meta/Google y pierde pacientes porque nadie contesta el WhatsApp a las 22:00, AURA cierra el ROI en menos de 1 mes. Para una clínica que recién empieza y solo necesita ordenar la agenda + recordatorios, Doctocliq gratis es el punto de entrada correcto.`,
       },
       {
         title: "Foco dental fuerte vs multi-vertical sin sesgo",
@@ -1027,7 +1029,7 @@ const competitors: Record<Slug, Competitor> = {
         a: "Parcialmente. Compiten en agenda + recordatorios + asistente IA, pero resuelven cuellos de botella distintos: Doctocliq es la entrada económica para digitalización clínica básica; Clinera es el software completo con IA conversacional + atribución de marketing. No se sincronizan entre sí: la decisión es uno u otro.",
       },
       {
-        q: "¿Vale la pena pagar USD 279/mes en Clinera si tengo el plan gratis de Doctocliq?",
+        q: `¿Vale la pena pagar USD ${XCALE_USD}/mes en Clinera si tengo el plan gratis de Doctocliq?`,
         a: "Solo si tu clínica paga publicidad y pierde pacientes por no contestar WhatsApp a tiempo. En ese caso Clinera se paga sola en menos de 1 mes (1-2 pacientes nuevos cubiertos = ROI positivo). Si la clínica recién arranca y no invierte en marketing aún, el plan gratis de Doctocliq es el punto correcto y volves a Clinera cuando empieces a pautar.",
       },
       {
