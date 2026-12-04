@@ -24,6 +24,10 @@ test.describe("/planes2", () => {
       await expect(vertex).toContainText("29", { timeout: 2000 });
     }).toPass({ timeout: 20000 });
     await expect(page.locator("[data-incluye-todos]")).toHaveCount(1);
+    // Ricardo, 4-dic-2026: Intelligence va en todos los planes y Vertex trae 2.000 créditos IA por profesional.
+    await expect(page.locator("[data-incluye-todos]")).toContainText("Clinera Intelligence");
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("2.000 créditos IA por profesional");
+    await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
     // Nada del modelo anterior de /planes2.
     await expect(page.locator("main")).not.toContainText(/Ecosistema|Vortex|Hex\b|Esencial|\bPro\b/);
   });

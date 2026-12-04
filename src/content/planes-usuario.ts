@@ -2,6 +2,7 @@
 // Se cobra solo al profesional con agenda propia: recepción y administración no pagan (supuesto, sin confirmar).
 // Los planes vigentes siguen en planes-trial.ts.
 // Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
+// Ricardo, 4-dic-2026: Clinera Intelligence va en todos los planes; Vertex trae 2.000 créditos IA por profesional.
 
 export const ANUAL_DESCUENTO = 0.2;
 
@@ -47,8 +48,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     recomendado: true,
     suma: [
       "Agente IA que responde y agenda 24/7",
-      "100 conversaciones por profesional, compartidas",
-      "Clinera Intelligence: ventas y agenda al día",
+      "2.000 créditos IA por profesional (unas 100 a 200 conversaciones)",
       "Onboarding con un ejecutivo",
     ],
     cta: "registro",
@@ -65,6 +65,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
 
 /** Lo que trae todo plan. Va una sola vez, no repetido en cada tarjeta. */
 export const INCLUYE_TODOS = [
+  "Clinera Intelligence: ventas y agenda al día",
   "Agenda por profesional",
   "Fichas clínicas editables",
   "Recetas",
@@ -72,6 +73,9 @@ export const INCLUYE_TODOS = [
   "Cobros y pagos",
   "Datos alojados en Chile",
 ];
+
+/** Créditos IA que trae cada profesional en Vertex, y cuántas conversaciones rinden aprox. */
+export const CREDITOS_VERTEX = { porProfesional: 2000, conversacionesMin: 100, conversacionesMax: 200 };
 
 export const EXTRA_CONVERSACIONES = { cantidad: 1000, usd: 48 };
 
