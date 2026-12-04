@@ -28,6 +28,12 @@ test.describe("/planes2", () => {
     await expect(page.locator("[data-incluye-todos]")).toContainText("Clinera Intelligence");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("2.000 créditos IA por profesional");
     await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
+    // Gratis conecta los tres canales; su único límite es 1 profesional (Ricardo, 4-dic-2026).
+    const gratis = page.locator('[data-plan-card="gratis"]');
+    await expect(gratis).toContainText("Solo 1 profesional");
+    await expect(gratis).toContainText("WhatsApp, Instagram y Facebook");
+    await expect(gratis).not.toContainText("sucursal");
+    await expect(page.locator('[data-plan-card="lux"]')).not.toContainText("Bandeja");
     // Nada del modelo anterior de /planes2.
     await expect(page.locator("main")).not.toContainText(/Ecosistema|Vortex|Hex\b|Esencial|\bPro\b/);
   });

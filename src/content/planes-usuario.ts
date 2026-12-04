@@ -3,6 +3,7 @@
 // Los planes vigentes siguen en planes-trial.ts.
 // Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
 // Ricardo, 4-dic-2026: Clinera Intelligence va en todos los planes; Vertex trae 2.000 créditos IA por profesional.
+// Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal).
 
 export const ANUAL_DESCUENTO = 0.2;
 
@@ -24,7 +25,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     nombre: "Gratis",
     mensualUsd: 0,
     bajada: "Para el profesional que parte solo.",
-    suma: ["1 profesional", "1 sucursal", "Recordatorios de cita por WhatsApp"],
+    suma: ["Solo 1 profesional", "Bandeja de WhatsApp, Instagram y Facebook", "Recordatorios de cita por WhatsApp"],
     cta: "registro",
   },
   {
@@ -34,7 +35,6 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     bajada: "Para clínicas que ordenan su operación.",
     suma: [
       "Profesionales y sucursales sin límite",
-      "Bandeja de WhatsApp, Instagram y Facebook",
       "Roles y permisos por persona",
       "Recepción y administración no pagan",
     ],

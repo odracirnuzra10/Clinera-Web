@@ -1765,6 +1765,8 @@ Gratis 0 · Lux 15 · Vertex 29 · Clínicas grandes a medida, por profesional c
 Nombres (Ricardo, 30-nov-2026): Lux era «Esencial» y Vertex era «Pro»; los ids internos son `lux` y `vertex`.
 Ricardo, 4-dic-2026: Clinera Intelligence va en «Todos los planes incluyen» (no en la tarjeta de Vertex) y Vertex trae
 2.000 créditos IA por profesional (unas 100 a 200 conversaciones), en vez de «100 conversaciones por profesional, compartidas».
+Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal). La bandeja ya no
+aparece como algo que Lux suma.
 Reemplaza en `/planes2` a Hex · Flux · Vortex · Ecosistema. **`/planes` no cambia.** `/planes-usuario` (donde nació
 la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera del sitemap.
 **Confirmado por Ricardo (25-nov):** sólo cobran los profesionales con agenda; recepción, administración y gerencia no pagan.
