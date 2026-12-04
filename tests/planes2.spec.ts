@@ -35,6 +35,9 @@ test.describe("/planes2", () => {
     const yCards = (await page.locator("[data-plan-card]").first().boundingBox())!.y;
     expect(yClinico).toBeLessThan(yCards);
     await expect(page.locator('[data-plan-card="gratis"]')).toContainText("Agenda, fichas clínicas y recetas");
+    // Automatizaciones y webhooks van en Vertex; Clínicas grandes suma solo la API (Ricardo, 4-dic-2026).
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Automatizaciones y webhooks");
+    await expect(page.locator('[data-plan-card="grandes"]')).not.toContainText("webhooks");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("2.000 créditos IA por profesional");
     await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
     // Gratis conecta los tres canales; su único límite es 1 profesional (Ricardo, 4-dic-2026).

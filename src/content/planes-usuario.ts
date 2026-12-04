@@ -54,6 +54,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     suma: [
       "Agente IA que responde y agenda 24/7",
       "2.000 créditos IA por profesional (unas 100 a 200 conversaciones)",
+      "Automatizaciones y webhooks",
       "Onboarding con un ejecutivo",
     ],
     cta: "registro",
@@ -63,7 +64,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     nombre: "Clínicas grandes",
     mensualUsd: null,
     bajada: "Desde 15 profesionales o varias sedes.",
-    suma: ["Precio por volumen", "API pública y webhooks", "Ejecutivo dedicado", "Migración de datos asistida"],
+    suma: ["Precio por volumen", "API pública", "Ejecutivo dedicado", "Migración de datos asistida"],
     cta: "asistencia",
   },
 ];
