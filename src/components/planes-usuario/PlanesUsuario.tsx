@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CtaAsistencia, CtaRegistro } from "@/components/cta/CtaPar";
 import {
+  CREDITOS_VERTEX,
   EXTRA_CONVERSACIONES,
   INCLUYE_TODOS,
   PLANES_USUARIO,
@@ -139,10 +140,11 @@ export default function PlanesUsuario() {
         <dl>
           <dt>¿Quién cuenta como profesional?</dt>
           <dd>Quien tiene agenda propia y atiende pacientes. Recepción, administración y gerencia entran sin costo.</dd>
-          <dt>¿Qué pasa si se acaban las conversaciones de IA?</dt>
+          <dt>¿Qué pasa si se acaban los créditos de IA?</dt>
           <dd>
-            Las conversaciones del plan Vertex se suman entre todos los profesionales. Si faltan, agregas{" "}
-            {EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL")} por US$ {EXTRA_CONVERSACIONES.usd}.
+            En Vertex cada profesional trae {CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas{" "}
+            {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. Si faltan, agregas{" "}
+            {EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL")} conversaciones por US$ {EXTRA_CONVERSACIONES.usd}.
           </dd>
           <dt>¿Puedo cambiar de plan?</dt>
           <dd>Sí, cuando quieras. Si ya eres cliente, mantienes tu plan y tu precio.</dd>
