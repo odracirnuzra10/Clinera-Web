@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CtaAsistencia, CtaRegistro } from "@/components/cta/CtaPar";
 import {
+  CLINICO_TODOS,
   CREDITOS_VERTEX,
   EXTRA_CONVERSACIONES,
   INCLUYE_TODOS,
@@ -35,7 +36,8 @@ export default function PlanesUsuario() {
         <p className={s.kicker}>PLANES · POR PROFESIONAL</p>
         <h1 className={s.titulo}>Paga por quien atiende. La recepción no paga.</h1>
         <p className={s.bajada}>
-          Un precio por cada profesional con agenda. Agrega o quita profesionales cuando quieras.
+          Agenda, fichas clínicas y recetas en todos los planes, también en el Gratis. Pagas por cada profesional con
+          agenda y lo agregas o quitas cuando quieras.
         </p>
         <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
           <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
@@ -46,6 +48,29 @@ export default function PlanesUsuario() {
           </button>
         </div>
       </header>
+
+      <section className={s.clinico} data-clinico-todos aria-labelledby="clinico-tit">
+        <p className={s.clinicoKicker}>INCLUIDO EN TODOS LOS PLANES</p>
+        <h2 id="clinico-tit" className={s.clinicoTit}>
+          Todo lo clínico, <span className={s.grad}>desde el plan Gratis</span>
+        </h2>
+        <ul className={s.clinicoLista}>
+          {CLINICO_TODOS.map((x) => (
+            <li key={x}>
+              <Check />
+              {x}
+            </li>
+          ))}
+        </ul>
+        <ul className={s.incluyeLista} data-incluye-todos>
+          {INCLUYE_TODOS.map((x) => (
+            <li key={x}>
+              <Check />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className={s.grid} aria-label="Planes">
         {PLANES_USUARIO.map((p) => (
@@ -92,17 +117,6 @@ export default function PlanesUsuario() {
         ))}
       </section>
 
-      <section className={s.incluye} data-incluye-todos aria-labelledby="incluye-tit">
-        <h2 id="incluye-tit" className={s.secTit}>Todos los planes incluyen</h2>
-        <ul className={s.incluyeLista}>
-          {INCLUYE_TODOS.map((x) => (
-            <li key={x}>
-              <Check />
-              {x}
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section className={s.calc} aria-labelledby="calc-tit" data-calculadora>
         <h2 id="calc-tit" className={s.secTit}>¿Cuánto pagaría tu clínica?</h2>
