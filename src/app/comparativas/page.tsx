@@ -3,12 +3,59 @@ import Link from "next/link";
 import NavV3 from "@/components/brand-v3/Nav";
 import FooterV3 from "@/components/brand-v3/Footer";
 import { allCruzadas } from "@/content/comparativas-cross";
+import { PLANES_TRIAL } from "@/content/planes-trial";
+import FichaClineraBloque from "@/components/ficha/FichaClineraBloque";
 
+/** Precio público más bajo de /planes (fuente: planes-trial.ts). */
+const DESDE_USD = Math.min(...PLANES_TRIAL.map((p) => p.monthlyUsd));
+
+// SEO (Ricardo, 3-dic-2026): esta es la landing «Clinera vs la competencia». Apunta a
+// «agenda médica» y «sistema de agendamiento» (210 búsquedas/mes c/u en Chile) y a las
+// marcas: reservo, agendapro, medilink, dentalink.
 export const metadata: Metadata = {
-  title: "Comparativas — Clinera vs alternativas",
+  title: "Agenda médica: Clinera vs Reservo, AgendaPro, Medilink y Dentalink",
   description:
-    "Comparamos Clinera con Reservo, AgendaPro, Medilink y hacerlo manual. Más comparativas cruzadas (AgendaPro vs Reservo, etc.) para decidir con datos.",
+    "Compara sistemas de agendamiento y agenda médica para clínicas en Chile: Clinera vs Reservo, AgendaPro, Medilink y Dentalink. IA en WhatsApp, ficha clínica, precios y migración.",
   alternates: { canonical: "https://www.clinera.io/comparativas" },
+};
+
+/** Resumen de las comparativas directas. Cada celda sale de la tabla de su comparativa
+ *  (src/app/comparativas/[slug]/page.tsx, materiales públicos revisados en abril 2026). */
+const RESUMEN_COLUMNAS = ["Clinera", "Reservo", "AgendaPro", "Medilink", "Dentalink"] as const;
+const RESUMEN_FILAS: { fila: string; valores: readonly string[] }[] = [
+  {
+    fila: "Agente IA que responde y agenda por WhatsApp",
+    valores: ["Sí, en producción", "No", "Parcial (Julia, WhatsApp no documentado)", "Anunciado, no generalizado", "Sí"],
+  },
+  { fila: "Agenda multi-profesional y reserva online", valores: ["Sí", "Sí", "Sí", "Sí", "Sí"] },
+  { fila: "Ficha clínica digital", valores: ["Sí, 100% personalizable", "Sí", "Sí", "Sí", "Sí (foco dental)"] },
+  { fila: "Precios publicados en la web", valores: ["Sí", "No", "Parcial", "No", "No"] },
+  { fila: "Plan desde", valores: [`USD ${DESDE_USD}/mes`, "Cotización", "USD 19/usuario", "Cotización", "Cotización"] },
+];
+
+const FAQ_HUB = [
+  {
+    q: "¿Cuál es el mejor sistema de agendamiento para una clínica en Chile?",
+    a: "Depende de lo que te frena hoy. Si pierdes pacientes porque nadie contesta el WhatsApp a tiempo, Clinera agenda sola por WhatsApp 24/7. Si tu clínica es 100% dental, Dentalink tiene más profundidad en odontograma; si mezclas spa o peluquería, AgendaPro cubre esos rubros. Cada comparativa explica cuándo conviene cada uno.",
+  },
+  {
+    q: "¿Qué es una agenda médica online?",
+    a: "Es el sistema donde la clínica organiza las horas de cada profesional y donde el paciente reserva sin llamar. Una agenda médica completa suma recordatorios, confirmación de citas, ficha clínica y cobros en el mismo lugar.",
+  },
+  {
+    q: "¿Clinera se conecta con Reservo, AgendaPro o Medilink?",
+    a: "No. Clinera opera sobre su propia agenda, ficha clínica y pagos, y migramos tus datos en el onboarding. Para conectar otras herramientas tiene Webhooks y API pública (n8n, Make, Zapier).",
+  },
+];
+
+const faqHubLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ_HUB.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 const breadcrumbLd = {
@@ -38,7 +85,7 @@ const items = [
     bullets: [
       "AgendaPro: la más grande en LATAM (20.000+ negocios), horizontal (salud + spa + gym).",
       "Clinera: 100% clínica, IA con LangChain + MCP, memoria contextual real.",
-      "Desde USD 279/mes vs USD 19/usuario de AgendaPro.",
+      `Planes públicos desde USD ${DESDE_USD}/mes vs USD 19/usuario de AgendaPro.`,
     ],
   },
   {
@@ -58,7 +105,7 @@ const items = [
     bullets: [
       "Manual: 2-4h diarias de recepción, 30% no-shows y 40-60% de mensajes fuera de horario sin responder.",
       "Clinera: AURA contesta 24/7 y reduce no-shows a 5-10%.",
-      "Payback en semanas: recuperas ~USD 2.000/mes en no-shows evitados por USD 279/mes.",
+      `Payback en semanas: recuperas ~USD 2.000/mes en no-shows evitados, con planes desde USD ${DESDE_USD}/mes.`,
     ],
   },
   {
@@ -90,6 +137,10 @@ export default function ComparativasHub() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqHubLd) }}
+      />
       <NavV3 />
       <main>
         <section className="hero-v2">
@@ -99,14 +150,16 @@ export default function ComparativasHub() {
               <span className="hero-v2__eyebrow" style={{ background: "rgba(0,159,227,0.08)", borderColor: "rgba(0,159,227,0.2)", color: "var(--brand-cyan)" }}>
                 COMPARATIVAS · 2026
               </span>
-              <h1 className="hero-v2__title" style={{ fontSize: "3rem" }}>
-                Clinera vs AgendaPro, Reservo, Medilink y más:{" "}
-                <span className="gt">comparativas con datos</span>.
+              <h1 className="hero-v2__title" style={{ fontSize: "clamp(2rem, 5vw, 3rem)" }}>
+                Agenda médica y sistema de agendamiento:{" "}
+                <span className="gt">Clinera vs Reservo, AgendaPro, Medilink y Dentalink</span>
               </h1>
               <p className="hero-v2__sub" style={{ margin: "0 auto" }}>
-                ¿Clinera o la alternativa? Aquí decides. Comparamos Clinera con
-                los sistemas más usados en LATAM — honesto, con tablas, precios
-                y casos reales de migración.
+                Clinera es un sistema de agendamiento para clínicas con agenda
+                médica, ficha clínica personalizable y un agente de IA que
+                responde y agenda por WhatsApp 24/7. Aquí lo comparamos con
+                Reservo, AgendaPro, Medilink y Dentalink: qué hace cada uno,
+                cuánto cuesta y cuándo conviene cada uno.
               </p>
             </div>
           </div>
@@ -188,6 +241,96 @@ export default function ComparativasHub() {
                     Ver comparativa completa →
                   </Link>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Resumen comparativo (Ricardo, 3-dic-2026) */}
+        <section className="section" style={{ paddingTop: 0 }} id="resumen">
+          <div className="container">
+            <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+              <h2 style={{ fontSize: "1.7rem", margin: "0 0 8px", color: "var(--ink-primary)" }}>
+                Resumen: qué trae cada agenda médica
+              </h2>
+              <p style={{ fontSize: "0.95rem", color: "var(--ink-secondary)", margin: "0 0 20px", maxWidth: 760 }}>
+                Según los materiales públicos de cada empresa, revisados para cada comparativa (abril 2026).
+                El detalle y las fuentes están en cada comparativa.
+              </p>
+              <div style={{ overflowX: "auto" }}>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", minWidth: 720 }}>
+                  <thead>
+                    <tr>
+                      <th style={{ textAlign: "left", padding: "12px", borderBottom: "1px solid var(--divider-subtle)" }} />
+                      {RESUMEN_COLUMNAS.map((c) => (
+                        <th
+                          key={c}
+                          scope="col"
+                          style={{
+                            textAlign: "left",
+                            padding: "12px",
+                            borderBottom: "1px solid var(--divider-subtle)",
+                            color: "var(--ink-primary)",
+                          }}
+                        >
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {RESUMEN_FILAS.map((r) => (
+                      <tr key={r.fila}>
+                        <th
+                          scope="row"
+                          style={{
+                            textAlign: "left",
+                            padding: "12px",
+                            borderBottom: "1px solid var(--divider-subtle)",
+                            color: "var(--ink-primary)",
+                            fontWeight: 600,
+                          }}
+                        >
+                          {r.fila}
+                        </th>
+                        {r.valores.map((v, i) => (
+                          <td
+                            key={RESUMEN_COLUMNAS[i]}
+                            style={{
+                              padding: "12px",
+                              borderBottom: "1px solid var(--divider-subtle)",
+                              color: i === 0 ? "var(--ink-primary)" : "var(--ink-secondary)",
+                              fontWeight: i === 0 ? 600 : 400,
+                            }}
+                          >
+                            {v}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <FichaClineraBloque />
+
+        <section className="section" style={{ paddingTop: 20 }} id="preguntas">
+          <div className="container">
+            <div style={{ maxWidth: 820, margin: "0 auto" }}>
+              <h2 style={{ fontSize: "1.6rem", marginBottom: 20, color: "var(--ink-primary)" }}>
+                Preguntas frecuentes
+              </h2>
+              {FAQ_HUB.map((f) => (
+                <details
+                  key={f.q}
+                  style={{ borderBottom: "1px solid var(--divider-subtle)", padding: "16px 0" }}
+                >
+                  <summary style={{ cursor: "pointer", fontWeight: 600, color: "var(--ink-primary)" }}>{f.q}</summary>
+                  <p style={{ marginTop: 10, lineHeight: 1.6, color: "var(--ink-secondary)" }}>{f.a}</p>
+                </details>
               ))}
             </div>
           </div>

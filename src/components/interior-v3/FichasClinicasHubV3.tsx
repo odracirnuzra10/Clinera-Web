@@ -1,6 +1,8 @@
 "use client";
 
 import CtaPar from "@/components/cta/CtaPar";
+import FichaClineraBloque from "@/components/ficha/FichaClineraBloque";
+import { FICHA_BAJADA } from "@/content/ficha-clinera";
 
 import Link from "next/link";
 import { ReactNode, useEffect } from "react";
@@ -269,6 +271,7 @@ export default function FichasClinicasHubV3() {
 
       <Hero />
       <Body />
+      <FichaClineraBloque />
       <ClusterGrid />
       <Faq />
       <FinalCTA />
@@ -424,6 +427,7 @@ function Body() {
             <li><a href="#solicitar">Cómo solicitar tu ficha clínica como paciente</a></li>
             <li><a href="#estetica">Ficha clínica en clínicas estéticas: particularidades</a></li>
             <li><a href="#software">Software de ficha clínica electrónica: qué buscar</a></li>
+            <li><a href="#ficha-clinera">Ficha clínica de Clinera: a tu medida y protegida</a></li>
             <li><a href="#articulos">Profundiza por tema</a></li>
             <li><a href="#faq">Preguntas frecuentes</a></li>
           </ol>
@@ -683,7 +687,7 @@ function Body() {
           </li>
         </ol>
         <p>
-          Si te niegan el acceso sin causa justificada, podés reclamar ante la{" "}
+          Si te niegan el acceso sin causa justificada, puedes reclamar ante la{" "}
           <strong>Superintendencia de Salud</strong>. Pasos detallados, modelos de carta y casos
           prácticos en{" "}
           <Link href="/blog/como-pedir-ficha-clinica-chile">
@@ -787,9 +791,10 @@ function Body() {
           <Link href="/blog/software-ficha-clinica-electronica">
             Software de ficha clínica electrónica
           </Link>
-          . Si querés ver Clinera AURA en acción con tu clínica concreta,{" "}
-          <Link href="/funciones">revisá las funciones</Link> o{" "}
-          <Link href="/hablar-con-ventas">agendá una demo</Link>.
+          . Cómo responde Clinera a ese checklist, con su ficha 100% personalizable y respaldada en
+          Chile, está en <a href="#ficha-clinera">la ficha clínica de Clinera</a>. Para ver todo el
+          software, <Link href="/funciones">revisa las funciones</Link> o compáralo con{" "}
+          <Link href="/comparativas">Reservo, AgendaPro, Medilink y Dentalink</Link>.
         </p>
       </article>
     </section>
@@ -934,6 +939,10 @@ function Faq() {
     {
       q: "¿Qué software se usa para ficha clínica electrónica en Chile?",
       a: "Existen varias opciones: software especializado como Clinera (con IA integrada), Encuadrado, Reservo, Medilink, entre otros. La elección depende del tamaño de la clínica, especialidades y necesidad de integración con agenda y pagos.",
+    },
+    {
+      q: "¿Cómo protege Clinera las fichas clínicas?",
+      a: `${FICHA_BAJADA} Cada ficha se cifra en reposo con AES-256-GCM, con una llave por clínica, y cada acceso queda registrado.`,
     },
   ];
   return (

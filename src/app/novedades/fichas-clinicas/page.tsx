@@ -4,14 +4,16 @@ import FooterV3 from "@/components/brand-v3/Footer";
 import FichasClinicasHubV3 from "@/components/interior-v3/FichasClinicasHubV3";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, orgSchema } from "@/components/seo/schemas";
+import { FICHA_BAJADA } from "@/content/ficha-clinera";
 
 const URL = "https://www.clinera.io/novedades/fichas-clinicas";
 
 export const metadata: Metadata = {
-  title: "Ficha clínica en Chile: guía 2026",
+  title: "Fichas clínicas en Chile: guía 2026 y ficha electrónica",
   description:
-    "Todo sobre la ficha clínica en Chile: qué es, ley 20.584, formato electrónico, cómo pedirla y software para clínicas. Guía actualizada por Clinera.io.",
+    "Fichas clínicas en Chile: qué son, Ley 20.584, ficha clínica electrónica, cómo pedirla y cómo elegir software seguro y personalizable para tu clínica.",
   keywords: [
+    "fichas clinicas",
     "ficha clinica",
     "ficha clinica chile",
     "ficha clinica electronica",
@@ -90,6 +92,10 @@ const FAQ = [
   {
     q: "¿Qué software se usa para ficha clínica electrónica en Chile?",
     a: "Existen varias opciones: software especializado como Clinera (con IA integrada), Encuadrado, Reservo, Medilink, entre otros. La elección depende del tamaño de la clínica, especialidades y necesidad de integración con agenda y pagos.",
+  },
+  {
+    q: "¿Cómo protege Clinera las fichas clínicas?",
+    a: `${FICHA_BAJADA} Cada ficha se cifra en reposo con AES-256-GCM, con una llave por clínica, y cada acceso queda registrado.`,
   },
 ];
 
