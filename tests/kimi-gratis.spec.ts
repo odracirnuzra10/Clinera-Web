@@ -13,15 +13,20 @@ test("/kimi-gratis vende la demo de 7 días y los tres planes de lista", async (
   await expect(page.locator("[data-testid=testimonio] iframe")).toHaveAttribute("src", /player\.vimeo\.com\/video\/1246716129/);
   await expect(page.locator("[data-testid=testimonio-instagram]")).toHaveAttribute("href", "https://www.instagram.com/dramariadelvalle_cirujana/");
   await expect(page.locator(".hero .sin-tarjeta")).toContainText("Sin tarjeta de crédito");
-  await expect(page.locator("[data-testid=kimi-antes-despues] .ad-con li")).toHaveCount(4);
-  await expect(page.locator("[data-urgencia]")).toContainText(/Prueba gratis de noviembre|termina hoy/);
+  await expect(page.locator("[data-testid=kimi-medico] li")).toHaveCount(4);
+  // La píldora de noviembre se apaga sola el 30-nov-2026 23:59 Chile.
+  if (Date.now() > Date.parse("2026-11-30T23:59:59-03:00")) {
+    await expect(page.locator("[data-urgencia]")).toBeHidden();
+  } else {
+    await expect(page.locator("[data-urgencia]")).toContainText(/Prueba gratis de noviembre|termina hoy/);
+  }
   const pintura = (sel: string) =>
     page.locator(sel).evaluate((el) => {
       const cs = getComputedStyle(el);
       return { bg: cs.backgroundColor, image: cs.backgroundImage, shadow: cs.boxShadow, filter: cs.filter };
     });
   const heroBtn = await pintura("#hero-cta .btn");
-  const mediaBtn = await pintura("[data-testid=kimi-asistencia-media] .btn.grad");
+  const mediaBtn = await pintura("#relato .r-fin .btn.grad");
   const cierreBtn = await pintura("#comenzar .btn.grad");
   expect(heroBtn.bg).toBe("rgb(17, 17, 17)");
   expect(heroBtn.image).toBe("none");
@@ -40,8 +45,7 @@ test("/kimi-gratis vende la demo de 7 días y los tres planes de lista", async (
   await expect(page.locator("#mobile-cta [data-bar-label]")).toHaveCount(0);
   await expect(page.locator("#mobile-cta [data-bar-accion]")).toHaveText("Crea tu cuenta GRATIS");
   await expect(page.locator("#mobile-cta .mcta-row")).not.toContainText("Vortex");
-  const media = page.locator("[data-testid=kimi-asistencia-media]");
-  await expect(media.getByRole("link", { name: "Solicita asistencia" })).toHaveAttribute(
+  await expect(page.locator("#comenzar").getByRole("link", { name: "Solicita asistencia" })).toHaveAttribute(
     "href",
     "https://wa.me/56985581524?text=necesito%20asistencia",
   );
@@ -108,14 +112,94 @@ test("/kimi-gratis vende la demo de 7 días y los tres planes de lista", async (
   await expect(extras).toContainText("$48");
   await expect(extras).toContainText("1000 conversaciones");
   await expect(page.locator("[data-cuenta-pagar]")).toBeHidden();
+  await expect(page.locator("[data-testid=kimi-flujo]")).toHaveCount(0);
+  await expect(page.locator("[data-testid=kimi-antes-despues]")).toHaveCount(0);
+});
 
-  const flujo = page.locator("[data-testid=kimi-flujo]");
-  await expect(flujo).toContainText("WhatsApp");
-  await expect(flujo).toContainText("Facebook");
-  await expect(flujo).toContainText("Instagram");
-  await expect(flujo).toContainText("Facebook conectado");
-  await expect(flujo).toContainText("Instagram conectado");
-  await expect(flujo).not.toContainText("Horarios y tratamientos");
+// En el celular el relato no es sticky: cada tarjeta va en el flujo, con su texto, y nada se sale.
+test("/kimi-gratis: el relato del celular no apila tarjetas ni textos", async ({ page }) => {
+  for (const [ancho, alto] of [[390, 844], [430, 932]] as const) {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
+    const informe = await page.evaluate(() => {
+      const seSolapan = (a: DOMRect, b: DOMRect) => {
+        const x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        const y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        return x > 1 && y > 1;
+      };
+      const problemas: string[] = [];
+      const escena = document.querySelector<HTMLElement>("#relato .r-escena");
+      if (!escena || getComputedStyle(escena).display !== "none") problemas.push("la ventana sticky sigue visible");
+      if (getComputedStyle(escena!).position === "sticky" && getComputedStyle(escena!).display !== "none") {
+        problemas.push("sticky activo");
+      }
+      const tarjetas = [...document.querySelectorAll<HTMLElement>("#relato [data-testid=relato-card]")].filter(
+        (el) => getComputedStyle(el).display !== "none",
+      );
+      if (tarjetas.length !== 4) problemas.push("tarjetas " + tarjetas.length);
+      const titulos: DOMRect[] = [];
+      tarjetas.forEach((tarjeta, i) => {
+        const paso = tarjeta.closest(".r-paso")!;
+        const titulo = paso.querySelector("h3")!.getBoundingClientRect();
+        const texto = paso.querySelector(":scope > div > p")!.getBoundingClientRect();
+        const caja = tarjeta.getBoundingClientRect();
+        titulos.push(titulo);
+        if (caja.height < 80) problemas.push("tarjeta chica " + i);
+        if (seSolapan(titulo, caja)) problemas.push("el título pisa la tarjeta " + i);
+        if (seSolapan(texto, caja)) problemas.push("el texto pisa la tarjeta " + i);
+        if (i > 0 && seSolapan(tarjetas[i - 1].getBoundingClientRect(), caja)) problemas.push("las tarjetas se pisan");
+        tarjeta.querySelectorAll<HTMLElement>(".r-mini-b, .r-mini-ficha p, .r-mini-kpis p, .r-mini-res, .r-mini-agenda li, .r-mini-pagada, .r-mini-who").forEach((hijo) => {
+          const h = hijo.getBoundingClientRect();
+          if (h.width < 1) return;
+          if (h.left < caja.left - 1 || h.right > caja.right + 1 || h.top < caja.top - 1 || h.bottom > caja.bottom + 1) {
+            problemas.push("se sale de la tarjeta " + i + ": " + (hijo.textContent || "").trim().slice(0, 28));
+          }
+        });
+      });
+      for (let i = 0; i < titulos.length; i++) {
+        for (let j = i + 1; j < titulos.length; j++) {
+          if (seSolapan(titulos[i], titulos[j])) problemas.push("los textos de los pasos se pisan");
+        }
+      }
+      return { problemas, ancho: document.documentElement.scrollWidth };
+    });
+    expect(informe.problemas, informe.problemas.join(" | ")).toEqual([]);
+    expect(informe.ancho).toBeLessThanOrEqual(ancho);
+
+    const boton = page.locator("#relato .r-fin .btn");
+    await boton.evaluate((el) => el.scrollIntoView({ block: "end", inline: "nearest" }));
+    await page.waitForTimeout(80);
+    const tapa = await page.evaluate(() => {
+      const btn = document.querySelector("#relato .r-fin .btn")!.getBoundingClientRect();
+      const barra = document.querySelector("#mobile-cta")!;
+      const r = barra.getBoundingClientRect();
+      const cs = getComputedStyle(barra);
+      const x = Math.min(btn.right, r.right) - Math.max(btn.left, r.left);
+      const y = Math.min(btn.bottom, r.bottom) - Math.max(btn.top, r.top);
+      return { sePisan: x > 1 && y > 1, escondida: cs.pointerEvents === "none" || cs.opacity === "0" };
+    });
+    expect(tapa.sePisan && !tapa.escondida).toBe(false);
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
+  const escritorio = await page.evaluate(() => {
+    const escena = document.querySelector<HTMLElement>("#relato .r-escena")!;
+    const mini = document.querySelector<HTMLElement>("#relato .r-mini")!;
+    const visibles = [...document.querySelectorAll<HTMLElement>("#relato .r-paso")].filter(
+      (el) => getComputedStyle(el).display !== "none",
+    ).length;
+    return {
+      sticky: getComputedStyle(escena).position,
+      escena: getComputedStyle(escena).display,
+      mini: getComputedStyle(mini).display,
+      visibles,
+    };
+  });
+  expect(escritorio.sticky).toBe("sticky");
+  expect(escritorio.escena).not.toBe("none");
+  expect(escritorio.mini).toBe("none");
+  expect(escritorio.visibles).toBe(7);
 });
 
 // Ricardo, 10-nov-2026: «Prueba gratis» va directo a app.clinera.io, sin formulario previo. El lead
