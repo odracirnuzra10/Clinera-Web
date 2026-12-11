@@ -3,7 +3,7 @@
 // Los planes vigentes siguen en planes-trial.ts.
 // Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
 // Ricardo, 4-dic-2026: Clinera Intelligence va en todos los planes; Vertex trae 2.000 créditos IA por profesional.
-// Ricardo, 11-dic-2026: Vertex incluye un constructor web («Sitio web gratis con IA conectado a tu agenda»).
+// Ricardo, 11-dic-2026: Vertex incluye «Constructor web con IA conectado a tu agenda».
 // Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal).
 
 export const ANUAL_DESCUENTO = 0.2;
@@ -55,7 +55,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     suma: [
       "Agente IA que responde y agenda 24/7",
       "2.000 créditos IA por profesional (unas 100 a 200 conversaciones)",
-      "Sitio web gratis con IA conectado a tu agenda",
+      "Constructor web con IA conectado a tu agenda",
       "Automatizaciones y webhooks",
       "Onboarding con un ejecutivo",
     ],
