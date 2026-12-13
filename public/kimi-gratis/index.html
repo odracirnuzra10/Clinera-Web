@@ -834,9 +834,10 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
 .marcas-pista.lenta{animation-duration:56s}
 .marcas-caja .marcas-mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
 @media (max-width:860px){
-  .marcas{padding:56px 0}
-  .marcas-grid{grid-template-columns:1fr;gap:24px}
-  .marcas-caja{aspect-ratio:auto;padding:28px 0;gap:26px}
+  .marcas{padding:40px 0}
+  .marcas-grid{grid-template-columns:1fr;gap:20px}
+  .marcas-caja{aspect-ratio:auto;padding:18px 0;gap:0}
+  .marcas-caja .marcas-mask:nth-child(n+2){display:none}
 }
 @media (prefers-reduced-motion:reduce){.marcas-caja{aspect-ratio:auto}}
 /* La franja de debajo del hero respira un poco más */
@@ -928,7 +929,7 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
    conserva sus reglas de cuándo aparece (sale el botón del hero) y cuándo se va (llega el cierre). */
 #mobile-cta.flota{display:block;position:fixed;z-index:55;right:64px;left:auto;bottom:24px;width:270px;padding:0;background:#111318;color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:16px;box-shadow:0 20px 50px rgba(17,19,24,.35);overflow:hidden;transition:transform .3s ease,opacity .3s ease}
 #mobile-cta.flota[hidden],#mobile-cta.flota.flota-cerrada{display:none}
-#mobile-cta.flota.mcta-arriba,#mobile-cta.flota.mcta-fin{transform:translateY(24px);opacity:0;pointer-events:none}
+#mobile-cta.flota.mcta-arriba,#mobile-cta.flota.mcta-fin,#mobile-cta.flota.mcta-tapa{transform:translateY(24px);opacity:0;pointer-events:none}
 .flota-cab{position:relative;padding:18px 18px 16px}
 .flota-chs{display:flex;gap:8px;margin-bottom:14px}
 .flota-chs .ch{width:22px;height:22px}
@@ -1135,18 +1136,55 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 .r-aparece.r-ver{opacity:1;transform:none}
 .r-fin{margin-top:-10vh;padding-bottom:40px;text-align:center}
 .r-fin p{color:var(--ink2);font-size:17px;margin-bottom:18px}
+/* En el celular el relato no es la ventana fija: cada paso trae su tarjeta en el flujo.
+   La ventana de escritorio (sticky + transforms) se esconde. */
+.r-mas,.r-mini{display:none}
+.r-mini{margin-top:14px;background:#fff;border:1px solid #EAEAEA;border-radius:12px;overflow:hidden;color:#111}
+.r-mini-bar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:1px solid #EAEAEA;font-size:14px;font-weight:700}
+.r-mini-bar span,.r-mini-who,.r-mini-nota{font-family:"Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.r-mini-bar span{font-size:10px;font-weight:500;color:#6B7080}
+.r-mini-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+.r-mini-canal{margin:0;font-size:12px;color:#6B7080}
+.r-mini-b{margin:0;max-width:92%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.45}
+.r-mini-b.pac{background:#F4F4F5;border-bottom-left-radius:4px}
+.r-mini-b.ia{align-self:flex-end;background:#FAFBFC;border:1px solid #EAEAEA;border-bottom-right-radius:4px}
+.r-mini-who{display:block;font-size:10px;color:#009FE3;margin-bottom:4px}
+.r-mini-agenda{list-style:none;margin:0;padding:4px 0}
+.r-mini-agenda li{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border-top:1px solid #F3F4F6;font-size:14px}
+.r-mini-agenda li:first-child{border-top:0}
+.r-mini-agenda li span{font-family:"Geist Mono",ui-monospace,monospace;font-size:12px;color:#6B7080;width:52px;flex:none}
+.r-mini-agenda li.on{background:#E7F6FD}
+.r-mini-agenda li.on span{color:#009FE3;font-weight:700}
+.r-mini-pagada{margin:0;padding:12px 14px;border-top:1px solid #EAEAEA;font-size:14px;font-weight:700}
+.r-mini-pagada em{font-style:normal;display:block;margin-top:2px;font-weight:600;font-size:13px;color:#047857}
+.r-mini-ficha p{margin:0;padding:12px 14px;border-top:1px solid #F3F4F6;font-size:14px;line-height:1.45}
+.r-mini-ficha p:first-child{border-top:0}
+.r-mini-ficha b{display:block;font-size:13px;margin-bottom:2px}
+.r-mini-ficha span{color:#3F4351}
+.r-mini-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid #F3F4F6}
+.r-mini-kpis p{margin:0;padding:12px 10px;border-left:1px solid #F3F4F6;min-width:0}
+.r-mini-kpis p:first-child{border-left:0}
+.r-mini-kpis b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.1}
+.r-mini-kpis span{display:block;margin-top:4px;font-size:12px;color:#6B7080;line-height:1.3}
+.r-mini-nota{margin:0;padding:10px 14px 0;font-family:inherit;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;line-height:1.35;color:#6B7080}
+.r-mini-res{margin:0;padding:8px 14px 14px;font-size:14px;line-height:1.5}
 @media (max-width:900px){
-  #relato .r-relato-grid{grid-template-columns:1fr}
-  #relato .r-escena{position:sticky;top:64px;height:56vh;min-height:380px;order:-1;z-index:2;background:#fff}
-  #relato .r-pasos{padding:0 0 20vh}
-  #relato .r-paso{min-height:46vh;padding-top:4vh}
-  #relato .r-ventana{inset:5% 4%}
-  #relato .r-lado{display:none}
-  #relato .r-agenda{grid-template-columns:40px repeat(3,1fr)}
-  #relato .r-agenda .r-x{display:none}
-  #relato .r-kpis{grid-template-columns:repeat(3,1fr);gap:8px}
-  #relato .r-kpi b{font-size:18px}
-  #relato .r-cursor span{left:auto;right:10px;top:16px}
+  #relato{padding:36px 0 8px}
+  #relato .r-relato-tit{margin-bottom:4px}
+  #relato .r-relato-grid{display:block}
+  #relato .r-escena{display:none}
+  #relato .r-pasos{padding:0}
+  #relato .r-paso{min-height:0;opacity:1;padding:26px 0 4px;display:block}
+  #relato .r-paso.r-desk{display:none}
+  #relato .r-paso .r-gota{display:none}
+  #relato .r-paso h3{font-size:1.45rem}
+  #relato .r-paso > div > p{font-size:16px;max-width:none}
+  #relato .r-mas{display:inline}
+  #relato .r-mini{display:block}
+  #relato .r-fin{margin-top:28px;padding-bottom:12px}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  #relato .r-paso,#relato .r-mini{transition:none;animation:none}
 }
 @media (prefers-reduced-motion:reduce){#relato *{animation:none!important;transition:none!important}.r-trazo{stroke-dashoffset:0}}
 
@@ -1245,36 +1283,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   </div>
 </section>
 
-<section class="testi-franja" aria-label="Testimonio">
-  <div class="wrap">
-    <figure class="testi-video" data-testid="testimonio">
-      <figcaption>
-        <p class="tv-eyebrow">Lo cuentan nuestros clientes</p>
-        <blockquote><p>«Crecí de 1 a 3 sucursales sin pagar de más gracias al ecosistema Clinera»</p></blockquote>
-        <div class="tv-firma">
-          <img src="/kimi/maria-del-valle.webp" loading="lazy" width="56" height="56" alt="Dra. María del Valle">
-          <div>
-            <p class="testi-name">Dra. María del Valle</p>
-            <a class="tv-ig" href="https://www.instagram.com/dramariadelvalle_cirujana/" target="_blank" rel="noopener noreferrer" data-testid="testimonio-instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@dramariadelvalle_cirujana</a>
-            <p class="testi-meta">Especialista en Estética · Atiende en Concepción, Los Ángeles y Chillán</p>
-          </div>
-        </div>
-      </figcaption>
-      <div class="tv-video">
-        <iframe src="https://player.vimeo.com/video/1246716129?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Testimonio en video de la Dra. María del Valle" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<section class="cifras" aria-label="Qué incluye Clinera">
-  <div class="wrap">
-    <div class="cifra"><span class="cifra-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><b>IA</b><span>responde, agenda y cobra la evaluación por ti</span></div>
-    <div class="cifra"><span class="cifra-ic redes" aria-hidden="true"><svg class="ch"><use href="#ch-wa"/></svg><svg class="ch"><use href="#ch-ig"/></svg><svg class="ch"><use href="#ch-fb"/></svg></span><b>Redes sociales</b><span>WhatsApp, Instagram y Facebook en un solo lugar</span></div>
-    <div class="cifra"><span class="cifra-ic" aria-hidden="true"><svg class="ic"><use href="#i-cal"/></svg></span><b>Agenda por profesional</b><span>cada profesional con sus horarios y tratamientos</span></div>
-  </div>
-</section>
-
 <section class="r-relato" id="relato" aria-labelledby="t-relato">
   <div class="wrap">
     <div class="r-relato-tit r-aparece">
@@ -1283,13 +1291,54 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     </div>
     <div class="r-relato-grid">
       <div class="r-pasos" id="r-pasos">
-        <div class="r-paso" data-paso="0"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#3B82F6" d="M17 3c8 0 14 5 14 13s-6 15-14 15S3 25 3 17 9 3 17 3z" opacity=".9"/></svg><div><h3>Todo parte con un mensaje.</h3><p>Un paciente escribe por WhatsApp, Instagram o Facebook a las 23:40. Llega a una sola bandeja.</p></div></div>
-        <div class="r-paso" data-paso="1"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#7C3AED" d="M16 3c9 1 15 6 15 14s-7 14-15 14S3 24 4 16 8 2 16 3z"/></svg><div><h3>La IA le responde al tiro.</h3><p>Con tus tratamientos, precios y horarios. Como lo haría tu mejor recepcionista.</p></div></div>
-        <div class="r-paso" data-paso="2"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#D946EF" d="M17 4c8 0 13 6 13 13s-5 14-13 14S4 25 4 17 9 4 17 4z"/></svg><div><h3>Le ofrece horas reales.</h3><p>Mira la agenda de cada profesional y sólo propone lo que está libre.</p></div></div>
-        <div class="r-paso" data-paso="3"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#3B82F6" d="M15 3c9 0 16 6 16 14s-6 14-15 14S3 25 3 17 7 3 15 3z"/></svg><div><h3>Y la cita cae en tu agenda.</h3><p>Con el profesional, el box y el tratamiento. Sin que nadie toque el teclado.</p></div></div>
-        <div class="r-paso" data-paso="4"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#7C3AED" d="M18 3c7 1 13 7 13 14s-6 14-14 14S3 25 3 17 10 2 18 3z"/></svg><div><h3>Cobra la evaluación por adelantado.</h3><p>El paciente paga con un link. El que paga, llega.</p></div></div>
-        <div class="r-paso" data-paso="5"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#D946EF" d="M17 3c8 0 14 6 14 14s-6 14-14 14S3 24 3 16 9 3 17 3z"/></svg><div><h3>Tú atiendes. La ficha ya está lista.</h3><p>Historial, consentimiento y evolución del paciente en un solo lugar.</p></div></div>
-        <div class="r-paso" data-paso="6"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#3B82F6" d="M16 4c9 0 15 5 15 13s-6 14-14 14S3 25 3 17 8 4 16 4z"/></svg><div><h3>Y al final del día, los números.</h3><p>Clinera Intelligence te dice cuánto vendiste, quién no llegó y qué funcionó.</p></div></div>
+        <div class="r-paso" data-paso="0"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#3B82F6" d="M17 3c8 0 14 5 14 13s-6 15-14 15S3 25 3 17 9 3 17 3z" opacity=".9"/></svg><div><h3>Todo parte con un mensaje.</h3><p>Un paciente escribe por WhatsApp, Instagram o Facebook a las 23:40. Llega a una sola bandeja. <span class="r-mas">La IA responde con tus tratamientos, precios y horarios, y sólo propone horas libres.</span></p>
+          <div class="r-mini" data-testid="relato-card">
+            <div class="r-mini-bar">Conversaciones <span>Bandeja · 3 canales</span></div>
+            <div class="r-mini-body">
+              <p class="r-mini-canal">Valentina R. · WhatsApp · 23:40</p>
+              <p class="r-mini-b pac">Hola! ¿Cuánto vale el Facial 360 y tienen hora esta semana?</p>
+              <p class="r-mini-b ia"><span class="r-mini-who">AURA · IA</span>El Facial 360 parte con una evaluación de $20.000. Tengo el jueves 16:30 con la Dra. Paz.</p>
+              <p class="r-mini-b pac">Jueves 16:30.</p>
+            </div>
+          </div>
+        </div></div>
+        <div class="r-paso r-desk" data-paso="1"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#7C3AED" d="M16 3c9 1 15 6 15 14s-7 14-15 14S3 24 4 16 8 2 16 3z"/></svg><div><h3>La IA le responde al tiro.</h3><p>Con tus tratamientos, precios y horarios. Como lo haría tu mejor recepcionista.</p></div></div>
+        <div class="r-paso r-desk" data-paso="2"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#D946EF" d="M17 4c8 0 13 6 13 13s-5 14-13 14S4 25 4 17 9 4 17 4z"/></svg><div><h3>Le ofrece horas reales.</h3><p>Mira la agenda de cada profesional y sólo propone lo que está libre.</p></div></div>
+        <div class="r-paso" data-paso="3"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#3B82F6" d="M15 3c9 0 16 6 16 14s-6 14-15 14S3 25 3 17 7 3 15 3z"/></svg><div><h3>Y la cita cae en tu agenda.</h3><p>Con el profesional, el box y el tratamiento. Sin que nadie toque el teclado. <span class="r-mas">El paciente paga la evaluación con un link. El que paga, llega.</span></p>
+          <div class="r-mini" data-testid="relato-card">
+            <div class="r-mini-bar">Agenda <span>Jueves · Dra. Paz</span></div>
+            <ul class="r-mini-agenda">
+              <li><span>10:00</span> Botox · Dra. Paz</li>
+              <li><span>12:00</span> Evaluación · Dra. Paz</li>
+              <li class="on"><span>16:30</span> Valentina R. · Evaluación</li>
+            </ul>
+            <p class="r-mini-pagada">Evaluación de $20.000 <em>Pagada</em></p>
+          </div>
+        </div></div>
+        <div class="r-paso r-desk" data-paso="4"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#7C3AED" d="M18 3c7 1 13 7 13 14s-6 14-14 14S3 25 3 17 10 2 18 3z"/></svg><div><h3>Cobra la evaluación por adelantado.</h3><p>El paciente paga con un link. El que paga, llega.</p></div></div>
+        <div class="r-paso" data-paso="5"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#D946EF" d="M17 3c8 0 14 6 14 14s-6 14-14 14S3 24 3 16 9 3 17 3z"/></svg><div><h3>Tú atiendes. La ficha ya está lista.</h3><p>Historial, consentimiento y evolución del paciente en un solo lugar.</p>
+          <div class="r-mini" data-testid="relato-card">
+            <div class="r-mini-bar">Ficha clínica <span>Valentina R.</span></div>
+            <div class="r-mini-ficha">
+              <p><b>Valentina R. · 34 años</b><span>Evaluación Facial 360 · Dra. Paz · Jueves 16:30 · Pagada</span></p>
+              <p><b>Antecedentes</b><span>Sin alergias. Botox hace 8 meses.</span></p>
+              <p><b>Consentimiento</b><span>Firmado por WhatsApp</span></p>
+              <p><b>Plan propuesto</b><span>Facial 360: botox, vitaminas, HIFU y masaje. 3 sesiones.</span></p>
+            </div>
+          </div>
+        </div></div>
+        <div class="r-paso" data-paso="6"><svg class="r-gota" viewBox="0 0 34 34"><path fill="#3B82F6" d="M16 4c9 0 15 5 15 13s-6 14-14 14S3 25 3 17 8 4 16 4z"/></svg><div><h3>Y al final del día, los números.</h3><p>Clinera Intelligence te dice cuánto vendiste, quién no llegó y qué funcionó.</p>
+          <div class="r-mini" data-testid="relato-card">
+            <div class="r-mini-bar">Clinera Intelligence <span>Esta semana</span></div>
+            <p class="r-mini-nota">Ejemplo con datos de una clínica ficticia</p>
+            <div class="r-mini-kpis">
+              <p><b>$4,8M</b><span>Vendido esta semana</span></p>
+              <p><b>126</b><span>Citas agendadas</span></p>
+              <p><b>4%</b><span>Inasistencias</span></p>
+            </div>
+            <p class="r-mini-res">El Facial 360 fue tu tratamiento más vendido. Los pacientes que pagaron la evaluación asistieron 9 de cada 10 veces.</p>
+          </div>
+        </div></div>
       </div>
 
       <div class="r-escena">
@@ -1386,18 +1435,25 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   </div>
 </section>
 
-<section class="sec antes" id="antes-despues" data-testid="kimi-antes-despues" aria-labelledby="t-antes">
+<section class="testi-franja" aria-label="Testimonio">
   <div class="wrap">
-    <p class="eyebrow rv">Antes y con Clinera</p>
-    <h2 id="t-antes" class="rv" style="--i:1">Lo mismo de siempre, <span class="grad-txt">resuelto con IA</span></h2>
-    <div class="ad-tabla rv" style="--i:2">
-      <div class="ad-col ad-antes"><p class="ad-tit">Antes</p>
-        <ul><li>WhatsApp sin responder después de la consulta</li><li>Pacientes que reservan y no llegan</li><li>Agenda en papel o repartida en varias apps</li><li>No sabes cuánto vendiste este mes</li></ul></div>
-      <div class="ad-col ad-con"><p class="ad-tit">Con Clinera</p>
-        <ul><li>Respondido en segundos, a cualquier hora</li><li>Evaluación pagada al agendar y recordatorios automáticos</li><li>Una agenda por profesional, en un solo lugar</li><li>Clinera Intelligence te lo dice cuando le preguntas</li></ul></div>
-    </div>
-    <div class="cta rv" style="--i:3"><button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="vortex">Crea tu cuenta <span class="gratis-chip">GRATIS</span></button></div>
-    <p class="sin-tarjeta"><span>✓ Sin tarjeta de crédito</span><span>✓ Sin costo de implementación</span></p>
+    <figure class="testi-video" data-testid="testimonio">
+      <figcaption>
+        <p class="tv-eyebrow">Lo cuentan nuestros clientes</p>
+        <blockquote><p>«Crecí de 1 a 3 sucursales sin pagar de más gracias al ecosistema Clinera»</p></blockquote>
+        <div class="tv-firma">
+          <img src="/kimi/maria-del-valle.webp" loading="lazy" width="56" height="56" alt="Dra. María del Valle">
+          <div>
+            <p class="testi-name">Dra. María del Valle</p>
+            <a class="tv-ig" href="https://www.instagram.com/dramariadelvalle_cirujana/" target="_blank" rel="noopener noreferrer" data-testid="testimonio-instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@dramariadelvalle_cirujana</a>
+            <p class="testi-meta">Especialista en Estética · Atiende en Concepción, Los Ángeles y Chillán</p>
+          </div>
+        </div>
+      </figcaption>
+      <div class="tv-video">
+        <iframe src="https://player.vimeo.com/video/1246716129?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Testimonio en video de la Dra. María del Valle" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </figure>
   </div>
 </section>
 
@@ -1430,15 +1486,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   </div>
 </section>
 
-<section class="pain" id="dolor" data-testid="banner-dolor" aria-labelledby="t-dolor">
-  <div class="wrap">
-    <p id="t-dolor">Más tiempo con tus pacientes. Menos tiempo en el WhatsApp.</p>
-    <div class="pain-cta"><button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="vortex">Crea tu cuenta <span class="gratis-chip">GRATIS</span></button><span class="sin-tarjeta-min">Sin tarjeta de crédito</span></div>
-  </div>
-</section>
-
-
-
 <section class="sec hebe" id="hebe" data-testid="hebe-testimonio">
   <div class="wrap">
     <figure class="hebe-card">
@@ -1463,70 +1510,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 </section>
 
 
-
-<section class="sec pasos" id="como-funciona" data-testid="kimi-pasos" aria-labelledby="t-pasos">
-  <div class="wrap">
-    <p class="eyebrow rv">Cómo funciona</p>
-    <h2 id="t-pasos" class="rv" style="--i:1">Cómo funciona Clinera</h2>
-    <div class="flujo" data-testid="kimi-flujo" aria-hidden="true">
-      <ul class="flujo-fuentes">
-        <li><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2C6.5 2 2 6.3 2 11.6c0 1.9.5 3.7 1.5 5.3L2 22l5.3-1.4c1.5.8 3.2 1.3 4.7 1.3 5.5 0 10-4.3 10-9.6S17.5 2 12 2zm5.7 13.6c-.2.7-1.2 1.2-1.9 1.4-.5.1-1.1.2-3.6-.8-3.1-1.3-5.1-4.5-5.2-4.7-.2-.2-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.3.1.2.1.8-.1 1.5z"/></svg> WhatsApp</li>
-        <li><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.4 21v-7.6h2.5l.4-3h-2.9V8.5c0-.9.3-1.4 1.5-1.4h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v3h2.5V21z"/></svg> Facebook</li>
-        <li><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig-flujo" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".62" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig-flujo)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.15" cy="6.85" r="1.15" fill="#fff"/></svg> Instagram</li>
-        <svg class="abanico" viewBox="0 0 72 160" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 26C36 26 36 80 72 80"/>
-          <path d="M0 80H72"/>
-          <path d="M0 134C36 134 36 80 72 80"/>
-        </svg>
-      </ul>
-      <div class="conector conector-in"><i></i><i></i><i></i></div>
-      <div class="flujo-hub"><img src="/kimi/clinera-logo-blanco.png" alt="" width="140" height="32"></div>
-      <div class="conector"><i></i><i></i><i></i></div>
-      <div class="flujo-log">
-        <p class="flujo-vivo"><span></span> Agente IA · en vivo</p>
-        <ol>
-          <li><span>WhatsApp conectado</span><em>canal</em></li>
-          <li><span>Facebook conectado</span><em>canal</em></li>
-          <li><span>Instagram conectado</span><em>canal</em></li>
-          <li><span>El agente agenda por ti</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
-        </ol>
-      </div>
-    </div>
-    <ol class="pasos-lista">
-      <li class="rv" style="--i:1"><span>1</span><p>Conecta WhatsApp, Facebook e Instagram</p></li>
-      <li class="rv" style="--i:1"><span>2</span><p>Configura tus horarios, profesionales y tratamientos</p></li>
-      <li class="rv" style="--i:2"><span>3</span><p>Activa tus campañas</p></li>
-      <li class="rv" style="--i:2"><span>4</span><p>Tu agente IA agenda por ti</p></li>
-    </ol>
-    <div class="cta par rv" style="--i:3" data-testid="kimi-asistencia-media">
-      <button class="btn grad" type="button" data-abrir-cuenta data-elegir="vortex">Registra y activa tu clínica</button>
-      <a class="btn wa wa-sec" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia"><svg class="wa-ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Solicita asistencia</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="intelligence" data-testid="kimi-intelligence" aria-labelledby="t-intel">
-  <div class="wrap intel-grid">
-    <div>
-      <p class="eyebrow rv">Clinera Intelligence</p>
-      <h2 id="t-intel" class="rv" style="--i:1">Pregúntale a tu clínica</h2>
-      <p class="lead rv" style="--i:2">Clinera Intelligence es el agente interno conectado a tus ventas, tus fichas clínicas, tus mensajes y toda la operación de tu clínica.</p>
-    </div>
-    <div class="intel-panel rv" style="--i:2" data-intel>
-      <p class="intel-nota">Ejemplo con datos de una clínica ficticia</p>
-      <ol class="intel-lista">
-        <li>
-          <p class="burbuja tu">¿Cuándo es mi próximo paciente?</p>
-          <p class="burbuja ia"><span class="quien">Intelligence</span>Hoy 16:40 · Camila Rojas · Evaluación facial. Sala 2.</p>
-        </li>
-        <li>
-          <p class="burbuja tu">¿Cuánto vendí la semana pasada?</p>
-          <p class="burbuja ia"><span class="quien">Intelligence</span>$4.280.000 en 37 evaluaciones pagadas. 12 siguen pendientes.</p>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
 
 <section class="tienda" id="planes" aria-labelledby="t-planes" data-testid="kimi-gratis-planes">
   <div class="wrap">
@@ -2883,6 +2866,22 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   // En el celular la tarjeta flotante tapa los pasos del relato: se esconde mientras se ve.
   var barraR=document.getElementById('mobile-cta'),relR=document.getElementById('r-pasos');
   if(barraR&&relR&&matchMedia('(max-width:900px)').matches){new IntersectionObserver(function(en){barraR.classList.toggle('mcta-relato',en[0].isIntersecting)},{threshold:0}).observe(relR)}
+  // La barra fija no tapa un botón: si hay un CTA en la franja de abajo, la barra se va.
+  if(barraR&&matchMedia('(max-width:900px)').matches){
+    var ctas=[].slice.call(document.querySelectorAll('main .btn, main a.btn'));
+    function tapaBarra(){
+      var h=window.innerHeight, zona=Math.min(176, Math.round(h*0.26)), cubre=false;
+      for(var i=0;i<ctas.length;i++){
+        var r=ctas[i].getBoundingClientRect();
+        if(r.width<2||r.height<2) continue;
+        if(r.bottom>h-zona && r.top<h-8) cubre=true;
+      }
+      barraR.classList.toggle('mcta-tapa', cubre);
+    }
+    window.addEventListener('scroll', tapaBarra, {passive:true});
+    window.addEventListener('resize', tapaBarra);
+    tapaBarra();
+  }
   // Relato con scroll
   var pantallas={0:'chat',1:'chat',2:'chat',3:'agenda',4:'pago',5:'ficha',6:'metricas'};
   var titulos={chat:['Conversaciones','Bandeja · 3 canales'],agenda:['Agenda','Semana · 3 profesionales'],pago:['Pagos','Mercado Pago · Stripe'],ficha:['Ficha clínica','Valentina R.'],metricas:['Clinera Intelligence','Esta semana']};
@@ -2904,6 +2903,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   function ir(n){
     if(n===actual)return;actual=n;limpiar();
     document.querySelectorAll('#relato .r-paso').forEach(function(p){p.classList.toggle('r-on',+p.dataset.paso===n)});
+    if(matchMedia('(max-width:900px)').matches) return;
     var p=pantallas[n];
     ven.querySelectorAll('#relato .r-pant').forEach(function(el){el.classList.toggle('r-on',el.dataset.pant===p)});
     document.getElementById('r-barraTit').firstChild.nodeValue=titulos[p][0]+' ';
