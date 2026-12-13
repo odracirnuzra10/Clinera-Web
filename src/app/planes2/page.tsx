@@ -7,7 +7,8 @@ import PlanesUsuario from "@/components/planes-usuario/PlanesUsuario";
 // Vista previa: /planes no cambia; no se indexa ni va al sitemap. Fuente: src/content/planes-usuario.ts.
 export const metadata: Metadata = {
   title: "Planes por profesional",
-  description: "Paga por cada profesional que atiende. La recepción no paga. Gratis para 1 profesional.",
+  description:
+    "Paga por cada profesional que atiende. La recepción no paga. El plan Gratis es para siempre, con 1 profesional.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://www.clinera.io/planes" },
 };

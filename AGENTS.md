@@ -1782,8 +1782,12 @@ Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`.
 profesionales y cierre con `CtaPar`. **Trampa de espacio:** `globals.css` pone `padding-top:112px` a
 `main > div:first-child` (era para el header fijo viejo) y `NavV3` es sticky en el flujo: con el `paddingTop: 72` de
 `<main>` el h1 quedaba a ~330 px del borde. `.page.page` del módulo gana por especificidad y `<main>` ya no lleva padding.
-Lo que el registro NO hace: `RegistroModal` solo conoce `flux`/`hex`/`xcale`; desde `/planes2` todo «Prueba 7 días
-gratis» manda `plan=xcale` a app.clinera.io (sin cambiar hasta que la app reconozca `lux`/`vertex`).
+**No hay prueba de 7 días (Ricardo, 13-dic-2026).** En `/planes2` los tres botones de registro dicen «Empieza
+gratis» y abren la cuenta gratis (`plan=gratis`). Te puedes quedar en Gratis para siempre; un plan de pago es para
+cuando necesitas más profesionales. Vertex sigue con el botón principal (degradado); Lux y Gratis, el secundario.
+`RegistroModal` conserva `flux`/`hex`/`xcale` de `/planes` y el default `xcale` cuando el enlace no trae
+`data-plan-elegido` (el home). `lux` y `vertex` no viajan como plan: el alta de app.clinera.io no tiene un
+parámetro de plan de interés (solo utm y ids de clic), así que caen en `gratis`.
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 

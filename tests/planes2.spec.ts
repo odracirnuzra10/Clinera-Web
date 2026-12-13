@@ -71,6 +71,13 @@ test.describe("/planes2", () => {
     expect(await fondo('[data-plan-card="vertex"] a[data-cta-registro]')).toContain("gradient");
     expect(await fondo('[data-plan-card="lux"] a[data-cta-registro]')).toBe("none");
     expect(await fondo('[data-plan-card="gratis"] a[data-cta-registro]')).toBe("none");
+    // Ricardo, 13-dic-2026: no hay prueba de 7 días. Los tres planes de registro dicen «Empieza gratis».
+    await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis|Prueba 7/i);
+    for (const id of ["gratis", "lux", "vertex"]) {
+      await expect(page.locator(`[data-plan-card="${id}"] a[data-cta-registro]`)).toHaveText("Empieza gratis");
+    }
+    await expect(page.locator("main")).toContainText("Gratis para siempre");
+    await expect(page.locator("main")).toContainText("plan de pago");
     // Prueba social (logos reales) y cierre con los dos CTA del sitio.
     await expect(page.locator("[data-clinicas-logos] img")).toHaveCount(6);
     await expect(page.locator('section[aria-labelledby="cierre-tit"] [data-cta-par]')).toBeVisible();

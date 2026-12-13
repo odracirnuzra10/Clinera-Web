@@ -79,12 +79,14 @@ function NotaPrecio({ p, anual }: { p: PlanUsuario; anual: boolean }) {
 function CtaPlan({ p }: { p: PlanUsuario }) {
   const full = { width: "100%", justifyContent: "center" as const };
   if (p.cta === "asistencia") return <CtaAsistencia tam="md" style={full} />;
-  if (p.recomendado) return <CtaRegistro tam="md" texto="Prueba 7 días gratis" style={full} />;
-  // Secundario: mismo enlace (abre el modal de registro), sin el degradado, para que destaque el recomendado.
+  // La cuenta que se abre es siempre la gratis. Vertex conserva el botón principal (degradado).
+  const datos = { "data-plan-elegido": p.id };
+  if (p.recomendado) return <CtaRegistro tam="md" texto="Empieza gratis" datos={datos} style={full} />;
   return (
     <CtaRegistro
       tam="md"
-      texto={p.mensualUsd === 0 ? "Empieza gratis" : "Prueba 7 días gratis"}
+      texto="Empieza gratis"
+      datos={datos}
       style={{ ...estiloSecundario("md"), ...full }}
     />
   );
@@ -107,8 +109,8 @@ export default function PlanesUsuario() {
         <p className={s.kicker}>Planes · por profesional</p>
         <h1 className={s.titulo}>Paga por quien atiende. La recepción no paga.</h1>
         <p className={s.bajada}>
-          Agenda, fichas clínicas y recetas en todos los planes, también en el Gratis. Pagas por cada profesional con
-          agenda y lo agregas o quitas cuando quieras.
+          Agenda, fichas clínicas y recetas en todos los planes, también en el Gratis, que es para siempre. Pagas por
+          cada profesional con agenda y pasas a un plan de pago cuando necesites más.
         </p>
         <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
           <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
@@ -257,7 +259,10 @@ export default function PlanesUsuario() {
           </div>
           <div>
             <dt>¿Puedo cambiar de plan?</dt>
-            <dd>Sí, cuando quieras. Si ya eres cliente, mantienes tu plan y tu precio.</dd>
+            <dd>
+              El plan Gratis es para siempre: te quedas con un profesional el tiempo que quieras. Cuando necesites más
+              profesionales, pasas a un plan de pago. Si ya eres cliente, mantienes tu plan y tu precio.
+            </dd>
           </div>
         </dl>
       </section>
@@ -265,7 +270,7 @@ export default function PlanesUsuario() {
       <section className={s.cierre} aria-labelledby="cierre-tit">
         <h2 id="cierre-tit" className={s.cierreTit}>¿No sabes qué plan te conviene?</h2>
         <p className={s.cierreTexto}>Empieza gratis con un profesional o escríbenos y lo vemos con tu clínica.</p>
-        <CtaPar centrado />
+        <CtaPar centrado registroDatos={{ "data-plan-elegido": "gratis" }} />
       </section>
     </div>
   );
