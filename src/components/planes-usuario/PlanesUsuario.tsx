@@ -8,10 +8,10 @@ import {
   ANUAL_DESCUENTO,
   CLINICO_TODOS,
   CREDITOS_VERTEX,
-  EXTRA_CONVERSACIONES,
   INCLUYE_TODOS,
   PLANES_USUARIO,
   precioPorProfesional,
+  textoExtraConversaciones,
   type PlanUsuario,
 } from "@/content/planes-usuario";
 import s from "./PlanesUsuario.module.css";
@@ -253,8 +253,7 @@ export default function PlanesUsuario() {
             <dt>¿Qué pasa si se acaban los créditos de IA?</dt>
             <dd>
               En Vertex cada profesional trae {CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas{" "}
-              {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. Si faltan, agregas{" "}
-              {EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL")} conversaciones por US$ {EXTRA_CONVERSACIONES.usd}.
+              {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. {textoExtraConversaciones()}
             </dd>
           </div>
           <div>

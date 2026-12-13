@@ -39,6 +39,10 @@ test.describe("/planes2", () => {
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Automatizaciones y webhooks");
     await expect(page.locator('[data-plan-card="grandes"]')).not.toContainText("webhooks");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("2.000 créditos IA por profesional");
+    // Ricardo, 11-dic-2026: Vertex incluye un constructor web conectado a la agenda.
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Constructor web con IA conectado a tu agenda");
+    await expect(page.locator('[data-plan-card="lux"]')).not.toContainText("Constructor web");
+    await expect(page.locator('[data-plan-card="gratis"]')).not.toContainText("Constructor web");
     await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
     // Gratis conecta los tres canales; su único límite es 1 profesional (Ricardo, 4-dic-2026).
     const gratis = page.locator('[data-plan-card="gratis"]');

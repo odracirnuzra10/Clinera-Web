@@ -3,6 +3,7 @@
 // Los planes vigentes siguen en planes-trial.ts.
 // Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
 // Ricardo, 4-dic-2026: Clinera Intelligence va en todos los planes; Vertex trae 2.000 créditos IA por profesional.
+// Ricardo, 11-dic-2026: Vertex incluye «Constructor web con IA conectado a tu agenda».
 // Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal).
 
 export const ANUAL_DESCUENTO = 0.2;
@@ -54,6 +55,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     suma: [
       "Agente IA que responde y agenda 24/7",
       "2.000 créditos IA por profesional (unas 100 a 200 conversaciones)",
+      "Constructor web con IA conectado a tu agenda",
       "Automatizaciones y webhooks",
       "Onboarding con un ejecutivo",
     ],
@@ -85,4 +87,38 @@ export const EXTRA_CONVERSACIONES = { cantidad: 1000, usd: 48 };
 
 export function precioPorProfesional(mensualUsd: number, anual: boolean): number {
   return anual ? Math.round(mensualUsd * (1 - ANUAL_DESCUENTO)) : mensualUsd;
+}
+
+/** Lo que la tarjeta dice que suma este plan. Misma frase en /planes2 y en el bloque de /contrata. */
+export function tituloSuma(id: PlanUsuario["id"]): string {
+  if (id === "gratis") return "Incluye";
+  if (id === "lux") return "Todo lo de Gratis, más";
+  if (id === "vertex") return "Todo lo de Lux, más";
+  return "Todo lo de Vertex, más";
+}
+
+export const UNIDAD_PRECIO = "por profesional / mes";
+
+/** «A medida» o «US$ N». N es el mensual o el anual redondeado, el mismo número que pinta /planes2. */
+export function precioVisible(mensualUsd: number | null, anual: boolean): string {
+  if (mensualUsd === null) return "A medida";
+  return `US$ ${precioPorProfesional(mensualUsd, anual)}`;
+}
+
+export function notaPrecio(mensualUsd: number | null, anual: boolean): string {
+  if (mensualUsd === 0) return "Gratis para siempre";
+  if (mensualUsd === null) return "Cotización según volumen";
+  return anual ? "Facturado anual" : "Facturado mensual";
+}
+
+/** El botón de la tarjeta. Asistencia es el mismo texto que el CTA del sitio. */
+export function textoCta(plan: PlanUsuario): string {
+  if (plan.cta === "asistencia") return "Solicita asistencia";
+  return plan.mensualUsd === 0 ? "Empieza gratis" : "Prueba 7 días gratis";
+}
+
+/** La única línea de adicional que publica /planes2 (la FAQ de créditos de Vertex). */
+export function textoExtraConversaciones(): string {
+  const cantidad = EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL");
+  return `Si faltan, agregas ${cantidad} conversaciones por US$ ${EXTRA_CONVERSACIONES.usd}.`;
 }

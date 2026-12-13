@@ -11,9 +11,9 @@ import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/regis
 
 const PREFIJOS = ["+56", "+52", "+57", "+51", "+54", "+593", "+598", "+1"];
 const PLAN_NOMBRE: Record<string, string> = { flux: "Flux", hex: "Hex", xcale: "Xcale" };
-// /planes (flux, hex, xcale) sí elige plan en la URL. /planes2 no: la cuenta que se abre es siempre
+// /planes (flux, hex, xcale) sí elige plan en la URL. En /planes2 la cuenta que se abre es siempre
 // la gratis (Ricardo, 13-dic-2026: no hay prueba de 7 días). app.clinera.io no lee un plan de interés
-// en el alta (solo utm y ids de clic), así que lux y vertex no viajan como plan.
+// en el alta (solo utm y ids de clic). Fuera de /planes2, lux y vertex se conservan: /contrata los manda.
 const PLANES_CON_ALTA: Record<string, true> = { flux: true, hex: true, xcale: true };
 const PLAN_GRATIS = "gratis";
 

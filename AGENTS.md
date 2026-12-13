@@ -1466,6 +1466,10 @@ real los manda n8n desde el webhook que llama app.clinera.io: `integrations/n8n/
 La foto de Método Hebe de esta landing es `public/kimi-gratis/hebe-equipo.webp` (el equipo en la recepción, 7-nov-2026); `/kimi/hebe-testimonio.jpg` de `main` es un placeholder de 22 KB y no se usa acá. **Franja y cierre (7-nov-2026):** la franja «IA · Redes sociales · Agenda por profesional» son tres tarjetas con el mismo margen e ícono (la primera tenía `padding-left:0`); el cierre dice «Crea tu cuenta GRATIS» con «gratis» en degradado grande, y el botón «Crea tu cuenta» + chip blanco «GRATIS» (Ricardo: «no pierde nada»), con «7 días gratis · Sin tarjeta de crédito · Sin costo de implementación». **URL principal `/prueba-gratis` (7-nov-2026, Ricardo):** sirve la misma landing (rewrite a `/kimi-gratis/index.html`, siempre, también con `?plan=`). Es el destino de «Regístrate gratis» (`REGISTRO_PATH` en `CtaPar.tsx`) y de la bio de Instagram. `/contrata` sigue sirviéndola para los anuncios y links que ya circulan (y el carrito con `?plan=`, `?carrito=` o `?pago=`). **Más marketera (7-nov-2026, Ricardo aplicó 1, 2, 4, 5 y 6):** el chat del hero se escribe solo y termina con la cita «Pagada ✓» cayendo en la agenda (animación CSS en loop, quieta con reducir movimiento); píldora «🔥 Prueba gratis de noviembre · quedan N días» calculada en el navegador hasta el 30-nov 23:59 de Chile y escondida después; sección «Antes y con Clinera» (sin cifras inventadas); cada botón principal dice «Crea tu cuenta GRATIS» (chip «GRATIS»; Flux y Hex «Pruébalo GRATIS») y lleva al lado «✓ Sin tarjeta de crédito · ✓ Sin costo de implementación» (el registro de app.clinera.io dice «Sin tarjeta de crédito»). La barra móvil la pinta también el JS (`barBtn.innerHTML`). **Celular (7-nov-2026, para filtrar leads falsos):** largo exacto por país (Chile 9 dígitos que empiezan con 9), sin cortar en silencio lo que sobra; mientras escribe, el campo solo acepta dígitos hasta ese largo y saca el `+56` si lo pegan (sin `maxlength` en el HTML, que cortaría el pegado); se rechazan números de relleno (todos iguales, 12345678, 87654321 tras el primer dígito) con un mensaje que dice cuántos dígitos van. Hasta que el equipo de Clinera programe ese webhook, StartTrial y UsoReal no salen. Guardianes: `tests/kimi-gratis.spec.ts`,
 `tests/contrata.spec.ts`, `tests/clinera-app-eventos.spec.ts`.
 
+# `/contrata`: el relato del celular no es sticky (8-dic-2026)
+
+El bloque «Así trabaja Clinera» de `public/kimi-gratis/index.html` (lo que sirven `/contrata`, `/prueba-gratis` y `/kimi-gratis`) se rompía en el WebView de Instagram en iPhone: la ventana era `position: sticky` y ~56vh, tapaba el paso activo, y los trozos absolutos movidos con `transform` (AURA · IA, Pagada, la ficha) no los recortaba `overflow: hidden` una vez que `sticky` y el `overflow-x: hidden` de la página los promovían a capa. En ≤900px esa ventana se esconde y cada paso lleva su tarjeta en el flujo (`.r-mini`); el escritorio sigue con la escena sticky. No reponer `vh`, `sticky` ni `transform` en esa variante. La barra fija suma la clase `mcta-tapa` cuando un botón queda en la franja de abajo. Se sacaron de esta landing las secciones que repetían lo mismo (cifras del hero, antes/después, el banner negro, «Cómo funciona» e Intelligence suelto); `/contrata-mx` es otra copia y no cambió. Guardián: `tests/kimi-gratis.spec.ts`.
+
 # Dos CTA en todo el sitio: «Regístrate gratis» y «Solicita asistencia» (Ricardo, 7-nov-2026)
 
 Reemplaza «Contratar Hex» + «Hablar con ventas» (4-nov) y «Agendar reunión» (20-oct). Todo sale de
@@ -1770,29 +1774,30 @@ aparece como algo que Lux suma.
 Énfasis médico (Ricardo, 4-dic-2026): «Todo lo clínico, desde el plan Gratis» va ARRIBA de las tarjetas (`CLINICO_TODOS`:
 agenda, fichas, recetas, consentimientos), con borde en degradado; Intelligence, cobros y datos en Chile van debajo (`INCLUYE_TODOS`).
 Automatizaciones y webhooks van en Vertex; Clínicas grandes suma «API pública» (Ricardo, 4-dic-2026).
+Vertex incluye «Constructor web con IA conectado a tu agenda» (Ricardo, 11-dic-2026).
 Reemplaza en `/planes2` a Hex · Flux · Vortex · Ecosistema. **`/planes` no cambia.** `/planes-usuario` (donde nació
 la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera del sitemap.
 **Confirmado por Ricardo (25-nov):** sólo cobran los profesionales con agenda; recepción, administración y gerencia no pagan.
 Agenda, fichas, recetas y consentimientos van una sola vez («Todos los planes incluyen»), no en cada tarjeta.
 `planes-nuevos.ts` y `PlanesNuevos` siguen: los usan `/planes`, `/contrata` y otros.
-Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`.
+Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`. Desde el 13-dic-2026 el bloque de planes de `/contrata` copia este catálogo (sección de abajo).
 **Rediseño (dic-2026), mismas cifras:** tarjetas con subgrid (precio y botón a la misma altura en las cuatro, regla
 «Tarjetas en fila»), solo Vertex con el degradado y las demás con el botón secundario, lo clínico como banda compacta
 (sigue arriba de las tarjetas), franja de logos reales (`clinicas-logos.ts`), calculadora que avisa desde 15
 profesionales y cierre con `CtaPar`. **Trampa de espacio:** `globals.css` pone `padding-top:112px` a
 `main > div:first-child` (era para el header fijo viejo) y `NavV3` es sticky en el flujo: con el `paddingTop: 72` de
 `<main>` el h1 quedaba a ~330 px del borde. `.page.page` del módulo gana por especificidad y `<main>` ya no lleva padding.
-**No hay prueba de 7 días (Ricardo, 13-dic-2026).** En `/planes2` los tres botones de registro dicen «Empieza
+**No hay prueba de 7 días en `/planes2` (Ricardo, 13-dic-2026).** Los tres botones de registro dicen «Empieza
 gratis» y abren la cuenta gratis (`plan=gratis`). Te puedes quedar en Gratis para siempre; un plan de pago es para
 cuando necesitas más profesionales. Vertex sigue con el botón principal (degradado); Lux y Gratis, el secundario.
-`RegistroModal` conserva `flux`/`hex`/`xcale` de `/planes` y el default `xcale` cuando el enlace no trae
-`data-plan-elegido` (el home). `lux` y `vertex` no viajan como plan: el alta de app.clinera.io no tiene un
-parámetro de plan de interés (solo utm y ids de clic), así que caen en `gratis`.
+`RegistroModal` conserva `flux`/`hex`/`xcale` y el default `xcale` sin `data-plan-elegido`. `lux` y `vertex` solo
+se reemplazan por `gratis` cuando el clic sale de `/planes2`: el alta de la app no tiene un parámetro de plan de
+interés, y `/contrata` sigue mandando `lux` y `vertex` por su cuenta (`textoCta` del catálogo, que esa landing sí usa).
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 
 Copia de `public/kimi-gratis/index.html` (lo que sirve `/contrata`) en `public/contrata-mx/index.html`, con rewrite en
-`next.config.ts`. Español neutro mexicano, celular por defecto +52 (10 dígitos), precios en USD (Flux 79 · Hex 129 · Xcale 149),
+`next.config.ts`. El 13-dic-2026 el HTML de Chile pasó al catálogo de `/planes2` y esta copia no. Español neutro mexicano, celular por defecto +52 (10 dígitos), precios en USD (Flux 79 · Hex 129 · Xcale 149),
 mismo pixel `2251201709002818` y registro directo a app.clinera.io. Sin lógica de días hábiles de Chile ni banner de noviembre.
 Mantiene el WhatsApp de ventas de Chile y los testimonios chilenos. `noindex` en tres capas (meta, `robots-txt.ts`, fuera del sitemap).
 Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `tests/contrata-mx.spec.ts`.
@@ -1811,3 +1816,13 @@ Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `t
   de Clinera; no afirma nada de otros productos. «Servidores físicos en la Octava Región» y «Ley Marco de
   Ciberseguridad» los pidió Ricardo y no estaban en `/seguridad`: si cambian, se cambian en los dos lados.
 - Guardián: `tests/seo-comparativas-fichas.spec.ts`.
+
+# `/contrata`: el bloque de planes es el de `/planes2` (13-dic-2026)
+
+La landing que sirven `/contrata`, `/prueba-gratis` y `/kimi-gratis` (`public/kimi-gratis/index.html`, rewrites en `next.config.ts`) seguía con Flux · Hex · Xcale. Un anuncio a `/contrata` mostraba un precio que `/planes2` ya no vende.
+
+El HTML estático no importa TypeScript. Las frases que tienen que coincidir (qué suma cada plan, el precio visible, la nota, el botón y el adicional) viven en helpers de `src/content/planes-usuario.ts`, los mismos que usa `PlanesUsuario`. El bloque las repite a mano. Guardián: `tests/kimi-gratis.spec.ts` («el bloque de planes de /contrata coincide con planes-usuario.ts»).
+
+Se quedó el marco «Pruébalos GRATIS 7 días» y el estilo de la tarjeta, incluida la recomendada (wash y botón negro). El anual es el default, igual que `/planes2`. Gratis, Lux y Vertex tienen CTA `registro`: van a `app.clinera.io/auth/register?plan=` con el id del plan, no a un Payment Link. Clínicas grandes tiene CTA `asistencia` y abre el formulario que termina en el WhatsApp de ventas. El hero, el cierre y la barra flotante siguen mandando `plan=xcale`: no son el bloque de planes. No se copió la calculadora ni el FAQ; el único adicional que `/planes2` publica es el de esa FAQ (`textoExtraConversaciones`).
+
+Siguen con Flux / Hex / Xcale, a propósito: `/contrata-mx`, `/home2` y `/home-mix`, `/presentacion`, `/presentacion-tecnica`, `/nace`, `/kimi` y `/home-nuevo` (estos dos son el carrito Flux, otro catálogo), `/planes` y el home (`planes-trial.ts`), `public/llms.txt` y `llms-full.txt`. `/contrata?plan=`, `?carrito=` y `?pago=` siguen siendo el carrito de Flux.
