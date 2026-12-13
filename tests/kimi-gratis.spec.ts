@@ -1,7 +1,20 @@
 import { expect, test } from "@playwright/test";
+import {
+  ANUAL_DESCUENTO,
+  CLINICO_TODOS,
+  INCLUYE_TODOS,
+  PLANES_USUARIO,
+  UNIDAD_PRECIO,
+  notaPrecio,
+  precioPorProfesional,
+  precioVisible,
+  textoCta,
+  textoExtraConversaciones,
+  tituloSuma,
+} from "../src/content/planes-usuario";
 
 // /kimi-gratis es la prueba de la demo de 7 días. /kimi y /kimi2 no cambian.
-test("/kimi-gratis vende la demo de 7 días y los tres planes de lista", async ({ page }) => {
+test("/kimi-gratis vende la demo de 7 días", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
@@ -55,65 +68,117 @@ test("/kimi-gratis vende la demo de 7 días y los tres planes de lista", async (
   await expect(page.locator("main")).not.toContainText("primer mes");
 
   const planes = page.locator("[data-testid=kimi-gratis-planes]");
-  const flux = planes.locator("[data-testid=plan-flux]");
-  const hex = planes.locator("[data-testid=plan-hex]");
-  const vortex = planes.locator("[data-testid=plan-xcale]");
-  await expect(flux).toContainText("$79");
-  await expect(flux).toContainText("3 profesionales");
-  await expect(flux).toContainText("1 sucursal");
-  await expect(flux).toContainText("WhatsApp");
-  await expect(flux).toContainText("300 conversaciones");
-  await expect(flux).toContainText("Clinera Intelligence");
-  await expect(flux).not.toContainText("5000");
-  await expect(hex).toContainText("$129");
-  await expect(hex).toContainText("5 profesionales");
-  await expect(hex).toContainText("2 sucursales");
-  await expect(hex).toContainText("600 conversaciones");
-  await expect(hex).toContainText("Clinera Intelligence");
-  await expect(hex).not.toContainText("5000");
-  await expect(hex.locator(".badge-plan")).toHaveCount(0);
-  await expect(vortex).toContainText("Xcale");
-  await expect(vortex).not.toContainText("Vortex");
+  await expect(planes.locator("#t-planes")).toContainText("Pruébalos");
+  await expect(planes.locator("#t-planes")).toContainText("GRATIS");
+  await expect(planes.locator("#t-planes")).toContainText("7 días");
+  await expect(planes).not.toContainText("Flux");
+  await expect(planes).not.toContainText("Hex");
+  await expect(planes).not.toContainText("Xcale");
   await expect(page.locator("main")).not.toContainText("Vortex");
-  const xcaleGlow = await vortex.evaluate((el) => {
+  await expect(planes.locator("a[href*='buy.stripe.com']")).toHaveCount(0);
+  const vertex = planes.locator('[data-plan-card="vertex"]');
+  const vertexGlow = await vertex.evaluate((el) => {
     const wash = getComputedStyle(el, "::after");
     const btn = el.querySelector(".btn.grad");
     const cs = getComputedStyle(btn!);
     return { filter: wash.filter, image: wash.backgroundImage, shadow: cs.boxShadow, bg: cs.backgroundColor };
   });
-  expect(xcaleGlow.bg).toBe("rgb(17, 17, 17)");
-  expect(xcaleGlow.shadow).toBe("none");
-  expect(xcaleGlow.filter).toContain("blur");
-  expect(xcaleGlow.image).toContain("radial-gradient");
-  const pago = vortex.locator("a.btn.grad");
-  await expect(pago).toHaveAttribute("href", "https://buy.stripe.com/8x29AV7cZ9eG9wTgwz1441O");
-  await expect(pago).toHaveAttribute("data-plan", "xcale");
-  await expect(pago).toHaveAttribute("data-plan-value", "149");
-  await expect(pago).not.toHaveAttribute("data-abrir-cuenta", /.+/);
-  await expect(flux.locator("a[href*='buy.stripe.com']")).toHaveCount(0);
-  await expect(hex.locator("a[href*='buy.stripe.com']")).toHaveCount(0);
-  await expect(vortex).toContainText("$149");
-  await expect(vortex).toContainText("Recomendado");
-  await expect(vortex).toContainText("10 profesionales");
-  await expect(vortex).toContainText("3 sucursales");
-  await expect(vortex).toContainText("2000 conversaciones");
-  // Ricardo, 8-nov-2026: «Clinera Intelligence» a secas y «Agente IA» aparte.
-  await expect(vortex).toContainText("Clinera Intelligence");
-  await expect(vortex).toContainText("Agente IA");
-  await expect(vortex.locator("[data-modelos-ia] img")).toHaveCount(5);
-  await expect(vortex).not.toContainText("Clinera Intelligence · 5000");
-  await expect(vortex).toContainText("Onboarding humano");
-
-  const extras = page.locator("[data-testid=kimi-gratis-addons]");
-  await expect(extras).toContainText("$25");
-  await expect(extras).toContainText("5000 créditos IA");
-  await expect(extras).toContainText("Profesional extra");
-  await expect(extras).toContainText("Sucursal extra");
-  await expect(extras).toContainText("$48");
-  await expect(extras).toContainText("1000 conversaciones");
+  expect(vertexGlow.bg).toBe("rgb(17, 17, 17)");
+  expect(vertexGlow.shadow).toBe("none");
+  expect(vertexGlow.filter).toContain("blur");
+  expect(vertexGlow.image).toContain("radial-gradient");
   await expect(page.locator("[data-cuenta-pagar]")).toBeHidden();
   await expect(page.locator("[data-testid=kimi-flujo]")).toHaveCount(0);
   await expect(page.locator("[data-testid=kimi-antes-despues]")).toHaveCount(0);
+});
+
+// El HTML no importa TS. Si un precio, una frase o el adicional de planes-usuario.ts cambian y
+// este bloque no, la prueba falla. /contrata, /prueba-gratis y /kimi-gratis sirven el mismo archivo.
+test("el bloque de planes de /contrata coincide con planes-usuario.ts", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/contrata", { waitUntil: "domcontentloaded" });
+  const planes = page.locator("[data-testid=kimi-gratis-planes]");
+  await expect(planes.locator("[data-plan-card]")).toHaveCount(PLANES_USUARIO.length);
+  await expect(planes.locator("[data-toggle-anual]")).toContainText(`\u2212${Math.round(ANUAL_DESCUENTO * 100)}%`);
+  const clinico = planes.locator("[data-clinico-todos]");
+  for (const f of CLINICO_TODOS) await expect(clinico).toContainText(f);
+  const incluye = planes.locator("[data-incluye-todos]");
+  for (const f of INCLUYE_TODOS) await expect(incluye).toContainText(f);
+  await expect(planes.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
+  await expect(planes.locator('[data-plan-card="vertex"]')).toContainText("Constructor web con IA conectado a tu agenda");
+  await expect(planes.locator('[data-plan-card="lux"]')).not.toContainText("Constructor web");
+
+  for (const p of PLANES_USUARIO) {
+    const card = planes.locator(`[data-plan-card="${p.id}"]`);
+    await expect(card).toContainText(p.nombre);
+    await expect(card).toContainText(p.bajada);
+    await expect(card).toContainText(tituloSuma(p.id));
+    await expect(card).toContainText(notaPrecio(p.mensualUsd, true));
+    for (const linea of p.suma) await expect(card).toContainText(linea);
+    if (p.recomendado) await expect(card.locator(".badge-plan")).toContainText("Recomendado");
+    else await expect(card.locator(".badge-plan")).toHaveCount(0);
+    const precio = card.locator("[data-precio]");
+    await expect(precio).toContainText(precioVisible(p.mensualUsd, true));
+    if (p.mensualUsd === null) {
+      await expect(card.getByRole("link", { name: textoCta(p) })).toHaveAttribute(
+        "href",
+        "https://wa.me/56985581524?text=necesito%20asistencia",
+      );
+      await expect(card.locator("[data-abrir-cuenta]")).toHaveCount(0);
+    } else {
+      await expect(precio).toContainText(UNIDAD_PRECIO);
+      await expect(precio).toHaveAttribute("data-mensual", String(p.mensualUsd));
+      await expect(precio).toHaveAttribute("data-anual", String(precioPorProfesional(p.mensualUsd, true)));
+      const btn = card.getByRole("button", { name: textoCta(p) });
+      await expect(btn).toHaveAttribute("data-elegir", p.id);
+      expect(await btn.getAttribute("data-abrir-cuenta")).toBe("");
+    }
+  }
+
+  await expect(planes.locator("[data-testid=kimi-gratis-addons]")).toContainText(textoExtraConversaciones());
+  await expect(planes).not.toContainText("5000 créditos");
+  await expect(planes).not.toContainText("Profesional extra");
+  await expect(planes).not.toContainText("Sucursal extra");
+  await expect(planes).not.toContainText("$25");
+  await expect(planes).not.toContainText("$79");
+
+  await planes.locator('[data-modo="mensual"]').click();
+  const vertexPrecio = planes.locator('[data-plan-card="vertex"] [data-precio]');
+  await expect(vertexPrecio).toContainText(precioVisible(29, false));
+  await expect(planes.locator('[data-plan-card="lux"] [data-factura]')).toHaveText("Facturado mensual");
+  await expect(planes.locator('[data-plan-card="gratis"] .luego')).toHaveText("Gratis para siempre");
+  await expect(planes.locator('[data-plan-card="grandes"] [data-precio]')).toContainText("A medida");
+  await planes.locator('[data-modo="anual"]').click();
+  await expect(vertexPrecio).toContainText(precioVisible(29, true));
+
+  const grandes = planes.locator('[data-plan-card="grandes"]');
+  await grandes.scrollIntoViewIfNeeded();
+  const tapa = await page.evaluate(() => {
+    const card = document.querySelector('[data-plan-card="grandes"]')!;
+    const bar = document.getElementById("mobile-cta")!;
+    const r = card.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    const cs = getComputedStyle(bar);
+    if (cs.opacity === "0" || cs.visibility === "hidden" || cs.pointerEvents === "none" || cs.display === "none") return false;
+    const x = Math.min(r.right, b.right) - Math.max(r.left, b.left);
+    const y = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+    return x > 1 && y > 1;
+  });
+  expect(tapa).toBe(false);
+
+  await grandes.getByRole("link", { name: textoCta(PLANES_USUARIO.find((p) => p.id === "grandes")!) }).click();
+  await expect(page.locator("[data-cuenta]")).toBeVisible();
+  await expect(page).toHaveURL(/\/contrata$/);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/prueba-gratis", { waitUntil: "domcontentloaded" });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const font = await page.locator(".pago-toggle button").first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  expect(font).toBeGreaterThanOrEqual(16);
+  const haySticky = await page.locator("[data-testid=kimi-gratis-planes]").evaluate((el) =>
+    [...el.querySelectorAll("*")].some((n) => getComputedStyle(n).position === "sticky"),
+  );
+  expect(haySticky).toBe(false);
 });
 
 // En el celular el relato no es sticky: cada tarjeta va en el flujo, con su texto, y nada se sale.
@@ -221,11 +286,16 @@ test("/kimi-gratis: el botón de prueba gratis va directo a app.clinera.io; asis
   expect(alta.searchParams.get("nombre")).toBeNull();
   expect(llamadas).toEqual([]);
 
-  // Flux lleva su plan.
+  // Lux y Vertex llevan su id de plan al alta. El hero sigue en xcale (no es una tarjeta).
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
-  await page.locator('[data-elegir="flux"]').first().click();
+  await page.locator('[data-elegir="lux"]').click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  expect(new URL(page.url()).searchParams.get("plan")).toBe("flux");
+  expect(new URL(page.url()).searchParams.get("plan")).toBe("lux");
+
+  await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
+  await page.locator('[data-elegir="vertex"]').click();
+  await page.waitForURL(/app\.clinera\.io\/auth\/register/);
+  expect(new URL(page.url()).searchParams.get("plan")).toBe("vertex");
 
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   const modal = page.locator("[data-cuenta]");

@@ -1780,12 +1780,12 @@ la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera
 **Confirmado por Ricardo (25-nov):** sólo cobran los profesionales con agenda; recepción, administración y gerencia no pagan.
 Agenda, fichas, recetas y consentimientos van una sola vez («Todos los planes incluyen»), no en cada tarjeta.
 `planes-nuevos.ts` y `PlanesNuevos` siguen: los usan `/planes`, `/contrata` y otros.
-Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`.
+Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`. Desde el 13-dic-2026 el bloque de planes de `/contrata` copia este catálogo (sección de abajo).
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 
 Copia de `public/kimi-gratis/index.html` (lo que sirve `/contrata`) en `public/contrata-mx/index.html`, con rewrite en
-`next.config.ts`. Español neutro mexicano, celular por defecto +52 (10 dígitos), precios en USD (Flux 79 · Hex 129 · Xcale 149),
+`next.config.ts`. El 13-dic-2026 el HTML de Chile pasó al catálogo de `/planes2` y esta copia no. Español neutro mexicano, celular por defecto +52 (10 dígitos), precios en USD (Flux 79 · Hex 129 · Xcale 149),
 mismo pixel `2251201709002818` y registro directo a app.clinera.io. Sin lógica de días hábiles de Chile ni banner de noviembre.
 Mantiene el WhatsApp de ventas de Chile y los testimonios chilenos. `noindex` en tres capas (meta, `robots-txt.ts`, fuera del sitemap).
 Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `tests/contrata-mx.spec.ts`.
@@ -1804,3 +1804,13 @@ Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `t
   de Clinera; no afirma nada de otros productos. «Servidores físicos en la Octava Región» y «Ley Marco de
   Ciberseguridad» los pidió Ricardo y no estaban en `/seguridad`: si cambian, se cambian en los dos lados.
 - Guardián: `tests/seo-comparativas-fichas.spec.ts`.
+
+# `/contrata`: el bloque de planes es el de `/planes2` (13-dic-2026)
+
+La landing que sirven `/contrata`, `/prueba-gratis` y `/kimi-gratis` (`public/kimi-gratis/index.html`, rewrites en `next.config.ts`) seguía con Flux · Hex · Xcale. Un anuncio a `/contrata` mostraba un precio que `/planes2` ya no vende.
+
+El HTML estático no importa TypeScript. Las frases que tienen que coincidir (qué suma cada plan, el precio visible, la nota, el botón y el adicional) viven en helpers de `src/content/planes-usuario.ts`, los mismos que usa `PlanesUsuario`. El bloque las repite a mano. Guardián: `tests/kimi-gratis.spec.ts` («el bloque de planes de /contrata coincide con planes-usuario.ts»).
+
+Se quedó el marco «Pruébalos GRATIS 7 días» y el estilo de la tarjeta, incluida la recomendada (wash y botón negro). El anual es el default, igual que `/planes2`. Gratis, Lux y Vertex tienen CTA `registro`: van a `app.clinera.io/auth/register?plan=` con el id del plan, no a un Payment Link. Clínicas grandes tiene CTA `asistencia` y abre el formulario que termina en el WhatsApp de ventas. El hero, el cierre y la barra flotante siguen mandando `plan=xcale`: no son el bloque de planes. No se copió la calculadora ni el FAQ; el único adicional que `/planes2` publica es el de esa FAQ (`textoExtraConversaciones`).
+
+Siguen con Flux / Hex / Xcale, a propósito: `/contrata-mx`, `/home2` y `/home-mix`, `/presentacion`, `/presentacion-tecnica`, `/nace`, `/kimi` y `/home-nuevo` (estos dos son el carrito Flux, otro catálogo), `/planes` y el home (`planes-trial.ts`), `public/llms.txt` y `llms-full.txt`. `/contrata?plan=`, `?carrito=` y `?pago=` siguen siendo el carrito de Flux.
