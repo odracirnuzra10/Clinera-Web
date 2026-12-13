@@ -116,10 +116,11 @@ export function notaPrecio(mensualUsd: number | null, anual: boolean): string {
   return anual ? "Facturado anual" : "Facturado mensual";
 }
 
-/** El botón de la tarjeta. Asistencia es el mismo texto que el CTA del sitio. */
+/** El botón de la tarjeta. Asistencia es el mismo texto que el CTA del sitio.
+ *  El resto abre la cuenta gratis: no hay prueba de 7 días (Ricardo, 13-dic-2026). */
 export function textoCta(plan: PlanUsuario): string {
   if (plan.cta === "asistencia") return "Solicita asistencia";
-  return plan.mensualUsd === 0 ? "Empieza gratis" : "Prueba 7 días gratis";
+  return "Empieza gratis";
 }
 
 /** La única línea de adicional que publica /planes2 (la FAQ de créditos de Vertex). */

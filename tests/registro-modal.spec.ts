@@ -1,6 +1,7 @@
 // Ricardo, 7-nov-2026: «Regístrate gratis» del sitio abre el modal de registro en la misma página;
 // /prueba-gratis queda solo para los anuncios. Componente: src/components/registro/RegistroModal.tsx.
 import { expect, test } from "@playwright/test";
+import { planDeAlta } from "../src/lib/plan-de-alta";
 
 // Ricardo, 10-nov-2026: «Regístrate gratis» ya no abre el formulario: va directo a app.clinera.io.
 test("el «Regístrate gratis» del home va directo a app.clinera.io, sin formulario ni lead", async ({ page }) => {
@@ -31,6 +32,20 @@ test("en /planes2 Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", a
   await page.locator('section[aria-labelledby="cierre-tit"] [data-cta-registro]').click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
+});
+
+test("desde /contrata el alta no manda lux, vertex ni xcale", () => {
+  for (const ruta of ["/contrata", "/prueba-gratis", "/kimi-gratis"]) {
+    for (const elegido of [null, "", "lux", "vertex", "xcale", "flux", "hex", "gratis", "vortex"]) {
+      expect(planDeAlta(elegido, ruta)).toBe("gratis");
+    }
+  }
+  expect(planDeAlta("lux", "/planes2")).toBe("gratis");
+  expect(planDeAlta("vertex", "/planes2")).toBe("gratis");
+  expect(planDeAlta("xcale", "/planes2")).toBe("xcale");
+  expect(planDeAlta(null, "/planes2")).toBe("xcale");
+  expect(planDeAlta("flux", "/planes")).toBe("flux");
+  expect(planDeAlta(null, "/")).toBe("xcale");
 });
 
 test("en /planes cada tarjeta va al registro con su plan", async ({ page }) => {

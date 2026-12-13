@@ -162,7 +162,7 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     return {
-      // /contrata muestra la landing de la demo de 7 días (Ricardo, 6-nov-2026). Va antes de las
+      // /contrata muestra la landing de la cuenta gratis (el mismo HTML que /prueba-gratis). Va antes de las
       // rutas de la app porque /contrata también es una página de Next: la que recibe la vuelta de
       // Stripe (?pago=ok|cancelado&session_id=…). Esa vuelta y la entrada con ?plan= siguen en FluxCarrito.
       beforeFiles: [
@@ -325,7 +325,7 @@ const nextConfig: NextConfig = {
         source: '/home2',
         destination: '/home-mix/index.html',
       },
-      // Prueba de la demo de 7 días. Desde el 6-nov-2026 también se sirve en /contrata.
+      // Cuenta gratis (sin prueba de 7 días). También se sirve en /contrata y /prueba-gratis.
       {
         source: '/kimi-gratis',
         destination: '/kimi-gratis/index.html',
@@ -335,8 +335,7 @@ const nextConfig: NextConfig = {
         source: '/contrata-mx',
         destination: '/contrata-mx/index.html',
       },
-      // URL principal de la prueba gratis desde el 7-nov-2026 (Ricardo). /contrata sigue sirviéndola
-      // para los anuncios y links que ya circulan.
+      // Misma landing que /contrata y /kimi-gratis (cuenta gratis). /contrata-mx es otra copia.
       {
         source: '/prueba-gratis',
         destination: '/kimi-gratis/index.html',
