@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { precioPorProfesional } from "../src/content/planes-usuario";
+import { EXTRA_CONVERSACIONES, precioPorProfesional, textoExtraConversaciones } from "../src/content/planes-usuario";
 
 // /planes2 (Ricardo, 25-nov-2026): planes por profesional, al estilo Notion.
 // Solo pagan los profesionales con agenda (confirmado por Ricardo, 25-nov). Sin indexar.
@@ -91,6 +91,27 @@ test.describe("/planes2", () => {
     await expect(page.locator("[data-calc-n]")).toHaveText("15");
     await expect(page.locator("[data-calc-grandes]")).toContainText("precio por volumen");
     await expect(page.locator("[data-calc-vertex]")).toContainText(String(precioPorProfesional(29, true) * 15));
+  });
+
+  test("el paquete de 1.000 conversaciones extra es US$ 48", async ({ page }) => {
+    expect(EXTRA_CONVERSACIONES).toEqual({ cantidad: 1000, usd: 48 });
+    const frase = textoExtraConversaciones();
+    expect(frase).toBe("Si faltan, agregas 1.000 conversaciones por US$ 48.");
+    expect(frase).not.toContain("98");
+
+    await page.goto("/planes2", { waitUntil: "load" });
+    const respuesta = page.locator("dd").filter({ hasText: "Si faltan" });
+    await expect(respuesta).toHaveCount(1);
+    await expect(respuesta).toContainText(frase);
+    await expect(respuesta).toContainText("US$ 48");
+    await expect(respuesta).not.toContainText("98");
+
+    // /contrata no importa el TS: el bloque de planes repite la misma frase a mano.
+    await page.goto("/contrata", { waitUntil: "domcontentloaded" });
+    const addons = page.locator("[data-testid=kimi-gratis-addons]");
+    await expect(addons).toContainText(frase);
+    await expect(addons).toContainText("US$ 48");
+    await expect(addons).not.toContainText("98");
   });
 
   test("/planes-usuario redirige a /planes2", async ({ page }) => {

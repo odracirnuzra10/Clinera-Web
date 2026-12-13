@@ -1793,6 +1793,11 @@ cuando necesitas más profesionales. Vertex sigue con el botón principal (degra
 `RegistroModal` conserva `flux`/`hex`/`xcale` y el default `xcale` sin `data-plan-elegido`. `lux` y `vertex` solo
 se reemplazan por `gratis` cuando el clic sale de `/planes2`: el alta de la app no tiene un parámetro de plan de
 interés, y `/contrata` sigue mandando `lux` y `vertex` por su cuenta (`textoCta` del catálogo, que esa landing sí usa).
+**Conversaciones extra: US$ 48 (Ricardo, 13-dic-2026).** El único adicional de este catálogo es el paquete de
+1.000 conversaciones. El precio vive en `EXTRA_CONVERSACIONES` (`planes-usuario.ts`) y la frase sale de
+`textoExtraConversaciones()`. La FAQ de `/planes2` y el bloque «Puedes sumar» de `/contrata`
+(`public/kimi-gratis/index.html`, a mano) dicen US$ 48. El US$ 98 es el pack viejo de `planes.ts` y
+`planes-nuevos.ts`; no se copia acá. Guardián: `tests/planes2.spec.ts`.
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 

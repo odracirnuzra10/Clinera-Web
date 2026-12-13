@@ -135,7 +135,10 @@ test("el bloque de planes de /contrata coincide con planes-usuario.ts", async ({
     }
   }
 
-  await expect(planes.locator("[data-testid=kimi-gratis-addons]")).toContainText(textoExtraConversaciones());
+  const addons = planes.locator("[data-testid=kimi-gratis-addons]");
+  await expect(addons).toContainText(textoExtraConversaciones());
+  await expect(addons).toContainText("US$ 48");
+  await expect(addons).not.toContainText("98");
   await expect(planes).not.toContainText("5000 créditos");
   await expect(planes).not.toContainText("Profesional extra");
   await expect(planes).not.toContainText("Sucursal extra");

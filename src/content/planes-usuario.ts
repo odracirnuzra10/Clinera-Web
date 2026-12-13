@@ -83,6 +83,11 @@ export const INCLUYE_TODOS = ["Clinera Intelligence: ventas y agenda al día", "
 /** Créditos IA que trae cada profesional en Vertex, y cuántas conversaciones rinden aprox. */
 export const CREDITOS_VERTEX = { porProfesional: 2000, conversacionesMin: 100, conversacionesMax: 200 };
 
+/**
+ * Paquete adicional de conversaciones que publica este catálogo (FAQ de /planes2
+ * y el bloque «Puedes sumar» de /contrata). Ricardo, 13-dic-2026: US$ 48.
+ * El US$ 98 es el pack viejo de planes.ts y planes-nuevos.ts; no se publica aquí.
+ */
 export const EXTRA_CONVERSACIONES = { cantidad: 1000, usd: 48 };
 
 export function precioPorProfesional(mensualUsd: number, anual: boolean): number {
