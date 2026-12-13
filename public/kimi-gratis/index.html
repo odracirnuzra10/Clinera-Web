@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clinera | Software médico con IA: crea tu cuenta gratis</title>
-<meta name="description" content="Crea tu cuenta gratis y registra tu clínica. Demo de 7 días. Después, dentro de la plataforma, eliges Flux, Hex o Xcale.">
+<meta name="description" content="Crea tu cuenta gratis y registra tu clínica. Demo de 7 días. Después, dentro de la plataforma, eliges Gratis, Lux, Vertex o Clínicas grandes.">
 <meta name="robots" content="noindex">
 <!-- Meta Pixel «Clinera Software». Como el resto del sitio, no carga en localhost ni en *.vercel.app. -->
 <script>
@@ -535,7 +535,7 @@ footer a.ext{color:var(--text);font-weight:500}
 @keyframes intel-ciclo{0%,8%{opacity:.42}16%,46%{opacity:1}54%,100%{opacity:.42}}
 @media (min-width:900px){
   .intel-grid{grid-template-columns:1fr 1fr;gap:56px}
-  .planes3{grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .planes3{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
   .pcard,.pcard.recom{order:0}
   .pcard.recom{transform:translateY(-22px) scale(1.05);z-index:1}
   .pasos-lista{grid-template-columns:repeat(4,1fr);gap:16px}
@@ -659,7 +659,7 @@ h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.12}
    que se disuelve, no un halo corto. El pseudo va en la card porque un ::before
    del botón se pinta encima del fondo negro. */
 .pcard.recom{position:relative;overflow:hidden}
-.pcard.recom h3,.pcard.recom .precio,.pcard.recom ul{position:relative;z-index:1}
+.pcard.recom h3,.pcard.recom .precio,.pcard.recom .bajada,.pcard.recom .luego,.pcard.recom .suma-tit,.pcard.recom ul{position:relative;z-index:1}
 .pcard.recom::after{
   content:"";position:absolute;z-index:0;left:-28%;right:-28%;top:28%;bottom:-36%;
   border-radius:50%;pointer-events:none;filter:blur(22px);
@@ -967,6 +967,40 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
    botón lleno 2 px menos que el de borde: mismos alto en los tres. */
 .pcard h3,.pcard.recom h3{height:24px;min-height:24px;line-height:24px}
 .pcard .btn,.pcard.recom .btn{height:50px;min-height:50px;box-sizing:border-box}
+/* Cuatro planes por profesional (mismo catálogo que /planes2). En el celular siguen en una columna, sin sticky ni vh. */
+.pago-toggle{display:inline-flex;gap:4px;margin:0 0 28px;padding:4px;border:1px solid #EAEAEA;border-radius:999px;background:#fff}
+.pago-toggle button{font:600 16px/1 "Plus Jakarta Sans",sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#6B6B6B;cursor:pointer}
+.pago-toggle button.on{background:#111;color:#fff}
+.pago-toggle .ahorro{margin-left:6px;color:#009FE3}
+.pago-toggle button.on .ahorro{color:#7DD3FC}
+.incluido{margin:0 0 28px;border:1px solid #EAEAEA;border-radius:12px;background:#fff;padding:22px 22px 8px}
+.incluido-kicker{margin:0 0 8px;color:#009FE3;font-size:.76rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.incluido-tit{font-size:1.35rem;font-weight:600;letter-spacing:-.03em;margin:0 0 16px}
+.incluido-lista,.incluye-todos{list-style:none;margin:0;padding:0;display:grid;gap:8px 18px}
+.incluido-lista{margin:0 0 8px}
+.incluye-todos{padding-bottom:12px}
+.incluido li{display:flex;align-items:flex-start;gap:10px;font-size:.98rem;line-height:1.4;color:#111}
+.incluido li::before{content:"";width:5px;height:5px;border-radius:50%;background:#009FE3;flex:none;margin-top:.55em}
+.planes3 .pcard{min-width:0}
+.planes3 .pcard h3,.planes3 .pcard.recom h3{height:auto;min-height:28px;line-height:1.25;flex-wrap:wrap;align-items:center}
+.planes3 .pcard .bajada{min-height:2.9em;margin:0 0 12px;color:#6B6B6B;font-size:.92rem;line-height:1.45;font-weight:500}
+.planes3 .pcard .precio{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.planes3 .pcard .unidad{font-size:.72rem;font-weight:500;letter-spacing:.02em;text-transform:none;color:#6B6B6B;line-height:1.3}
+.planes3 .pcard .luego{margin:0 0 14px}
+.planes3 .pcard .suma-tit{margin:0 0 8px;font-size:.78rem;font-weight:650;color:#6B6B6B}
+.planes3 .pcard li{align-items:flex-start;min-width:0}
+.planes3 .pcard li::before{margin-top:.55em}
+.planes3 .pcard .btn,.planes3 .pcard.recom .btn{font-size:16px;padding:10px 8px;white-space:normal;text-align:center;line-height:1.2;height:auto;min-height:50px}
+.tienda .sumas ul{grid-template-columns:1fr}
+@media (min-width:720px){
+  .incluido-lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .incluye-todos{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){
+  .planes3{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .incluido-lista{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .planes3 .pcard .precio b,.planes3 .pcard.recom .precio b{font-size:2.15rem}
+}
 
 /* Hero «Haz crecer tu clínica con IA» (Ricardo, 9-nov-2026): copy + 3 pasos a la izquierda, chat grande a la derecha; el testimonio baja a una franja. */
 .hero-ia .wrap{grid-template-columns:1.1fr .9fr;grid-template-areas:"copy chat";align-items:center}
@@ -1511,64 +1545,125 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 
 
 
+<!-- Bloque de planes: copia de src/content/planes-usuario.ts (lo que pinta /planes2).
+     El anual es el default (−20 %, precioPorProfesional). tests/kimi-gratis.spec.ts falla si diverge. -->
 <section class="tienda" id="planes" aria-labelledby="t-planes" data-testid="kimi-gratis-planes">
   <div class="wrap">
     <p class="eyebrow">Demo de 7 días</p>
     <h2 id="t-planes">Pruébalos <span class="marca-mano"><span class="grad-txt">GRATIS</span><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="r-trazo" style="--len:1100" stroke="url(#gtrazo)" d="M40 26 C 140 4, 330 6, 380 36 C 410 62, 380 104, 270 112 C 170 120, 40 112, 14 84 C -6 60, 20 30, 110 18"/></svg></span> 7 días</h2>
     <p class="lead">Usas Clinera 7 días. Después, dentro de la plataforma, eliges el plan, sin compromiso.</p>
     <p class="sin-tarjeta"><span>✓ Sin tarjeta de crédito</span><span>✓ Sin costo de implementación</span></p>
+    <div class="pago-toggle" role="group" aria-label="Forma de pago" data-toggle-anual>
+      <button type="button" data-modo="mensual" aria-pressed="false">Mensual</button>
+      <button type="button" data-modo="anual" class="on" aria-pressed="true">Anual <span class="ahorro">−20%</span></button>
+    </div>
+    <div class="incluido" data-clinico-todos>
+      <p class="incluido-kicker">Incluido en todos los planes</p>
+      <h3 class="incluido-tit">Todo lo clínico, desde el plan Gratis</h3>
+      <ul class="incluido-lista">
+        <li>Agenda por profesional</li>
+        <li>Fichas clínicas editables</li>
+        <li>Recetas</li>
+        <li>Consentimientos informados</li>
+      </ul>
+      <ul class="incluye-todos" data-incluye-todos>
+        <li>Clinera Intelligence: ventas y agenda al día</li>
+        <li>Cobros y pagos</li>
+        <li>Datos alojados en Chile</li>
+      </ul>
+    </div>
     <div class="planes3">
-      <article class="pcard" data-testid="plan-flux">
-        <h3>Flux</h3>
-        <p class="precio"><b>$79</b> <small>USD</small></p>
+      <article class="pcard" data-plan-card="gratis" data-testid="plan-gratis">
+        <h3>Gratis</h3>
+        <p class="bajada">Para el profesional que parte solo.</p>
+        <p class="precio" data-precio data-mensual="0" data-anual="0"><b>US$ 0</b> <span class="unidad">por profesional / mes</span></p>
+        <p class="luego">Gratis para siempre</p>
+        <p class="suma-tit">Incluye</p>
         <ul>
-          <li>3 profesionales</li>
-          <li>1 sucursal</li>
-          <li>WhatsApp</li>
-          <li>300 conversaciones</li>
-          <li>Clinera Intelligence</li>
+          <li>Agenda, fichas clínicas y recetas</li>
+          <li>Solo 1 profesional</li>
+          <li>Bandeja de WhatsApp, Instagram y Facebook</li>
+          <li>Recordatorios de cita por WhatsApp</li>
         </ul>
-        <button class="btn outline btn-gratis" type="button" data-abrir-cuenta data-elegir="flux">Pruébalo <span class="gratis-chip oscuro">GRATIS</span></button>
+        <button class="btn outline" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
       </article>
-      <article class="pcard" data-testid="plan-hex">
-        <h3>Hex</h3>
-        <p class="precio"><b>$129</b> <small>USD</small></p>
+      <article class="pcard" data-plan-card="lux" data-testid="plan-lux">
+        <h3>Lux</h3>
+        <p class="bajada">Para clínicas que ordenan su operación.</p>
+        <p class="precio" data-precio data-mensual="15" data-anual="12"><b>US$ 12</b> <span class="unidad">por profesional / mes</span></p>
+        <p class="luego" data-factura>Facturado anual</p>
+        <p class="suma-tit">Todo lo de Gratis, más</p>
         <ul>
-          <li>5 profesionales</li>
-          <li>2 sucursales</li>
-          <li>WhatsApp, Instagram y Facebook</li>
-          <li>600 conversaciones</li>
-          <li>Clinera Intelligence</li>
+          <li>Profesionales y sucursales sin límite</li>
+          <li>Roles y permisos por persona</li>
+          <li>Recepción y administración no pagan</li>
         </ul>
-        <button class="btn outline btn-gratis" type="button" data-abrir-cuenta data-elegir="hex">Pruébalo <span class="gratis-chip oscuro">GRATIS</span></button>
+        <button class="btn outline" type="button" data-abrir-cuenta data-elegir="lux">Prueba 7 días gratis</button>
       </article>
-      <article class="pcard recom" data-testid="plan-xcale">
-        <h3>Xcale <span class="badge-plan">Recomendado</span></h3>
-        <p class="precio"><b>$149</b> <small>USD</small></p>
+      <article class="pcard recom" data-plan-card="vertex" data-testid="plan-vertex">
+        <h3>Vertex <span class="badge-plan">Recomendado</span></h3>
+        <p class="bajada">Para clínicas que quieren que la IA agende.</p>
+        <p class="precio" data-precio data-mensual="29" data-anual="23"><b>US$ 23</b> <span class="unidad">por profesional / mes</span></p>
+        <p class="luego" data-factura>Facturado anual</p>
+        <p class="suma-tit">Todo lo de Lux, más</p>
         <ul>
-          <li>10 profesionales</li>
-          <li>3 sucursales</li>
-          <li>WhatsApp, Instagram y Facebook</li>
-          <li>2000 conversaciones</li>
-          <li>Clinera Intelligence</li>
-          <li>Agente IA <span class="modelos-ia" data-modelos-ia><img src="/brand/ia/anthropic.svg" alt="Anthropic" title="Anthropic" width="16" height="16"><img src="/brand/ia/gemini-color.svg" alt="Gemini" title="Gemini" width="16" height="16"><img src="/brand/ia/zai.svg" alt="Z.ai" title="Z.ai" width="16" height="16"><img src="/brand/ia/openai.svg" alt="OpenAI" title="OpenAI" width="16" height="16"><img src="/brand/ia/moonshot.svg" alt="Moonshot AI (Kimi)" title="Moonshot AI (Kimi)" width="16" height="16"></span></li>
-          <li>Onboarding humano</li>
+          <li>Agente IA que responde y agenda 24/7</li>
+          <li>2.000 créditos IA por profesional (unas 100 a 200 conversaciones)</li>
+          <li>Constructor web con IA conectado a tu agenda</li>
+          <li>Automatizaciones y webhooks</li>
+          <li>Onboarding con un ejecutivo</li>
         </ul>
-        <a class="btn grad" href="https://buy.stripe.com/8x29AV7cZ9eG9wTgwz1441O" data-plan="xcale" data-plan-name="Xcale" data-plan-value="149">Registra y activa tu clínica</a>
+        <button class="btn grad" type="button" data-abrir-cuenta data-elegir="vertex">Prueba 7 días gratis</button>
+      </article>
+      <article class="pcard" data-plan-card="grandes" data-testid="plan-grandes">
+        <h3>Clínicas grandes</h3>
+        <p class="bajada">Desde 15 profesionales o varias sedes.</p>
+        <p class="precio" data-precio><b>A medida</b></p>
+        <p class="luego">Cotización según volumen</p>
+        <p class="suma-tit">Todo lo de Vertex, más</p>
+        <ul>
+          <li>Precio por volumen</li>
+          <li>API pública</li>
+          <li>Ejecutivo dedicado</li>
+          <li>Migración de datos asistida</li>
+        </ul>
+        <a class="btn outline" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia">Solicita asistencia</a>
       </article>
     </div>
     <div class="sumas" data-testid="kimi-gratis-addons">
       <h3>Puedes sumar</h3>
-      <p class="nota">Estos adicionales se eligen después, dentro de la plataforma.</p>
-      <ul>
-        <li><b>$25</b><span>5000 créditos IA</span></li>
-        <li><b>$9</b><span>Profesional extra</span></li>
-        <li><b>$9</b><span>Sucursal extra</span></li>
-        <li><b>$48</b><span>1000 conversaciones</span></li>
-      </ul>
+      <p class="nota">Si faltan, agregas 1.000 conversaciones por US$ 48.</p>
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var root=document.querySelector("[data-testid=kimi-gratis-planes]");
+  if(!root) return;
+  var anual=true;
+  function pintar(){
+    root.querySelectorAll("[data-precio][data-anual]").forEach(function(el){
+      var b=el.querySelector("b");
+      if(!b) return;
+      b.textContent="US$ "+(anual?el.getAttribute("data-anual"):el.getAttribute("data-mensual"));
+    });
+    root.querySelectorAll("[data-factura]").forEach(function(el){
+      el.textContent=anual?"Facturado anual":"Facturado mensual";
+    });
+    root.querySelectorAll("[data-toggle-anual] button").forEach(function(btn){
+      var on=(btn.getAttribute("data-modo")==="anual")===anual;
+      btn.classList.toggle("on",on);
+      btn.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  root.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-toggle-anual] button");
+    if(!btn) return;
+    anual=btn.getAttribute("data-modo")==="anual";
+    pintar();
+  });
+})();
+</script>
 <section class="sec cta-band" id="comenzar" aria-labelledby="t-act">
   <div class="wrap">
     <p class="eyebrow rv">Comenzar</p>
@@ -1817,6 +1912,9 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   var abierto=false, enviando=false, promoOff=false, toastT=0, cuentaModo="cuenta";
   var XCALE_PAGO="https://buy.stripe.com/8x29AV7cZ9eG9wTgwz1441O";
   var PLANES={
+    gratis:{nombre:"Gratis",precio:"US$ 0",nota:"Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.",mp:false},
+    lux:{nombre:"Lux",precio:"US$ 15",nota:"Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.",mp:false},
+    vertex:{nombre:"Vertex",precio:"US$ 29",nota:"Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.",mp:false},
     flux:{nombre:"Flux",precio:"$79",nota:"Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.",mp:false},
     hex:{nombre:"Hex",precio:"$129",nota:"Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.",mp:false},
     vortex:{nombre:"Xcale",precio:"$149",nota:"Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.",mp:false,pago:XCALE_PAGO}
@@ -2881,6 +2979,29 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     window.addEventListener('scroll', tapaBarra, {passive:true});
     window.addEventListener('resize', tapaBarra);
     tapaBarra();
+  }
+  // En escritorio la tarjeta (270 px, abajo a la derecha) cae encima de la cuarta tarjeta.
+  // La zona sale de right/bottom y del tamaño, no del transform con el que se esconde.
+  if(barraR&&matchMedia('(min-width:901px)').matches){
+    var cards=[].slice.call(document.querySelectorAll('[data-plan-card]'));
+    function tapaPlanes(){
+      var w=barraR.offsetWidth, h=barraR.offsetHeight, cs=getComputedStyle(barraR);
+      var right=parseFloat(cs.right)||0, bottom=parseFloat(cs.bottom)||0;
+      var fr={left:window.innerWidth-right-w, right:window.innerWidth-right, top:window.innerHeight-bottom-h, bottom:window.innerHeight-bottom};
+      var cubre=false;
+      if(w>2){
+        for(var i=0;i<cards.length;i++){
+          var r=cards[i].getBoundingClientRect();
+          var x=Math.min(r.right,fr.right)-Math.max(r.left,fr.left);
+          var y=Math.min(r.bottom,fr.bottom)-Math.max(r.top,fr.top);
+          if(x>8&&y>8) cubre=true;
+        }
+      }
+      barraR.classList.toggle('mcta-tapa', cubre);
+    }
+    window.addEventListener('scroll', tapaPlanes, {passive:true});
+    window.addEventListener('resize', tapaPlanes);
+    tapaPlanes();
   }
   // Relato con scroll
   var pantallas={0:'chat',1:'chat',2:'chat',3:'agenda',4:'pago',5:'ficha',6:'metricas'};

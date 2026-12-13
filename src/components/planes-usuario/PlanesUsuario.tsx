@@ -5,10 +5,15 @@ import { CtaAsistencia, CtaRegistro } from "@/components/cta/CtaPar";
 import {
   CLINICO_TODOS,
   CREDITOS_VERTEX,
-  EXTRA_CONVERSACIONES,
   INCLUYE_TODOS,
   PLANES_USUARIO,
+  UNIDAD_PRECIO,
+  notaPrecio,
   precioPorProfesional,
+  precioVisible,
+  textoCta,
+  textoExtraConversaciones,
+  tituloSuma,
 } from "@/content/planes-usuario";
 import s from "./PlanesUsuario.module.css";
 
@@ -81,30 +86,16 @@ export default function PlanesUsuario() {
             </div>
             <p className={s.cardBajada}>{p.bajada}</p>
             <div className={s.precio} data-precio>
-              {p.mensualUsd === null ? (
-                <span className={s.monto}>A medida</span>
-              ) : (
-                <>
-                  <span className={s.monto}>US$ {precioPorProfesional(p.mensualUsd, anual)}</span>
-                  <span className={s.unidad}>por profesional / mes</span>
-                </>
-              )}
+              <span className={s.monto}>{precioVisible(p.mensualUsd, anual)}</span>
+              {p.mensualUsd !== null && <span className={s.unidad}>{UNIDAD_PRECIO}</span>}
             </div>
-            <p className={s.nota}>
-              {p.mensualUsd === 0
-                ? "Gratis para siempre"
-                : p.mensualUsd === null
-                  ? "Cotización según volumen"
-                  : anual
-                    ? "Facturado anual"
-                    : "Facturado mensual"}
-            </p>
+            <p className={s.nota}>{notaPrecio(p.mensualUsd, anual)}</p>
             {p.cta === "registro" ? (
-              <CtaRegistro tam="md" texto={p.mensualUsd === 0 ? "Empieza gratis" : "Prueba 7 días gratis"} style={{ width: "100%", justifyContent: "center" }} />
+              <CtaRegistro tam="md" texto={textoCta(p)} style={{ width: "100%", justifyContent: "center" }} />
             ) : (
               <CtaAsistencia tam="md" style={{ width: "100%", justifyContent: "center" }} />
             )}
-            <p className={s.sumaTit}>{p.id === "gratis" ? "Incluye" : p.id === "lux" ? "Todo lo de Gratis, más" : p.id === "vertex" ? "Todo lo de Lux, más" : "Todo lo de Vertex, más"}</p>
+            <p className={s.sumaTit}>{tituloSuma(p.id)}</p>
             <ul className={s.lista}>
               {p.suma.map((x) => (
                 <li key={x}>
@@ -157,8 +148,7 @@ export default function PlanesUsuario() {
           <dt>¿Qué pasa si se acaban los créditos de IA?</dt>
           <dd>
             En Vertex cada profesional trae {CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas{" "}
-            {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. Si faltan, agregas{" "}
-            {EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL")} conversaciones por US$ {EXTRA_CONVERSACIONES.usd}.
+            {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. {textoExtraConversaciones()}
           </dd>
           <dt>¿Puedo cambiar de plan?</dt>
           <dd>Sí, cuando quieras. Si ya eres cliente, mantienes tu plan y tu precio.</dd>
