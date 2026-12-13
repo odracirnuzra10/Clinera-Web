@@ -17,11 +17,17 @@ const PLAN_NOMBRE: Record<string, string> = { flux: "Flux", hex: "Hex", xcale: "
 const PLANES_CON_ALTA: Record<string, true> = { flux: true, hex: true, xcale: true };
 const PLAN_GRATIS = "gratis";
 
-function planDeAlta(elegidoRaw: string | null): string {
+function planDeAlta(elegidoRaw: string | null, ruta: string): string {
   const elegido = (elegidoRaw || "").trim().toLowerCase();
   if (!elegido) return "xcale";
   if (PLANES_CON_ALTA[elegido]) return elegido;
-  return PLAN_GRATIS;
+  // En /planes2 Lux y Vertex abren la cuenta gratis. En el resto del sitio (el bloque de
+  // /contrata manda lux y vertex por su cuenta) un id conocido se conserva.
+  if (elegido === "gratis" || (ruta === "/planes2" && (elegido === "lux" || elegido === "vertex"))) {
+    return PLAN_GRATIS;
+  }
+  if (elegido === "lux" || elegido === "vertex") return elegido;
+  return "xcale";
 }
 const RESUMEN = "Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.";
 const RESUMEN_ASISTENCIA = "Deja tus datos y te abrimos WhatsApp con nuestro equipo.";
@@ -163,7 +169,7 @@ export default function RegistroModal() {
       // Ricardo, 10-nov-2026: «Regístrate gratis» va directo a app.clinera.io, sin el formulario
       // previo. El lead entra al CRM por el webhook de la plataforma (account_created).
       e.preventDefault();
-      const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"));
+      const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"), rutaActual());
       try {
         const w = window as unknown as { dataLayer?: unknown[] };
         (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual() });
