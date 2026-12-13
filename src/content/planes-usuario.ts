@@ -83,6 +83,11 @@ export const INCLUYE_TODOS = ["Clinera Intelligence: ventas y agenda al día", "
 /** Créditos IA que trae cada profesional en Vertex, y cuántas conversaciones rinden aprox. */
 export const CREDITOS_VERTEX = { porProfesional: 2000, conversacionesMin: 100, conversacionesMax: 200 };
 
+/**
+ * Paquete adicional de conversaciones que publica este catálogo (FAQ de /planes2
+ * y el bloque «Puedes sumar» de /contrata). Ricardo, 13-dic-2026: US$ 48.
+ * El US$ 98 es el pack viejo de planes.ts y planes-nuevos.ts; no se publica aquí.
+ */
 export const EXTRA_CONVERSACIONES = { cantidad: 1000, usd: 48 };
 
 export function precioPorProfesional(mensualUsd: number, anual: boolean): number {
@@ -111,10 +116,11 @@ export function notaPrecio(mensualUsd: number | null, anual: boolean): string {
   return anual ? "Facturado anual" : "Facturado mensual";
 }
 
-/** El botón de la tarjeta. Asistencia es el mismo texto que el CTA del sitio. */
+/** El botón de la tarjeta. Asistencia es el mismo texto que el CTA del sitio.
+ *  El resto abre la cuenta gratis: no hay prueba de 7 días (Ricardo, 13-dic-2026). */
 export function textoCta(plan: PlanUsuario): string {
   if (plan.cta === "asistencia") return "Solicita asistencia";
-  return plan.mensualUsd === 0 ? "Empieza gratis" : "Prueba 7 días gratis";
+  return "Empieza gratis";
 }
 
 /** La única línea de adicional que publica /planes2 (la FAQ de créditos de Vertex). */

@@ -1787,12 +1787,18 @@ Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`. Des
 profesionales y cierre con `CtaPar`. **Trampa de espacio:** `globals.css` pone `padding-top:112px` a
 `main > div:first-child` (era para el header fijo viejo) y `NavV3` es sticky en el flujo: con el `paddingTop: 72` de
 `<main>` el h1 quedaba a ~330 px del borde. `.page.page` del módulo gana por especificidad y `<main>` ya no lleva padding.
-**No hay prueba de 7 días en `/planes2` (Ricardo, 13-dic-2026).** Los tres botones de registro dicen «Empieza
-gratis» y abren la cuenta gratis (`plan=gratis`). Te puedes quedar en Gratis para siempre; un plan de pago es para
-cuando necesitas más profesionales. Vertex sigue con el botón principal (degradado); Lux y Gratis, el secundario.
-`RegistroModal` conserva `flux`/`hex`/`xcale` y el default `xcale` sin `data-plan-elegido`. `lux` y `vertex` solo
-se reemplazan por `gratis` cuando el clic sale de `/planes2`: el alta de la app no tiene un parámetro de plan de
-interés, y `/contrata` sigue mandando `lux` y `vertex` por su cuenta (`textoCta` del catálogo, que esa landing sí usa).
+**No hay prueba de 7 días en `/planes2` ni en `/contrata` (Ricardo, 13-dic-2026).** Los botones de registro dicen
+«Empieza gratis» y abren la cuenta gratis (`plan=gratis`). El plan Gratis es para siempre; un plan de pago es para
+cuando necesitas más profesionales. En `/planes2`, Vertex sigue con el botón principal (degradado); Lux y Gratis, el
+secundario. `planDeAlta` (`src/lib/plan-de-alta.ts`, lo usa `RegistroModal`) conserva `flux`/`hex`/`xcale` y el
+default `xcale` fuera de estas rutas. En `/planes2`, `lux` y `vertex` pasan a `gratis`. En `/contrata` cualquier
+alta es `gratis`, también si el clic trae `lux`, `vertex` o `xcale`. `/prueba-gratis` y `/kimi-gratis` sirven el
+mismo HTML (`public/kimi-gratis/index.html`), así que cambian juntos. `/contrata-mx` es otro archivo y no.
+**Conversaciones extra: US$ 48 (Ricardo, 13-dic-2026).** El único adicional de este catálogo es el paquete de
+1.000 conversaciones. El precio vive en `EXTRA_CONVERSACIONES` (`planes-usuario.ts`) y la frase sale de
+`textoExtraConversaciones()`. La FAQ de `/planes2` y el bloque «Puedes sumar» de `/contrata`
+(`public/kimi-gratis/index.html`, a mano) dicen US$ 48. El US$ 98 es el pack viejo de `planes.ts` y
+`planes-nuevos.ts`; no se copia acá. Guardián: `tests/planes2.spec.ts`.
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 
@@ -1800,7 +1806,8 @@ Copia de `public/kimi-gratis/index.html` (lo que sirve `/contrata`) en `public/c
 `next.config.ts`. El 13-dic-2026 el HTML de Chile pasó al catálogo de `/planes2` y esta copia no. Español neutro mexicano, celular por defecto +52 (10 dígitos), precios en USD (Flux 79 · Hex 129 · Xcale 149),
 mismo pixel `2251201709002818` y registro directo a app.clinera.io. Sin lógica de días hábiles de Chile ni banner de noviembre.
 Mantiene el WhatsApp de ventas de Chile y los testimonios chilenos. `noindex` en tres capas (meta, `robots-txt.ts`, fuera del sitemap).
-Es una copia: un cambio en la landing de Chile no se refleja solo. Guardián: `tests/contrata-mx.spec.ts`.
+Es una copia: un cambio en la landing de Chile no se refleja solo. El 13-dic-2026 `/contrata` dejó la prueba de
+7 días y esta copia no: sigue diciendo «Prueba gratis 7 días» porque no comparte el HTML. Guardián: `tests/contrata-mx.spec.ts`.
 
 # Comparativas y fichas clínicas: SEO de diciembre (Ricardo, 3-dic-2026)
 
@@ -1823,6 +1830,6 @@ La landing que sirven `/contrata`, `/prueba-gratis` y `/kimi-gratis` (`public/ki
 
 El HTML estático no importa TypeScript. Las frases que tienen que coincidir (qué suma cada plan, el precio visible, la nota, el botón y el adicional) viven en helpers de `src/content/planes-usuario.ts`, los mismos que usa `PlanesUsuario`. El bloque las repite a mano. Guardián: `tests/kimi-gratis.spec.ts` («el bloque de planes de /contrata coincide con planes-usuario.ts»).
 
-Se quedó el marco «Pruébalos GRATIS 7 días» y el estilo de la tarjeta, incluida la recomendada (wash y botón negro). El anual es el default, igual que `/planes2`. Gratis, Lux y Vertex tienen CTA `registro`: van a `app.clinera.io/auth/register?plan=` con el id del plan, no a un Payment Link. Clínicas grandes tiene CTA `asistencia` y abre el formulario que termina en el WhatsApp de ventas. El hero, el cierre y la barra flotante siguen mandando `plan=xcale`: no son el bloque de planes. No se copió la calculadora ni el FAQ; el único adicional que `/planes2` publica es el de esa FAQ (`textoExtraConversaciones`).
+**Sin prueba de 7 días (Ricardo, 13-dic-2026, el mismo día).** El marco ya no dice «Pruébalos GRATIS 7 días». El plan Gratis es para siempre; Lux y Vertex son para cuando necesitan más profesionales. `textoCta` devuelve «Empieza gratis» en los tres, y el JS de la landing (`urlAlta`) fija `plan=gratis` aunque el botón esté en la tarjeta de Lux o Vertex. El hero, el cierre y la barra flotante dicen lo mismo y abren la misma cuenta. Clínicas grandes sigue en «Solicita asistencia». El estilo de la tarjeta recomendada (wash y botón negro) y el anual por defecto no cambiaron. No se copió la calculadora ni el FAQ; el único adicional que `/planes2` publica es el de esa FAQ (`textoExtraConversaciones`). Guardián: `tests/kimi-gratis.spec.ts` («/contrata no menciona una prueba de 7 días»).
 
 Siguen con Flux / Hex / Xcale, a propósito: `/contrata-mx`, `/home2` y `/home-mix`, `/presentacion`, `/presentacion-tecnica`, `/nace`, `/kimi` y `/home-nuevo` (estos dos son el carrito Flux, otro catálogo), `/planes` y el home (`planes-trial.ts`), `public/llms.txt` y `llms-full.txt`. `/contrata?plan=`, `?carrito=` y `?pago=` siguen siendo el carrito de Flux.

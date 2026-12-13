@@ -13,14 +13,14 @@ import {
   tituloSuma,
 } from "../src/content/planes-usuario";
 
-// /kimi-gratis es la prueba de la demo de 7 días. /kimi y /kimi2 no cambian.
-test("/kimi-gratis vende la demo de 7 días", async ({ page }) => {
+// /kimi-gratis, /prueba-gratis y /contrata sirven el mismo HTML. Ricardo, 13-dic-2026: no hay
+// prueba de 7 días; el alta es la cuenta gratis. /kimi y /kimi2 no cambian.
+test("/kimi-gratis abre la cuenta gratis, sin prueba de 7 días", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.locator("h1")).toHaveText("Prueba gratis sin riesgo y haz crecer tu clínica");
-  // Ricardo, 7-nov-2026: «GRATIS» en cada botón principal y «Sin tarjeta de crédito» al lado.
-  await expect(page.locator("#hero-cta")).toContainText("Prueba gratis SIN RIESGO");
+  await expect(page.locator("h1")).toHaveText("Empieza gratis sin riesgo y haz crecer tu clínica");
+  await expect(page.locator("#hero-cta")).toContainText("Empieza gratis");
   await expect(page.locator("[data-testid=pasos-hero] li")).toHaveCount(3);
   // Testimonio en video de la Dra. María del Valle con su Instagram (14-nov-2026).
   await expect(page.locator("[data-testid=testimonio] iframe")).toHaveAttribute("src", /player\.vimeo\.com\/video\/1246716129/);
@@ -31,7 +31,7 @@ test("/kimi-gratis vende la demo de 7 días", async ({ page }) => {
   if (Date.now() > Date.parse("2026-11-30T23:59:59-03:00")) {
     await expect(page.locator("[data-urgencia]")).toBeHidden();
   } else {
-    await expect(page.locator("[data-urgencia]")).toContainText(/Prueba gratis de noviembre|termina hoy/);
+    await expect(page.locator("[data-urgencia]")).toContainText(/Oferta de noviembre|termina hoy/);
   }
   const pintura = (sel: string) =>
     page.locator(sel).evaluate((el) => {
@@ -56,21 +56,21 @@ test("/kimi-gratis vende la demo de 7 días", async ({ page }) => {
   await expect(page.locator("header.nav")).not.toContainText("Crea tu cuenta");
   await expect(page.locator("header.nav .nav-cta")).toHaveCount(0);
   await expect(page.locator("#mobile-cta [data-bar-label]")).toHaveCount(0);
-  await expect(page.locator("#mobile-cta [data-bar-accion]")).toHaveText("Crea tu cuenta GRATIS");
+  await expect(page.locator("#mobile-cta [data-bar-accion]")).toHaveText("Empieza gratis");
   await expect(page.locator("#mobile-cta .mcta-row")).not.toContainText("Vortex");
   await expect(page.locator("#comenzar").getByRole("link", { name: "Solicita asistencia" })).toHaveAttribute(
     "href",
     "https://wa.me/56985581524?text=necesito%20asistencia",
   );
-  await expect(page.locator(".hero")).toContainText("Prueba gratis de 7 días");
+  await expect(page.locator(".hero")).toContainText("Gratis para siempre");
   await expect(page.locator(".hero")).not.toContainText("Prueba gratis, sin compromiso");
   await expect(page.locator("main")).not.toContainText("$14.495");
   await expect(page.locator("main")).not.toContainText("primer mes");
 
   const planes = page.locator("[data-testid=kimi-gratis-planes]");
-  await expect(planes.locator("#t-planes")).toContainText("Pruébalos");
-  await expect(planes.locator("#t-planes")).toContainText("GRATIS");
-  await expect(planes.locator("#t-planes")).toContainText("7 días");
+  await expect(planes.locator("#t-planes")).toContainText("Empieza");
+  await expect(planes.locator("#t-planes")).toContainText("gratis");
+  await expect(planes).toContainText("El plan Gratis es para siempre");
   await expect(planes).not.toContainText("Flux");
   await expect(planes).not.toContainText("Hex");
   await expect(planes).not.toContainText("Xcale");
@@ -130,12 +130,15 @@ test("el bloque de planes de /contrata coincide con planes-usuario.ts", async ({
       await expect(precio).toHaveAttribute("data-mensual", String(p.mensualUsd));
       await expect(precio).toHaveAttribute("data-anual", String(precioPorProfesional(p.mensualUsd, true)));
       const btn = card.getByRole("button", { name: textoCta(p) });
-      await expect(btn).toHaveAttribute("data-elegir", p.id);
+      await expect(btn).toHaveAttribute("data-elegir", "gratis");
       expect(await btn.getAttribute("data-abrir-cuenta")).toBe("");
     }
   }
 
-  await expect(planes.locator("[data-testid=kimi-gratis-addons]")).toContainText(textoExtraConversaciones());
+  const addons = planes.locator("[data-testid=kimi-gratis-addons]");
+  await expect(addons).toContainText(textoExtraConversaciones());
+  await expect(addons).toContainText("US$ 48");
+  await expect(addons).not.toContainText("98");
   await expect(planes).not.toContainText("5000 créditos");
   await expect(planes).not.toContainText("Profesional extra");
   await expect(planes).not.toContainText("Sucursal extra");
@@ -267,9 +270,9 @@ test("/kimi-gratis: el relato del celular no apila tarjetas ni textos", async ({
   expect(escritorio.visibles).toBe(7);
 });
 
-// Ricardo, 10-nov-2026: «Prueba gratis» va directo a app.clinera.io, sin formulario previo. El lead
-// entra al CRM por el webhook de la plataforma. «Solicita asistencia» sí sigue pidiendo los datos.
-test("/kimi-gratis: el botón de prueba gratis va directo a app.clinera.io; asistencia sigue pidiendo datos", async ({ page }) => {
+// Ricardo, 13-dic-2026: el alta va directo a app.clinera.io con plan=gratis, sin formulario previo.
+// «Solicita asistencia» sí sigue pidiendo los datos.
+test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidiendo datos", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const llamadas: string[] = [];
   await page.route("**/api/wizard", (r) => { llamadas.push("wizard"); return r.fulfill({ status: 200, body: "{}" }); });
@@ -277,25 +280,25 @@ test("/kimi-gratis: el botón de prueba gratis va directo a app.clinera.io; asis
   await page.goto("/kimi-gratis?utm_source=expo&fbclid=abc", { waitUntil: "domcontentloaded" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-  await page.locator(".hero").getByRole("button", { name: "Prueba gratis SIN RIESGO" }).click();
+  await page.locator(".hero").getByRole("button", { name: "Empieza gratis" }).click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
-  expect(alta.searchParams.get("plan")).toBe("xcale");
+  expect(alta.searchParams.get("plan")).toBe("gratis");
   expect(alta.searchParams.get("utm_source")).toBe("expo");
   expect(alta.searchParams.get("fbclid")).toBe("abc");
   expect(alta.searchParams.get("nombre")).toBeNull();
   expect(llamadas).toEqual([]);
 
-  // Lux y Vertex llevan su id de plan al alta. El hero sigue en xcale (no es una tarjeta).
+  // Lux y Vertex también abren la cuenta gratis: el plan de pago es para más profesionales.
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
-  await page.locator('[data-elegir="lux"]').click();
+  await page.locator('[data-plan-card="lux"]').getByRole("button", { name: "Empieza gratis" }).click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  expect(new URL(page.url()).searchParams.get("plan")).toBe("lux");
+  expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
 
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
-  await page.locator('[data-elegir="vertex"]').click();
+  await page.locator('[data-plan-card="vertex"]').getByRole("button", { name: "Empieza gratis" }).click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  expect(new URL(page.url()).searchParams.get("plan")).toBe("vertex");
+  expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
 
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   const modal = page.locator("[data-cuenta]");
@@ -329,5 +332,16 @@ test("/prueba-gratis: la demo viva personaliza el chat y deja el nombre en el fo
   await page.route("https://app.clinera.io/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "alta" }));
   await boton.click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  expect(new URL(page.url()).searchParams.get("clinica")).toBe("Clínica <b>Navia</b>");
+  const alta = new URL(page.url());
+  expect(alta.searchParams.get("clinica")).toBe("Clínica <b>Navia</b>");
+  expect(alta.searchParams.get("plan")).toBe("gratis");
+});
+
+// Ricardo, 13-dic-2026: /contrata no vende una prueba de 7 días. /prueba-gratis y /kimi-gratis
+// son el mismo archivo; /contrata-mx es otra copia y no entra en esta prueba.
+test("/contrata no menciona una prueba de 7 días", async ({ page }) => {
+  await page.goto("/contrata", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis|Prueba 7/i);
+  const html = await page.content();
+  expect(html).not.toMatch(/7 días|prueba gratis|Prueba 7/i);
 });
