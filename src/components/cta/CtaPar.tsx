@@ -160,6 +160,7 @@ export default function CtaPar({
   centrado = false,
   apilado = false,
   style,
+  registroDatos,
 }: {
   tam?: Tam;
   oscuro?: boolean;
@@ -167,6 +168,8 @@ export default function CtaPar({
   apilado?: boolean;
   extra?: Record<string, string>;
   style?: CSSProperties;
+  /** Atributos del botón principal (en /planes2, data-plan-elegido para abrir la cuenta gratis). */
+  registroDatos?: Record<string, string>;
 }) {
   return (
     <div
@@ -181,7 +184,7 @@ export default function CtaPar({
         ...style,
       }}
     >
-      <CtaRegistro tam={tam} />
+      <CtaRegistro tam={tam} datos={registroDatos} />
       <CtaAsistencia tam={tam} oscuro={oscuro} />
     </div>
   );

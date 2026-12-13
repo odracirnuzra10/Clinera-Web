@@ -1781,6 +1781,18 @@ la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera
 Agenda, fichas, recetas y consentimientos van una sola vez («Todos los planes incluyen»), no en cada tarjeta.
 `planes-nuevos.ts` y `PlanesNuevos` siguen: los usan `/planes`, `/contrata` y otros.
 Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`. Desde el 13-dic-2026 el bloque de planes de `/contrata` copia este catálogo (sección de abajo).
+**Rediseño (dic-2026), mismas cifras:** tarjetas con subgrid (precio y botón a la misma altura en las cuatro, regla
+«Tarjetas en fila»), solo Vertex con el degradado y las demás con el botón secundario, lo clínico como banda compacta
+(sigue arriba de las tarjetas), franja de logos reales (`clinicas-logos.ts`), calculadora que avisa desde 15
+profesionales y cierre con `CtaPar`. **Trampa de espacio:** `globals.css` pone `padding-top:112px` a
+`main > div:first-child` (era para el header fijo viejo) y `NavV3` es sticky en el flujo: con el `paddingTop: 72` de
+`<main>` el h1 quedaba a ~330 px del borde. `.page.page` del módulo gana por especificidad y `<main>` ya no lleva padding.
+**No hay prueba de 7 días en `/planes2` (Ricardo, 13-dic-2026).** Los tres botones de registro dicen «Empieza
+gratis» y abren la cuenta gratis (`plan=gratis`). Te puedes quedar en Gratis para siempre; un plan de pago es para
+cuando necesitas más profesionales. Vertex sigue con el botón principal (degradado); Lux y Gratis, el secundario.
+`RegistroModal` conserva `flux`/`hex`/`xcale` y el default `xcale` sin `data-plan-elegido`. `lux` y `vertex` solo
+se reemplazan por `gratis` cuando el clic sale de `/planes2`: el alta de la app no tiene un parámetro de plan de
+interés, y `/contrata` sigue mandando `lux` y `vertex` por su cuenta (`textoCta` del catálogo, que esa landing sí usa).
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 

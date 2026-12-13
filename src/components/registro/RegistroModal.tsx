@@ -11,6 +11,24 @@ import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/regis
 
 const PREFIJOS = ["+56", "+52", "+57", "+51", "+54", "+593", "+598", "+1"];
 const PLAN_NOMBRE: Record<string, string> = { flux: "Flux", hex: "Hex", xcale: "Xcale" };
+// /planes (flux, hex, xcale) sí elige plan en la URL. En /planes2 la cuenta que se abre es siempre
+// la gratis (Ricardo, 13-dic-2026: no hay prueba de 7 días). app.clinera.io no lee un plan de interés
+// en el alta (solo utm y ids de clic). Fuera de /planes2, lux y vertex se conservan: /contrata los manda.
+const PLANES_CON_ALTA: Record<string, true> = { flux: true, hex: true, xcale: true };
+const PLAN_GRATIS = "gratis";
+
+function planDeAlta(elegidoRaw: string | null, ruta: string): string {
+  const elegido = (elegidoRaw || "").trim().toLowerCase();
+  if (!elegido) return "xcale";
+  if (PLANES_CON_ALTA[elegido]) return elegido;
+  // En /planes2 Lux y Vertex abren la cuenta gratis. En el resto del sitio (el bloque de
+  // /contrata manda lux y vertex por su cuenta) un id conocido se conserva.
+  if (elegido === "gratis" || (ruta === "/planes2" && (elegido === "lux" || elegido === "vertex"))) {
+    return PLAN_GRATIS;
+  }
+  if (elegido === "lux" || elegido === "vertex") return elegido;
+  return "xcale";
+}
 const RESUMEN = "Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.";
 const RESUMEN_ASISTENCIA = "Deja tus datos y te abrimos WhatsApp con nuestro equipo.";
 // «Solicita asistencia» del sitio (Ricardo, 7-nov-2026) abre este mismo modal en modo asistencia: pide los datos,
@@ -151,8 +169,7 @@ export default function RegistroModal() {
       // Ricardo, 10-nov-2026: «Regístrate gratis» va directo a app.clinera.io, sin el formulario
       // previo. El lead entra al CRM por el webhook de la plataforma (account_created).
       e.preventDefault();
-      const elegido = a.getAttribute("data-plan-elegido") || "xcale";
-      const planFinal = PLAN_NOMBRE[elegido] ? elegido : "xcale";
+      const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"), rutaActual());
       try {
         const w = window as unknown as { dataLayer?: unknown[] };
         (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual() });

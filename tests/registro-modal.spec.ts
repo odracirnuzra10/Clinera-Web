@@ -17,6 +17,22 @@ test("el «Regístrate gratis» del home va directo a app.clinera.io, sin formul
   expect(llamadas).toEqual([]);
 });
 
+test("en /planes2 Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", async ({ page }) => {
+  await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
+  for (const id of ["gratis", "lux", "vertex"]) {
+    await page.goto("/planes2", { waitUntil: "networkidle" });
+    await page.locator(`[data-plan-card="${id}"] [data-cta-registro]`).click();
+    await page.waitForURL(/app\.clinera\.io\/auth\/register/);
+    const alta = new URL(page.url());
+    expect(alta.searchParams.get("plan")).toBe("gratis");
+    expect(alta.searchParams.has("plan_interes")).toBe(false);
+  }
+  await page.goto("/planes2", { waitUntil: "networkidle" });
+  await page.locator('section[aria-labelledby="cierre-tit"] [data-cta-registro]').click();
+  await page.waitForURL(/app\.clinera\.io\/auth\/register/);
+  expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
+});
+
 test("en /planes cada tarjeta va al registro con su plan", async ({ page }) => {
   await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
   await page.goto("/planes", { waitUntil: "networkidle" });

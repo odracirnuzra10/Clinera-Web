@@ -7,7 +7,8 @@ import PlanesUsuario from "@/components/planes-usuario/PlanesUsuario";
 // Vista previa: /planes no cambia; no se indexa ni va al sitemap. Fuente: src/content/planes-usuario.ts.
 export const metadata: Metadata = {
   title: "Planes por profesional",
-  description: "Paga por cada profesional que atiende. La recepción no paga. Gratis para 1 profesional.",
+  description:
+    "Paga por cada profesional que atiende. La recepción no paga. El plan Gratis es para siempre, con 1 profesional.",
   robots: { index: false, follow: false },
   alternates: { canonical: "https://www.clinera.io/planes" },
 };
@@ -16,7 +17,8 @@ export default function Planes2Page() {
   return (
     <>
       <NavV3 />
-      <main style={{ paddingTop: 72, background: "#fff" }}>
+      {/* Sin paddingTop: NavV3 es sticky y ocupa su alto en el flujo; el 72 px de antes era aire muerto. */}
+      <main style={{ background: "#fff" }}>
         <PlanesUsuario />
       </main>
       <FooterV3 />

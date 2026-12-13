@@ -1,49 +1,136 @@
-.page{max-width:1160px;margin:0 auto;padding:56px 16px 96px;color:#0F172A;background:#fff;font-family:inherit}
-.hero{text-align:center;max-width:720px;margin:0 auto 40px}
-.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.12em;color:#1E5BD8;margin:0 0 14px}
-.titulo{font-size:clamp(30px,5vw,48px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
-.bajada{font-size:17px;line-height:1.5;color:#475569;margin:0 0 28px}
-.toggle{display:inline-flex;gap:4px;padding:4px;border:1px solid #E2E8F0;border-radius:999px;background:#F8FAFC}
-.toggle button{font:inherit;font-size:15px;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#475569;cursor:pointer}
-.toggle button.on{background:#fff;color:#0F172A;box-shadow:0 1px 2px rgba(15,23,42,.08),0 0 0 1px #E2E8F0}
-.ahorro{color:#1E5BD8;font-weight:600;margin-left:4px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.grid{grid-template-columns:1fr}}
-.card{display:flex;flex-direction:column;border:1px solid #E2E8F0;border-radius:14px;padding:24px 20px;background:#fff;min-width:0}
-.recomendado{border-color:#1E5BD8;box-shadow:0 0 0 1px #1E5BD8}
-.cardHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
-.nombre{font-size:18px;font-weight:650;margin:0}
-.badge{font-size:12px;font-weight:600;color:#1E5BD8;background:#EEF3FD;border-radius:999px;padding:4px 10px}
-.cardBajada{font-size:14px;color:#64748B;line-height:1.45;margin:8px 0 18px;min-height:40px}
-.precio{display:flex;flex-direction:column;gap:2px;min-height:64px}
-.monto{font-size:32px;font-weight:700;letter-spacing:-.02em}
-.unidad{font-size:13px;color:#64748B}
-.nota{font-size:13px;color:#64748B;margin:6px 0 18px}
-.sumaTit{font-size:13px;font-weight:600;color:#334155;margin:22px 0 10px}
-.lista,.incluyeLista{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.lista li,.incluyeLista li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;color:#334155}
-.check{flex:0 0 16px;margin-top:2px}
-.secTit{font-size:20px;font-weight:650;margin:0 0 18px;letter-spacing:-.01em}
-/* Lo clínico va arriba de las tarjetas, con borde en degradado de marca (Ricardo, 4-dic-2026). */
-.clinico{margin:0 0 32px;border:1.5px solid transparent;border-radius:16px;padding:28px 24px;
-  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%) border-box}
-.clinicoKicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.12em;color:#7C3AED;margin:0 0 10px}
-.clinicoTit{font-size:clamp(22px,3vw,28px);line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 0 20px}
+/* /planes2 · planes por profesional. Tokens del sitio: Inter, negro #0A0A0A, grises Tailwind, azul #2563EB,
+   degradado de marca #3B82F6 → #7C3AED → #D946EF (Brand.tsx / PlanesTrial). Light-first, sin sombras pesadas. */
+
+/* `.page.page` gana por especificidad al `main > div:first-child { padding-top: 112px }` de globals.css,
+   pensado para el header fijo viejo: NavV3 es sticky y está en el flujo, así que ese alto sobraba. */
+.page.page{max-width:1160px;margin:0 auto;padding:56px 20px 96px;color:#0A0A0A;background:#fff;font-family:inherit}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;max-width:760px;margin:0 auto 36px}
+.kicker{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6D28D9;margin:0 0 14px}
+.titulo{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em;margin:0 0 16px;text-wrap:balance}
+.bajada{font-size:17px;line-height:1.55;color:#4B5563;margin:0 auto 28px;max-width:40em;text-wrap:pretty}
+.toggle{display:inline-flex;gap:4px;padding:4px;border:1px solid #E5E7EB;border-radius:999px;background:#F9FAFB}
+.toggle button{font:inherit;font-size:15px;font-weight:500;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#4B5563;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.toggle button:hover{color:#0A0A0A}
+.toggle button:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+.toggle button.on{background:#fff;color:#0A0A0A;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.08),0 0 0 1px #E5E7EB}
+.ahorro{color:#6D28D9;font-weight:700;margin-left:4px;font-variant-numeric:tabular-nums}
+
+/* ---------- Lo clínico (arriba de las tarjetas, Ricardo 4-dic-2026) ---------- */
+.clinico{margin:0 0 20px;border:1.5px solid transparent;border-radius:18px;padding:22px 24px 18px;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%) border-box;
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);column-gap:28px;row-gap:14px;align-items:center}
+.clinicoCabeza{min-width:0}
+.clinicoKicker{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6D28D9;margin:0 0 6px}
+.clinicoTit{font-size:clamp(20px,2.4vw,24px);line-height:1.15;font-weight:800;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .grad{background:linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.clinicoLista{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.clinicoLista li{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;line-height:1.3;color:#0F172A;background:#F8FAFC;border-radius:10px;padding:14px 14px;min-width:0}
-@media (max-width:1024px){.clinicoLista{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:480px){.clinicoLista{grid-template-columns:1fr}}
-.incluyeLista{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px}
-@media (max-width:640px){.incluyeLista{grid-template-columns:1fr}}
-.calc{margin-top:48px;border:1px solid #E2E8F0;border-radius:14px;padding:28px 24px}
-.calcLabel{display:block;font-size:16px;color:#334155;margin-bottom:12px}
-.rango{width:100%;accent-color:#1E5BD8;height:32px;font-size:16px}
-.calcRes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.calcRes>div{display:flex;flex-direction:column;gap:2px;background:#F8FAFC;border-radius:10px;padding:14px 16px}
-.calcPlan{font-size:13px;color:#64748B}
-.calcMonto{font-size:26px;font-weight:700}
-.faq{margin-top:48px;max-width:760px}
-.faq dt{font-weight:600;font-size:16px;margin-top:18px}
-.faq dd{margin:6px 0 0;color:#475569;font-size:15px;line-height:1.5}
+.clinicoLista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.clinicoLista li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;line-height:1.3;color:#0A0A0A;background:#F9FAFB;border:1px solid #F3F4F6;border-radius:10px;padding:11px 14px;min-width:0}
+.checkClinico{flex:0 0 16px;color:#2563EB}
+.incluyeLista{grid-column:1/-1;list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #F3F4F6;display:flex;flex-wrap:wrap;gap:6px 0;font-size:14px;color:#4B5563}
+.incluyeLista li{display:inline-flex;align-items:center}
+.incluyeLista li+li::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:#C4B5FD;margin:0 12px}
+
+/* ---------- Tarjetas (subgrid: cada pieza a la misma altura en las cuatro) ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0;align-content:start;min-width:0;
+  border:1px solid #E5E7EB;border-radius:20px;padding:24px 22px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#D1D5DB}
+.recomendado{border:1.5px solid transparent;padding:23.5px 21.5px;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%) border-box;
+  box-shadow:0 18px 44px -24px rgba(124,58,237,.35)}
+.recomendado:hover{border-color:transparent}
+.cardHead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:28px}
+.nombre{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0}
+.badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#7C3AED,#C026D3);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cardBajada{font-size:14px;color:#6B7280;line-height:1.45;margin:6px 0 18px}
+.precio{display:flex;flex-direction:column;gap:2px}
+.montoFila{display:flex;align-items:baseline;gap:4px;line-height:1}
+.moneda{font-size:16px;font-weight:700;color:#6B7280;letter-spacing:-.01em}
+.monto{font-size:40px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.montoTexto{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:40px}
+.unidad{font-size:13px;color:#6B7280}
+.nota{font-size:13px;color:#6B7280;margin:8px 0 18px;min-height:18px}
+.nota s{color:#9CA3AF;text-decoration-thickness:1px}
+.cardCta{margin:0 0 20px}
+.sumaTit{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6B7280;margin:0 0 10px;padding-top:16px;border-top:1px solid #F3F4F6}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:9px;align-content:start}
+.lista li{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.45;color:#1F2937}
+.check{flex:0 0 16px;margin-top:2px;color:#2563EB}
+.piePlanes{text-align:center;font-size:13px;color:#6B7280;margin:18px 0 0}
+
+/* ---------- Logos (prueba social) ---------- */
+.logos{margin:56px 0 0;padding:28px 0 0;border-top:1px solid #F3F4F6;text-align:center}
+.logosMeta{margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B7280}
+.logosGrid{list-style:none;padding:0;margin:22px auto 0;max-width:1000px;display:grid;grid-template-columns:repeat(6,1fr);gap:20px 32px;align-items:center;justify-items:center}
+.logosGrid img{width:auto;max-width:140px;height:40px;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.65;transition:opacity .2s}
+.logosGrid img:hover{opacity:1}
+
+/* ---------- Calculadora ---------- */
+.secTit{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 10px;letter-spacing:-.03em}
+.calc{margin-top:56px;border:1px solid #E5E7EB;border-radius:20px;padding:32px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 40px;align-items:center}
+.calcIzq{min-width:0}
+.calcTexto{font-size:15px;color:#4B5563;line-height:1.5;margin:0 0 22px}
+.calcLabel{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;color:#6B7280;margin-bottom:2px}
+.calcN{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;margin:0 0 14px;font-variant-numeric:tabular-nums}
+.rango{width:100%;accent-color:#7C3AED;height:32px;font-size:16px;margin:0;cursor:pointer}
+.rango:focus-visible{outline:2px solid #2563EB;outline-offset:4px;border-radius:4px}
+.rangoMarcas{display:flex;justify-content:space-between;font-size:12px;color:#9CA3AF;margin-top:2px;font-variant-numeric:tabular-nums}
+.calcRes{display:grid;gap:12px}
+.calcTile{display:flex;flex-direction:column;gap:2px;background:#F9FAFB;border:1px solid #F3F4F6;border-radius:14px;padding:16px 18px}
+.calcTileRec{background:#fff;border:1.5px solid transparent;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%) border-box}
+.calcPlan{font-size:13px;font-weight:600;color:#4B5563;display:flex;align-items:center;gap:8px}
+.calcRec{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6D28D9;background:#F3E8FF;border-radius:999px;padding:2px 8px}
+.calcMonto{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.calcDetalle{font-size:13px;color:#6B7280}
+.calcAviso{margin:4px 2px 0;font-size:13px;color:#6B7280;line-height:1.45;transition:color .15s}
+.calcAvisoOn{color:#6D28D9;font-weight:600}
+
+/* ---------- Preguntas ---------- */
+.faq{margin-top:64px;max-width:760px}
+.faqLista{margin:0;padding:0;border-top:1px solid #E5E7EB}
+.faqLista>div{padding:18px 0;border-bottom:1px solid #E5E7EB}
+.faq dt{font-weight:700;font-size:16px;letter-spacing:-.01em;margin:0}
+.faq dd{margin:6px 0 0;color:#4B5563;font-size:15px;line-height:1.55}
+
+/* ---------- Cierre ---------- */
+.cierre{margin-top:72px;text-align:center;padding:40px 24px;border-radius:24px;background:#F9FAFB;border:1px solid #F3F4F6}
+.cierreTit{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.035em;margin:0 0 8px;text-wrap:balance}
+.cierreTexto{font-size:16px;color:#4B5563;margin:0 auto 24px;max-width:34em}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .clinico{grid-template-columns:1fr}
+  .logosGrid{grid-template-columns:repeat(3,1fr)}
+  .calc{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:640px){
+  .page.page{padding:36px 16px 72px}
+  .hero{margin-bottom:28px}
+  .bajada{font-size:16px}
+  .toggle button{font-size:16px;padding:0 16px}
+  .clinico{padding:18px 16px 14px;row-gap:12px}
+  .clinicoLista{grid-template-columns:1fr 1fr;gap:6px}
+  .clinicoLista li{font-size:14px;padding:9px 12px;gap:8px}
+  .incluyeLista{display:grid;gap:6px;font-size:14px}
+  .incluyeLista li+li::before{display:none}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .card{grid-row:auto;grid-template-rows:none;padding:22px 18px}
+  .recomendado{padding:21.5px 17.5px}
+  .logos{margin-top:44px}
+  .logosGrid{gap:16px 14px}
+  .logosGrid img{max-width:100px;height:34px}
+  .calc{margin-top:44px;padding:24px 18px}
+  .calcN{font-size:38px}
+  .faq{margin-top:48px}
+  .cierre{margin-top:56px;padding:32px 18px}
+}
+@media (max-width:400px){
+  .clinicoLista{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .toggle button,.card,.logosGrid img,.calcAviso{transition:none}
+}
