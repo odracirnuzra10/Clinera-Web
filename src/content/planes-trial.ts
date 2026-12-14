@@ -9,6 +9,8 @@
 // Xcale es el ex Vortex. /planes2 y /promo siguen con sus catálogos (planes-nuevos.ts, planes.ts).
 // ============================================================================
 
+import { etiquetaPackCreditosIA, precioPackCreditosIA, textoPackCreditosIA } from "@/content/pack-creditos-ia";
+
 export type PlanTrialId = "flux" | "hex" | "xcale";
 
 export type PlanTrial = {
@@ -77,7 +79,7 @@ export const MODELOS_IA = [
 ] as const;
 
 export const ADICIONALES_TRIAL = [
-  { precio: "US$ 25", label: "5000 créditos IA" },
+  { precio: precioPackCreditosIA(), label: etiquetaPackCreditosIA() },
   { precio: "US$ 9", label: "Profesional extra" },
   { precio: "US$ 9", label: "Sucursal extra" },
   { precio: "US$ 48", label: "1000 conversaciones" },
@@ -103,7 +105,7 @@ export const PLANES_TRIAL_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: "¿Puedo sumar más después?",
-    a: "Sí, dentro de la plataforma: 5000 créditos de IA por US$ 25, profesional extra US$ 9, sucursal extra US$ 9 y 1000 conversaciones por US$ 48.",
+    a: `Sí, dentro de la plataforma: ${textoPackCreditosIA()}, profesional extra US$ 9, sucursal extra US$ 9 y 1000 conversaciones por US$ 48.`,
   },
   {
     q: "¿Hay costo de implementación?",

@@ -1794,11 +1794,21 @@ secundario. `planDeAlta` (`src/lib/plan-de-alta.ts`, lo usa `RegistroModal`) con
 default `xcale` fuera de estas rutas. En `/planes2`, `lux` y `vertex` pasan a `gratis`. En `/contrata` cualquier
 alta es `gratis`, también si el clic trae `lux`, `vertex` o `xcale`. `/prueba-gratis` y `/kimi-gratis` sirven el
 mismo HTML (`public/kimi-gratis/index.html`), así que cambian juntos. `/contrata-mx` es otro archivo y no.
-**Conversaciones extra: US$ 48 (Ricardo, 13-dic-2026).** El único adicional de este catálogo es el paquete de
-1.000 conversaciones. El precio vive en `EXTRA_CONVERSACIONES` (`planes-usuario.ts`) y la frase sale de
+**Conversaciones extra: US$ 48 (Ricardo, 13-dic-2026).** El paquete de 1.000 conversaciones sigue
+aparte del de créditos. El precio vive en `EXTRA_CONVERSACIONES` (`planes-usuario.ts`) y la frase sale de
 `textoExtraConversaciones()`. La FAQ de `/planes2` y el bloque «Puedes sumar» de `/contrata`
 (`public/kimi-gratis/index.html`, a mano) dicen US$ 48. El US$ 98 es el pack viejo de `planes.ts` y
 `planes-nuevos.ts`; no se copia acá. Guardián: `tests/planes2.spec.ts`.
+**Créditos IA extra: US$ 50 por 20.000 (Ricardo, 14-dic-2026).** Clinera cobra las conversaciones que
+atiende la IA; las que no llevan IA no se cobran. El pack vive en `src/content/pack-creditos-ia.ts`
+(`textoPackCreditosIA()`: «US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)»). Lo muestran
+`/planes` y el home (`ADICIONALES_TRIAL` y su FAQ), el bloque «Puedes sumar» de `/planes2`, `/contrata`
+(a mano, el mismo HTML que `/prueba-gratis` y `/kimi-gratis`), `/contrata-mx`, `llms.txt`, `planes-faq.ts`
+y la línea de extras de `planes.ts` (`NECESIDADES_LINEA`, landings `software-vertical` y `/promo`). Reemplaza
+al de 5.000 créditos por US$ 25. **No es el de los contratos:** `EXTRA_CREDIT_PACK_*` en `pricing.ts`
+sigue en 5.000 créditos por US$ 15 porque entra en la cotización firmada. El blog no se tocó
+(`creditos-clinera-como-funcionan-costos-planes.mdx` sigue diciendo US$ 15). Los 2.000 créditos
+incluidos en Vertex no cambian. Guardián: `tests/planes2.spec.ts` y `tests/planes-vigentes.spec.ts`.
 
 # `/contrata-mx`: landing de prueba gratis para México (Ricardo, 28-nov-2026)
 
@@ -1830,6 +1840,6 @@ La landing que sirven `/contrata`, `/prueba-gratis` y `/kimi-gratis` (`public/ki
 
 El HTML estático no importa TypeScript. Las frases que tienen que coincidir (qué suma cada plan, el precio visible, la nota, el botón y el adicional) viven en helpers de `src/content/planes-usuario.ts`, los mismos que usa `PlanesUsuario`. El bloque las repite a mano. Guardián: `tests/kimi-gratis.spec.ts` («el bloque de planes de /contrata coincide con planes-usuario.ts»).
 
-**Sin prueba de 7 días (Ricardo, 13-dic-2026, el mismo día).** El marco ya no dice «Pruébalos GRATIS 7 días». El plan Gratis es para siempre; Lux y Vertex son para cuando necesitan más profesionales. `textoCta` devuelve «Empieza gratis» en los tres, y el JS de la landing (`urlAlta`) fija `plan=gratis` aunque el botón esté en la tarjeta de Lux o Vertex. El hero, el cierre y la barra flotante dicen lo mismo y abren la misma cuenta. Clínicas grandes sigue en «Solicita asistencia». El estilo de la tarjeta recomendada (wash y botón negro) y el anual por defecto no cambiaron. No se copió la calculadora ni el FAQ; el único adicional que `/planes2` publica es el de esa FAQ (`textoExtraConversaciones`). Guardián: `tests/kimi-gratis.spec.ts` («/contrata no menciona una prueba de 7 días»).
+**Sin prueba de 7 días (Ricardo, 13-dic-2026, el mismo día).** El marco ya no dice «Pruébalos GRATIS 7 días». El plan Gratis es para siempre; Lux y Vertex son para cuando necesitan más profesionales. `textoCta` devuelve «Empieza gratis» en los tres, y el JS de la landing (`urlAlta`) fija `plan=gratis` aunque el botón esté en la tarjeta de Lux o Vertex. El hero, el cierre y la barra flotante dicen lo mismo y abren la misma cuenta. Clínicas grandes sigue en «Solicita asistencia». El estilo de la tarjeta recomendada (wash y botón negro) y el anual por defecto no cambiaron. No se copió la calculadora ni el FAQ. «Puedes sumar» repite `textoExtraConversaciones()` (US$ 48) y el pack de créditos de `pack-creditos-ia.ts` (US$ 50 por 20.000). Guardián: `tests/kimi-gratis.spec.ts` («/contrata no menciona una prueba de 7 días»).
 
 Siguen con Flux / Hex / Xcale, a propósito: `/contrata-mx`, `/home2` y `/home-mix`, `/presentacion`, `/presentacion-tecnica`, `/nace`, `/kimi` y `/home-nuevo` (estos dos son el carrito Flux, otro catálogo), `/planes` y el home (`planes-trial.ts`), `public/llms.txt` y `llms-full.txt`. `/contrata?plan=`, `?carrito=` y `?pago=` siguen siendo el carrito de Flux.
