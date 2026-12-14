@@ -1763,7 +1763,7 @@ El primer nodo después del webhook es «Filtrar repetidos» (`integrations/n8n/
 un aviso con un `event_id` ya visto (o, sin `event_id`, el mismo evento de la misma cuenta) no sigue a Meta, Twenty, Loops
 ni al contacto de Clinera. Antes, Loops y el contacto de Clinera se procesaban de nuevo con cada reenvío.
 
-# `/planes2`: planes por profesional, estilo Notion (Ricardo, 25-nov-2026)
+# `/planes`: planes por profesional, estilo Notion (Ricardo, 25-nov-2026; público el 14-dic-2026)
 
 Gratis 0 · Lux 15 · Vertex 29 · Clínicas grandes a medida, por profesional con agenda; anual −20 %.
 Nombres (Ricardo, 30-nov-2026): Lux era «Esencial» y Vertex era «Pro»; los ids internos son `lux` y `vertex`.
@@ -1775,11 +1775,16 @@ aparece como algo que Lux suma.
 agenda, fichas, recetas, consentimientos), con borde en degradado; Intelligence, cobros y datos en Chile van debajo (`INCLUYE_TODOS`).
 Automatizaciones y webhooks van en Vertex; Clínicas grandes suma «API pública» (Ricardo, 4-dic-2026).
 Vertex incluye «Constructor web con IA conectado a tu agenda» (Ricardo, 11-dic-2026).
-Reemplaza en `/planes2` a Hex · Flux · Vortex · Ecosistema. **`/planes` no cambia.** `/planes-usuario` (donde nació
-la propuesta) redirige a `/planes2` (307). `noindex`, en `robots-txt.ts` y fuera del sitemap.
+**Desde el 14-dic-2026 este catálogo es `/planes`** (Ricardo: «actualiza los nuevos planes2 en clinera.io/planes»).
+`/planes2` y `/planes-usuario` hacen 308 a `/planes` y conservan la query (`next.config.ts`). El 308 se cachea:
+por eso no es 307. `/planes` se indexa, canonical `https://www.clinera.io/planes`, FAQPage y offers de Gratis, Lux
+y Vertex salen de `faqPlanesUsuario()` y `PLANES_USUARIO`. `/planes2` sigue en `robots-txt.ts` (`STAR_DISALLOW`) y
+fuera del sitemap: la URL canónica es `/planes`. El home, el JSON-LD `softwareOffers`, el OG «Desde USD» del layout,
+las comparativas, `/promo` y `/presentacion` siguen con Flux/Hex/Xcale (`planes-trial.ts`) o con `planes.ts`. No se
+movieron a propósito: el pedido era cambiar `/planes` y reportar el resto.
 **Confirmado por Ricardo (25-nov):** sólo cobran los profesionales con agenda; recepción, administración y gerencia no pagan.
 Agenda, fichas, recetas y consentimientos van una sola vez («Todos los planes incluyen»), no en cada tarjeta.
-`planes-nuevos.ts` y `PlanesNuevos` siguen: los usan `/planes`, `/contrata` y otros.
+`planes-nuevos.ts` y `PlanesNuevos` siguen en el repo; `/planes` ya no los usa.
 Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`. Desde el 13-dic-2026 el bloque de planes de `/contrata` copia este catálogo (sección de abajo).
 **Rediseño (dic-2026), mismas cifras:** tarjetas con subgrid (precio y botón a la misma altura en las cuatro, regla
 «Tarjetas en fila»), solo Vertex con el degradado y las demás con el botón secundario, lo clínico como banda compacta
@@ -1787,22 +1792,23 @@ Fuente: `src/content/planes-usuario.ts`. Guardián: `tests/planes2.spec.ts`. Des
 profesionales y cierre con `CtaPar`. **Trampa de espacio:** `globals.css` pone `padding-top:112px` a
 `main > div:first-child` (era para el header fijo viejo) y `NavV3` es sticky en el flujo: con el `paddingTop: 72` de
 `<main>` el h1 quedaba a ~330 px del borde. `.page.page` del módulo gana por especificidad y `<main>` ya no lleva padding.
-**No hay prueba de 7 días en `/planes2` ni en `/contrata` (Ricardo, 13-dic-2026).** Los botones de registro dicen
+**No hay prueba de 7 días en `/planes` ni en `/contrata` (Ricardo, 13-dic-2026).** Los botones de registro dicen
 «Empieza gratis» y abren la cuenta gratis (`plan=gratis`). El plan Gratis es para siempre; un plan de pago es para
-cuando necesitas más profesionales. En `/planes2`, Vertex sigue con el botón principal (degradado); Lux y Gratis, el
+cuando necesitas más profesionales. En `/planes`, Vertex sigue con el botón principal (degradado); Lux y Gratis, el
 secundario. `planDeAlta` (`src/lib/plan-de-alta.ts`, lo usa `RegistroModal`) conserva `flux`/`hex`/`xcale` y el
-default `xcale` fuera de estas rutas. En `/planes2`, `lux` y `vertex` pasan a `gratis`. En `/contrata` cualquier
-alta es `gratis`, también si el clic trae `lux`, `vertex` o `xcale`. `/prueba-gratis` y `/kimi-gratis` sirven el
-mismo HTML (`public/kimi-gratis/index.html`), así que cambian juntos. `/contrata-mx` es otro archivo y no.
+default `xcale` fuera de `/planes`. En `/planes` (y en `/planes2`, por si el clic llega antes del redirect), `lux` y
+`vertex` pasan a `gratis`. En `/contrata` cualquier alta es `gratis`, también si el clic trae `lux`, `vertex` o
+`xcale`. `/prueba-gratis` y `/kimi-gratis` sirven el mismo HTML (`public/kimi-gratis/index.html`), así que cambian
+juntos. `/contrata-mx` es otro archivo y no.
 **Conversaciones extra: US$ 48 (Ricardo, 13-dic-2026).** El paquete de 1.000 conversaciones sigue
 aparte del de créditos. El precio vive en `EXTRA_CONVERSACIONES` (`planes-usuario.ts`) y la frase sale de
-`textoExtraConversaciones()`. La FAQ de `/planes2` y el bloque «Puedes sumar» de `/contrata`
+`textoExtraConversaciones()`. La FAQ de `/planes` y el bloque «Puedes sumar» de `/contrata`
 (`public/kimi-gratis/index.html`, a mano) dicen US$ 48. El US$ 98 es el pack viejo de `planes.ts` y
 `planes-nuevos.ts`; no se copia acá. Guardián: `tests/planes2.spec.ts`.
 **Créditos IA extra: US$ 50 por 20.000 (Ricardo, 14-dic-2026).** Clinera cobra las conversaciones que
 atiende la IA; las que no llevan IA no se cobran. El pack vive en `src/content/pack-creditos-ia.ts`
 (`textoPackCreditosIA()`: «US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)»). Lo muestran
-`/planes` y el home (`ADICIONALES_TRIAL` y su FAQ), el bloque «Puedes sumar» de `/planes2`, `/contrata`
+`/planes` (franja «Puedes sumar» y la FAQ) y el home (`ADICIONALES_TRIAL` y su FAQ, que sigue en Flux/Hex/Xcale), `/contrata`
 (a mano, el mismo HTML que `/prueba-gratis` y `/kimi-gratis`), `/contrata-mx`, `llms.txt`, `planes-faq.ts`
 y la línea de extras de `planes.ts` (`NECESIDADES_LINEA`, landings `software-vertical` y `/promo`). Reemplaza
 al de 5.000 créditos por US$ 25. **No es el de los contratos:** `EXTRA_CREDIT_PACK_*` en `pricing.ts`

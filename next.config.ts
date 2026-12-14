@@ -348,14 +348,11 @@ const nextConfig: NextConfig = {
       // Ricardo, 25-nov-2026: el Ecosistema se retiró del sitio.
       { source: '/ecosistema', destination: '/planes', permanent: true },
       { source: '/ecosistema/:path+', destination: '/planes', permanent: true },
+      // Ricardo, 14-dic-2026: el catálogo por profesional es /planes. Las vistas previas redirigen.
+      { source: '/planes2', destination: '/planes', permanent: true },
+      { source: '/planes-usuario', destination: '/planes', permanent: true },
       // Programa partner: la URL pública es /partners. /agencias queda
       // como redirect permanente para no romper links, OG y menús viejos.
-      // Ricardo, 25-nov-2026: los planes por profesional viven en /planes2.
-      {
-        source: '/planes-usuario',
-        destination: '/planes2',
-        permanent: false,
-      },
       {
         source: '/agencias',
         destination: '/partners',

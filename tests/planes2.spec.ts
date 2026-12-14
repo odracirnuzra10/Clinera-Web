@@ -2,18 +2,19 @@ import { expect, test } from "@playwright/test";
 import { PACK_CREDITOS_IA, textoPackCreditosIA } from "../src/content/pack-creditos-ia";
 import { EXTRA_CONVERSACIONES, precioPorProfesional, textoExtraConversaciones } from "../src/content/planes-usuario";
 
-// /planes2 (Ricardo, 25-nov-2026): planes por profesional, al estilo Notion.
-// Solo pagan los profesionales con agenda (confirmado por Ricardo, 25-nov). Sin indexar.
-// /planes-usuario redirige acá.
-test.describe("/planes2", () => {
+// /planes (Ricardo, 14-dic-2026): el catálogo por profesional que estaba en /planes2.
+// Solo pagan los profesionales con agenda (confirmado por Ricardo, 25-nov). Se indexa.
+// /planes2 y /planes-usuario redirigen acá.
+test.describe("/planes", () => {
   test("anual = 20 % menos, redondeado", () => {
     expect(precioPorProfesional(29, true)).toBe(23);
     expect(precioPorProfesional(29, false)).toBe(29);
   });
 
-  test("cuatro planes por profesional, toggle anual/mensual y no se indexa", async ({ page }) => {
-    await page.goto("/planes2", { waitUntil: "load" });
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  test("cuatro planes por profesional, toggle anual/mensual y se indexa en /planes", async ({ page }) => {
+    await page.goto("/planes", { waitUntil: "load" });
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.clinera.io/planes");
+    await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
     await expect(page.locator("[data-plan-card]")).toHaveCount(4);
     const vertex = page.locator('[data-plan-card="vertex"] [data-precio]');
     await expect(vertex).toContainText("23");
@@ -58,7 +59,7 @@ test.describe("/planes2", () => {
   // Rediseño (dic-2026): tarjetas alineadas fila por fila, un solo CTA con degradado, prueba social y cierre.
   test("las cuatro tarjetas alinean precio y botón, y solo Vertex lleva el degradado", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
-    await page.goto("/planes2", { waitUntil: "load" });
+    await page.goto("/planes", { waitUntil: "load" });
     const cards = page.locator("[data-plan-card]");
     await expect(cards).toHaveCount(4);
     const ys = async (sel: string) => {
@@ -100,7 +101,7 @@ test.describe("/planes2", () => {
     expect(frase).toBe("Si faltan, agregas 1.000 conversaciones por US$ 48.");
     expect(frase).not.toContain("98");
 
-    await page.goto("/planes2", { waitUntil: "load" });
+    await page.goto("/planes", { waitUntil: "load" });
     const respuesta = page.locator("dd").filter({ hasText: "Si faltan" });
     await expect(respuesta).toHaveCount(1);
     await expect(respuesta).toContainText(frase);
@@ -119,7 +120,7 @@ test.describe("/planes2", () => {
     expect(PACK_CREDITOS_IA).toEqual({ creditos: 20_000, usd: 50, conversacionesAprox: 500 });
     expect(textoPackCreditosIA()).toBe("US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)");
 
-    await page.goto("/planes2", { waitUntil: "load" });
+    await page.goto("/planes", { waitUntil: "load" });
     const pack = page.locator("[data-adicionales]");
     await expect(pack).toContainText("US$ 50");
     await expect(pack).toContainText("20.000 créditos IA (aprox. 500 conversaciones)");
@@ -142,14 +143,17 @@ test.describe("/planes2", () => {
     await expect(addons).not.toContainText("US$ 25");
   });
 
-  test("/planes-usuario redirige a /planes2", async ({ page }) => {
+  test("/planes2 y /planes-usuario redirigen a /planes y conservan la query", async ({ page }) => {
+    await page.goto("/planes2?utm_source=google", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/planes\?utm_source=google$/);
+    await expect(page.locator("[data-plan-card]")).toHaveCount(4);
     await page.goto("/planes-usuario", { waitUntil: "domcontentloaded" });
-    await expect(page).toHaveURL(/\/planes2$/);
+    await expect(page).toHaveURL(/\/planes$/);
   });
 
   test("en el celular no hay scroll horizontal", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/planes2", { waitUntil: "load" });
+    await page.goto("/planes", { waitUntil: "load" });
     await expect(page.locator("[data-plan-card]").first()).toBeVisible();
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(ancho).toBeLessThanOrEqual(390);

@@ -7,14 +7,13 @@ import { CLINICAS_LOGOS, CLINICAS_LOGOS_TITULO } from "@/content/clinicas-logos"
 import {
   ANUAL_DESCUENTO,
   CLINICO_TODOS,
-  CREDITOS_VERTEX,
   INCLUYE_TODOS,
   PLANES_USUARIO,
+  faqPlanesUsuario,
   precioPorProfesional,
-  textoExtraConversaciones,
   type PlanUsuario,
 } from "@/content/planes-usuario";
-import { etiquetaPackCreditosIA, precioPackCreditosIA, textoPackCreditosIA } from "@/content/pack-creditos-ia";
+import { etiquetaPackCreditosIA, precioPackCreditosIA } from "@/content/pack-creditos-ia";
 import s from "./PlanesUsuario.module.css";
 
 // Rediseño (dic-2026): mismo contenido y mismas cifras de planes-usuario.ts; cambia la jerarquía.
@@ -249,32 +248,12 @@ export default function PlanesUsuario() {
       <section className={s.faq} aria-labelledby="faq-tit">
         <h2 id="faq-tit" className={s.secTit}>Preguntas</h2>
         <dl className={s.faqLista}>
-          <div>
-            <dt>¿Quién cuenta como profesional?</dt>
-            <dd>Quien tiene agenda propia y atiende pacientes. Recepción, administración y gerencia entran sin costo.</dd>
-          </div>
-          <div>
-            <dt>¿Qué cambia entre pagar mensual o anual?</dt>
-            <dd>
-              Con pago anual cada profesional cuesta un {DESCUENTO_PCT}% menos al mes: {vertex.nombre} baja de{" "}
-              {usd(vertex.mensualUsd!)} a {usd(precioPorProfesional(vertex.mensualUsd!, true))} y {lux.nombre} de{" "}
-              {usd(lux.mensualUsd!)} a {usd(precioPorProfesional(lux.mensualUsd!, true))}.
-            </dd>
-          </div>
-          <div>
-            <dt>¿Qué pasa si se acaban los créditos de IA?</dt>
-            <dd>
-              En Vertex cada profesional trae {CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas{" "}
-              {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. {textoPackCreditosIA()}. {textoExtraConversaciones()}
-            </dd>
-          </div>
-          <div>
-            <dt>¿Puedo cambiar de plan?</dt>
-            <dd>
-              El plan Gratis es para siempre: te quedas con un profesional el tiempo que quieras. Cuando necesites más
-              profesionales, pasas a un plan de pago. Si ya eres cliente, mantienes tu plan y tu precio.
-            </dd>
-          </div>
+          {faqPlanesUsuario().map((f) => (
+            <div key={f.q}>
+              <dt>{f.q}</dt>
+              <dd>{f.a}</dd>
+            </div>
+          ))}
         </dl>
       </section>
 

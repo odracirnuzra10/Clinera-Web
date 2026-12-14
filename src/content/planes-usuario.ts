@@ -1,10 +1,12 @@
-// Propuesta de planes por profesional (Ricardo, 25-nov-2026). Vista previa en /planes-usuario.
-// Se cobra solo al profesional con agenda propia: recepción y administración no pagan (supuesto, sin confirmar).
-// Los planes vigentes siguen en planes-trial.ts.
+// Planes por profesional (Ricardo, 25-nov-2026). Desde el 14-dic-2026 esta es la página pública /planes.
+// /planes2 y /planes-usuario redirigen ahí. Se cobra solo al profesional con agenda propia:
+// recepción y administración no pagan. El home y las comparativas siguen con planes-trial.ts.
 // Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
 // Ricardo, 4-dic-2026: Clinera Intelligence va en todos los planes; Vertex trae 2.000 créditos IA por profesional.
 // Ricardo, 11-dic-2026: Vertex incluye «Constructor web con IA conectado a tu agenda».
 // Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal).
+
+import { textoPackCreditosIA } from "@/content/pack-creditos-ia";
 
 export const ANUAL_DESCUENTO = 0.2;
 
@@ -123,8 +125,34 @@ export function textoCta(plan: PlanUsuario): string {
   return "Empieza gratis";
 }
 
-/** El paquete de conversaciones que publica /planes2 (la FAQ). El de créditos IA vive en pack-creditos-ia.ts. */
+/** El paquete de conversaciones que publica la FAQ de /planes. El de créditos IA vive en pack-creditos-ia.ts. */
 export function textoExtraConversaciones(): string {
   const cantidad = EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL");
   return `Si faltan, agregas ${cantidad} conversaciones por US$ ${EXTRA_CONVERSACIONES.usd}.`;
+}
+
+/** Las mismas preguntas que pinta PlanesUsuario, para el FAQPage de /planes. */
+export function faqPlanesUsuario(): { q: string; a: string }[] {
+  const lux = PLANES_USUARIO.find((p) => p.id === "lux")!;
+  const vertex = PLANES_USUARIO.find((p) => p.id === "vertex")!;
+  const usd = (n: number) => `US$ ${n.toLocaleString("es-CL")}`;
+  const pct = Math.round(ANUAL_DESCUENTO * 100);
+  return [
+    {
+      q: "¿Quién cuenta como profesional?",
+      a: "Quien tiene agenda propia y atiende pacientes. Recepción, administración y gerencia entran sin costo.",
+    },
+    {
+      q: "¿Qué cambia entre pagar mensual o anual?",
+      a: `Con pago anual cada profesional cuesta un ${pct}% menos al mes: ${vertex.nombre} baja de ${usd(vertex.mensualUsd!)} a ${usd(precioPorProfesional(vertex.mensualUsd!, true))} y ${lux.nombre} de ${usd(lux.mensualUsd!)} a ${usd(precioPorProfesional(lux.mensualUsd!, true))}.`,
+    },
+    {
+      q: "¿Qué pasa si se acaban los créditos de IA?",
+      a: `En Vertex cada profesional trae ${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas ${CREDITOS_VERTEX.conversacionesMin} a ${CREDITOS_VERTEX.conversacionesMax} conversaciones. ${textoPackCreditosIA()}. ${textoExtraConversaciones()}`,
+    },
+    {
+      q: "¿Puedo cambiar de plan?",
+      a: "El plan Gratis es para siempre: te quedas con un profesional el tiempo que quieras. Cuando necesites más profesionales, pasas a un plan de pago. Si ya eres cliente, mantienes tu plan y tu precio.",
+    },
+  ];
 }

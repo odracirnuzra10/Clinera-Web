@@ -129,13 +129,14 @@ test.describe("Meta Pixel & dataLayer events", () => {
     ).toBeGreaterThanOrEqual(1);
   });
 
-  // Desde el 18-oct-2026 /planes tiene un solo CTA: «Activar cuenta» → la landing (ahí se paga).
-  test("4) Plan cards on /planes: «Activar cuenta» → landing con el plan", async ({ page }) => {
+  // Ricardo, 14-dic-2026: /planes es Gratis · Lux · Vertex. El botón es «Empieza gratis», sin Payment Link.
+  test("4) Plan cards on /planes: «Empieza gratis», sin Stripe", async ({ page }) => {
     await page.goto("/planes", { waitUntil: "domcontentloaded" });
-    const cta = page.locator('[data-plan-card="hurricane"] a[data-cta-asistencia="hurricane"]');
+    const cta = page.locator('[data-plan-card="vertex"] a[data-cta-registro]');
     await expect(cta).toBeVisible({ timeout: 10_000 });
-    await expect(cta).toContainText(/Activar cuenta/i);
-    await expect(cta).toHaveAttribute("href", /^\/clinica-estetica\/activar-cuenta\?(.*&)?plan=hurricane/);
+    await expect(cta).toHaveText("Empieza gratis");
+    await expect(cta).toHaveAttribute("data-plan-elegido", "vertex");
+    await expect(cta).toHaveAttribute("href", "/prueba-gratis");
     await expect(page.locator('main a[href*="buy.stripe.com"]')).toHaveCount(0);
   });
 
