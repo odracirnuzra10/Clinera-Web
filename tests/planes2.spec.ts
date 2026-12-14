@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PACK_CREDITOS_IA, textoPackCreditosIA } from "../src/content/pack-creditos-ia";
 import { EXTRA_CONVERSACIONES, precioPorProfesional, textoExtraConversaciones } from "../src/content/planes-usuario";
 
 // /planes2 (Ricardo, 25-nov-2026): planes por profesional, al estilo Notion.
@@ -112,6 +113,33 @@ test.describe("/planes2", () => {
     await expect(addons).toContainText(frase);
     await expect(addons).toContainText("US$ 48");
     await expect(addons).not.toContainText("98");
+  });
+
+  test("el pack de créditos IA es US$ 50 por 20.000", async ({ page }) => {
+    expect(PACK_CREDITOS_IA).toEqual({ creditos: 20_000, usd: 50, conversacionesAprox: 500 });
+    expect(textoPackCreditosIA()).toBe("US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)");
+
+    await page.goto("/planes2", { waitUntil: "load" });
+    const pack = page.locator("[data-adicionales]");
+    await expect(pack).toContainText("US$ 50");
+    await expect(pack).toContainText("20.000 créditos IA (aprox. 500 conversaciones)");
+    await expect(pack).not.toContainText("US$ 25");
+    await expect(pack).not.toContainText("5.000 créditos");
+    await expect(pack).not.toContainText("5000 créditos");
+    const respuesta = page.locator("dd").filter({ hasText: "Si faltan" });
+    await expect(respuesta).toContainText(textoPackCreditosIA());
+    await expect(respuesta).toContainText("1.000 conversaciones por US$ 48");
+    const main = await page.locator("main").innerText();
+    expect(main).not.toMatch(/5\.?000 créditos/);
+    expect(main).not.toContain("US$ 25");
+
+    await page.goto("/contrata", { waitUntil: "domcontentloaded" });
+    const addons = page.locator("[data-testid=kimi-gratis-addons]");
+    await expect(addons).toContainText("US$ 50");
+    await expect(addons).toContainText("20.000 créditos IA (aprox. 500 conversaciones)");
+    await expect(addons).toContainText("1.000 conversaciones por US$ 48");
+    await expect(addons).not.toContainText("5000 créditos");
+    await expect(addons).not.toContainText("US$ 25");
   });
 
   test("/planes-usuario redirige a /planes2", async ({ page }) => {

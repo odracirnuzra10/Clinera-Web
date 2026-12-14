@@ -59,6 +59,23 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
       expect(texto).not.toContain(viejo);
     }
   });
+
+  test("el pack de créditos IA es US$ 50 por 20.000", async ({ page }) => {
+    await page.goto("/planes", { waitUntil: "domcontentloaded" });
+    const adicionales = page.locator("[data-adicionales]");
+    await expect(adicionales).toContainText("US$ 50");
+    await expect(adicionales).toContainText("20.000 créditos IA (aprox. 500 conversaciones)");
+    await expect(adicionales).toContainText("1000 conversaciones");
+    await expect(adicionales).toContainText("US$ 48");
+    await expect(adicionales).not.toContainText("US$ 25");
+    await expect(adicionales).not.toContainText("5000 créditos");
+    const faq = await page.locator("[data-planes-faq]").evaluate((el) => el.textContent || "");
+    expect(faq).toContain("US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)");
+    const texto = await page.locator("main").evaluate((el) => el.textContent || "");
+    expect(texto).not.toContain("5000 créditos de IA por US$ 25");
+    expect(texto).not.toContain("5.000 créditos");
+    expect(texto).not.toMatch(/US\$ 25/);
+  });
 });
 
 test.describe("home: logos reales", () => {

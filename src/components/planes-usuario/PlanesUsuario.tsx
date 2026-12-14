@@ -14,6 +14,7 @@ import {
   textoExtraConversaciones,
   type PlanUsuario,
 } from "@/content/planes-usuario";
+import { etiquetaPackCreditosIA, precioPackCreditosIA, textoPackCreditosIA } from "@/content/pack-creditos-ia";
 import s from "./PlanesUsuario.module.css";
 
 // Rediseño (dic-2026): mismo contenido y mismas cifras de planes-usuario.ts; cambia la jerarquía.
@@ -173,6 +174,17 @@ export default function PlanesUsuario() {
         Precios en dólares, por profesional con agenda. Si ya eres cliente, mantienes tu plan y tu precio.
       </p>
 
+      <section className={s.sumas} aria-labelledby="sumas-tit" data-adicionales>
+        <h2 id="sumas-tit" className={s.sumasTit}>Puedes sumar</h2>
+        <p className={s.sumasNota}>Se elige después, dentro de la plataforma.</p>
+        <ul>
+          <li>
+            <b>{precioPackCreditosIA()}</b>
+            <span>{etiquetaPackCreditosIA()}</span>
+          </li>
+        </ul>
+      </section>
+
       <section className={s.logos} aria-label={CLINICAS_LOGOS_TITULO} data-clinicas-logos>
         <p className={s.logosMeta}>{CLINICAS_LOGOS_TITULO}</p>
         <ul className={s.logosGrid}>
@@ -253,7 +265,7 @@ export default function PlanesUsuario() {
             <dt>¿Qué pasa si se acaban los créditos de IA?</dt>
             <dd>
               En Vertex cada profesional trae {CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas{" "}
-              {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. {textoExtraConversaciones()}
+              {CREDITOS_VERTEX.conversacionesMin} a {CREDITOS_VERTEX.conversacionesMax} conversaciones. {textoPackCreditosIA()}. {textoExtraConversaciones()}
             </dd>
           </div>
           <div>

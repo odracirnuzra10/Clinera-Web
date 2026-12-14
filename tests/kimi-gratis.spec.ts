@@ -12,6 +12,7 @@ import {
   textoExtraConversaciones,
   tituloSuma,
 } from "../src/content/planes-usuario";
+import { etiquetaPackCreditosIA, precioPackCreditosIA } from "../src/content/pack-creditos-ia";
 
 // /kimi-gratis, /prueba-gratis y /contrata sirven el mismo HTML. Ricardo, 13-dic-2026: no hay
 // prueba de 7 días; el alta es la cuenta gratis. /kimi y /kimi2 no cambian.
@@ -139,6 +140,8 @@ test("el bloque de planes de /contrata coincide con planes-usuario.ts", async ({
   await expect(addons).toContainText(textoExtraConversaciones());
   await expect(addons).toContainText("US$ 48");
   await expect(addons).not.toContainText("98");
+  await expect(addons).toContainText(precioPackCreditosIA());
+  await expect(addons).toContainText(etiquetaPackCreditosIA());
   await expect(planes).not.toContainText("5000 créditos");
   await expect(planes).not.toContainText("Profesional extra");
   await expect(planes).not.toContainText("Sucursal extra");

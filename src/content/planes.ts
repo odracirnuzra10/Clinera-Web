@@ -23,6 +23,7 @@
 // Pago): mientras no confirme, no se muestran.
 // ============================================================================
 
+import { etiquetaPackCreditosIA, PACK_CREDITOS_IA, textoPackCreditosIA } from "@/content/pack-creditos-ia";
 import type { PlanChannel } from "@/content/pricing";
 
 export type PlanId = "vortex" | "ecosistema";
@@ -186,7 +187,8 @@ export const EXTRAS = [
   // Paquetes de conversaciones del 29-oct-2026 (antes 500 por US$ 15).
   { id: "conversaciones", titulo: "1.000 conversaciones extra", precioUsd: 98, unidad: "pago único", detalle: "US$ 98 por 1.000 conversaciones extra" },
   { id: "conversaciones5000", titulo: "5.000 conversaciones extra", precioUsd: 198, unidad: "pago único", detalle: "US$ 198 por 5.000 conversaciones extra" },
-  { id: "creditos", titulo: "5.000 créditos de IA extra", precioUsd: 15, unidad: "pago único", detalle: "US$ 15 por 5.000 créditos de IA extra" },
+  // Ricardo, 14-dic-2026: el pack de créditos que se vende es el de pack-creditos-ia.ts.
+  { id: "creditos", titulo: etiquetaPackCreditosIA(), precioUsd: PACK_CREDITOS_IA.usd, unidad: "pago único", detalle: textoPackCreditosIA() },
 ] as const;
 
 /**
@@ -207,7 +209,7 @@ export const AHORRO = {
   nota: "Valores de referencia estimados del mercado.",
 } as const;
 
-export const NECESIDADES_LINEA = `Extras del software: profesional extra US$ ${EXTRAS[0].precioUsd}/mes · 1.000 conversaciones extra US$ ${EXTRAS[1].precioUsd} · 5.000 conversaciones extra US$ ${EXTRAS[2].precioUsd} · 5.000 créditos de IA extra US$ ${EXTRAS[3].precioUsd}.`;
+export const NECESIDADES_LINEA = `Extras del software: profesional extra US$ ${EXTRAS[0].precioUsd}/mes · 1.000 conversaciones extra US$ ${EXTRAS[1].precioUsd} · 5.000 conversaciones extra US$ ${EXTRAS[2].precioUsd} · ${EXTRAS[3].detalle}.`;
 
 /** CTA único: lleva a /hablar-con-ventas, que termina en una videollamada con el equipo. */
 // Ricardo, 4-nov-2026: el secundario de todo el sitio es «Hablar con ventas» (antes «Agendar reunión»).

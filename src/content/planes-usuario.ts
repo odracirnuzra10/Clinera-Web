@@ -123,7 +123,7 @@ export function textoCta(plan: PlanUsuario): string {
   return "Empieza gratis";
 }
 
-/** La única línea de adicional que publica /planes2 (la FAQ de créditos de Vertex). */
+/** El paquete de conversaciones que publica /planes2 (la FAQ). El de créditos IA vive en pack-creditos-ia.ts. */
 export function textoExtraConversaciones(): string {
   const cantidad = EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL");
   return `Si faltan, agregas ${cantidad} conversaciones por US$ ${EXTRA_CONVERSACIONES.usd}.`;

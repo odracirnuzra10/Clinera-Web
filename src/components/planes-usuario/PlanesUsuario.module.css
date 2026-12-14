@@ -60,6 +60,15 @@
 .check{flex:0 0 16px;margin-top:2px;color:#2563EB}
 .piePlanes{text-align:center;font-size:13px;color:#6B7280;margin:18px 0 0}
 
+/* El pack de créditos, en la misma fila de adicionales que /planes (precio arriba, qué incluye abajo). */
+.sumas{margin-top:28px}
+.sumasTit{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.sumasNota{font-size:14px;color:#6B7280;margin:0 0 14px}
+.sumas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden}
+.sumas li{padding:16px 20px;display:grid;gap:2px;min-width:0}
+.sumas b{font-size:18px;font-weight:800;color:#0A0A0A}
+.sumas span{font-size:16px;line-height:1.4;color:#4B5563}
+
 /* ---------- Logos (prueba social) ---------- */
 .logos{margin:56px 0 0;padding:28px 0 0;border-top:1px solid #F3F4F6;text-align:center}
 .logosMeta{margin:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6B7280}
