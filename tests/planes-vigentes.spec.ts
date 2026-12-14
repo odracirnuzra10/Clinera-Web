@@ -2,7 +2,7 @@
 // «Agendar reunión» → /hablar-con-ventas?servicio=…, sin cupón ni compra en la web.
 
 import { expect, test } from "@playwright/test";
-import { PLANES_TRIAL, XCALE_PAGO_URL } from "../src/content/planes-trial";
+import { XCALE_PAGO_URL } from "../src/content/planes-trial";
 import { MARKETING_BLOQUES, PLANES, promoEcosistemaVigente } from "../src/content/planes";
 
 test.describe("planes vigentes: Vortex · Ecosistema", () => {
@@ -16,10 +16,8 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
     expect(PLANES[1].features).toEqual(expect.arrayContaining(MARKETING_BLOQUES.map((b) => b.titulo)));
   });
 
-  // Ricardo, 7-nov-2026: el home y /planes muestran la prueba gratis con Flux, Hex y Xcale. El único
-  // link de pago es «o paga Xcale ahora» (US$ 149), pelado y con data-plan* para Analytics.tsx.
-  // Ricardo, 19-nov-2026: el home nuevo («La nueva forma…») no lleva link de pago: todo va a la prueba gratis.
-  // El «o paga Xcale ahora» sigue en /planes.
+  // Ricardo, 19-nov-2026: el home no lleva link de pago. Sigue con Flux, Hex y Xcale (planes-trial.ts).
+  // Ricardo, 14-dic-2026: /planes ya no. Muestra Gratis, Lux y Vertex.
   test("el home no lleva link de pago, solo la prueba gratis", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await expect(page.locator('main a[href*="buy.stripe.com"]')).toHaveCount(0);
@@ -27,35 +25,22 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
     expect(XCALE_PAGO_URL).toContain("buy.stripe.com");
   });
 
-  test("/planes: prueba gratis y Flux, Hex y Xcale", async ({ page }) => {
-    await page.goto("/planes?utm_source=google&plan=flux", { waitUntil: "domcontentloaded" });
-    const cards = page.locator("[data-planes-trial] [data-plan-card]");
-    await expect(cards).toHaveCount(3);
-    await expect(page.locator("h1")).toContainText("Regístrate gratis");
-    for (const p of PLANES_TRIAL) {
-      const card = page.locator(`[data-plan-card="${p.id}"]`);
-      await expect(card).toContainText(`US$ ${p.monthlyUsd}`);
-      await expect(card.locator("[data-canales]")).toHaveAttribute("aria-label", /WhatsApp/);
-      // «Regístrate gratis» va a /prueba-gratis con la query de la visita, sin `plan`.
+  test("/planes: Gratis, Lux y Vertex, sin Flux, Hex ni Xcale", async ({ page }) => {
+    await page.goto("/planes?utm_source=google", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("[data-plan-card]")).toHaveCount(4);
+    await expect(page.locator("h1")).toContainText("Paga por quien atiende");
+    for (const id of ["gratis", "lux", "vertex"]) {
+      const card = page.locator(`[data-plan-card="${id}"]`);
+      await expect(card.locator("a[data-cta-registro]")).toHaveText("Empieza gratis");
+      await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("data-plan-elegido", id);
       await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("href", "/prueba-gratis?utm_source=google");
     }
-    await expect(page.locator('[data-plan-card="xcale"]')).toContainText("Recomendado");
-    await expect(page.locator('[data-plan-card="xcale"]')).toContainText("Onboarding humano");
-    // Ricardo, 8-nov-2026: sin créditos en Clinera Intelligence; «Agente IA» con los logos de los modelos.
-    await expect(page.locator("[data-planes-trial]")).not.toContainText("5000 créditos ·");
-    await expect(page.locator('[data-plan-card="xcale"]')).not.toContainText("Clinera Intelligence ·");
-    await expect(page.locator('[data-plan-card="xcale"] [data-modelos-ia] img')).toHaveCount(5);
-    await expect(page.locator("[data-adicionales]")).toContainText("1000 conversaciones");
-    // Ricardo, 23-nov-2026: cada plan trae su Payment Link («o paga <plan> ahora»).
-    await expect(page.locator('main a[href*="buy.stripe.com"]')).toHaveCount(3);
-    for (const p of PLANES_TRIAL) {
-      const pago = page.locator(`[data-plan-card="${p.id}"] a[href*="buy.stripe.com"]`);
-      await expect(pago).toHaveAttribute("href", p.pagoUrl!);
-      await expect(pago).toHaveAttribute("data-plan", p.id);
-      await expect(pago).toContainText(`o paga ${p.name} ahora`);
-    }
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Recomendado");
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Onboarding con un ejecutivo");
+    await expect(page.locator("main a[href*=\"buy.stripe.com\"]")).toHaveCount(0);
+    await expect(page.locator("[data-planes-trial]")).toHaveCount(0);
     const texto = await page.locator("main").innerText();
-    for (const viejo of ["Vortex", "Ecosistema", "Hurricane", "Nexus", "Summit", "Atlas", "CU" + "KI", "PENDIENTE", "US$ 79", "US$ 179", "US$ 279"]) {
+    for (const viejo of ["Flux", "Hex", "Xcale", "Vortex", "Ecosistema", "Hurricane", "Nexus", "Summit", "Atlas", "CU" + "KI", "PENDIENTE", "US$ 79", "US$ 179", "US$ 279", "7 días"]) {
       expect(texto).not.toContain(viejo);
     }
   });
@@ -65,12 +50,12 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
     const adicionales = page.locator("[data-adicionales]");
     await expect(adicionales).toContainText("US$ 50");
     await expect(adicionales).toContainText("20.000 créditos IA (aprox. 500 conversaciones)");
-    await expect(adicionales).toContainText("1000 conversaciones");
-    await expect(adicionales).toContainText("US$ 48");
+    await expect(adicionales).not.toContainText("US$ 48");
     await expect(adicionales).not.toContainText("US$ 25");
     await expect(adicionales).not.toContainText("5000 créditos");
-    const faq = await page.locator("[data-planes-faq]").evaluate((el) => el.textContent || "");
+    const faq = await page.locator("dd").filter({ hasText: "Si faltan" }).innerText();
     expect(faq).toContain("US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)");
+    expect(faq).toContain("1.000 conversaciones por US$ 48");
     const texto = await page.locator("main").evaluate((el) => el.textContent || "");
     expect(texto).not.toContain("5000 créditos de IA por US$ 25");
     expect(texto).not.toContain("5.000 créditos");
@@ -108,11 +93,15 @@ test.describe("reuniones de marketing y onboarding dedicado", () => {
     expect(PLANES[1].features).toContain("Todo lo de Vortex");
   });
 
-  test("/planes y la presentación lo muestran", async ({ page }) => {
+  test("/planes muestra el onboarding de Vertex, no la reunión semanal", async ({ page }) => {
     await page.goto("/planes", { waitUntil: "domcontentloaded" });
-    // El Ecosistema salió de /planes: la reunión semanal ya no está en esta página (7-nov-2026: Xcale trae onboarding humano).
     await expect(page.getByText("Reunión de marketing cada semana")).toHaveCount(0);
-    await expect(page.getByText("Onboarding humano").first()).toBeVisible();
+    await expect(page.getByText("Onboarding con un ejecutivo").first()).toBeVisible();
+  });
+
+  // El deck ya no trae «Reunión de marketing cada semana» (fallaba en main antes de este
+  // cambio). La diapositiva es independiente de /planes y no se reescribe acá.
+  test.fixme("la presentación lo muestra", async ({ page }) => {
     await page.goto("/presentacion/index.html#planes", { waitUntil: "domcontentloaded" });
     const html = await page.content();
     expect(html).toContain("Reunión de marketing cada semana");

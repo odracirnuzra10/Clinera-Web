@@ -1,12 +1,13 @@
 // ============================================================================
 // Planes con prueba gratis: Flux · Hex · Xcale (Ricardo, 7-nov-2026)
 // ----------------------------------------------------------------------------
-// Fuente de /planes y de la sección de planes del home. El cliente se registra gratis,
+// Fuente de la sección de planes del home (y de softwareOffers). /planes ya no: desde el
+// 14-dic-2026 publica planes-usuario.ts. El cliente del home se registra gratis,
 // usa Clinera 7 días y elige el plan después, dentro de la plataforma. Los mismos números
 // están escritos a mano en `public/kimi-gratis/index.html` (la landing de /contrata, HTML
 // estático que no importa TS): si cambia un precio o un tope, se cambia en los dos.
 // Flux pasó de US$ 49 / 2 profesionales a US$ 79 / 3 profesionales (Ricardo, 16-nov-2026).
-// Xcale es el ex Vortex. /planes2 y /promo siguen con sus catálogos (planes-nuevos.ts, planes.ts).
+// Xcale es el ex Vortex. /promo sigue con planes.ts. /planes publica planes-usuario.ts.
 // ============================================================================
 
 import { etiquetaPackCreditosIA, precioPackCreditosIA, textoPackCreditosIA } from "@/content/pack-creditos-ia";

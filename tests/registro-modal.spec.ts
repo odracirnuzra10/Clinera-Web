@@ -18,10 +18,10 @@ test("el «Regístrate gratis» del home va directo a app.clinera.io, sin formul
   expect(llamadas).toEqual([]);
 });
 
-test("en /planes2 Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", async ({ page }) => {
+test("en /planes Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", async ({ page }) => {
   await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
   for (const id of ["gratis", "lux", "vertex"]) {
-    await page.goto("/planes2", { waitUntil: "networkidle" });
+    await page.goto("/planes", { waitUntil: "networkidle" });
     await page.locator(`[data-plan-card="${id}"] [data-cta-registro]`).click();
     await page.waitForURL(/app\.clinera\.io\/auth\/register/);
     const alta = new URL(page.url());
@@ -40,20 +40,21 @@ test("desde /contrata el alta no manda lux, vertex ni xcale", () => {
       expect(planDeAlta(elegido, ruta)).toBe("gratis");
     }
   }
+  expect(planDeAlta("lux", "/planes")).toBe("gratis");
+  expect(planDeAlta("vertex", "/planes")).toBe("gratis");
   expect(planDeAlta("lux", "/planes2")).toBe("gratis");
   expect(planDeAlta("vertex", "/planes2")).toBe("gratis");
-  expect(planDeAlta("xcale", "/planes2")).toBe("xcale");
-  expect(planDeAlta(null, "/planes2")).toBe("xcale");
+  expect(planDeAlta("xcale", "/planes")).toBe("xcale");
+  expect(planDeAlta(null, "/planes")).toBe("xcale");
   expect(planDeAlta("flux", "/planes")).toBe("flux");
   expect(planDeAlta(null, "/")).toBe("xcale");
 });
 
-test("en /planes cada tarjeta va al registro con su plan", async ({ page }) => {
-  await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
-  await page.goto("/planes", { waitUntil: "networkidle" });
-  await page.locator('[data-plan-card="flux"] [data-cta-registro]').click();
-  await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  expect(new URL(page.url()).searchParams.get("plan")).toBe("flux");
+test("en /planes no quedan las tarjetas Flux, Hex ni Xcale", async ({ page }) => {
+  await page.goto("/planes", { waitUntil: "domcontentloaded" });
+  await expect(page.locator('[data-plan-card="flux"]')).toHaveCount(0);
+  await expect(page.locator('[data-plan-card="hex"]')).toHaveCount(0);
+  await expect(page.locator('[data-plan-card="xcale"]')).toHaveCount(0);
 });
 
 test("«Solicita asistencia» abre el modal en modo asistencia y después WhatsApp", async ({ page, context }) => {
