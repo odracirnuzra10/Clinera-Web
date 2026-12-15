@@ -12,7 +12,7 @@ test("el «Regístrate gratis» del home va directo a app.clinera.io, sin formul
   await page.locator('[data-home2-registro="hero"]').click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
-  expect(alta.searchParams.get("plan")).toBe("xcale");
+  expect(alta.searchParams.get("plan")).toBe("gratis");
   expect(alta.searchParams.get("utm_source")).toBe("prueba");
   expect(alta.searchParams.get("nombre")).toBeNull();
   expect(llamadas).toEqual([]);
@@ -44,10 +44,11 @@ test("desde /contrata el alta no manda lux, vertex ni xcale", () => {
   expect(planDeAlta("vertex", "/planes")).toBe("gratis");
   expect(planDeAlta("lux", "/planes2")).toBe("gratis");
   expect(planDeAlta("vertex", "/planes2")).toBe("gratis");
-  expect(planDeAlta("xcale", "/planes")).toBe("xcale");
-  expect(planDeAlta(null, "/planes")).toBe("xcale");
-  expect(planDeAlta("flux", "/planes")).toBe("flux");
-  expect(planDeAlta(null, "/")).toBe("xcale");
+  expect(planDeAlta("xcale", "/planes")).toBe("gratis");
+  expect(planDeAlta(null, "/planes")).toBe("gratis");
+  expect(planDeAlta("flux", "/planes")).toBe("gratis");
+  expect(planDeAlta(null, "/")).toBe("gratis");
+  expect(planDeAlta("flux", "/promo")).toBe("flux");
 });
 
 test("en /planes no quedan las tarjetas Flux, Hex ni Xcale", async ({ page }) => {
@@ -75,3 +76,26 @@ test("«Solicita asistencia» abre el modal en modo asistencia y después WhatsA
   await expect(modal).toHaveCount(0);
   expect(llamadas[0]).toContain("asistencia");
 });
+
+for (const width of [320, 390, 1440]) {
+  test(`registro desde portada y calculadora a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.route("https://app.clinera.io/**", r => r.fulfill({ status: 200, body: "ok" }));
+    await page.goto("/?utm_source=test&utm_campaign=clinera&gbraid=sample");
+    await expect(page.locator("[data-home2-registro]")).toHaveText("Prueba gratis sin tarjeta");
+    await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux/);
+    await expect(page.locator("[data-home2-registro]")).toBeInViewport();
+    await page.locator(".comparar").click();
+    await expect(page.locator("[data-hero-registro]")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.locator("#calc-prof").press("End");
+    await expect(page.locator("[data-calc-cta] [data-cta-asistencia]")).toBeVisible();
+    await page.locator("#calc-prof").press("Home");
+    await page.locator("[data-calc-cta] [data-cta-registro]").click();
+    await page.waitForURL("https://app.clinera.io/auth/register**");
+    const q = new URL(page.url()).searchParams;
+    expect(q.get("plan")).toBe("gratis");
+    expect(q.get("utm_campaign")).toBe("clinera");
+    expect(q.get("gbraid")).toBe("sample");
+  });
+}

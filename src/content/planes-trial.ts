@@ -86,9 +86,9 @@ export const ADICIONALES_TRIAL = [
   { precio: "US$ 48", label: "1000 conversaciones" },
 ] as const;
 
-export const TRIAL_EYEBROW = "Demo de 7 días";
+export const TRIAL_EYEBROW = "Prueba gratis sin tarjeta";
 export const TRIAL_TITULO = "Regístrate gratis y elige tu plan después";
-export const TRIAL_BAJADA = "Usas Clinera 7 días. Después, dentro de la plataforma, eliges el plan. Sin costo de implementación.";
+export const TRIAL_BAJADA = "Empieza con un profesional gratis para siempre. Puedes cambiar de plan dentro de Clinera.";
 export const RECOMENDADO = "Recomendado";
 export const ADICIONALES_NOTA = "Los adicionales se eligen después, dentro de la plataforma.";
 export const XCALE_PAGO_LABEL = "o paga Xcale ahora";
@@ -98,7 +98,7 @@ export const pagoLabel = (nombre: string) => `o paga ${nombre} ahora`;
 export const PLANES_TRIAL_FAQ: readonly { q: string; a: string }[] = [
   {
     q: "¿Cómo funciona la prueba gratis?",
-    a: "Te registras gratis y usas Clinera 7 días. Después, dentro de la plataforma, eliges Flux, Hex o Xcale.",
+    a: "Prueba gratis sin tarjeta con un profesional. El plan Gratis no vence.",
   },
   {
     q: "¿Qué incluye cada plan?",

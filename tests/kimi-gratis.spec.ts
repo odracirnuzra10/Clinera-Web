@@ -20,20 +20,14 @@ test("/kimi-gratis abre la cuenta gratis, sin prueba de 7 días", async ({ page 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.locator("h1")).toHaveText("Empieza gratis sin riesgo y haz crecer tu clínica");
-  await expect(page.locator("#hero-cta")).toContainText("Empieza gratis");
+  await expect(page.locator("h1")).toHaveText("Convierte mensajes en citas.");
+  await expect(page.locator("#hero-cta .btn")).toHaveText("Prueba gratis sin tarjeta");
   await expect(page.locator("[data-testid=pasos-hero] li")).toHaveCount(3);
   // Testimonio en video de la Dra. María del Valle con su Instagram (14-nov-2026).
   await expect(page.locator("[data-testid=testimonio] iframe")).toHaveAttribute("src", /player\.vimeo\.com\/video\/1246716129/);
   await expect(page.locator("[data-testid=testimonio-instagram]")).toHaveAttribute("href", "https://www.instagram.com/dramariadelvalle_cirujana/");
-  await expect(page.locator(".hero .sin-tarjeta")).toContainText("Sin tarjeta de crédito");
+  await expect(page.locator(".hero .sin-tarjeta")).toContainText("1 profesional");
   await expect(page.locator("[data-testid=kimi-medico] li")).toHaveCount(4);
-  // La píldora de noviembre se apaga sola el 30-nov-2026 23:59 Chile.
-  if (Date.now() > Date.parse("2026-11-30T23:59:59-03:00")) {
-    await expect(page.locator("[data-urgencia]")).toBeHidden();
-  } else {
-    await expect(page.locator("[data-urgencia]")).toContainText(/Oferta de noviembre|termina hoy/);
-  }
   const pintura = (sel: string) =>
     page.locator(sel).evaluate((el) => {
       const cs = getComputedStyle(el);
@@ -55,7 +49,7 @@ test("/kimi-gratis abre la cuenta gratis, sin prueba de 7 días", async ({ page 
   expect(wash).toContain("radial-gradient");
   expect(wash).toContain("167, 139, 250");
   await expect(page.locator("header.nav")).not.toContainText("Crea tu cuenta");
-  await expect(page.locator("header.nav .nav-cta")).toHaveCount(0);
+  await expect(page.locator("header.nav .alta-nav")).toHaveText("Empieza gratis");
   await expect(page.locator("#mobile-cta [data-bar-label]")).toHaveCount(0);
   await expect(page.locator("#mobile-cta [data-bar-accion]")).toHaveText("Empieza gratis");
   await expect(page.locator("#mobile-cta .mcta-row")).not.toContainText("Vortex");
@@ -284,7 +278,7 @@ test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidie
   await page.goto("/kimi-gratis?utm_source=expo&fbclid=abc", { waitUntil: "domcontentloaded" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
-  await page.locator(".hero").getByRole("button", { name: "Empieza gratis" }).click();
+  await page.locator(".hero").getByRole("button", { name: "Prueba gratis sin tarjeta" }).click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
   expect(alta.searchParams.get("plan")).toBe("gratis");
@@ -322,6 +316,7 @@ test("/prueba-gratis: la demo viva personaliza el chat y deja el nombre en el fo
   await page.goto("/prueba-gratis", { waitUntil: "domcontentloaded" });
   const demo = page.locator("[data-demo-viva]");
   await expect(demo.locator("[data-demo-fin]")).toBeHidden();
+  await demo.locator("summary").click();
   await demo.locator("#demo-clinica").fill("Clínica <b>Navia</b>");
   await demo.locator("select").selectOption("dental");
   await demo.getByRole("button", { name: /Ver cómo atiende/ }).click();
@@ -345,7 +340,30 @@ test("/prueba-gratis: la demo viva personaliza el chat y deja el nombre en el fo
 // son el mismo archivo; /contrata-mx es otra copia y no entra en esta prueba.
 test("/contrata no menciona una prueba de 7 días", async ({ page }) => {
   await page.goto("/contrata", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis|Prueba 7/i);
+  await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis de 7|Prueba 7/i);
   const html = await page.content();
-  expect(html).not.toMatch(/7 días|prueba gratis|Prueba 7/i);
+  expect(html).not.toMatch(/7 días|prueba gratis de 7|Prueba 7/i);
 });
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`/contrata: alta y navegación a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.route("https://app.clinera.io/**", route => route.fulfill({ status: 200, body: "ok" }));
+    await page.goto("/contrata?utm_source=prueba&gbraid=abc", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#hero-cta .btn")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator(".personalizar")).not.toHaveAttribute("open");
+    await expect(page.locator("[data-salida]")).toHaveCount(0);
+    await expect(page.locator("header .alta-nav")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await page.locator(".ver-planes").click();
+    await expect(page.locator("#t-planes")).toBeInViewport();
+    await page.goBack();
+    await expect(page).toHaveURL(/gbraid=abc$/);
+    await page.locator("header .alta-nav").click();
+    await page.waitForURL("https://app.clinera.io/auth/register**");
+    const q = new URL(page.url()).searchParams;
+    expect(q.get("plan")).toBe("gratis");
+    expect(q.get("utm_source")).toBe("prueba");
+    expect(q.get("gbraid")).toBe("abc");
+  });
+}

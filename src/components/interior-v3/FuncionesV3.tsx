@@ -132,7 +132,7 @@ function Hero() {
           >
             ✦
           </span>
-          Vortex · el software de Clinera
+          Software para clínicas
         </span>
 
         <h1
@@ -148,7 +148,7 @@ function Hero() {
             maxWidth: 920,
           }}
         >
-          Todo lo que hace Vortex{" "}
+          Todo lo que hace Clinera{" "}
           <span
             style={{
               background: GRAD,
@@ -159,7 +159,7 @@ function Hero() {
           >
             por ti
           </span>
-          , automáticamente.
+          .
         </h1>
         <p
           className="reveal"
@@ -173,9 +173,8 @@ function Hero() {
             maxWidth: 720,
           }}
         >
-          Vortex es el software de Clinera: agenda, fichas, bandeja de WhatsApp, Instagram y
-          Facebook, AURA que responde y agenda, y Clinera Intelligence, el agente interno que te dice
-          cuánto vendiste y cómo va tu agenda. US$ 279 al mes, sin costo de implementación.
+          Con el plan Gratis puedes gestionar la agenda de un profesional, fichas clínicas y
+          mensajes de WhatsApp, Instagram y Facebook. Con Vertex, AURA responde y agenda por ti.
         </p>
 
         <div
@@ -218,7 +217,7 @@ function FeatureIndex() {
     >
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <div style={{ textAlign: "center", marginBottom: 32 }}>
-          <Mono>Lo que trae Vortex</Mono>
+          <Mono>Lo que trae Clinera</Mono>
         </div>
         <div
           className="funciones-index-grid"
@@ -345,7 +344,7 @@ function FeaturesList() {
           num="05"
           eyebrow="Clinera Intelligence"
           title="Pregúntale cuánto vendiste. Te responde con tus datos."
-          body="Clinera Intelligence es el agente interno de Vortex: le preguntas cuánto vendiste, cómo va tu agenda o qué anuncio trajo pacientes, y te responde con los datos reales de tu clínica. Sin planillas."
+          body="Clinera Intelligence es el agente interno de Clinera: le preguntas cuánto vendiste, cómo va tu agenda o qué anuncio trajo pacientes, y te responde con los datos reales de tu clínica. Sin planillas."
           bullets={[
             "Atribución campaña → conversación → cita → venta",
             "Dashboard de ROI en tiempo real",
@@ -1272,7 +1271,7 @@ function FinalCTA() {
               maxWidth: 820,
             }}
           >
-            Mira Vortex funcionando con tu clínica.
+            Prueba gratis sin tarjeta.
           </h2>
           <p
             style={{
@@ -1284,8 +1283,7 @@ function FinalCTA() {
               maxWidth: 640,
             }}
           >
-            En 30 minutos te mostramos cómo quedaría tu clínica en Clinera, con tu agenda y tus
-            precios.
+            Crea tu cuenta y empieza con una agenda gratis para un profesional.
           </p>
           <div style={{ display: "flex", gap: 12, marginTop: 12, flexWrap: "wrap", justifyContent: "center" }}>
             <CtaPar centrado oscuro />

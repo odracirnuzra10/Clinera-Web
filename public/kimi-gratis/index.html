@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Clinera | Software médico con IA: crea tu cuenta gratis</title>
-<meta name="description" content="Crea tu cuenta gratis. El plan Gratis es para siempre. Cuando necesitas más profesionales, pasas a un plan de pago.">
+<meta name="description" content="Organiza las citas, fichas y mensajes de tu clínica. Prueba gratis sin tarjeta con un profesional. Con Vertex, la IA responde y agenda por WhatsApp.">
 <meta name="robots" content="noindex">
 <!-- Meta Pixel «Clinera Software». Como el resto del sitio, no carga en localhost ni en *.vercel.app. -->
 <script>
@@ -426,15 +426,15 @@ footer a.ext{color:var(--text);font-weight:500}
 .estado{display:flex;align-items:center;gap:8px;margin:0 0 4px;color:#6D28D9;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .chk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:999px;background:#6D28D9;color:#fff;font-style:normal;font-size:11px;font-weight:700;flex:none}
 .linea .chk{margin-right:6px}
-.salida{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px}
-.salida[hidden]{display:none}
-.salida-fondo{position:absolute;inset:0;background:rgba(17,24,39,.45);border:0}
-.salida-card{position:relative;width:min(420px,100%);background:#fff;color:#111827;border-radius:20px;padding:22px 20px;box-shadow:0 18px 50px rgba(17,24,39,.2)}
-.salida-card h2{font-size:1.7rem;line-height:1.1;letter-spacing:-.03em;margin:0 0 8px}
-.salida-card p{margin:0 0 16px;color:#374151}
-.salida-card .estado{color:#6D28D9}
-.salida-card .btn{width:100%}
-.salida-no{display:block;width:100%;margin-top:8px;background:transparent;border:0;color:#374151;font:inherit;font-weight:650;min-height:44px;cursor:pointer}
+
+
+
+
+
+
+
+
+
 .drawer header button{width:44px;height:44px;border-radius:999px;border:0;background:#F5F3FF;color:#5B21B6;font-size:1.5rem;line-height:1;cursor:pointer;flex:none;touch-action:manipulation}
 .drawer-cuerpo{overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 16px 8px;min-height:0;flex:1}
 .linea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:1rem}
@@ -1227,6 +1227,89 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 .marca-mano>svg{position:absolute;left:-6%;top:-18%;width:112%;height:140%;overflow:visible;pointer-events:none}
 .flecha-cta{position:absolute;left:300px;top:-46px;width:90px;height:70px;overflow:visible;pointer-events:none}
 @media (max-width:900px){.flecha-cta{display:none}}
+
+/* /contrata: el registro permanece en la cabecera. Sin superponer otra tarjeta al contenido. */
+#mobile-cta.flota{display:none}
+body{padding-bottom:0}
+html{scroll-padding-top:80px}
+.nav .atajos,.nav .nav-acciones{display:flex;align-items:center;gap:24px}
+.nav .atajos{margin-left:32px}
+.nav a:not(.logo),.ver-planes{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:#292931;text-decoration:none}
+.nav a:hover,.ver-planes:hover{color:#6D28D9}
+.nav .alta-nav{font-size:14px;min-height:44px;padding:10px 17px}
+.hero.hero-ia{padding:clamp(40px,5vw,76px) 0 44px;background:radial-gradient(ellipse 40% 65% at 77% 51%,#eee8ff,transparent)}
+.hero-ia .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,62px)}
+.hero .rv,.hero .chat:not(.en-vivo) .anim{opacity:1;animation:none;transition:none;transform:none}
+.hero .demo-pill{color:#6D28D9;font-size:12px;letter-spacing:.1em}
+.hero.hero-ia h1{font-size:clamp(48px,5.1vw,72px);line-height:1.04;letter-spacing:-.055em;max-width:11em;font-weight:750;text-wrap:balance}
+.hero h1 .grad-txt{white-space:nowrap}
+.hero .sub{font-size:clamp(17px,1.35vw,20px);max-width:28em;color:#484854;line-height:1.54;text-wrap:pretty}
+.hero .sin-tarjeta{font-size:13px;color:#4b5563;font-weight:500}
+.hero .cta{gap:8px 22px}
+.ver-planes{gap:7px;color:#5928af}
+.hero .chat{min-width:0;overflow-wrap:anywhere}
+.hero .chat-canales b{font-size:14px;line-height:1.4}
+.personalizar{border-top:1px solid #e9e6f4;margin-top:6px}
+.personalizar summary,.dudas summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;font-weight:650}
+summary::-webkit-details-marker{display:none}
+.personalizar summary{color:#6122b5;font-size:15px}
+.personalizar summary::after,.dudas summary::after{content:"+";font-size:22px;font-weight:400;color:#7025ca}
+details[open]>summary::after{content:"−"}
+.personalizar .demo-form{border:0;margin:0;padding:4px 0 0}
+#demo-error{color:#a21b28;font-size:14px;margin:0}
+.pasos-cuenta .pasos-hero{margin:0 auto 48px;max-width:none;gap:18px}
+.pasos-cuenta .pasos-hero li{background:transparent;border:0;border-top:1px solid #dedde8;border-radius:0;padding:18px 0 0}
+#testimonio .testi-video{grid-template-columns:minmax(0,1fr) 190px}
+#planes{padding:48px 0}
+#planes .lead{max-width:46em;margin-bottom:12px}
+#preguntas{padding:54px 0 72px;background:white;border-block:1px solid #eaeaea}
+.dudas{display:grid;grid-template-columns:2fr 3fr;gap:30px}
+.dudas h2{font-size:clamp(30px,3vw,44px);letter-spacing:-.045em;line-height:1.12}
+.dudas details{border-bottom:1px solid #e5e5ed}
+.dudas summary{padding:14px 0;font-size:17px;line-height:1.45}
+.dudas p{margin:0 0 20px;line-height:1.6;color:#494956}
+.dudas button{margin-top:24px;min-height:48px}
+:focus-visible{outline:3px solid #7C3AED;outline-offset:4px}
+@media(max-width:900px){
+ .nav .atajos{display:none}
+ .hero-ia .wrap{grid-template-columns:minmax(0,1fr);gap:30px;max-width:640px}
+ .hero.hero-ia{padding:36px 0;background:radial-gradient(ellipse 80% 35% at 50% 76%,#eee8ff,transparent)}
+ .hero.hero-ia h1{font-size:clamp(38px,8.8vw,56px)}
+ .hero .sub{margin-bottom:20px}
+ .hero .demo-pill{margin-bottom:12px}
+ .hero .chat{max-width:none}
+ .pasos-cuenta .pasos-hero{max-width:590px;gap:12px;margin-bottom:36px}
+ .pasos-cuenta .pasos-hero li{padding:12px 0 0}
+ .dudas{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media(max-width:760px){
+ #testimonio .testi-video{grid-template-columns:minmax(0,1fr)}
+ #testimonio .tv-video{max-width:216px}
+ #testimonio .tv-firma{flex-wrap:wrap}
+ #testimonio .tv-ig{overflow-wrap:anywhere}
+ .nav .nav-acciones{gap:12px}
+ .nav .alta-nav{padding-inline:12px;font-size:13px}
+ .nav .wrap{height:58px}
+ .nav .logo img{height:22px}
+ .hero .cta{flex-direction:column;align-items:stretch;gap:0}
+ .hero .cta .btn{width:100%}
+ .hero .ver-planes{justify-content:center;order:2}
+ .hero .sin-tarjeta{margin:0;text-align:center;font-size:12px}
+ #planes,#preguntas{padding:36px 0}
+ .dudas button{width:100%}
+}
+@media(max-width:460px){
+ .nav .nav-acciones .acceso{display:none}
+ .personalizar .demo-fila{grid-template-columns:minmax(0,1fr)}
+ .hero .chat-canales{gap:5px}
+ .hero .chat-canales b{font-size:13px}
+ .hero .chat{padding:14px}
+ .hero .msg{max-width:96%}
+ .hero .agenda-cae{font-size:12px}
+ .hero .cta .btn{padding-inline:12px}
+ .pago-toggle button{padding-inline:10px}
+ footer nav{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -1256,7 +1339,14 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     <a class="logo" href="#top" aria-label="Clinera, inicio">
       <img src="/kimi/clinera-logo.png" alt="Clinera" width="411" height="96" decoding="async">
     </a>
+    <nav class="atajos" aria-label="Conoce Clinera">
+      <a href="#relato">Cómo funciona</a>
+      <a href="#planes">Planes</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
     <div class="nav-acciones">
+      <a class="acceso" href="https://app.clinera.io/">Iniciar sesión</a>
+      <button type="button" class="btn grad alta-nav" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
       <button class="bolsa" type="button" data-carrito-icon aria-expanded="false" aria-controls="tu-carrito" aria-label="Tu carrito, 0 ítems" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
         <span class="badge" data-carrito-count hidden>0</span>
@@ -1270,26 +1360,31 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
   <div class="wrap">
     <div class="copy">
-      <p class="demo-pill rv">Gratis para siempre · Sin riesgo</p>
-      <p class="urgencia rv" data-urgencia hidden></p>
-      <h1 class="rv" style="--i:1"><span class="marca-mano" id="marca-hero"><span class="grad-txt">Empieza gratis</span><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="r-trazo" style="--len:1100" stroke="url(#gtrazo)" d="M40 26 C 140 4, 330 6, 380 36 C 410 62, 380 104, 270 112 C 170 120, 40 112, 14 84 C -6 60, 20 30, 110 18"/></svg></span> sin riesgo y haz crecer tu clínica</h1>
-      <p class="sub rv" style="--i:2"><strong>Conecta tus canales y empieza a atender con inteligencia artificial.</strong> Mientras atiendes, la IA responde a tus pacientes en segundos y les agenda la hora.</p>
+      <p class="demo-pill rv">Software para clínicas</p>
+      <h1>Convierte mensajes <span class="grad-txt" id="marca-hero">en citas.</span></h1>
+      <p class="sub">Responde WhatsApp, Instagram y Facebook desde una sola bandeja. Agenda la cita y guarda la ficha del paciente en Clinera.</p>
       <div class="cta rv" style="--i:3;position:relative" id="hero-cta">
-        <svg class="flecha-cta" viewBox="0 0 90 70" aria-hidden="true"><path class="r-trazo" style="--len:200" stroke="url(#gtrazo)" d="M84 6 C 70 30, 46 50, 10 56 M22 44 L8 56 L24 66"/></svg>
-        <button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
+        <button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="gratis">Prueba gratis sin tarjeta</button>
+        <a class="ver-planes" href="#planes">Ver planes y precios <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="sin-tarjeta"><span>✓ Sin tarjeta de crédito</span><span>✓ Sin costo de implementación</span><span>✓ Gratis para siempre</span></p>
-      <ol class="pasos-hero rv" style="--i:4" data-testid="pasos-hero" aria-label="Cómo funciona">
-        <li><span class="paso-ic redes" aria-hidden="true"><svg class="ch"><use href="#ch-wa"/></svg><svg class="ch"><use href="#ch-ig"/></svg><svg class="ch"><use href="#ch-fb"/></svg></span><b>1. Conecta tus canales</b><span>WhatsApp, Instagram y Facebook</span></li>
-        <li><span class="paso-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><b>2. La IA atiende y agenda</b><span>responde en segundos, a toda hora</span></li>
-        <li><span class="paso-ic" aria-hidden="true"><svg class="ic"><use href="#i-cal"/></svg></span><b>3. Tú atiendes pacientes</b><span>con la agenda ya llena</span></li>
-      </ol>
+      <p class="sin-tarjeta">Gratis para siempre · 1 profesional</p>
+      <noscript><a href="https://app.clinera.io/auth/register?plan=gratis">Abre tu cuenta gratis</a></noscript>
     </div>
     <div class="chat rv" style="--i:4" data-demo-viva>
+      <div class="chat-vivo" data-demo-chat role="img" aria-label="Ejemplo de conversación por WhatsApp: la paciente pide hora, la clínica ofrece horarios desde su agenda y envía un link de pago.">
+        <span class="chat-canales" aria-hidden="true"><svg class="ch"><use href="#ch-wa"/></svg><svg class="ch"><use href="#ch-ig"/></svg><svg class="ch"><use href="#ch-fb"/></svg><b data-demo-titulo>Ejemplo de reserva con IA · Vertex</b></span>
+        <div class="msg p anim" style="--d:0" data-demo-m="p1">Hola, quiero pedir una hora para evaluación.</div>
+        <div class="msg a anim" style="--d:1"><span class="ia-tag">IA</span> <span data-demo-m="a1">Tengo mañana 10:00 u 11:30. ¿Cuál te acomoda?</span></div>
+        <div class="msg p anim" style="--d:2">11:30 porfa 🙌</div>
+        <div class="msg a anim" style="--d:3"><span class="ia-tag">IA</span> <span data-demo-m="a2">Listo, 11:30 reservada. Paga tu evaluación aquí:</span> <u>link de pago</u></div>
+        <div class="agenda-cae anim" style="--d:4"><span class="agenda-dot"></span><b>Mañana 11:30</b> · <span data-demo-m="ag">Evaluación</span> · <span class="pagada" data-demo-m="est">Pagada ✓</span></div>
+      </div>
+      <details class="personalizar">
+        <summary>Probar la demo con mi clínica</summary>
       <form class="demo-form" data-demo-form novalidate>
-        <label for="demo-clinica"><b>Mira a la IA atender en tu clínica</b><span>Escribe el nombre y mírala responder como si ya fuera tuya.</span></label>
+        <label for="demo-clinica"><b>Nombre de tu clínica</b><span>Usaremos el nombre para personalizar este ejemplo.</span></label>
         <div class="demo-fila">
-          <input id="demo-clinica" name="clinica" maxlength="60" autocomplete="organization" placeholder="Nombre de tu clínica" aria-label="Nombre de tu clínica">
+          <input id="demo-clinica" name="clinica" maxlength="60" aria-describedby="demo-error" autocomplete="organization" placeholder="Nombre de tu clínica" aria-label="Nombre de tu clínica">
           <select name="tipo" aria-label="Tipo de clínica">
             <option value="estetica">Estética</option>
             <option value="medica">Médica</option>
@@ -1299,20 +1394,179 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
             <option value="otra">Otra</option>
           </select>
         </div>
+        <p id="demo-error" role="alert" hidden>Escribe al menos dos caracteres.</p>
         <button class="btn demo-ver" type="submit">Ver cómo atiende <svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
-      <div class="chat-vivo" data-demo-chat role="img" aria-label="Ejemplo de conversación por WhatsApp: la paciente pide hora, la clínica ofrece horarios desde su agenda y envía un link de pago.">
-        <span class="chat-canales" aria-hidden="true"><svg class="ch"><use href="#ch-wa"/></svg><svg class="ch"><use href="#ch-ig"/></svg><svg class="ch"><use href="#ch-fb"/></svg><b data-demo-titulo>La IA atiende en tus canales</b></span>
-        <div class="msg p anim" style="--d:0" data-demo-m="p1">Hola, quiero pedir una hora para evaluación.</div>
-        <div class="msg a anim" style="--d:1"><span class="ia-tag">IA</span> <span data-demo-m="a1">Tengo mañana 10:00 u 11:30. ¿Cuál te acomoda?</span></div>
-        <div class="msg p anim" style="--d:2">11:30 porfa 🙌</div>
-        <div class="msg a anim" style="--d:3"><span class="ia-tag">IA</span> <span data-demo-m="a2">Listo, 11:30 reservada. Paga tu evaluación aquí:</span> <u>link de pago</u></div>
-        <div class="agenda-cae anim" style="--d:4"><span class="agenda-dot"></span><b>Mañana 11:30</b> · <span data-demo-m="ag">Evaluación</span> · <span class="pagada" data-demo-m="est">Pagada ✓</span></div>
-      </div>
-      <div class="demo-fin" data-demo-fin hidden>
-        <p><b>Así atendería Clinera a los pacientes de <span data-demo-nombre></span>.</b> A toda hora, sin que nadie de tu equipo escriba.</p>
+      </details>
+      <div class="demo-fin" data-demo-fin aria-live="polite" hidden>
+        <p><b>Así atendería Clinera a los pacientes de <span data-demo-nombre></span>.</b> La atención automática está incluida en Vertex. Tu cuenta comienza en el plan Gratis.</p>
         <button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="gratis" data-demo-activar>Empieza gratis</button>
       </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap pasos-cuenta">
+      <ol class="pasos-hero rv" style="--i:4" data-testid="pasos-hero" aria-label="Cómo funciona">
+        <li><span class="paso-ic redes" aria-hidden="true"><svg class="ch"><use href="#ch-wa"/></svg><svg class="ch"><use href="#ch-ig"/></svg><svg class="ch"><use href="#ch-fb"/></svg></span><b>Conecta tus canales</b><span>WhatsApp, Instagram y Facebook</span></li>
+        <li><span class="paso-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span><b>Agenda desde el chat</b><span>Tú o la IA de Vertex</span></li>
+        <li><span class="paso-ic" aria-hidden="true"><svg class="ic"><use href="#i-cal"/></svg></span><b>Atiende con la ficha a mano</b><span>Registra la consulta y emite recetas</span></li>
+      </ol>
+</div>
+
+<section class="testi-franja" id="testimonio" aria-label="Testimonio">
+  <div class="wrap">
+    <figure class="testi-video" data-testid="testimonio">
+      <figcaption>
+        <p class="tv-eyebrow">Lo cuentan nuestros clientes</p>
+        <blockquote><p>«Crecí de 1 a 3 sucursales sin pagar de más gracias al ecosistema Clinera»</p></blockquote>
+        <div class="tv-firma">
+          <img src="/kimi/maria-del-valle.webp" loading="lazy" width="56" height="56" alt="Dra. María del Valle">
+          <div>
+            <p class="testi-name">Dra. María del Valle</p>
+            <a class="tv-ig" href="https://www.instagram.com/dramariadelvalle_cirujana/" target="_blank" rel="noopener noreferrer" data-testid="testimonio-instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@dramariadelvalle_cirujana</a>
+            <p class="testi-meta">Especialista en Estética · Atiende en Concepción, Los Ángeles y Chillán</p>
+          </div>
+        </div>
+      </figcaption>
+      <div class="tv-video">
+        <iframe src="https://player.vimeo.com/video/1246716129?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Testimonio en video de la Dra. María del Valle" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </figure>
+  </div>
+</section>
+
+
+<section class="tienda" id="planes" aria-labelledby="t-planes" data-testid="kimi-gratis-planes">
+  <div class="wrap">
+    <p class="eyebrow">Planes · por profesional</p>
+    <h2 id="t-planes">Empieza <span class="marca-mano"><span class="grad-txt">gratis</span><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="r-trazo" style="--len:1100" stroke="url(#gtrazo)" d="M40 26 C 140 4, 330 6, 380 36 C 410 62, 380 104, 270 112 C 170 120, 40 112, 14 84 C -6 60, 20 30, 110 18"/></svg></span></h2>
+    <p class="lead">El plan Gratis es para siempre. Suma profesionales con Lux o activa la atención automática con Vertex. Solo pagas por quienes tienen agenda.</p>
+    <p class="sin-tarjeta"><span>✓ Sin tarjeta de crédito</span><span>✓ Sin costo de implementación</span></p>
+    <div class="pago-toggle" role="group" aria-label="Forma de pago" data-toggle-anual>
+      <button type="button" data-modo="mensual" aria-pressed="false">Mensual</button>
+      <button type="button" data-modo="anual" class="on" aria-pressed="true">Anual <span class="ahorro">−20%</span></button>
+    </div>
+    <div class="incluido" data-clinico-todos>
+      <p class="incluido-kicker">Incluido en todos los planes</p>
+      <h3 class="incluido-tit">Todo lo clínico, desde el plan Gratis</h3>
+      <ul class="incluido-lista">
+        <li>Agenda por profesional</li>
+        <li>Fichas clínicas editables</li>
+        <li>Recetas</li>
+        <li>Consentimientos informados</li>
+      </ul>
+      <ul class="incluye-todos" data-incluye-todos>
+        <li>Clinera Intelligence: ventas y agenda al día</li>
+        <li>Cobros y pagos</li>
+        <li>Datos alojados en Chile</li>
+      </ul>
+    </div>
+    <div class="planes3">
+      <article class="pcard" data-plan-card="gratis" data-testid="plan-gratis">
+        <h3>Gratis</h3>
+        <p class="bajada">Para el profesional que parte solo.</p>
+        <p class="precio" data-precio data-mensual="0" data-anual="0"><b>US$ 0</b> <span class="unidad">por profesional / mes</span></p>
+        <p class="luego">Gratis para siempre</p>
+        <p class="suma-tit">Incluye</p>
+        <ul>
+          <li>Agenda, fichas clínicas y recetas</li>
+          <li>Solo 1 profesional</li>
+          <li>Bandeja de WhatsApp, Instagram y Facebook</li>
+          <li>Recordatorios de cita por WhatsApp</li>
+        </ul>
+        <button class="btn outline" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
+      </article>
+      <article class="pcard" data-plan-card="lux" data-testid="plan-lux">
+        <h3>Lux</h3>
+        <p class="bajada">Para clínicas que ordenan su operación.</p>
+        <p class="precio" data-precio data-mensual="15" data-anual="12"><b>US$ 12</b> <span class="unidad">por profesional / mes</span></p>
+        <p class="luego" data-factura>Facturado anual</p>
+        <p class="suma-tit">Todo lo de Gratis, más</p>
+        <ul>
+          <li>Profesionales y sucursales sin límite</li>
+          <li>Roles y permisos por persona</li>
+          <li>Recepción y administración no pagan</li>
+        </ul>
+        <button class="btn outline" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
+      </article>
+      <article class="pcard recom" data-plan-card="vertex" data-testid="plan-vertex">
+        <h3>Vertex <span class="badge-plan">Recomendado</span></h3>
+        <p class="bajada">Para clínicas que quieren que la IA agende.</p>
+        <p class="precio" data-precio data-mensual="29" data-anual="23"><b>US$ 23</b> <span class="unidad">por profesional / mes</span></p>
+        <p class="luego" data-factura>Facturado anual</p>
+        <p class="suma-tit">Todo lo de Lux, más</p>
+        <ul>
+          <li>Agente IA que responde y agenda 24/7</li>
+          <li>2.000 créditos IA por profesional (unas 100 a 200 conversaciones)</li>
+          <li>Constructor web con IA conectado a tu agenda</li>
+          <li>Automatizaciones y webhooks</li>
+          <li>Onboarding con un ejecutivo</li>
+        </ul>
+        <button class="btn grad" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
+      </article>
+      <article class="pcard" data-plan-card="grandes" data-testid="plan-grandes">
+        <h3>Clínicas grandes</h3>
+        <p class="bajada">Desde 15 profesionales o varias sedes.</p>
+        <p class="precio" data-precio><b>A medida</b></p>
+        <p class="luego">Cotización según volumen</p>
+        <p class="suma-tit">Todo lo de Vertex, más</p>
+        <ul>
+          <li>Precio por volumen</li>
+          <li>API pública</li>
+          <li>Ejecutivo dedicado</li>
+          <li>Migración de datos asistida</li>
+        </ul>
+        <a class="btn outline" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia">Solicita asistencia</a>
+      </article>
+    </div>
+    <div class="sumas" data-testid="kimi-gratis-addons">
+      <h3>Puedes sumar</h3>
+      <!-- Frase de etiquetaPackCreditosUsuario() / precioPackCreditosUsuario() en src/content/planes-usuario.ts. Ricardo, 15-dic-2026: único adicional, 10.000 créditos. -->
+      <ul>
+        <li><b>US$ 50</b><span>10.000 créditos IA (aprox. 500 a 600 conversaciones)</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.querySelector("[data-testid=kimi-gratis-planes]");
+  if(!root) return;
+  var anual=true;
+  function pintar(){
+    root.querySelectorAll("[data-precio][data-anual]").forEach(function(el){
+      var b=el.querySelector("b");
+      if(!b) return;
+      b.textContent="US$ "+(anual?el.getAttribute("data-anual"):el.getAttribute("data-mensual"));
+    });
+    root.querySelectorAll("[data-factura]").forEach(function(el){
+      el.textContent=anual?"Facturado anual":"Facturado mensual";
+    });
+    root.querySelectorAll("[data-toggle-anual] button").forEach(function(btn){
+      var on=(btn.getAttribute("data-modo")==="anual")===anual;
+      btn.classList.toggle("on",on);
+      btn.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  root.addEventListener("click",function(ev){
+    var btn=ev.target.closest("[data-toggle-anual] button");
+    if(!btn) return;
+    anual=btn.getAttribute("data-modo")==="anual";
+    pintar();
+  });
+})();
+</script>
+
+<section id="preguntas" aria-labelledby="t-preguntas">
+  <div class="wrap dudas">
+    <h2 id="t-preguntas">Antes de empezar</h2>
+    <div>
+      <details><summary>¿Cuándo tengo que pagar?</summary><p>Puedes usar Gratis con un profesional sin límite de tiempo y sin tarjeta. Solo pagas si decides contratar un plan de pago.</p></details>
+      <details><summary>¿Qué puedo hacer gratis con WhatsApp?</summary><p>Puedes responder mensajes desde la bandeja y enviar recordatorios de citas. Si quieres que la IA responda y agende por ti las 24 horas, elige Vertex.</p></details>
+      <details><summary>¿Pago también por mi recepcionista?</summary><p>No. En los planes por profesional pagas por quienes atienden con agenda propia. Recepción y administración no suman al precio.</p></details>
+      <details><summary>¿Cómo empiezo con Lux o Vertex?</summary><p>Primero crea tu cuenta gratis. Luego elige el plan dentro de Clinera. Si tienes 15 o más profesionales, puedes solicitar asistencia en Clínicas grandes.</p></details>
+      <button type="button" class="btn grad" data-abrir-cuenta data-elegir="gratis">Prueba gratis sin tarjeta</button>
     </div>
   </div>
 </section>
@@ -1442,7 +1696,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     </div>
   </div>
   <div class="wrap r-fin">
-    <p>Esto mismo, con tus pacientes. El plan Gratis es para siempre.</p>
+    <p>Empieza con tu agenda gratis. Para que la IA responda y agende por ti, elige Vertex.</p>
     <button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
   </div>
 </section>
@@ -1451,8 +1705,8 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 <section class="sec medico" id="funciones" data-testid="kimi-medico" aria-labelledby="t-fun">
   <div class="wrap medico-grid">
     <div class="medico-intro">
-      <p class="eyebrow mono rv">Lo que vive un médico con consulta propia</p>
-      <h2 id="t-fun" class="rv" style="--i:1">Lo que nadie te enseñó en la universidad</h2>
+      <p class="eyebrow mono rv">El día a día en tu clínica</p>
+      <h2 id="t-fun" class="rv" style="--i:1">¿Qué te quita tiempo entre consultas?</h2>
       <p class="lead rv" style="--i:2">Estudiaste para atender pacientes. Pero tu día también es contestar mensajes, perseguir pagos y buscar fichas. Eso te quita pacientes, y te quita tiempo con los que ya tienes.</p>
       <div class="chs rv" style="--i:3" role="img" aria-label="WhatsApp, Facebook e Instagram">
         <svg class="ch" aria-hidden="true"><use href="#ch-wa"/></svg>
@@ -1469,33 +1723,11 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   </div>
 </section>
 
-<section class="testi-franja" aria-label="Testimonio">
-  <div class="wrap">
-    <figure class="testi-video" data-testid="testimonio">
-      <figcaption>
-        <p class="tv-eyebrow">Lo cuentan nuestros clientes</p>
-        <blockquote><p>«Crecí de 1 a 3 sucursales sin pagar de más gracias al ecosistema Clinera»</p></blockquote>
-        <div class="tv-firma">
-          <img src="/kimi/maria-del-valle.webp" loading="lazy" width="56" height="56" alt="Dra. María del Valle">
-          <div>
-            <p class="testi-name">Dra. María del Valle</p>
-            <a class="tv-ig" href="https://www.instagram.com/dramariadelvalle_cirujana/" target="_blank" rel="noopener noreferrer" data-testid="testimonio-instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@dramariadelvalle_cirujana</a>
-            <p class="testi-meta">Especialista en Estética · Atiende en Concepción, Los Ángeles y Chillán</p>
-          </div>
-        </div>
-      </figcaption>
-      <div class="tv-video">
-        <iframe src="https://player.vimeo.com/video/1246716129?autopause=0&amp;title=0&amp;byline=0&amp;portrait=0" title="Testimonio en video de la Dra. María del Valle" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-      </div>
-    </figure>
-  </div>
-</section>
-
 <section class="marcas" data-testid="kimi-logos" aria-label="Usado por clínicas líderes en Chile y LATAM">
   <div class="wrap marcas-grid">
     <div class="marcas-copy">
       <p class="eyebrow">Usado por clínicas líderes en Chile y LATAM</p>
-      <h2>El sistema que ocupan las grandes redes de clínicas del país</h2>
+      <h2>Clínicas que usan Clinera</h2>
     </div>
     <div class="marcas-caja marcas-filas">
       <div class="marcas-mask">
@@ -1547,126 +1779,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 
 <!-- Bloque de planes: copia de src/content/planes-usuario.ts (lo que pinta /planes2).
      El anual es el default (−20 %, precioPorProfesional). tests/kimi-gratis.spec.ts falla si diverge. -->
-<section class="tienda" id="planes" aria-labelledby="t-planes" data-testid="kimi-gratis-planes">
-  <div class="wrap">
-    <p class="eyebrow">Planes · por profesional</p>
-    <h2 id="t-planes">Empieza <span class="marca-mano"><span class="grad-txt">gratis</span><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path class="r-trazo" style="--len:1100" stroke="url(#gtrazo)" d="M40 26 C 140 4, 330 6, 380 36 C 410 62, 380 104, 270 112 C 170 120, 40 112, 14 84 C -6 60, 20 30, 110 18"/></svg></span></h2>
-    <p class="lead">El plan Gratis es para siempre. Un plan de pago es para cuando necesitas más profesionales.</p>
-    <p class="sin-tarjeta"><span>✓ Sin tarjeta de crédito</span><span>✓ Sin costo de implementación</span></p>
-    <div class="pago-toggle" role="group" aria-label="Forma de pago" data-toggle-anual>
-      <button type="button" data-modo="mensual" aria-pressed="false">Mensual</button>
-      <button type="button" data-modo="anual" class="on" aria-pressed="true">Anual <span class="ahorro">−20%</span></button>
-    </div>
-    <div class="incluido" data-clinico-todos>
-      <p class="incluido-kicker">Incluido en todos los planes</p>
-      <h3 class="incluido-tit">Todo lo clínico, desde el plan Gratis</h3>
-      <ul class="incluido-lista">
-        <li>Agenda por profesional</li>
-        <li>Fichas clínicas editables</li>
-        <li>Recetas</li>
-        <li>Consentimientos informados</li>
-      </ul>
-      <ul class="incluye-todos" data-incluye-todos>
-        <li>Clinera Intelligence: ventas y agenda al día</li>
-        <li>Cobros y pagos</li>
-        <li>Datos alojados en Chile</li>
-      </ul>
-    </div>
-    <div class="planes3">
-      <article class="pcard" data-plan-card="gratis" data-testid="plan-gratis">
-        <h3>Gratis</h3>
-        <p class="bajada">Para el profesional que parte solo.</p>
-        <p class="precio" data-precio data-mensual="0" data-anual="0"><b>US$ 0</b> <span class="unidad">por profesional / mes</span></p>
-        <p class="luego">Gratis para siempre</p>
-        <p class="suma-tit">Incluye</p>
-        <ul>
-          <li>Agenda, fichas clínicas y recetas</li>
-          <li>Solo 1 profesional</li>
-          <li>Bandeja de WhatsApp, Instagram y Facebook</li>
-          <li>Recordatorios de cita por WhatsApp</li>
-        </ul>
-        <button class="btn outline" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
-      </article>
-      <article class="pcard" data-plan-card="lux" data-testid="plan-lux">
-        <h3>Lux</h3>
-        <p class="bajada">Para clínicas que ordenan su operación.</p>
-        <p class="precio" data-precio data-mensual="15" data-anual="12"><b>US$ 12</b> <span class="unidad">por profesional / mes</span></p>
-        <p class="luego" data-factura>Facturado anual</p>
-        <p class="suma-tit">Todo lo de Gratis, más</p>
-        <ul>
-          <li>Profesionales y sucursales sin límite</li>
-          <li>Roles y permisos por persona</li>
-          <li>Recepción y administración no pagan</li>
-        </ul>
-        <button class="btn outline" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
-      </article>
-      <article class="pcard recom" data-plan-card="vertex" data-testid="plan-vertex">
-        <h3>Vertex <span class="badge-plan">Recomendado</span></h3>
-        <p class="bajada">Para clínicas que quieren que la IA agende.</p>
-        <p class="precio" data-precio data-mensual="29" data-anual="23"><b>US$ 23</b> <span class="unidad">por profesional / mes</span></p>
-        <p class="luego" data-factura>Facturado anual</p>
-        <p class="suma-tit">Todo lo de Lux, más</p>
-        <ul>
-          <li>Agente IA que responde y agenda 24/7</li>
-          <li>2.000 créditos IA por profesional (unas 100 a 200 conversaciones)</li>
-          <li>Constructor web con IA conectado a tu agenda</li>
-          <li>Automatizaciones y webhooks</li>
-          <li>Onboarding con un ejecutivo</li>
-        </ul>
-        <button class="btn grad" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
-      </article>
-      <article class="pcard" data-plan-card="grandes" data-testid="plan-grandes">
-        <h3>Clínicas grandes</h3>
-        <p class="bajada">Desde 15 profesionales o varias sedes.</p>
-        <p class="precio" data-precio><b>A medida</b></p>
-        <p class="luego">Cotización según volumen</p>
-        <p class="suma-tit">Todo lo de Vertex, más</p>
-        <ul>
-          <li>Precio por volumen</li>
-          <li>API pública</li>
-          <li>Ejecutivo dedicado</li>
-          <li>Migración de datos asistida</li>
-        </ul>
-        <a class="btn outline" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia">Solicita asistencia</a>
-      </article>
-    </div>
-    <div class="sumas" data-testid="kimi-gratis-addons">
-      <h3>Puedes sumar</h3>
-      <!-- Frase de etiquetaPackCreditosUsuario() / precioPackCreditosUsuario() en src/content/planes-usuario.ts. Ricardo, 15-dic-2026: único adicional, 10.000 créditos. -->
-      <ul>
-        <li><b>US$ 50</b><span>10.000 créditos IA (aprox. 500 a 600 conversaciones)</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-<script>
-(function(){
-  var root=document.querySelector("[data-testid=kimi-gratis-planes]");
-  if(!root) return;
-  var anual=true;
-  function pintar(){
-    root.querySelectorAll("[data-precio][data-anual]").forEach(function(el){
-      var b=el.querySelector("b");
-      if(!b) return;
-      b.textContent="US$ "+(anual?el.getAttribute("data-anual"):el.getAttribute("data-mensual"));
-    });
-    root.querySelectorAll("[data-factura]").forEach(function(el){
-      el.textContent=anual?"Facturado anual":"Facturado mensual";
-    });
-    root.querySelectorAll("[data-toggle-anual] button").forEach(function(btn){
-      var on=(btn.getAttribute("data-modo")==="anual")===anual;
-      btn.classList.toggle("on",on);
-      btn.setAttribute("aria-pressed",on?"true":"false");
-    });
-  }
-  root.addEventListener("click",function(ev){
-    var btn=ev.target.closest("[data-toggle-anual] button");
-    if(!btn) return;
-    anual=btn.getAttribute("data-modo")==="anual";
-    pintar();
-  });
-})();
-</script>
 <section class="sec cta-band" id="comenzar" aria-labelledby="t-act">
   <div class="wrap">
     <p class="eyebrow rv">Comenzar</p>
@@ -1686,7 +1798,9 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     <a class="logo" href="#top" aria-label="Clinera, inicio">
       <img src="/kimi/clinera-logo.png" alt="Clinera" width="411" height="96" decoding="async">
     </a>
-    <nav aria-label="Legal">
+    <nav aria-label="Legal y soporte">
+      <a href="/ayuda">Ayuda</a>
+      <a href="https://app.clinera.io/">Iniciar sesión</a>
       <a href="/terminos">Términos</a>
       <a href="/privacidad">Privacidad</a>
     </nav>
@@ -1717,17 +1831,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   </footer>
 </aside>
 <div class="toast" data-toast hidden>Agregado al carrito</div>
-
-<div class="salida" data-salida hidden role="dialog" aria-modal="true" aria-labelledby="salida-titulo">
-  <button class="salida-fondo" type="button" data-salida-cerrar aria-label="Cerrar oferta"></button>
-  <div class="salida-card">
-    <p class="estado"><span class="chk" aria-hidden="true">✓</span> Gratis para siempre</p>
-    <h2 id="salida-titulo">Empieza gratis</h2>
-    <p>El plan Gratis es para siempre. Un plan de pago es para cuando necesitas más profesionales.</p>
-    <button class="btn grad" type="button" data-abrir-cuenta data-elegir="gratis">Empieza gratis</button>
-    <button class="salida-no" type="button" data-salida-cerrar>Ahora no</button>
-  </div>
-</div>
 
 <div class="extras" data-extras hidden role="dialog" aria-modal="true" aria-labelledby="extras-titulo">
   <button class="extras-fondo" type="button" data-extras-cerrar aria-label="Cerrar adicionales"></button>
@@ -1766,7 +1869,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 
 <div class="franja" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-<div class="mcta flota" id="mobile-cta" data-testid="mobile-cta" role="complementary" aria-label="Activa tu cuenta gratis">
+<div class="mcta flota" id="mobile-cta" hidden data-testid="mobile-cta" role="complementary" aria-label="Activa tu cuenta gratis">
   <div class="flota-cab">
     <button class="flota-x" type="button" aria-label="Cerrar" data-flota-cerrar>&times;</button>
     <div class="flota-chs" role="img" aria-label="WhatsApp, Facebook, Instagram y agenda">
@@ -1968,7 +2071,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     return formatoClp(ahora);
   }
   function scrollLock(){
-    var on=abierto||(extras&&!extras.hidden)||(salidaEl&&!salidaEl.hidden)||(cuenta&&!cuenta.hidden);
+    var on=abierto||(extras&&!extras.hidden)||(cuenta&&!cuenta.hidden);
     var b=document.body;
     if(on){
       if(b.dataset.lock==="1") return;
@@ -2309,7 +2412,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     if(fbp) u.searchParams.set("fbp",fbp);
     if(fbc) u.searchParams.set("fbc",fbc);
     var q=new URLSearchParams(location.search);
-    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){ if(q.get(k)) u.searchParams.set(k,q.get(k)); });
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","wbraid","gbraid"].forEach(function(k){ if(q.get(k)) u.searchParams.set(k,q.get(k)); });
     return u.toString();
   }
   function abrirWhatsApp(){
@@ -2317,21 +2420,29 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     var ventana=window.open(url,"_blank","noopener,noreferrer");
     if(!ventana) location.href=url;
   }
-  function irAlta(){
+  function irAlta(boton){
     var demo=document.getElementById("demo-clinica");
     var clinica=demo&&demo.value?demo.value.trim():"";
-    try{ (window.dataLayer=window.dataLayer||[]).push({event:"prueba_gratis_ir_app",plan:"gratis",source_path:location.pathname}); }catch(e){}
+    if(clinica.length<2) clinica="";
+    var tarjeta=boton&&boton.closest("[data-plan-card]");
+    var seccion=boton&&boton.closest("section[id],header.nav,#mobile-cta");
+    var ubicacion=tarjeta?"tarjeta":boton&&boton.hasAttribute("data-demo-activar")?"demo":
+      seccion?(seccion.id==="top"?"hero":seccion.id||"menu"):"otros";
+    try{ (window.dataLayer=window.dataLayer||[]).push({
+      event:"prueba_gratis_ir_app",plan:"gratis",source_path:location.pathname,
+      ubicacion:ubicacion,plan_interes:tarjeta?tarjeta.dataset.planCard:"gratis",
+      modalidad:tarjeta&&tarjeta.dataset.planCard!=="gratis"?document.querySelector("[data-modo][aria-pressed=true]")?.dataset.modo:""
+    }); }catch(e){}
     try{ if(typeof fbq==="function") fbq("track","InitiateCheckout",{content_name:"cuenta gratis"}); }catch(e){}
     location.assign(urlAlta(clinica?{clinica:clinica}:null));
   }
-  function abrirCuenta(modo){
-    if(modo!=="asistencia"){ irAlta(); return; }
+  function abrirCuenta(modo,boton){
+    if(modo!=="asistencia"){ irAlta(boton); return; }
     cuentaModo=modo==="asistencia"?"asistencia":"cuenta";
     abierto=false;
     var ok=document.querySelector("[data-cuenta-ok]");
     if(ok) ok.hidden=true;
     cerrarExtras();
-    cerrarSalida();
     if(cuenta) cuenta.hidden=false;
     if(cuentaError) cuentaError.hidden=true;
     pintar();
@@ -2357,41 +2468,10 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   }
   function cerrarExtras(){ if(extras) extras.hidden=true; scrollLock(); }
 
-  var salidaEl=document.querySelector("[data-salida]");
-  var salidaLista=false;
-  setTimeout(function(){salidaLista=true;},4000);
-  function salidaVista(){ try{return sessionStorage.getItem("clinera_oferta_salida")==="1";}catch(e){return true;} }
-  function abrirSalida(){
-    if(!salidaLista||!salidaEl||!salidaEl.hidden||salidaVista())return;
-    var wiz=document.getElementById("wizard");
-    if(wiz&&!wiz.hidden)return;
-    try{sessionStorage.setItem("clinera_oferta_salida","1");}catch(e){}
-    salidaEl.hidden=false;
-    scrollLock();
-  }
-  function cerrarSalida(){ if(salidaEl)salidaEl.hidden=true; scrollLock(); }
-  document.addEventListener("mouseout",function(e){
-    if(e.clientY>8||e.relatedTarget)return;
-    abrirSalida();
-  });
-  var oculto=false;
-  document.addEventListener("visibilitychange",function(){
-    if(document.visibilityState==="hidden"){oculto=true;return;}
-    if(oculto){oculto=false;abrirSalida();}
-  });
-  if(window.matchMedia("(max-width: 800px)").matches){
-    history.pushState({clineraSalida:1},"");
-    window.addEventListener("popstate",function(){
-      if(salidaVista())return;
-      abrirSalida();
-      history.pushState({clineraSalida:1},"");
-    });
-  }
   document.addEventListener("keydown",function(e){
     if(e.key!=="Escape")return;
     if(cuenta&&!cuenta.hidden){cerrarCuenta();return;}
     if(extras&&!extras.hidden){cerrarExtras();return;}
-    if(salidaEl&&!salidaEl.hidden)cerrarSalida();
   });
 
   document.addEventListener("click",function(ev){
@@ -2428,10 +2508,10 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
       ev.preventDefault();
       var elegido=elegir.getAttribute("data-elegir");
       if(PLANES[elegido]) planElegido=elegido;
-      abrirCuenta();
+      abrirCuenta("registro",elegir);
       return;
     }
-    if(ev.target.closest("[data-abrir-cuenta]")){ev.preventDefault();planElegido="gratis";abrirCuenta();return;}
+    if(ev.target.closest("[data-abrir-cuenta]")){ev.preventDefault();planElegido="gratis";abrirCuenta("registro",ev.target.closest("[data-abrir-cuenta]"));return;}
     if(ev.target.closest("[data-extras-cerrar]")){cerrarExtras();return;}
     var chip=ev.target.closest("[data-chip]");
     if(chip){
@@ -2457,8 +2537,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     }
     if(ev.target.closest("[data-carrito-icon]")){abierto=!abierto;pintar();return;}
     if(ev.target.closest("[data-cerrar]")||ev.target.closest("[data-velo]")){abierto=false;pintar();return;}
-    if(ev.target.closest("[data-salida-cerrar]")){cerrarSalida();return;}
-    if(ev.target.closest("[data-salida-cta]")) return;
     if(ev.target.closest('[data-carril="next"]')){document.querySelector(".carril").scrollBy({left:220,behavior:"smooth"});return;}
     if(ev.target.closest('[data-carril="prev"]')){document.querySelector(".carril").scrollBy({left:-220,behavior:"smooth"});return;}
     if(ev.target.closest('[data-cta="carrito-checkout"]')) return;
@@ -2872,33 +2950,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 })();
 
 
-  // Tarjeta flotante: la «×» la cierra por esta visita.
-  (function(){
-    var t=document.getElementById('mobile-cta'); if(!t) return;
-    try{ if(sessionStorage.getItem('cl_flota_cerrada')==='1') t.classList.add('flota-cerrada'); }catch(e){}
-    var x=t.querySelector('[data-flota-cerrar]');
-    if(x) x.addEventListener('click',function(){ t.classList.add('flota-cerrada'); try{sessionStorage.setItem('cl_flota_cerrada','1');}catch(e){} });
-  })();
-  // La barra fija del celular espera a que el botón del hero salga de la pantalla.
-  (function(){
-    var barra=document.getElementById('mobile-cta');
-    var heroCta=document.getElementById('hero-cta');
-    if(!barra||!heroCta||!('IntersectionObserver' in window)) return;
-    barra.classList.add('mcta-arriba');
-    new IntersectionObserver(function(en){
-      barra.classList.toggle('mcta-arriba', en.some(function(e){return e.isIntersecting||e.boundingClientRect.top>0;}));
-    }).observe(heroCta);
-  })();
-
-  // Urgencia de noviembre (Ricardo, 7-nov-2026): cuenta los días que quedan hasta el 30-nov 23:59 de Chile; después se esconde.
-  (function(){
-    var el=document.querySelector("[data-urgencia]"); if(!el) return;
-    var fin=new Date("2026-11-30T23:59:59-03:00").getTime(), ahora=Date.now();
-    if(ahora>fin) return;
-    var dias=Math.ceil((fin-ahora)/864e5);
-    el.textContent="🔥 Oferta de noviembre · "+(dias<=1?"termina hoy":"quedan "+dias+" días");
-    el.hidden=false;
-  })();
 </script>
 
 <script>
@@ -2919,8 +2970,13 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   form.addEventListener("submit",function(ev){
     ev.preventDefault();
     var campo=form.elements.clinica, nombre=campo.value.replace(/\s+/g," ").trim();
+    var error=document.getElementById("demo-error");
+    error.hidden=nombre.length>=2;
     if(nombre.length<2){ campo.focus(); campo.setAttribute("aria-invalid","true"); return; }
     campo.removeAttribute("aria-invalid");
+    form.closest("details").open=false;
+    caja.querySelector("summary").focus({preventScroll:true});
+    caja.scrollIntoView({block:"nearest"});
     var t=TIPOS[form.elements.tipo.value]||TIPOS.otra;
     caja.querySelector("[data-demo-titulo]").textContent="WhatsApp de "+nombre;
     caja.querySelector("[data-demo-nombre]").textContent=nombre;
@@ -2928,7 +2984,10 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     poner("a1","¡Hola! Sí, soy la asistente de "+nombre+". Tengo mañana 10:00 u 11:30. ¿Cuál te acomoda?");
     poner("a2","Listo, 11:30 reservada en "+nombre+". "+t.pago);
     poner("ag",t.cita);
-    poner("est",/Paga/.test(t.pago)?"Pagada ✓":"Confirmada ✓");
+    var pagar=/Paga/.test(t.pago);
+    poner("est",pagar?"Pagada ✓":"Confirmada ✓");
+    caja.querySelector("[data-demo-chat] u").textContent=pagar?"link de pago":"confirmar cita";
+    caja.querySelector("[data-demo-chat]").setAttribute("aria-label","Ejemplo de Vertex. La clínica ofrece dos horarios para "+t.pide+" y el paciente elige las 11:30. Cita "+(pagar?"pagada.":"confirmada."));
     relojes.forEach(clearTimeout); relojes=[];
     var pasos=caja.querySelectorAll(".anim");
     caja.classList.add("en-vivo"); fin.hidden=true;
@@ -2941,11 +3000,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     try{ sessionStorage.setItem("cl_demo_clinica",nombre); }catch(e){}
     try{ (window.dataLayer=window.dataLayer||[]).push({event:"demo_viva",tipo_clinica:form.elements.tipo.value}); }catch(e){}
   });
-  // La tarjeta flotante se esconde mientras la demo está en pantalla: taparía su botón.
-  var barra=document.getElementById("mobile-cta");
-  if(barra&&"IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ barra.classList.toggle("mcta-demo",en[0].isIntersecting); },{threshold:.15}).observe(caja);
-  }
   // Al abrir el formulario desde la demo, el nombre de la clínica ya va escrito.
   document.addEventListener("click",function(ev){
     if(!ev.target.closest("[data-demo-activar]")) return;
@@ -2963,48 +3017,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('r-ver','r-dibujado');io.unobserve(e.target)}})},{threshold:.25});
   document.querySelectorAll('.r-aparece,.marca-mano').forEach(function(el){io.observe(el)});
   setTimeout(function(){var h=document.getElementById('marca-hero');if(h)h.classList.add('r-dibujado');var c=document.getElementById('hero-cta');if(c)c.classList.add('r-dibujado')},700);
-  // En el celular la tarjeta flotante tapa los pasos del relato: se esconde mientras se ve.
-  var barraR=document.getElementById('mobile-cta'),relR=document.getElementById('r-pasos');
-  if(barraR&&relR&&matchMedia('(max-width:900px)').matches){new IntersectionObserver(function(en){barraR.classList.toggle('mcta-relato',en[0].isIntersecting)},{threshold:0}).observe(relR)}
-  // La barra fija no tapa un botón: si hay un CTA en la franja de abajo, la barra se va.
-  if(barraR&&matchMedia('(max-width:900px)').matches){
-    var ctas=[].slice.call(document.querySelectorAll('main .btn, main a.btn'));
-    function tapaBarra(){
-      var h=window.innerHeight, zona=Math.min(176, Math.round(h*0.26)), cubre=false;
-      for(var i=0;i<ctas.length;i++){
-        var r=ctas[i].getBoundingClientRect();
-        if(r.width<2||r.height<2) continue;
-        if(r.bottom>h-zona && r.top<h-8) cubre=true;
-      }
-      barraR.classList.toggle('mcta-tapa', cubre);
-    }
-    window.addEventListener('scroll', tapaBarra, {passive:true});
-    window.addEventListener('resize', tapaBarra);
-    tapaBarra();
-  }
-  // En escritorio la tarjeta (270 px, abajo a la derecha) cae encima de la cuarta tarjeta.
-  // La zona sale de right/bottom y del tamaño, no del transform con el que se esconde.
-  if(barraR&&matchMedia('(min-width:901px)').matches){
-    var cards=[].slice.call(document.querySelectorAll('[data-plan-card]'));
-    function tapaPlanes(){
-      var w=barraR.offsetWidth, h=barraR.offsetHeight, cs=getComputedStyle(barraR);
-      var right=parseFloat(cs.right)||0, bottom=parseFloat(cs.bottom)||0;
-      var fr={left:window.innerWidth-right-w, right:window.innerWidth-right, top:window.innerHeight-bottom-h, bottom:window.innerHeight-bottom};
-      var cubre=false;
-      if(w>2){
-        for(var i=0;i<cards.length;i++){
-          var r=cards[i].getBoundingClientRect();
-          var x=Math.min(r.right,fr.right)-Math.max(r.left,fr.left);
-          var y=Math.min(r.bottom,fr.bottom)-Math.max(r.top,fr.top);
-          if(x>8&&y>8) cubre=true;
-        }
-      }
-      barraR.classList.toggle('mcta-tapa', cubre);
-    }
-    window.addEventListener('scroll', tapaPlanes, {passive:true});
-    window.addEventListener('resize', tapaPlanes);
-    tapaPlanes();
-  }
   // Relato con scroll
   var pantallas={0:'chat',1:'chat',2:'chat',3:'agenda',4:'pago',5:'ficha',6:'metricas'};
   var titulos={chat:['Conversaciones','Bandeja · 3 canales'],agenda:['Agenda','Semana · 3 profesionales'],pago:['Pagos','Mercado Pago · Stripe'],ficha:['Ficha clínica','Valentina R.'],metricas:['Clinera Intelligence','Esta semana']};

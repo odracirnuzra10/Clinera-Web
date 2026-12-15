@@ -1,13 +1,9 @@
 import type { HeroViewId } from "@/components/plataforma/HeroCarousel";
-import {
-  PLANES,
-  PLAN_IA_DESDE,
-  PLAN_DESDE_USD,
-} from "@/content/planes";
+import { CREDITOS_VERTEX, PLANES_USUARIO } from "@/content/planes-usuario";
 
-// Vortex y Ecosistema (Ricardo, 18-oct-2026): fuente `planes.ts`.
-const [vortex, ecosistema] = PLANES;
-const nf = (v: number) => v.toLocaleString("es-CL");
+const vertex = PLANES_USUARIO.find(p => p.id === "vertex")!;
+const lux = PLANES_USUARIO.find(p => p.id === "lux")!;
+const credits = CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL");
 
 export type SoftwareVerticalContent = {
   slug:
@@ -82,10 +78,10 @@ export type SoftwareVerticalContent = {
   };
 };
 
-const PRICE_FAQ = `Hay dos opciones mensuales: ${vortex.name} (US$ ${vortex.monthlyUsd}/mes), el software con IA para hasta ${vortex.professionals} profesionales con ${nf(vortex.iaCredits)} créditos de IA, y ${ecosistema.name} (US$ ${ecosistema.monthlyUsd}/mes), que suma marketing de performance para traerte pacientes. Las dos incluyen onboarding dedicado con un ejecutivo humano. Para partir, agendas una videollamada con el equipo.`;
+const PRICE_FAQ = `Prueba gratis sin tarjeta con un profesional. Con pago mensual, Lux cuesta US$ ${lux.mensualUsd} y Vertex US$ ${vertex.mensualUsd} por profesional al mes. Vertex incluye el agente IA. Para clínicas grandes hay precios por volumen.`;
 
 const INTEGRATION_FAQ =
-  "No. Clinera no se sincroniza con Reservo, AgendaPro, Medilink ni Dentalink: opera sobre su propia agenda, ficha clínica y módulo de pagos, y migramos tus datos en el onboarding. Para conectar otras herramientas tienes Webhooks y API pública (n8n, Make, Zapier) en Atlas y Summit.";
+  "No. Clinera no se sincroniza con Reservo, AgendaPro, Medilink ni Dentalink: opera sobre su propia agenda, ficha clínica y módulo de pagos, y migramos tus datos en el onboarding. Vertex incluye automatizaciones y webhooks.";
 
 export const MEDICO: SoftwareVerticalContent = {
   slug: "software-medico",
@@ -100,7 +96,7 @@ export const MEDICO: SoftwareVerticalContent = {
   h1Rest: " que atiende, agenda y ordena toda tu clínica",
   thesis:
     "No es un chatbot: es el sistema con el que opera tu consultorio. Agenda, ficha facial y corporal, agente IA por WhatsApp y Clinera Intelligence en un solo lugar.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. Migramos tus datos en el onboarding. Un solo modo de agendamiento: Agentic.`,
+  sub: `Prueba gratis sin tarjeta. Migramos tus datos en el onboarding. Con Vertex, la IA agenda por ti.`,
   heroViews: ["ficha", "corporal", "aura", "intelligence"],
   includesH2: "Qué incluye el software clínico",
   includes: [
@@ -118,7 +114,7 @@ export const MEDICO: SoftwareVerticalContent = {
     },
     {
       title: "Agente IA (AURA)",
-      body: "Atiende por WhatsApp 24/7: califica, agenda y confirma sobre tu agenda. Incluido en Vortex.",
+      body: "Atiende por WhatsApp 24/7: califica, agenda y confirma sobre tu agenda. Incluido en Vertex.",
     },
     {
       title: "Clinera Intelligence",
@@ -160,7 +156,7 @@ export const MEDICO: SoftwareVerticalContent = {
     },
     {
       q: "¿Sirve para un consultorio chico?",
-      a: `Sí. Vortex (US$ ${vortex.monthlyUsd}/mes) cubre hasta ${vortex.professionals} profesionales, con WhatsApp, Instagram y Facebook en una bandeja conectada a tu agenda y ficha, y el agente IA que agenda por ti.`,
+      a: `Sí. El plan Gratis incluye una agenda y la bandeja de WhatsApp, Instagram y Facebook. Con Vertex, AURA también responde y reserva citas por ti.`,
     },
     {
       q: "¿Se integra con Reservo, AgendaPro o Medilink?",
@@ -180,12 +176,12 @@ export const MEDICO: SoftwareVerticalContent = {
     },
     {
       q: "¿Qué hace el agente IA?",
-      a: "AURA (incluida en Vortex) atiende por WhatsApp, califica y agenda sola sobre tu calendario.",
+      a: "AURA (incluida en Vertex) atiende por WhatsApp, califica y agenda sola sobre tu calendario.",
     },
   ],
   meta: {
     title: "Software médico para clínicas: agenda, ficha clínica y agente IA",
-    description: `Software médico para clínicas: agenda, ficha facial y corporal, y agente IA por WhatsApp. Desde US$ ${PLAN_DESDE_USD}/mes. Sin integrar agendas de terceros: migramos tus datos.`,
+    description: `Software médico para clínicas: agenda, ficha facial y corporal, y agente IA por WhatsApp. Prueba gratis sin tarjeta. Sin integrar agendas de terceros: migramos tus datos.`,
     keywords: [
       "software médico",
       "software clínico",
@@ -211,7 +207,7 @@ export const DENTAL: SoftwareVerticalContent = {
   h1Rest: " que llena tus sillones y ordena tu clínica",
   thesis:
     "Agenda, odontograma FDI, ficha del paciente y un agente IA que confirma por WhatsApp. Clinera es el software con el que opera la clínica dental — no un bot al lado de Dentalink.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. Odontograma por pieza y cara, presupuesto por WhatsApp. Migración en el onboarding.`,
+  sub: `Prueba gratis sin tarjeta. Odontograma por pieza y cara, presupuesto por WhatsApp. Migración en el onboarding.`,
   heroViews: ["odonto", "ficha", "aura", "intelligence"],
   includesH2: "Qué incluye el software para clínicas dentales",
   includes: [
@@ -287,7 +283,7 @@ export const DENTAL: SoftwareVerticalContent = {
     },
     {
       q: "¿Cómo agenda el agente IA?",
-      a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real de tus sillones y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vortex.",
+      a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real de tus sillones y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vertex.",
     },
     {
       q: "¿Cómo es la implementación y la migración?",
@@ -296,7 +292,7 @@ export const DENTAL: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Software dental para clínicas: agenda, odontograma y agente IA",
-    description: `Software dental para clínicas: agenda, odontograma FDI y agente IA por WhatsApp. Desde US$ ${PLAN_DESDE_USD}/mes. Migración en el onboarding, sin integrar agendas de terceros.`,
+    description: `Software dental para clínicas: agenda, odontograma FDI y agente IA por WhatsApp. Prueba gratis sin tarjeta. Migración en el onboarding, sin integrar agendas de terceros.`,
     keywords: [
       "software dental",
       "software para clínicas dentales",
@@ -321,7 +317,7 @@ export const ESTETICA: SoftwareVerticalContent = {
   h1Rest: " que agenda, ficha y confirma por WhatsApp",
   thesis:
     "Clinera es un software para clínicas estéticas con agenda, ficha facial y corporal con consentimientos y fotos del paciente, y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. CRM incluido, sin integrar agendas de terceros. Un solo modo de agendamiento: Agentic.`,
+  sub: `Prueba gratis sin tarjeta. CRM incluido, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
   heroViews: ["corporal", "ficha", "aura", "intelligence"],
   includesH2: "Qué incluye el software para clínicas estéticas",
   includes: [
@@ -339,7 +335,7 @@ export const ESTETICA: SoftwareVerticalContent = {
     },
     {
       title: "Agente IA (AURA)",
-      body: "Atiende el WhatsApp de la clínica 24/7: responde, califica y agenda sobre tu agenda real. Incluido en Vortex.",
+      body: "Atiende el WhatsApp de la clínica 24/7: responde, califica y agenda sobre tu agenda real. Incluido en Vertex.",
     },
     {
       title: "Clinera Intelligence",
@@ -381,7 +377,7 @@ export const ESTETICA: SoftwareVerticalContent = {
     },
     {
       q: "¿Sirve para una clínica de una sola sucursal?",
-      a: `Sí. Vortex (US$ ${vortex.monthlyUsd}/mes) cubre hasta ${vortex.professionals} profesionales, con WhatsApp, Instagram y Facebook en una bandeja conectada a tu agenda y ficha, y el agente IA que agenda por ti.`,
+      a: `Sí. El plan Gratis incluye una agenda y la bandeja de WhatsApp, Instagram y Facebook. Con Vertex, AURA también responde y reserva citas por ti.`,
     },
     {
       q: "¿Reemplaza a AgendaPro o a Reservo?",
@@ -401,12 +397,12 @@ export const ESTETICA: SoftwareVerticalContent = {
     },
     {
       q: "¿Cómo agenda el agente IA?",
-      a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real del equipo y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vortex.",
+      a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real del equipo y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vertex.",
     },
   ],
   meta: {
     title: "Software para clínicas estéticas: agenda, ficha y agente IA",
-    description: `Software para clínicas estéticas: agenda, ficha facial y corporal, CRM y agente IA que agenda por WhatsApp 24/7. Desde US$ ${PLAN_DESDE_USD}/mes. Migramos tus datos, sin integrar agendas de terceros.`,
+    description: `Software para clínicas estéticas: agenda, ficha facial y corporal, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos, sin integrar agendas de terceros.`,
     keywords: [
       "software para clínicas estéticas",
       "software clínica estética",
@@ -431,7 +427,7 @@ export const WHATSAPP_IA: SoftwareVerticalContent = {
   h1Rest: " para clínicas: AURA agenda, reagenda y confirma por ti",
   thesis:
     "AURA es el agente de IA de Clinera que atiende el WhatsApp de tu clínica 24/7: consulta la disponibilidad real, agenda, reagenda y cancela dentro de la conversación, sin links. Trabaja sobre la agenda y la ficha de Clinera, con tu número conectado vía Meta.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. El agente IA que agenda viene incluido en ${PLAN_IA_DESDE.name} (US$ ${PLAN_IA_DESDE.monthlyUsd}/mes).`,
+  sub: `Prueba gratis sin tarjeta. El agente IA que agenda viene incluido en Vertex (US$ ${vertex.mensualUsd} por profesional al mes con pago mensual).`,
   heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué hace el agendamiento por WhatsApp con IA de Clinera",
   includes: [
@@ -462,9 +458,9 @@ export const WHATSAPP_IA: SoftwareVerticalContent = {
   ],
   deepDive: {
     eyebrow: "Qué incluye",
-    h2: "El agente IA viene incluido en Vortex",
-    body: `${PLAN_IA_DESDE.name} trae hasta ${PLAN_IA_DESDE.professionals} profesionales y ${nf(PLAN_IA_DESDE.iaCredits)} créditos de IA al mes. Si necesitas más profesionales o más IA, lo vemos contigo en la videollamada.`,
-    bullets: PLAN_IA_DESDE.features.slice(0, 5).map((f) => f),
+    h2: "El agente IA viene incluido en Vertex",
+    body: `Vertex incluye ${credits} créditos de IA al mes por profesional. Puedes añadir más créditos dentro de Clinera.`,
+    bullets: vertex.suma,
   },
   aura: {
     eyebrow: "Agente IA · en vivo",
@@ -497,7 +493,7 @@ export const WHATSAPP_IA: SoftwareVerticalContent = {
     },
     {
       q: "¿Cuántos créditos de IA incluye?",
-      a: `${PLAN_IA_DESDE.name} incluye ${nf(PLAN_IA_DESDE.iaCredits)} créditos de IA al mes. Si necesitas más, lo vemos contigo en la videollamada.`,
+      a: `Vertex incluye ${credits} créditos de IA al mes por profesional. Puedes añadir más créditos dentro de Clinera.`,
     },
     {
       q: "¿AURA reemplaza a mi recepcionista?",
@@ -510,7 +506,7 @@ export const WHATSAPP_IA: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Agendamiento por WhatsApp con IA para clínicas",
-    description: `Agendamiento automático por WhatsApp con IA para clínicas: AURA agenda, reagenda y confirma 24/7 sobre la agenda y la ficha de Clinera. Desde US$ ${PLAN_DESDE_USD}/mes.`,
+    description: `Agendamiento automático por WhatsApp con IA para clínicas: AURA agenda, reagenda y confirma 24/7 sobre la agenda y la ficha de Clinera. Prueba gratis sin tarjeta.`,
     keywords: [
       "agendamiento por whatsapp con IA",
       "agendamiento automático clínicas",
@@ -534,7 +530,7 @@ export const CLINICAS: SoftwareVerticalContent = {
   h1Rest: " que agenda, ficha y atiende tu WhatsApp con IA",
   thesis:
     "Clinera es el software, o programa de gestión, con el que opera una clínica médica o estética: agenda por profesional, ficha clínica electrónica, módulo de pagos, CRM y un agente de IA (AURA) que atiende y agenda por WhatsApp 24/7. Migramos tus datos en el onboarding.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. Un solo sistema de gestión, sin integrar agendas de terceros. Un solo modo de agendamiento: Agentic.`,
+  sub: `Prueba gratis sin tarjeta. Un solo sistema de gestión, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
   heroViews: ["ficha", "aura", "intelligence"],
   includesH2: "Qué incluye un programa de gestión para clínicas",
   includes: [
@@ -552,7 +548,7 @@ export const CLINICAS: SoftwareVerticalContent = {
     },
     {
       title: "Agente IA (AURA)",
-      body: "Atiende el WhatsApp de la clínica 24/7: responde, califica y agenda sobre tu agenda real. Incluido en Vortex.",
+      body: "Atiende el WhatsApp de la clínica 24/7: responde, califica y agenda sobre tu agenda real. Incluido en Vertex.",
     },
     {
       title: "Recordatorios y confirmación",
@@ -596,7 +592,7 @@ export const CLINICAS: SoftwareVerticalContent = {
     },
     {
       q: "¿Sirve para una clínica de una sola sucursal?",
-      a: `Sí. Vortex (US$ ${vortex.monthlyUsd}/mes) cubre hasta ${vortex.professionals} profesionales, con WhatsApp, Instagram y Facebook en una bandeja conectada a tu agenda y ficha, y el agente IA que agenda por ti.`,
+      a: `Sí. El plan Gratis incluye una agenda y la bandeja de WhatsApp, Instagram y Facebook. Con Vertex, AURA también responde y reserva citas por ti.`,
     },
     {
       q: "¿Se integra con la agenda que usamos hoy?",
@@ -612,12 +608,12 @@ export const CLINICAS: SoftwareVerticalContent = {
     },
     {
       q: "¿Cómo agenda el agente IA?",
-      a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real del equipo y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vortex.",
+      a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real del equipo y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vertex.",
     },
   ],
   meta: {
     title: "Software para clínicas: agenda, ficha y agente IA",
-    description: `Software y programa de gestión para clínicas: agenda, ficha clínica electrónica, pagos, CRM y agente IA que agenda por WhatsApp 24/7. Desde US$ ${PLAN_DESDE_USD}/mes. Migramos tus datos.`,
+    description: `Software y programa de gestión para clínicas: agenda, ficha clínica electrónica, pagos, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos.`,
     keywords: [
       "software para clínicas",
       "programa para clínicas",
@@ -642,7 +638,7 @@ export const RECORDATORIOS: SoftwareVerticalContent = {
   h1Rest: " para clínicas: confirma y reagenda sin llamar uno por uno",
   thesis:
     "Clinera envía recordatorios de citas por WhatsApp y pide la confirmación del paciente de forma automática. Si el paciente no puede asistir, AURA, el agente de IA, reagenda en la misma conversación sobre la agenda real de la clínica, para que el horario libre se vuelva a llenar.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. Sin llamar paciente por paciente. Un solo modo de agendamiento: Agentic.`,
+  sub: `Prueba gratis sin tarjeta. Sin llamar paciente por paciente. Con Vertex, la IA agenda por ti.`,
   heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué hacen los recordatorios de citas de Clinera",
   includes: [
@@ -725,7 +721,7 @@ export const RECORDATORIOS: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Recordatorios de citas por WhatsApp para clínicas",
-    description: `Recordatorios y confirmación automática de citas por WhatsApp para clínicas. AURA confirma y reagenda en la conversación, sobre tu agenda real. Desde US$ ${PLAN_DESDE_USD}/mes.`,
+    description: `Recordatorios y confirmación automática de citas por WhatsApp para clínicas. AURA confirma y reagenda en la conversación, sobre tu agenda real. Prueba gratis sin tarjeta.`,
     keywords: [
       "recordatorios de citas por whatsapp",
       "confirmación automática de citas",
@@ -749,7 +745,7 @@ export const CRM: SoftwareVerticalContent = {
   h1Rest: " que vive dentro de tu agenda, tu ficha y tu WhatsApp",
   thesis:
     "Clinera incluye un CRM para clínicas dentro del mismo software de la agenda y la ficha clínica: sigue a cada lead desde el primer mensaje de WhatsApp hasta la cita, conserva el historial del paciente y atribuye las campañas de Meta y Google. No conectas dos sistemas: es un solo programa.",
-  sub: `Desde US$ ${PLAN_DESDE_USD}/mes. CRM incluido en todos los planes, sin integrar agendas de terceros. Un solo modo de agendamiento: Agentic.`,
+  sub: `Prueba gratis sin tarjeta. CRM incluido en todos los planes, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
   heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué incluye el CRM para clínicas de Clinera",
   includes: [
@@ -832,7 +828,7 @@ export const CRM: SoftwareVerticalContent = {
   ],
   meta: {
     title: "CRM para clínicas: leads, pacientes y campañas",
-    description: `CRM para clínicas incluido en el software de agenda y ficha: seguimiento de leads por WhatsApp, pacientes y atribución de campañas Meta y Google. Desde US$ ${PLAN_DESDE_USD}/mes.`,
+    description: `CRM para clínicas incluido en el software de agenda y ficha: seguimiento de leads por WhatsApp, pacientes y atribución de campañas Meta y Google. Prueba gratis sin tarjeta.`,
     keywords: [
       "CRM para clínicas",
       "CRM para clínicas estéticas",
@@ -868,7 +864,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
     h1Accent: o.accent,
     h1Rest: " que agenda, ficha y confirma por WhatsApp",
     thesis: o.thesis,
-    sub: `Desde US$ ${PLAN_DESDE_USD}/mes. Agenda, ficha y CRM en un solo sistema, sin integrar agendas de terceros. Un solo modo de agendamiento: Agentic.`,
+    sub: `Prueba gratis sin tarjeta. Agenda, ficha y CRM en un solo sistema, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
     heroViews: ["ficha", "aura", "intelligence"],
     includesH2: `Qué incluye el software para ${o.profesional}`,
     includes: [
@@ -882,7 +878,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
       },
       {
         title: "Agente IA (AURA)",
-        body: "Atiende el WhatsApp de la consulta 24/7: responde, califica y agenda sobre tu agenda real. Incluido en Vortex.",
+        body: "Atiende el WhatsApp de la consulta 24/7: responde, califica y agenda sobre tu agenda real. Incluido en Vertex.",
       },
       {
         title: "Recordatorios y confirmación",
@@ -926,7 +922,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
       },
       {
         q: "¿Sirve para un profesional que trabaja solo?",
-        a: `Sí. Vortex (US$ ${vortex.monthlyUsd}/mes) cubre hasta ${vortex.professionals} profesionales, con WhatsApp, Instagram y Facebook en una bandeja conectada a tu agenda y ficha, y el agente IA que agenda por ti.`,
+        a: `Sí. El plan Gratis incluye una agenda y la bandeja de WhatsApp, Instagram y Facebook. Con Vertex, AURA también responde y reserva citas por ti.`,
       },
       {
         q: "¿Se integra con la agenda que usamos hoy?",
@@ -934,7 +930,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
       },
       {
         q: "¿Cómo agenda el agente IA?",
-        a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vortex.",
+        a: "AURA (en vivo) conversa por WhatsApp, consulta la disponibilidad real y deja la cita creada. Reagenda y cancela en la misma conversación. Incluido en Vertex.",
       },
       {
         q: "¿Puedo adaptar la ficha a mi especialidad?",
@@ -947,7 +943,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
     ],
     meta: {
       title: `Software para ${o.profesional}: agenda, ficha y agente IA`,
-      description: `Software para ${o.profesional}: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Desde US$ ${PLAN_DESDE_USD}/mes. Migramos tus datos.`,
+      description: `Software para ${o.profesional}: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos.`,
       keywords: o.keywords,
     },
   };

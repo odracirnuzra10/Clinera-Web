@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { GRAD, Wordmark } from "./Brand";
 import { CtaRegistro, CtaAsistencia } from "@/components/cta/CtaPar";
 
@@ -25,6 +25,7 @@ type NavV3Props = {
 // mismo par.
 export default function NavV3(_props: NavV3Props) {
   void _props;
+  const burger = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -36,9 +37,23 @@ export default function NavV3(_props: NavV3Props) {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 981px)");
+    const close = () => setMobileOpen(false);
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        burger.current?.focus();
+      }
+    }
+    desktop.addEventListener("change", close);
+    document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previous;
+      desktop.removeEventListener("change", close);
+      document.removeEventListener("keydown", onKey);
     };
   }, [mobileOpen]);
 
@@ -100,7 +115,7 @@ export default function NavV3(_props: NavV3Props) {
           alignItems: "center",
         }}
       >
-        <Link href="/" style={{ textDecoration: "none" }} aria-label="Clinera.io">
+        <Link href="/" style={{ textDecoration: "none" }} onClick={() => setMobileOpen(false)} aria-label="Clinera.io">
           <Wordmark size={22} />
         </Link>
 
@@ -156,6 +171,9 @@ export default function NavV3(_props: NavV3Props) {
         <button
           type="button"
           className="nav-v3-burger"
+          ref={burger}
+          aria-expanded={mobileOpen}
+          aria-controls={mobileOpen ? "menu-clinera" : undefined}
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setMobileOpen((v) => !v)}
         >
@@ -178,7 +196,7 @@ export default function NavV3(_props: NavV3Props) {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="nav-v3-mobile">
+        <div className="nav-v3-mobile" id="menu-clinera" onClick={(e) => { if ((e.target as Element).closest("a")) setMobileOpen(false); }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <Link href="/funciones" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link">Software</Link>
             {MENU_PMFC ? <Link href="/blog/metodologia-pmfc-rentabilidad-clinicas-esteticas" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" style={{ color: "#7C3AED" }}>PMFC</Link> : null}
@@ -212,6 +230,9 @@ export default function NavV3(_props: NavV3Props) {
           cursor: pointer;
         }
         .nav-v3-mobile {
+          max-height: calc(100dvh - 72px);
+          overflow-y: auto;
+          box-sizing: border-box;
           padding: 20px 24px 28px;
           background: #fff;
           border-top: 1px solid #f0f0f0;
@@ -234,7 +255,7 @@ export default function NavV3(_props: NavV3Props) {
           text-decoration: none;
           border-bottom: 1px solid #f3f2f0;
         }
-        @media (max-width: 860px) {
+        @media (max-width: 980px) {
           :global(.nav-v3-top) { display: none !important; }
           :global(.nav-v3-links) { display: none !important; }
           :global(.nav-v3-actions) { display: none !important; }
@@ -243,8 +264,9 @@ export default function NavV3(_props: NavV3Props) {
           /* Con «Contratar Hex» en la barra, los 80 px de margen no dejaban espacio para el menú. */
           .nav-v3-main { padding-left: 16px !important; padding-right: 12px !important; }
         }
-        @media (max-width: 720px) {
-          :global(header > div > div) { padding-left: 28px !important; padding-right: 28px !important; }
+        @media (max-width: 370px) {
+          .nav-v3-main { padding-inline: 8px !important; }
+          .nav-v3-hex-movil :global(a) { font-size: 12px !important; padding-inline: 8px !important; }
         }
       `}</style>
     </header>

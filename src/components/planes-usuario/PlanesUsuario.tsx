@@ -110,9 +110,12 @@ export default function PlanesUsuario() {
         <p className={s.kicker}>Planes · por profesional</p>
         <h1 className={s.titulo}>Paga por quien atiende. La recepción no paga.</h1>
         <p className={s.bajada}>
-          Agenda, fichas clínicas y recetas en todos los planes, también en el Gratis, que es para siempre. Pagas por
-          cada profesional con agenda y pasas a un plan de pago cuando necesites más.
+          Empieza con una agenda, fichas clínicas y recetas para un profesional, gratis para siempre.
+          Si necesitas más agendas, paga solo por quienes atienden.
         </p>
+        <div data-hero-registro style={{ marginBottom: 24 }}>
+          <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />
+        </div>
         <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
           <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
             Mensual
@@ -243,6 +246,9 @@ export default function PlanesUsuario() {
               ? `Desde ${UMBRAL_GRANDES} profesionales conviene Clínicas grandes: precio por volumen y ejecutivo dedicado.`
               : `Desde ${UMBRAL_GRANDES} profesionales conviene Clínicas grandes.`}
           </p>
+          <div style={{ gridColumn: "1 / -1", textAlign: "center" }} data-calc-cta>
+            {convieneGrandes ? <CtaAsistencia /> : <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />}
+          </div>
         </div>
       </section>
 

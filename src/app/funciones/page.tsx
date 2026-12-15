@@ -4,9 +4,9 @@ import FooterV3 from "@/components/brand-v3/Footer";
 import FuncionesV3 from "@/components/interior-v3/FuncionesV3";
 
 export const metadata: Metadata = {
-  title: "Vortex — el software con IA para clínicas",
+  title: "Agenda, fichas clínicas y WhatsApp con IA",
   description:
-    "Vortex, el software de Clinera: agenda, ficha clínica, bandeja de WhatsApp, Instagram y Facebook, AURA que responde y agenda, y Clinera Intelligence, el agente interno de tus números. US$ 279/mes.",
+    "Organiza citas, fichas y mensajes con Clinera. Prueba gratis sin tarjeta para un profesional. Con Vertex, AURA responde y agenda por WhatsApp.",
   alternates: { canonical: "https://www.clinera.io/funciones" },
   openGraph: { url: "https://www.clinera.io/funciones" },
 };

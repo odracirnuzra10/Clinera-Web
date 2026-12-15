@@ -69,13 +69,13 @@ export function IntelligenceHomeSection() {
       <div className={styles.homeInner}>
         <div className={`${styles.homeCopy} reveal`}>
           <span className={styles.kicker}>
-            <SparkIcon /> Clinera Intelligence · agente interno de Vortex
+            <SparkIcon /> Clinera Intelligence · asistente de tu clínica
           </span>
           <h2 className={styles.homeTitle}>
             Pregúntale a tu clínica. <span>Te responde con tus números.</span>
           </h2>
           <p className={styles.homeLead}>
-            Clinera Intelligence, el agente interno de Vortex, te asiste con los números de tu clínica:
+            Clinera Intelligence te ayuda con los números de tu clínica:
             escribe la pregunta en lenguaje natural y recibe cifras reales, con
             gráficos generados al momento. En el producto aparece como función de reportes.
           </p>
@@ -142,13 +142,13 @@ export function IntelligencePlataformaSection({
       <div className={styles.platInner}>
         <div className={styles.platIntro}>
           <span className={styles.kicker}>
-            <SparkIcon /> Clinera Intelligence · agente interno de Vortex
+            <SparkIcon /> Clinera Intelligence · asistente de tu clínica
           </span>
           <h2>
             Conversa con <span>toda tu operación</span>.
           </h2>
           <p>
-            Clinera Intelligence, el agente interno de Vortex, te asiste con los datos reales de tu clínica:
+            Clinera Intelligence te ayuda con los datos reales de tu clínica:
             pregunta en lenguaje natural y responde sin reportes manuales ni planillas.
             En el producto aparece como función de reportes.
           </p>

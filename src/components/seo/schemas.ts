@@ -1,4 +1,4 @@
-import { PLANES_TRIAL } from "@/content/planes-trial";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 import { pageDate } from "@/content/page-dates";
 import {
   ADDRESS_COUNTRY,
@@ -96,16 +96,18 @@ export const entityGraph = {
   "@graph": [oacgOrgNode, clineraOrgNode, ricardoPersonNode],
 };
 
-/** Un Offer por plan (mensual), misma fuente que `/planes` y el home (`planes-trial.ts`, 7-nov-2026). */
-export const softwareOffers = PLANES_TRIAL.map((plan) => ({
-  "@type": "Offer" as const,
-  name: plan.name,
-  price: String(plan.monthlyUsd),
-  priceCurrency: "USD",
-  availability: "https://schema.org/InStock",
-  url: `${SITE_URL}/planes`,
-  description: `${plan.name}: US$ ${plan.monthlyUsd}/mes. ${plan.incluye.join(", ")}. Prueba gratis de 7 días.`,
-}));
+export const softwareOffers = PLANES_USUARIO.filter((p) => p.mensualUsd !== null).map((p) => ({
+    "@type": "Offer",
+    name: p.nombre,
+    price: String(p.mensualUsd),
+    priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+    url: `${SITE_URL}/planes`,
+    description:
+      p.mensualUsd === 0
+        ? `${p.nombre}: gratis para siempre. ${p.bajada}`
+        : `${p.nombre}: US$ ${p.mensualUsd} por profesional al mes. ${p.bajada}`,
+  }));
 
 export const softwareSchema = {
   "@context": "https://schema.org",

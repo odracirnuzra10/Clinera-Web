@@ -11,8 +11,8 @@ import { planDeAlta } from "@/lib/plan-de-alta";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 
 const PREFIJOS = ["+56", "+52", "+57", "+51", "+54", "+593", "+598", "+1"];
-const PLAN_NOMBRE: Record<string, string> = { flux: "Flux", hex: "Hex", xcale: "Xcale" };
-const RESUMEN = "Conecta WhatsApp, Facebook e Instagram y agenda pacientes con IA. 7 días, sin tarjeta de crédito.";
+const PLAN_NOMBRE: Record<string, string> = { gratis: "Gratis", flux: "Flux", hex: "Hex", xcale: "Xcale" };
+const RESUMEN = "Prueba gratis sin tarjeta. El plan Gratis incluye un profesional y no vence.";
 const RESUMEN_ASISTENCIA = "Deja tus datos y te abrimos WhatsApp con nuestro equipo.";
 // «Solicita asistencia» del sitio (Ricardo, 7-nov-2026) abre este mismo modal en modo asistencia: pide los datos,
 // manda el lead y después abre WhatsApp. Solo se intercepta el WhatsApp de ventas genérico: las landings de anuncios
@@ -66,7 +66,7 @@ async function enviarLead(datos: Datos, modo: Modo): Promise<string> {
 }
 
 function guardarLead(datos: Datos, plan: string, eventId: string, modo: Modo) {
-  const q = new URLSearchParams(location.search);
+  const q = campaign();
   let lead = "organico";
   if (q.get("gclid") || q.get("gbraid") || q.get("wbraid")) lead = "google-ads";
   else if (q.get("fbclid")) lead = "meta-ads";
@@ -91,11 +91,28 @@ function guardarLead(datos: Datos, plan: string, eventId: string, modo: Modo) {
       source_path: rutaActual(),
       landing_url: location.href,
       plan,
-      servicio_interes_label: modo === "asistencia" ? "Solicita asistencia" : `${nombrePlan} demo 7 días`,
+      servicio_interes_label: modo === "asistencia" ? "Solicita asistencia" : nombrePlan,
       servicio_interes: "ambas",
       event_id: eventId,
     }),
   }).catch(() => {});
+}
+
+const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "gbraid", "wbraid"];
+// Conservar la campaña dentro de la pestaña al comparar planes antes del alta.
+// Una nueva campaña reemplaza la anterior completa. Nunca guardar el resto de la URL.
+function campaign() {
+  const query = new URLSearchParams(location.search);
+  const params = new URLSearchParams();
+  for (const key of CAMPAIGN_KEYS) {
+    const value = query.get(key);
+    if (value) params.set(key, value);
+  }
+  try {
+    if (params.size) sessionStorage.setItem("clinera_campaign", params.toString());
+    else return new URLSearchParams(sessionStorage.getItem("clinera_campaign") || "");
+  } catch { /* El registro funciona aunque el navegador bloquee el almacenamiento. */ }
+  return params;
 }
 
 function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo = ""): string {
@@ -113,8 +130,8 @@ function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo
   const fbp = cookie("_fbp"), fbc = cookie("_fbc");
   if (fbp) u.searchParams.set("fbp", fbp);
   if (fbc) u.searchParams.set("fbc", fbc);
-  const q = new URLSearchParams(location.search);
-  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid"]) {
+  const q = campaign();
+  for (const k of CAMPAIGN_KEYS) {
     const v = q.get(k);
     if (v) u.searchParams.set(k, v);
   }
@@ -124,7 +141,7 @@ function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo
 export default function RegistroModal() {
   const [abierto, setAbierto] = useState(false);
   const [modo, setModo] = useState<Modo>("registro");
-  const [plan, setPlan] = useState("xcale");
+  const [plan, setPlan] = useState("gratis");
   const [prefijo, setPrefijo] = useState("+56");
   const [celular, setCelular] = useState("");
   const [error, setError] = useState("");
@@ -135,12 +152,14 @@ export default function RegistroModal() {
 
   // Cualquier enlace «Regístrate gratis» del sitio abre el modal (sin JS, el enlace sigue llevando a la landing).
   useEffect(() => {
+    campaign();
     function alClic(e: MouseEvent) {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const el = e.target as Element | null;
       const wa = el?.closest?.(`a[data-cta-asistencia][href="${WA_ASISTENCIA}"]`);
       if (wa) {
         e.preventDefault();
+        setPlan(planDeAlta(wa.getAttribute("data-plan-elegido"), rutaActual()));
         setModo("asistencia");
         setError("");
         setEnviando(false);
@@ -155,7 +174,11 @@ export default function RegistroModal() {
       const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"), rutaActual());
       try {
         const w = window as unknown as { dataLayer?: unknown[] };
-        (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual() });
+        (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual(),
+          plan_interes: a.getAttribute("data-plan-elegido") || planFinal,
+          ubicacion: a.closest("[data-plan-card]") ? "tarjeta" : a.closest(".nav-v3-main, .nav-v3-mobile") ? "menu" :
+            a.closest("[data-calc-cta]") ? "calculadora" : a.closest(".flota-cta") ? "flotante" : a.closest(".hero, [data-hero-registro]") ? "hero" :
+            a.closest("footer") ? "pie" : a.closest(".cierre") ? "cierre" : "contenido" });
       } catch {}
       location.assign(urlAlta(null, planFinal, "", (a.getAttribute("data-clinica") || "").slice(0, 120)));
     }

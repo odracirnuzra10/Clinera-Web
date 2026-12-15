@@ -74,7 +74,7 @@ export default function StickyMobileCTA() {
     return () => io.disconnect();
   }, [pathname]);
 
-  if (!enabled || dismissed || !scrolledPast || demoALaVista || relatoALaVista) return null;
+  if (pathname === "/planes" || !enabled || dismissed || !scrolledPast || demoALaVista || relatoALaVista) return null;
 
   const dismiss = () => {
     sessionStorage.setItem("sticky-cta-dismissed", "1");
@@ -96,8 +96,8 @@ export default function StickyMobileCTA() {
             <IconoIg />
             <IconoAgenda />
           </span>
-          <p className="flota-tit">Activa tu cuenta gratis</p>
-          <p className="flota-sub">7 días · sin tarjeta</p>
+          <p className="flota-tit">Prueba gratis sin tarjeta</p>
+          <p className="flota-sub">Gratis para 1 profesional</p>
         </div>
         <a href={registroHref(search)} suppressHydrationWarning data-cta-registro className="flota-go">
           <span>{CTA_REGISTRO_LABEL}</span>
