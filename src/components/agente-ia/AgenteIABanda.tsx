@@ -19,7 +19,7 @@
 
 import { ChannelLogo } from "@/components/pricing/PlanChannelLogos";
 import type { PlanChannel } from "@/content/pricing";
-import { CTA_VENTAS_LABEL, CTA_VENTAS_PATH, PLANES } from "@/content/planes";
+import { CTA_VENTAS_LABEL, CTA_VENTAS_PATH } from "@/content/planes";
 import CtaPar from "@/components/cta/CtaPar";
 import styles from "./AgenteIABanda.module.css";
 
@@ -72,7 +72,6 @@ export default function AgenteIABanda({
   // href y ctaLabel quedaron de antes del 4-nov-2026: la banda lleva siempre el par de CTA.
   void href;
   void ctaLabel;
-  const [vortex, ecosistema] = PLANES;
 
   return (
     <section className={`${styles.wrap} ${enColumna ? styles.enColumna : ""}`} aria-label="Activa tu ecosistema" data-agente-ia-banda>
@@ -129,7 +128,7 @@ export default function AgenteIABanda({
           {/* Ricardo, 4-nov-2026: los dos CTA del sitio (panel oscuro: secundario con borde blanco). */}
           <CtaPar oscuro />
           <span className={styles.note}>
-            {vortex.name} (US$ {vortex.monthlyUsd}/mes) trae el software con agente IA; {ecosistema.name} (US$ {ecosistema.monthlyUsd}/mes) suma el marketing.
+            El agente IA está incluido en Vertex. Consulta con el equipo por los servicios de marketing.
           </span>
         </div>
       </div>

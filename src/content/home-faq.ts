@@ -1,14 +1,16 @@
-import { PLANES_TRIAL_FAQ } from "@/content/planes-trial";
+import { faqPlanesUsuario } from "@/content/planes-usuario";
 
 // Fuente única del FAQ del home: la consume la sección <Faq /> de
 // home-v3/sections.tsx y el JSON-LD FAQPage de src/app/page.tsx.
-// Ricardo, 7-nov-2026: el home vende la prueba gratis con Flux, Hex y Xcale
-// (antes, Vortex y Ecosistema). Las preguntas de planes salen de `planes-trial.ts`.
 export const HOME_FAQ = [
-  ...PLANES_TRIAL_FAQ.slice(0, 3),
+  {
+    q: "¿Necesito tarjeta para probar Clinera?",
+    a: "No. El plan Gratis incluye agenda, fichas clínicas y recetas para un profesional. Puedes usarlo sin límite de tiempo.",
+  },
+  ...faqPlanesUsuario(),
   {
     q: "¿Qué es Clinera Intelligence?",
-    a: "Es el agente interno de tu clínica. Le preguntas cuánto vendiste, cómo va tu agenda o quién te debe, y te responde con los datos de tu clínica. Viene en los tres planes.",
+    a: "Es el agente interno de tu clínica. Le preguntas cuánto vendiste, cómo va tu agenda o quién te debe, y te responde con los datos de tu clínica. Está incluido en todos los planes.",
   },
   {
     q: "¿Necesito cambiar mi número de WhatsApp?",

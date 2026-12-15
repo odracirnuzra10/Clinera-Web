@@ -79,7 +79,8 @@ test.describe("/planes", () => {
     expect(await fondo('[data-plan-card="lux"] a[data-cta-registro]')).toBe("none");
     expect(await fondo('[data-plan-card="gratis"] a[data-cta-registro]')).toBe("none");
     // Ricardo, 13-dic-2026: no hay prueba de 7 días. Los tres planes de registro dicen «Empieza gratis».
-    await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis|Prueba 7/i);
+    await expect(page.locator("[data-hero-registro]")).toContainText("Prueba gratis sin tarjeta");
+    await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis de 7|Prueba 7/i);
     for (const id of ["gratis", "lux", "vertex"]) {
       await expect(page.locator(`[data-plan-card="${id}"] a[data-cta-registro]`)).toHaveText("Empieza gratis");
     }

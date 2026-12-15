@@ -22,8 +22,7 @@ import {
 import { IntelligencePlataformaSection } from "@/components/IntelligenceSection";
 import HeroCarousel from "@/components/plataforma/HeroCarousel";
 import AuraNetwork from "@/components/plataforma/AuraNetwork";
-import PlanesVigentes from "@/components/pricing/PlanesVigentes";
-import { PLAN_DESDE_USD } from "@/content/planes";
+import Link from "next/link";
 import type { SoftwareVerticalContent } from "./content";
 
 function subscribeLocation() {
@@ -130,7 +129,16 @@ export default function SoftwareVerticalLanding({
         <CrmBand content={content} />
         <Testimonios />
         <PrensaCNN />
-        <PlanesVigentes />
+        <section id="planes" style={{ textAlign: "center", padding: "48px 20px" }}>
+          <h2>Prueba gratis sin tarjeta</h2>
+          <p style={{ margin: "16px auto 24px", maxWidth: 560 }}>
+            Una agenda gratis para siempre. Con Lux puedes sumar profesionales y con Vertex la IA responde y agenda por ti.
+          </p>
+          <CtaPar centrado />
+          <Link href="/planes" style={{ display: "inline-block", marginTop: 20, color: "#5b21b6" }}>
+            Comparar planes y calcular el precio
+          </Link>
+        </section>
         <FaqSection faqs={content.faqs} />
         <FinalCta content={content} agendaHref={agendaHref} />
       </main>
@@ -559,7 +567,7 @@ function FinalCta({
               color: "#A0A6B2",
             }}
           >
-            Desde US$ {PLAN_DESDE_USD}/mes
+            Plan Gratis para 1 profesional
           </div>
         </div>
       </div>

@@ -15,7 +15,7 @@ const PASOS: Paso[] = [
     idx: "01",
     title: "Conversa y califica",
     desc: "Tu IA responde por WhatsApp 24/7: precios, horarios, profesionales, qué incluye cada tratamiento. Entiende el contexto del paciente antes de proponer una hora.",
-    innerEyebrow: "Incluido en Vortex",
+    innerEyebrow: "Incluido en Vertex",
   },
   {
     idx: "02",
@@ -23,13 +23,13 @@ const PASOS: Paso[] = [
     desc: "Sin links, sin fricción, sin salir del chat. Consulta la disponibilidad real de tu agenda, valida profesional, sala y duración, y deja la cita creada.",
     tag: "EL NÚCLEO",
     featured: true,
-    innerEyebrow: "Incluido en Vortex",
+    innerEyebrow: "Incluido en Vertex",
   },
   {
     idx: "03",
     title: "Reagenda, cancela y confirma",
     desc: "Detecta conflictos y propone alternativas, libera el cupo al cancelar, cobra la reserva y manda el recordatorio. Todo dentro de la misma conversación.",
-    innerEyebrow: "Incluido en Vortex",
+    innerEyebrow: "Incluido en Vertex",
   },
 ];
 
@@ -43,8 +43,7 @@ export default function ModosAgendamiento() {
             Tu IA no manda links. Agenda sola.
           </h2>
           <p className={styles.modoSubtitle} style={{ marginTop: 14, fontSize: 16, color: "#4B5563", lineHeight: 1.55, maxWidth: 660 }}>
-            Un solo modo de agendamiento, agéntico de principio a fin: la IA razona, consulta tu
-            agenda y ejecuta la acción. Disponible en todos los planes.
+            Con Vertex, AURA consulta tu agenda, confirma la disponibilidad y reserva la hora en el mismo chat.
           </p>
         </div>
 

@@ -286,7 +286,7 @@ function CreditsView({ run }: { run: number }) {
     <div className={styles.view}>
       <div className={styles.viewHead}>
         <div>
-          <span className={styles.eyebrow}>Consumo · Vortex</span>
+          <span className={styles.eyebrow}>Consumo · Vertex</span>
           <strong>Bolsa de créditos · este mes</strong>
         </div>
         <span className={styles.livePill}><i />En vivo</span>
@@ -298,11 +298,11 @@ function CreditsView({ run }: { run: number }) {
           <strong>
             <CountUp value={11840} run={run} prefix="" />
           </strong>
-          <small>de 28.000 · Vortex</small>
+          <small>de 28.000 · 14 profesionales</small>
         </div>
         <div className={styles.creditsMeter} aria-hidden="true">
           <div className={styles.creditsMeterTrack}>
-            <i className={styles.creditsMeterFill} style={{ width: "68%" }} />
+            <i className={styles.creditsMeterFill} style={{ width: "57.7%" }} />
             <span className={styles.creditsMeterMark} style={{ left: "80%" }} title="Aviso 80%" />
           </div>
           <div className={styles.creditsMeterLabels}>

@@ -20,7 +20,7 @@ test("/kimi-gratis abre la cuenta gratis, sin prueba de 7 días", async ({ page 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.locator("h1")).toHaveText("Empieza gratis sin riesgo y haz crecer tu clínica");
+  await expect(page.locator("h1")).toHaveText("Prueba gratis sin tarjeta");
   await expect(page.locator("#hero-cta")).toContainText("Empieza gratis");
   await expect(page.locator("[data-testid=pasos-hero] li")).toHaveCount(3);
   // Testimonio en video de la Dra. María del Valle con su Instagram (14-nov-2026).
@@ -345,7 +345,7 @@ test("/prueba-gratis: la demo viva personaliza el chat y deja el nombre en el fo
 // son el mismo archivo; /contrata-mx es otra copia y no entra en esta prueba.
 test("/contrata no menciona una prueba de 7 días", async ({ page }) => {
   await page.goto("/contrata", { waitUntil: "domcontentloaded" });
-  await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis|Prueba 7/i);
+  await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis de 7|Prueba 7/i);
   const html = await page.content();
-  expect(html).not.toMatch(/7 días|prueba gratis|Prueba 7/i);
+  expect(html).not.toMatch(/7 días|prueba gratis de 7|Prueba 7/i);
 });

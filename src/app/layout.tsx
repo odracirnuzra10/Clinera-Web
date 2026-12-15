@@ -10,10 +10,7 @@ import { PriceModalityProvider } from "@/components/pricing/PriceModalityProvide
 import SkipLink from "@/components/SkipLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { entityGraph } from "@/components/seo/schemas";
-import { PLANES_TRIAL } from "@/content/planes-trial";
-
-/** Precio público más bajo de /planes (fuente: planes-trial.ts). */
-const DESDE_USD = Math.min(...PLANES_TRIAL.map((p) => p.monthlyUsd));
+const PRODUCT_DESCRIPTION = "Agenda, fichas y mensajes en un solo lugar. Prueba gratis sin tarjeta con un profesional. Con Vertex, la IA responde y agenda por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.clinera.io"),
@@ -22,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Clinera",
   },
   description:
-    "Clinera es la C de la metodología PMFC (propuesta de valor, marketing, framework comercial y Clinera) para clínicas estéticas y médicas en LATAM: más rentabilidad, campañas que traen pacientes y AURA, que los agenda y confirma.",
+    PRODUCT_DESCRIPTION,
   keywords: [
     "agendamiento con IA",
     "WhatsApp clinica",
@@ -43,7 +40,7 @@ export const metadata: Metadata = {
     siteName: "Clinera",
     title: "Clinera | Metodología PMFC y software con IA para clínicas",
     description:
-      `Metodología PMFC para clínicas estéticas y médicas: propuesta de valor, marketing, framework comercial y Clinera, el software con IA. Desde USD ${DESDE_USD}/mes.`,
+      PRODUCT_DESCRIPTION,
     images: [
       {
         url: "/images/og-banner.png",
@@ -57,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Clinera | Metodología PMFC y software con IA para clínicas",
     description:
-      `Metodología PMFC para clínicas estéticas y médicas: propuesta de valor, marketing, framework comercial y Clinera, el software con IA. Desde USD ${DESDE_USD}/mes.`,
+      PRODUCT_DESCRIPTION,
     images: ["/images/og-banner.png"],
   },
   // icons handled automatically by Next.js (src/app/icon.png + apple-icon.png)

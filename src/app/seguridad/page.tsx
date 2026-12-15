@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   CONTACTO_PRIVACIDAD,
   SEGURIDAD_FAQ,
-  ULTIMA_ACTUALIZACION,
 } from "@/content/seguridad";
 
 const URL = "https://www.clinera.io/seguridad";
@@ -99,7 +98,3 @@ export default function SeguridadPage() {
     </>
   );
 }
-
-// Referenciada en el pie del documento; se deja exportada para que un cambio de
-// fecha en el contenido no pase silencioso por el build.
-export const revisionPublicada = ULTIMA_ACTUALIZACION;
