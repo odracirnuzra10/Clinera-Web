@@ -1855,3 +1855,7 @@ Siguen con Flux / Hex / Xcale, a propósito: `/contrata-mx`, `/home2` y `/home-m
 # Registro gratuito y conversión (15-dic-2026)
 
 En el sitio principal, «Prueba gratis sin tarjeta» abre una cuenta Gratis permanente para un profesional. El inicio, /planes y sus datos estructurados usan planes-usuario.ts. El botón de registro sin selección también abre Gratis. Conservar el catálogo React si se regenera HomeNuevo. El interés en Lux o Vertex se registra en dataLayer, nunca como plan de alta. El evento registro_ir_app mide clics. Medir cuentas creadas con account_created. Pruebas en tests/registro-modal.spec.ts. Los carritos y la campaña mexicana mantienen su configuración independiente.
+
+## /contrata como landing de registro (15-dic-2026)
+
+El HTML compartido por /contrata, /prueba-gratis y /kimi-gratis conserva noindex. La cabecera fija reemplaza la tarjeta flotante y se respeta Atrás. La demostración de Vertex se puede personalizar sin pasar por un formulario antes del registro. El evento prueba_gratis_ir_app conserva el plan de alta gratis y distingue ubicación y plan de interés. Usar account_created para medir el alta real. Si la portada adopta esta estructura, mantener la ruta / de Next con sus metadatos y el catálogo compartido. No redirigir / a la landing publicitaria.
