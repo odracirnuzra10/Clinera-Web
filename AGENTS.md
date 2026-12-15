@@ -1800,11 +1800,10 @@ default `xcale` fuera de `/planes`. En `/planes` (y en `/planes2`, por si el cli
 `vertex` pasan a `gratis`. En `/contrata` cualquier alta es `gratis`, también si el clic trae `lux`, `vertex` o
 `xcale`. `/prueba-gratis` y `/kimi-gratis` sirven el mismo HTML (`public/kimi-gratis/index.html`), así que cambian
 juntos. `/contrata-mx` es otro archivo y no.
-**Conversaciones extra: US$ 48 (Ricardo, 13-dic-2026).** El paquete de 1.000 conversaciones sigue
-aparte del de créditos. El precio vive en `EXTRA_CONVERSACIONES` (`planes-usuario.ts`) y la frase sale de
-`textoExtraConversaciones()`. La FAQ de `/planes` y el bloque «Puedes sumar» de `/contrata`
-(`public/kimi-gratis/index.html`, a mano) dicen US$ 48. El US$ 98 es el pack viejo de `planes.ts` y
-`planes-nuevos.ts`; no se copia acá. Guardián: `tests/planes2.spec.ts`.
+**El único adicional de /planes y /contrata es el pack de créditos (Ricardo, 15-dic-2026).**
+«1.000 conversaciones por US$ 48» salió de la FAQ y de «Puedes sumar»: contradecía el pack de
+10.000 créditos. Ese US$ 48 sigue en el home (`planes-trial.ts`, Flux/Hex/Xcale) y en `/nace`.
+El US$ 98 de `planes.ts` y `planes-nuevos.ts` tampoco se publica aquí. Guardián: `tests/planes2.spec.ts`.
 **Créditos IA extra en /planes y /contrata: US$ 50 por 10.000 (Ricardo, 15-dic-2026).** El mismo
 precio rinde la mitad de créditos y el rango de conversaciones sube a 500–600. La fuente de este
 catálogo es `PACK_CREDITOS_USUARIO` en `planes-usuario.ts` (`textoPackCreditosUsuario()`: «US$ 50 por
@@ -1849,6 +1848,6 @@ La landing que sirven `/contrata`, `/prueba-gratis` y `/kimi-gratis` (`public/ki
 
 El HTML estático no importa TypeScript. Las frases que tienen que coincidir (qué suma cada plan, el precio visible, la nota, el botón y el adicional) viven en helpers de `src/content/planes-usuario.ts`, los mismos que usa `PlanesUsuario`. El bloque las repite a mano. Guardián: `tests/kimi-gratis.spec.ts` («el bloque de planes de /contrata coincide con planes-usuario.ts»).
 
-**Sin prueba de 7 días (Ricardo, 13-dic-2026, el mismo día).** El marco ya no dice «Pruébalos GRATIS 7 días». El plan Gratis es para siempre; Lux y Vertex son para cuando necesitan más profesionales. `textoCta` devuelve «Empieza gratis» en los tres, y el JS de la landing (`urlAlta`) fija `plan=gratis` aunque el botón esté en la tarjeta de Lux o Vertex. El hero, el cierre y la barra flotante dicen lo mismo y abren la misma cuenta. Clínicas grandes sigue en «Solicita asistencia». El estilo de la tarjeta recomendada (wash y botón negro) y el anual por defecto no cambiaron. No se copió la calculadora ni el FAQ. «Puedes sumar» repite `textoExtraConversaciones()` (US$ 48) y el pack de créditos de `planes-usuario.ts` (US$ 50 por 10.000, aprox. 500 a 600 conversaciones; Ricardo, 15-dic-2026). Guardián: `tests/kimi-gratis.spec.ts` («/contrata no menciona una prueba de 7 días»).
+**Sin prueba de 7 días (Ricardo, 13-dic-2026, el mismo día).** El marco ya no dice «Pruébalos GRATIS 7 días». El plan Gratis es para siempre; Lux y Vertex son para cuando necesitan más profesionales. `textoCta` devuelve «Empieza gratis» en los tres, y el JS de la landing (`urlAlta`) fija `plan=gratis` aunque el botón esté en la tarjeta de Lux o Vertex. El hero, el cierre y la barra flotante dicen lo mismo y abren la misma cuenta. Clínicas grandes sigue en «Solicita asistencia». El estilo de la tarjeta recomendada (wash y botón negro) y el anual por defecto no cambiaron. No se copió la calculadora ni el FAQ. «Puedes sumar» repite solo el pack de créditos de `planes-usuario.ts` (US$ 50 por 10.000, aprox. 500 a 600 conversaciones). Ya no dice «1.000 conversaciones por US$ 48» (Ricardo, 15-dic-2026). Guardián: `tests/kimi-gratis.spec.ts` («/contrata no menciona una prueba de 7 días»).
 
 Siguen con Flux / Hex / Xcale, a propósito: `/contrata-mx`, `/home2` y `/home-mix`, `/presentacion`, `/presentacion-tecnica`, `/nace`, `/kimi` y `/home-nuevo` (estos dos son el carrito Flux, otro catálogo), `/planes` y el home (`planes-trial.ts`), `public/llms.txt` y `llms-full.txt`. `/contrata?plan=`, `?carrito=` y `?pago=` siguen siendo el carrito de Flux.

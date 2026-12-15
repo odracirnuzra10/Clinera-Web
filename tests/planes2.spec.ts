@@ -1,11 +1,5 @@
 import { expect, test } from "@playwright/test";
-import {
-  EXTRA_CONVERSACIONES,
-  PACK_CREDITOS_USUARIO,
-  precioPorProfesional,
-  textoExtraConversaciones,
-  textoPackCreditosUsuario,
-} from "../src/content/planes-usuario";
+import { PACK_CREDITOS_USUARIO, precioPorProfesional, textoPackCreditosUsuario } from "../src/content/planes-usuario";
 
 // /planes (Ricardo, 14-dic-2026): el catálogo por profesional que estaba en /planes2.
 // Solo pagan los profesionales con agenda (confirmado por Ricardo, 25-nov). Se indexa.
@@ -102,27 +96,6 @@ test.describe("/planes", () => {
     await expect(page.locator("[data-calc-vertex]")).toContainText(String(precioPorProfesional(29, true) * 15));
   });
 
-  test("el paquete de 1.000 conversaciones extra es US$ 48", async ({ page }) => {
-    expect(EXTRA_CONVERSACIONES).toEqual({ cantidad: 1000, usd: 48 });
-    const frase = textoExtraConversaciones();
-    expect(frase).toBe("Si faltan, agregas 1.000 conversaciones por US$ 48.");
-    expect(frase).not.toContain("98");
-
-    await page.goto("/planes", { waitUntil: "load" });
-    const respuesta = page.locator("dd").filter({ hasText: "Si faltan" });
-    await expect(respuesta).toHaveCount(1);
-    await expect(respuesta).toContainText(frase);
-    await expect(respuesta).toContainText("US$ 48");
-    await expect(respuesta).not.toContainText("98");
-
-    // /contrata no importa el TS: el bloque de planes repite la misma frase a mano.
-    await page.goto("/contrata", { waitUntil: "domcontentloaded" });
-    const addons = page.locator("[data-testid=kimi-gratis-addons]");
-    await expect(addons).toContainText(frase);
-    await expect(addons).toContainText("US$ 48");
-    await expect(addons).not.toContainText("98");
-  });
-
   test("el pack de créditos IA es US$ 50 por 10.000", async ({ page }) => {
     expect(PACK_CREDITOS_USUARIO).toEqual({
       creditos: 10_000,
@@ -140,13 +113,16 @@ test.describe("/planes", () => {
     await expect(pack).not.toContainText("US$ 25");
     await expect(pack).not.toContainText("5.000 créditos");
     await expect(pack).not.toContainText("5000 créditos");
-    const respuesta = page.locator("dd").filter({ hasText: "Si faltan" });
+    const respuesta = page.locator("dd").filter({ hasText: "10.000 créditos" });
+    await expect(respuesta).toHaveCount(1);
     await expect(respuesta).toContainText(textoPackCreditosUsuario());
     await expect(respuesta).toContainText("2.000 créditos IA, unas 100 a 200 conversaciones");
-    await expect(respuesta).toContainText("1.000 conversaciones por US$ 48");
+    await expect(respuesta).not.toContainText("1.000 conversaciones por US$ 48");
+    await expect(respuesta).not.toContainText("US$ 48");
     const main = await page.locator("main").innerText();
     expect(main).not.toMatch(/5\.?000 créditos/);
     expect(main).not.toContain("20.000 créditos");
+    expect(main).not.toContain("Si faltan, agregas");
     expect(main).not.toContain("US$ 25");
 
     await page.goto("/contrata", { waitUntil: "domcontentloaded" });
@@ -154,7 +130,8 @@ test.describe("/planes", () => {
     await expect(addons).toContainText("US$ 50");
     await expect(addons).toContainText("10.000 créditos IA (aprox. 500 a 600 conversaciones)");
     await expect(addons).not.toContainText("20.000 créditos");
-    await expect(addons).toContainText("1.000 conversaciones por US$ 48");
+    await expect(addons).not.toContainText("1.000 conversaciones por US$ 48");
+    await expect(addons).not.toContainText("US$ 48");
     await expect(addons).not.toContainText("5000 créditos");
     await expect(addons).not.toContainText("US$ 25");
   });

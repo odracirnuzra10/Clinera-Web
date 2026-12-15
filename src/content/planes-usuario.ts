@@ -84,15 +84,9 @@ export const INCLUYE_TODOS = ["Clinera Intelligence: ventas y agenda al día", "
 export const CREDITOS_VERTEX = { porProfesional: 2000, conversacionesMin: 100, conversacionesMax: 200 };
 
 /**
- * Paquete adicional de conversaciones que publica este catálogo (FAQ de /planes2
- * y el bloque «Puedes sumar» de /contrata). Ricardo, 13-dic-2026: US$ 48.
- * El US$ 98 es el pack viejo de planes.ts y planes-nuevos.ts; no se publica aquí.
- */
-export const EXTRA_CONVERSACIONES = { cantidad: 1000, usd: 48 };
-
-/**
- * Pack de créditos IA de este catálogo (Ricardo, 15-dic-2026): US$ 50 = 10.000 créditos,
- * aprox. 500 a 600 conversaciones. Antes eran 20.000 por el mismo precio.
+ * Único adicional de este catálogo (Ricardo, 15-dic-2026): US$ 50 = 10.000 créditos,
+ * aprox. 500 a 600 conversaciones. El paquete «1.000 conversaciones por US$ 48» salió
+ * de la FAQ y de /contrata el mismo día: contradecía este pack.
  * pack-creditos-ia.ts sigue en 20.000 a propósito: lo consumen el home (Flux/Hex/Xcale)
  * y planes.ts. No unificarlos sin decidir ese catálogo.
  */
@@ -152,12 +146,6 @@ export function textoCta(plan: PlanUsuario): string {
   return "Empieza gratis";
 }
 
-/** El paquete de conversaciones que publica la FAQ de /planes. El de créditos IA es PACK_CREDITOS_USUARIO. */
-export function textoExtraConversaciones(): string {
-  const cantidad = EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL");
-  return `Si faltan, agregas ${cantidad} conversaciones por US$ ${EXTRA_CONVERSACIONES.usd}.`;
-}
-
 /** Las mismas preguntas que pinta PlanesUsuario, para el FAQPage de /planes. */
 export function faqPlanesUsuario(): { q: string; a: string }[] {
   const lux = PLANES_USUARIO.find((p) => p.id === "lux")!;
@@ -175,7 +163,7 @@ export function faqPlanesUsuario(): { q: string; a: string }[] {
     },
     {
       q: "¿Qué pasa si se acaban los créditos de IA?",
-      a: `En Vertex cada profesional trae ${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas ${CREDITOS_VERTEX.conversacionesMin} a ${CREDITOS_VERTEX.conversacionesMax} conversaciones. ${textoPackCreditosUsuario()}. ${textoExtraConversaciones()}`,
+      a: `En Vertex cada profesional trae ${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas ${CREDITOS_VERTEX.conversacionesMin} a ${CREDITOS_VERTEX.conversacionesMax} conversaciones. ${textoPackCreditosUsuario()}.`,
     },
     {
       q: "¿Puedo cambiar de plan?",
