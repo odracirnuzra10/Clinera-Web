@@ -1,15 +1,19 @@
-// Ricardo, 7-nov-2026: «Regístrate gratis» del sitio abre el modal de registro en la misma página;
-// /prueba-gratis queda solo para los anuncios. Componente: src/components/registro/RegistroModal.tsx.
 import { expect, test } from "@playwright/test";
 import { planDeAlta } from "../src/lib/plan-de-alta";
 
-// Ricardo, 10-nov-2026: «Regístrate gratis» ya no abre el formulario: va directo a app.clinera.io.
-test("el «Regístrate gratis» del home va directo a app.clinera.io, sin formulario ni lead", async ({ page }) => {
+test("el recorrido del home permite seguir al registro sin esperar ni crear un lead", async ({ page }) => {
   const llamadas: string[] = [];
   await page.route("**/api/wizard", (r) => { llamadas.push("wizard"); return r.fulfill({ status: 200, body: "{}" }); });
   await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
   await page.goto("/?utm_source=prueba", { waitUntil: "networkidle" });
   await page.locator('[data-home2-registro="hero"]').click();
+  const demo = page.locator("[data-tour-registro]");
+  await expect(demo).toBeVisible();
+  await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-45.mp4");
+  await page.keyboard.press("Escape");
+  await expect(demo).toHaveCount(0);
+  await page.locator('[data-home2-registro="hero"]').click();
+  await page.locator("[data-continuar-alta]").click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
   expect(alta.searchParams.get("plan")).toBe("gratis");
@@ -86,12 +90,21 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux/);
     await expect(page.locator("[data-home2-registro]")).toBeInViewport();
     await page.locator(".comparar").click();
-    await expect(page.locator("[data-hero-registro]")).toBeVisible();
+    await expect(page.locator(".flota, #marcaHero")).toHaveCount(0);
+    await expect(page.locator("#prensa iframe")).toHaveAttribute("src", /1205127087/);
+    await expect(page.locator("#planes [data-plan-card]")).toHaveCount(4);
+    await expect(page.locator("[data-calc-vertex]")).toContainText("115");
+    await page.getByRole("button", { name: "Mensual", exact: true }).click();
+    await expect(page.locator("[data-calc-lux]")).toContainText("75");
+    await expect(page.locator("[data-calc-vertex]")).toContainText("145");
+    await page.locator("[data-toggle-anual] button").last().click();
+    await expect(page.locator("[data-calc-lux]")).toContainText("60");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.locator("#calc-prof").press("End");
     await expect(page.locator("[data-calc-cta] [data-cta-asistencia]")).toBeVisible();
     await page.locator("#calc-prof").press("Home");
     await page.locator("[data-calc-cta] [data-cta-registro]").click();
+    await page.locator("[data-continuar-alta]").click();
     await page.waitForURL("https://app.clinera.io/auth/register**");
     const q = new URL(page.url()).searchParams;
     expect(q.get("plan")).toBe("gratis");

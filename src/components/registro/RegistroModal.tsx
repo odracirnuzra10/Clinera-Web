@@ -1,11 +1,6 @@
 "use client";
 
-// Modal «Crea tu cuenta gratis» del sitio (Ricardo, 7-nov-2026). Todo «Regístrate gratis» del sitio
-// (enlaces con data-cta-registro: menú, home, planes, tarjeta flotante) abre este modal en la misma página en vez
-// de ir a /prueba-gratis: la landing queda solo para los anuncios. Mismo contrato que el modal de la landing
-// (public/kimi-gratis/index.html): Lead US$ 3 al pixel + CAPI con el mismo event_id, lead a /api/wizard y
-// después app.clinera.io/auth/register con los datos y la atribución.
-
+// El home ofrece el recorrido antes del alta. La asistencia mantiene su formulario.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { planDeAlta } from "@/lib/plan-de-alta";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
@@ -139,6 +134,20 @@ function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo
 }
 
 export default function RegistroModal() {
+  const [tour, setTour] = useState<(() => void) | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (!tour || !dialog.current) return;
+    const node = dialog.current;
+    node.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      node.close();
+      document.body.style.overflow = overflow;
+    };
+  }, [tour]);
+
   const [abierto, setAbierto] = useState(false);
   const [modo, setModo] = useState<Modo>("registro");
   const [plan, setPlan] = useState("gratis");
@@ -172,15 +181,20 @@ export default function RegistroModal() {
       // previo. El lead entra al CRM por el webhook de la plataforma (account_created).
       e.preventDefault();
       const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"), rutaActual());
-      try {
-        const w = window as unknown as { dataLayer?: unknown[] };
-        (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual(),
-          plan_interes: a.getAttribute("data-plan-elegido") || planFinal,
-          ubicacion: a.closest("[data-plan-card]") ? "tarjeta" : a.closest(".nav-v3-main, .nav-v3-mobile") ? "menu" :
-            a.closest("[data-calc-cta]") ? "calculadora" : a.closest(".flota-cta") ? "flotante" : a.closest(".hero, [data-hero-registro]") ? "hero" :
-            a.closest("footer") ? "pie" : a.closest(".cierre") ? "cierre" : "contenido" });
-      } catch {}
-      location.assign(urlAlta(null, planFinal, "", (a.getAttribute("data-clinica") || "").slice(0, 120)));
+      const continuar = () => {
+        try {
+          const w = window as unknown as { dataLayer?: unknown[] };
+          (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual(),
+            plan_interes: a.getAttribute("data-plan-elegido") || planFinal,
+            ubicacion: a.closest("[data-plan-card]") ? "tarjeta" : a.closest(".nav-v3-main, .nav-v3-mobile") ? "menu" :
+              a.closest("[data-calc-cta]") ? "calculadora" : a.closest(".flota-cta") ? "flotante" : a.closest(".hero, [data-hero-registro]") ? "hero" :
+              a.closest("footer") ? "pie" : a.closest(".cierre") ? "cierre" : "contenido" });
+        } catch {}
+        location.assign(urlAlta(null, planFinal, "", (a.getAttribute("data-clinica") || "").slice(0, 120)));
+      };
+      if (rutaActual() === "/" && typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElement.prototype.showModal === "function") {
+        setTour(() => continuar);
+      } else continuar();
     }
     document.addEventListener("click", alClic);
     return () => document.removeEventListener("click", alClic);
@@ -233,6 +247,27 @@ export default function RegistroModal() {
     location.assign(urlAlta(datos, plan, eventId));
   }
 
+  if (tour) return (
+    <dialog ref={dialog} aria-labelledby="tour-title" data-tour-registro
+      onCancel={() => setTour(null)}
+      onClick={e => { if (e.target === e.currentTarget) setTour(null); }}
+      style={{ width: "min(800px, 96vw)", maxWidth: "96vw", maxHeight: "94dvh", margin: "auto", padding: 0, border: 0, borderRadius: 20, background: "white", color: "#111125" }}>
+      <style>{`dialog[data-tour-registro]::backdrop{background:rgba(12,11,34,.7)}`}</style>
+      <div style={{ padding: "12px clamp(12px,3vw,24px) 20px", textAlign: "center" }}>
+        <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", gap:8}}>
+          <h2 id="tour-title" style={{fontSize:"clamp(17px,3vw,24px)", margin:0}}>Clinera en 45 segundos</h2>
+          <button type="button" aria-label="Cerrar video" onClick={() => setTour(null)}
+            style={{border:0, background:"transparent", color:"inherit", cursor:"pointer", fontSize:28, minWidth:44, minHeight:44}}>×</button>
+        </div>
+        <video src="/videos/clinera-45.mp4" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA."
+          controls playsInline muted autoPlay={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
+          style={{display:"block",width:"100%",aspectRatio:"8/5",maxHeight:"54dvh",borderRadius:12,background:"#111125",marginTop:8}} />
+        <p style={{fontSize:14,lineHeight:1.4,margin:"14px 0",color:"#4b5563"}}>Plan Gratis para un profesional. Sin tarjeta ni vencimiento.</p>
+        <button type="button" onClick={tour} data-continuar-alta
+          style={{width:"100%",maxWidth:380,minHeight:50,borderRadius:30,border:0,background:"linear-gradient(110deg,#2563eb,#7c3aed,#b821cb)",fontSize:16,fontWeight:700,color:"#fff",cursor:"pointer"}}>Crear mi cuenta gratis →</button>
+      </div>
+    </dialog>
+  );
   if (!abierto) return null;
   const celInvalido = !!error && error.startsWith("Revisa el celular");
 
