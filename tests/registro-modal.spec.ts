@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import { planDeAlta } from "../src/lib/plan-de-alta";
 
-test("el recorrido del home permite seguir al registro sin esperar ni crear un lead", async ({ page }) => {
+test("el alta del home exige ver todo el recorrido sin saltos ni leads previos", async ({ page }) => {
+  test.setTimeout(90000);
   const llamadas: string[] = [];
   await page.route("**/api/wizard", (r) => { llamadas.push("wizard"); return r.fulfill({ status: 200, body: "{}" }); });
   await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
@@ -10,10 +11,21 @@ test("el recorrido del home permite seguir al registro sin esperar ni crear un l
   const demo = page.locator("[data-tour-registro]");
   await expect(demo).toBeVisible();
   await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-45.mp4");
+  await expect(demo.locator("video")).toHaveJSProperty("muted", false);
+  await expect(demo.locator("video")).toHaveJSProperty("duration", 45);
+  await expect(demo.locator('track[kind="captions"]')).toHaveAttribute("srcLang", "es");
+  const continuar = demo.locator("[data-continuar-alta]");
+  await expect(continuar).toBeDisabled();
+  await demo.locator("video").evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 44.9; });
+  await expect.poll(() => demo.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(5);
+  await expect(continuar).toBeDisabled();
   await page.keyboard.press("Escape");
   await expect(demo).toHaveCount(0);
   await page.locator('[data-home2-registro="hero"]').click();
-  await page.locator("[data-continuar-alta]").click();
+  await expect(continuar).toBeDisabled();
+  await demo.locator("video").evaluate((v: HTMLVideoElement) => v.play());
+  await expect(continuar).toBeEnabled({ timeout: 60000 });
+  await continuar.click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
   expect(alta.searchParams.get("plan")).toBe("gratis");
@@ -83,6 +95,7 @@ test("«Solicita asistencia» abre el modal en modo asistencia y después WhatsA
 
 for (const width of [320, 390, 1440]) {
   test(`registro desde portada y calculadora a ${width}px`, async ({ page }) => {
+    test.setTimeout(90000);
     await page.setViewportSize({ width, height: 844 });
     await page.route("https://app.clinera.io/**", r => r.fulfill({ status: 200, body: "ok" }));
     await page.goto("/?utm_source=test&utm_campaign=clinera&gbraid=sample");
@@ -104,7 +117,11 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator("[data-calc-cta] [data-cta-asistencia]")).toBeVisible();
     await page.locator("#calc-prof").press("Home");
     await page.locator("[data-calc-cta] [data-cta-registro]").click();
-    await page.locator("[data-continuar-alta]").click();
+    const boton = page.locator("[data-continuar-alta]");
+    await expect(boton).toBeDisabled();
+    await page.locator("[data-tour-registro] video").evaluate((v: HTMLVideoElement) => v.play());
+    await expect(boton).toBeEnabled({ timeout: 60000 });
+    await boton.click();
     await page.waitForURL("https://app.clinera.io/auth/register**");
     const q = new URL(page.url()).searchParams;
     expect(q.get("plan")).toBe("gratis");
