@@ -45,17 +45,20 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
     }
   });
 
-  test("el pack de créditos IA es US$ 50 por 20.000", async ({ page }) => {
+  test("el pack de créditos IA es US$ 50 por 10.000", async ({ page }) => {
     await page.goto("/planes", { waitUntil: "domcontentloaded" });
     const adicionales = page.locator("[data-adicionales]");
     await expect(adicionales).toContainText("US$ 50");
-    await expect(adicionales).toContainText("20.000 créditos IA (aprox. 500 conversaciones)");
+    await expect(adicionales).toContainText("10.000 créditos IA (aprox. 500 a 600 conversaciones)");
+    await expect(adicionales).not.toContainText("20.000 créditos");
     await expect(adicionales).not.toContainText("US$ 48");
     await expect(adicionales).not.toContainText("US$ 25");
     await expect(adicionales).not.toContainText("5000 créditos");
-    const faq = await page.locator("dd").filter({ hasText: "Si faltan" }).innerText();
-    expect(faq).toContain("US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones)");
-    expect(faq).toContain("1.000 conversaciones por US$ 48");
+    const faq = await page.locator("dd").filter({ hasText: "10.000 créditos" }).innerText();
+    expect(faq).toContain("US$ 50 por 10.000 créditos IA (aprox. 500 a 600 conversaciones)");
+    expect(faq).toContain("2.000 créditos IA, unas 100 a 200 conversaciones");
+    expect(faq).not.toContain("1.000 conversaciones por US$ 48");
+    expect(faq).not.toContain("US$ 48");
     const texto = await page.locator("main").evaluate((el) => el.textContent || "");
     expect(texto).not.toContain("5000 créditos de IA por US$ 25");
     expect(texto).not.toContain("5.000 créditos");

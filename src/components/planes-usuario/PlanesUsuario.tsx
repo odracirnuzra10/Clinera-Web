@@ -9,11 +9,12 @@ import {
   CLINICO_TODOS,
   INCLUYE_TODOS,
   PLANES_USUARIO,
+  etiquetaPackCreditosUsuario,
   faqPlanesUsuario,
+  precioPackCreditosUsuario,
   precioPorProfesional,
   type PlanUsuario,
 } from "@/content/planes-usuario";
-import { etiquetaPackCreditosIA, precioPackCreditosIA } from "@/content/pack-creditos-ia";
 import s from "./PlanesUsuario.module.css";
 
 // Rediseño (dic-2026): mismo contenido y mismas cifras de planes-usuario.ts; cambia la jerarquía.
@@ -178,8 +179,8 @@ export default function PlanesUsuario() {
         <p className={s.sumasNota}>Se elige después, dentro de la plataforma.</p>
         <ul>
           <li>
-            <b>{precioPackCreditosIA()}</b>
-            <span>{etiquetaPackCreditosIA()}</span>
+            <b>{precioPackCreditosUsuario()}</b>
+            <span>{etiquetaPackCreditosUsuario()}</span>
           </li>
         </ul>
       </section>
