@@ -709,8 +709,8 @@ header.nav{background:#fff;border-bottom-color:#EAEAEA}
 .sumas ul{display:grid;grid-template-columns:1fr;gap:0;border:1px solid #EAEAEA;border-radius:12px;background:#fff;overflow:hidden}
 .sumas li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding:14px 18px;border:0;border-radius:0;border-top:1px solid #EAEAEA;background:#fff}
 .sumas li:first-child{border-top:0}
-.sumas b{display:block;font-size:1.05rem;font-weight:600;letter-spacing:-.03em}
-.sumas span{color:#6B6B6B;font-size:.95rem}
+.sumas b{display:block;font-size:1.05rem;font-weight:600;letter-spacing:-.03em;flex:none;white-space:nowrap}
+.sumas span{color:#6B6B6B;font-size:.95rem;min-width:0}
 .flujo-fuentes .ch{width:22px;height:22px;flex:none}
 .flujo-fuentes li{border-radius:12px;border-color:#EAEAEA;background:#fff;font-weight:600}
 .conector i{background:#009FE3;box-shadow:0 0 0 4px rgba(0,159,227,.16)}
@@ -1634,9 +1634,9 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
       <h3>Puedes sumar</h3>
       <!-- Frase de textoExtraConversaciones() en src/content/planes-usuario.ts. Ricardo, 13-dic-2026: US$ 48. -->
       <p class="nota">Si faltan, agregas 1.000 conversaciones por US$ 48.</p>
-      <!-- Frase de etiquetaPackCreditosIA() / precioPackCreditosIA() en src/content/pack-creditos-ia.ts. Ricardo, 14-dic-2026. -->
+      <!-- Frase de etiquetaPackCreditosUsuario() / precioPackCreditosUsuario() en src/content/planes-usuario.ts. Ricardo, 15-dic-2026: 10.000 créditos. -->
       <ul>
-        <li><b>US$ 50</b><span>20.000 créditos IA (aprox. 500 conversaciones)</span></li>
+        <li><b>US$ 50</b><span>10.000 créditos IA (aprox. 500 a 600 conversaciones)</span></li>
       </ul>
     </div>
   </div>

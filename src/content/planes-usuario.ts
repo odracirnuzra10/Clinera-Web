@@ -6,8 +6,6 @@
 // Ricardo, 11-dic-2026: Vertex incluye «Constructor web con IA conectado a tu agenda».
 // Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal).
 
-import { textoPackCreditosIA } from "@/content/pack-creditos-ia";
-
 export const ANUAL_DESCUENTO = 0.2;
 
 export type PlanUsuario = {
@@ -92,6 +90,35 @@ export const CREDITOS_VERTEX = { porProfesional: 2000, conversacionesMin: 100, c
  */
 export const EXTRA_CONVERSACIONES = { cantidad: 1000, usd: 48 };
 
+/**
+ * Pack de créditos IA de este catálogo (Ricardo, 15-dic-2026): US$ 50 = 10.000 créditos,
+ * aprox. 500 a 600 conversaciones. Antes eran 20.000 por el mismo precio.
+ * pack-creditos-ia.ts sigue en 20.000 a propósito: lo consumen el home (Flux/Hex/Xcale)
+ * y planes.ts. No unificarlos sin decidir ese catálogo.
+ */
+export const PACK_CREDITOS_USUARIO = {
+  creditos: 10_000,
+  usd: 50,
+  conversacionesMin: 500,
+  conversacionesMax: 600,
+} as const;
+
+export function precioPackCreditosUsuario(): string {
+  return `US$ ${PACK_CREDITOS_USUARIO.usd}`;
+}
+
+/** «10.000 créditos IA (aprox. 500 a 600 conversaciones)». */
+export function etiquetaPackCreditosUsuario(): string {
+  const creditos = PACK_CREDITOS_USUARIO.creditos.toLocaleString("es-CL");
+  const { conversacionesMin, conversacionesMax } = PACK_CREDITOS_USUARIO;
+  return `${creditos} créditos IA (aprox. ${conversacionesMin} a ${conversacionesMax} conversaciones)`;
+}
+
+/** «US$ 50 por 10.000 créditos IA (aprox. 500 a 600 conversaciones)». */
+export function textoPackCreditosUsuario(): string {
+  return `${precioPackCreditosUsuario()} por ${etiquetaPackCreditosUsuario()}`;
+}
+
 export function precioPorProfesional(mensualUsd: number, anual: boolean): number {
   return anual ? Math.round(mensualUsd * (1 - ANUAL_DESCUENTO)) : mensualUsd;
 }
@@ -125,7 +152,7 @@ export function textoCta(plan: PlanUsuario): string {
   return "Empieza gratis";
 }
 
-/** El paquete de conversaciones que publica la FAQ de /planes. El de créditos IA vive en pack-creditos-ia.ts. */
+/** El paquete de conversaciones que publica la FAQ de /planes. El de créditos IA es PACK_CREDITOS_USUARIO. */
 export function textoExtraConversaciones(): string {
   const cantidad = EXTRA_CONVERSACIONES.cantidad.toLocaleString("es-CL");
   return `Si faltan, agregas ${cantidad} conversaciones por US$ ${EXTRA_CONVERSACIONES.usd}.`;
@@ -148,7 +175,7 @@ export function faqPlanesUsuario(): { q: string; a: string }[] {
     },
     {
       q: "¿Qué pasa si se acaban los créditos de IA?",
-      a: `En Vertex cada profesional trae ${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas ${CREDITOS_VERTEX.conversacionesMin} a ${CREDITOS_VERTEX.conversacionesMax} conversaciones. ${textoPackCreditosIA()}. ${textoExtraConversaciones()}`,
+      a: `En Vertex cada profesional trae ${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas ${CREDITOS_VERTEX.conversacionesMin} a ${CREDITOS_VERTEX.conversacionesMax} conversaciones. ${textoPackCreditosUsuario()}. ${textoExtraConversaciones()}`,
     },
     {
       q: "¿Puedo cambiar de plan?",

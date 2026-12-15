@@ -1,8 +1,8 @@
-// Pack de créditos IA que vende el sitio (Ricardo, 14-dic-2026).
-// Clinera cobra solo las conversaciones que atiende la IA. Este pack reemplaza
-// al de 5.000 créditos por US$ 25. La frase es la que dio Ricardo, tal cual.
-// Lo consumen /planes (planes-usuario), el home (planes-trial.ts), /contrata y llms.txt.
-// El de US$ 15 en pricing.ts es el de los contratos: no sale de acá.
+// Pack de créditos IA del catálogo viejo (Flux/Hex/Xcale, planes.ts, llms.txt).
+// Ricardo, 14-dic-2026: 20.000 créditos por US$ 50. El 15-dic el catálogo de /planes
+// y /contrata pasó a 10.000 por el mismo precio, en planes-usuario.ts
+// (PACK_CREDITOS_USUARIO). No unificarlos: este archivo sigue alimentando landings
+// que no se tocaron. El de US$ 15 en pricing.ts es el de los contratos: no sale de acá.
 
 export const PACK_CREDITOS_IA = {
   creditos: 20_000,
