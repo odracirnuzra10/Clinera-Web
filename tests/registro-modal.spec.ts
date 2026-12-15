@@ -94,10 +94,10 @@ for (const width of [320, 390, 1440]) {
     await expect(page.locator("#prensa iframe")).toHaveAttribute("src", /1205127087/);
     await expect(page.locator("#planes [data-plan-card]")).toHaveCount(4);
     await expect(page.locator("[data-calc-vertex]")).toContainText("115");
-    await page.getByRole("button", { name: "Mensual", exact: true }).click();
+    await page.locator("#planes header").getByRole("button", { name: "Mensual", exact: true }).click();
     await expect(page.locator("[data-calc-lux]")).toContainText("75");
     await expect(page.locator("[data-calc-vertex]")).toContainText("145");
-    await page.locator("[data-toggle-anual] button").last().click();
+    await page.locator("[data-periodo-calculadora] button").last().click();
     await expect(page.locator("[data-calc-lux]")).toContainText("60");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     await page.locator("#calc-prof").press("End");

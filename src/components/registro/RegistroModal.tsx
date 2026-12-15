@@ -177,14 +177,14 @@ export default function RegistroModal() {
       }
       const a = el?.closest?.("a[data-cta-registro]");
       if (!a) return;
-      // Ricardo, 10-nov-2026: «Regístrate gratis» va directo a app.clinera.io, sin el formulario
-      // previo. El lead entra al CRM por el webhook de la plataforma (account_created).
       e.preventDefault();
       const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"), rutaActual());
+      const periodo = a.closest("#planes")?.querySelector("[data-toggle-anual] button:nth-child(2)")?.getAttribute("aria-pressed");
       const continuar = () => {
         try {
           const w = window as unknown as { dataLayer?: unknown[] };
           (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual(),
+            ...(periodo ? { periodo_interes: periodo === "true" ? "anual" : "mensual" } : {}),
             plan_interes: a.getAttribute("data-plan-elegido") || planFinal,
             ubicacion: a.closest("[data-plan-card]") ? "tarjeta" : a.closest(".nav-v3-main, .nav-v3-mobile") ? "menu" :
               a.closest("[data-calc-cta]") ? "calculadora" : a.closest(".flota-cta") ? "flotante" : a.closest(".hero, [data-hero-registro]") ? "hero" :

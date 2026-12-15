@@ -102,6 +102,16 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
   const unitVertex = precioPorProfesional(vertex.mensualUsd!, anual);
   const totalLux = unitLux * profesionales;
   const totalVertex = unitVertex * profesionales;
+  const selector = (
+    <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
+          <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
+            Mensual
+          </button>
+          <button type="button" aria-pressed={anual} className={anual ? s.on : ""} onClick={() => setAnual(true)}>
+            Anual <span className={s.ahorro}>−{DESCUENTO_PCT}%</span>
+          </button>
+        </div>
+  );
   const convieneGrandes = profesionales >= UMBRAL_GRANDES;
 
   return (
@@ -121,14 +131,7 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
           <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />
         </div>
         </>}
-        <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
-          <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
-            Mensual
-          </button>
-          <button type="button" aria-pressed={anual} className={anual ? s.on : ""} onClick={() => setAnual(true)}>
-            Anual <span className={s.ahorro}>−{DESCUENTO_PCT}%</span>
-          </button>
-        </div>
+        {selector}
       </header>
 
       {!portada && <section className={s.clinico} data-clinico-todos aria-labelledby="clinico-tit">
@@ -164,7 +167,8 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
             <Precio p={p} anual={anual} />
             {portada && p.mensualUsd ? (
               <p className={s.nota} aria-live="polite">
-                Pago {anual ? "anual" : "mensual"} · {usd(precioPorProfesional(p.mensualUsd, !anual))}/mes con pago {anual ? "mensual" : "anual"}
+                <strong>Con pago {anual ? "anual" : "mensual"}</strong><br />
+                {anual ? "Mensual" : "Anual"} · {usd(precioPorProfesional(p.mensualUsd, !anual))}/mes
               </p>
             ) : <NotaPrecio p={p} anual={anual} />}
             <div className={s.cardCta}>
@@ -214,6 +218,7 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
         <div className={s.calcIzq}>
           <h2 id="calc-tit" className={s.secTit}>¿Cuánto pagaría tu clínica?</h2>
           <p className={s.calcTexto}>Mueve el control según los profesionales con agenda. Recepción y administración no suman.</p>
+          {portada && <div style={{marginBottom:18}} data-periodo-calculadora>{selector}</div>}
           <label className={s.calcLabel} htmlFor="calc-prof">
             Profesionales con agenda
           </label>
