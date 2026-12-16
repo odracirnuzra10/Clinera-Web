@@ -188,6 +188,7 @@ export default function FooterV3() {
       </div>
 
       <div
+        className="footer-v3-legal"
         style={{
           maxWidth: 1200,
           margin: "56px auto 0",
@@ -248,7 +249,20 @@ export default function FooterV3() {
         }
         @media (max-width: 520px) {
           :global(.footer-v3-grid) {
-            grid-template-columns: 1fr !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            text-align: center;
+          }
+          :global(.footer-v3-grid > div:first-child) {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+          }
+          :global(.footer-v3-grid [data-cta-par]) {
+            width: 100%;
+          }
+          .footer-v3-legal {
+            text-align: center;
+            justify-content: center !important;
           }
         }
       `}</style>
