@@ -143,3 +143,14 @@
 @media (prefers-reduced-motion:reduce){
   .toggle button,.card,.logosGrid img,.calcAviso{transition:none}
 }
+
+.page[id="planes"]{scroll-margin-top:112px;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.page[id="planes"] .toggle button{min-height:44px}
+.page[id="planes"] .cardHead{flex-wrap:wrap}
+.page[id="planes"] .nota{line-height:1.5;color:#484958}
+@media(max-width:370px){.page[id="planes"] .toggle button{padding-inline:10px}}
+
+.page[id="planes"] .cardCta a,.page[id="planes"] [data-calc-cta] a{max-width:100%;padding-inline:10px!important;white-space:normal!important}
+@media(min-width:1025px) and (max-width:1140px){.page[id="planes"] .card{padding-inline:14px}}
+.page[id="planes"] .nota strong{font-weight:700;color:#161620}
+@media(max-width:390px){.page[id="planes"] .calc .toggle button{font-size:14px;padding-inline:9px}}

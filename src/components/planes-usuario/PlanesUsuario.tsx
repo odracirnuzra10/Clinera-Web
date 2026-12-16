@@ -59,7 +59,7 @@ function Precio({ p, anual }: { p: PlanUsuario; anual: boolean }) {
         <span className={s.moneda}>US$</span>
         <span className={s.monto}>{valor}</span>
       </span>
-      <span className={s.unidad}>por profesional al mes</span>
+      <span className={s.unidad}>{p.mensualUsd ? "por profesional al mes" : "1 profesional · sin tarjeta"}</span>
     </div>
   );
 }
@@ -93,7 +93,7 @@ function CtaPlan({ p }: { p: PlanUsuario }) {
   );
 }
 
-export default function PlanesUsuario() {
+export default function PlanesUsuario({ portada = false }: { portada?: boolean } = {}) {
   const [anual, setAnual] = useState(true);
   const [profesionales, setProfesionales] = useState(5);
   const vertex = PLANES_USUARIO.find((p) => p.id === "vertex")!;
@@ -102,11 +102,25 @@ export default function PlanesUsuario() {
   const unitVertex = precioPorProfesional(vertex.mensualUsd!, anual);
   const totalLux = unitLux * profesionales;
   const totalVertex = unitVertex * profesionales;
+  const selector = (
+    <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
+          <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
+            Mensual
+          </button>
+          <button type="button" aria-pressed={anual} className={anual ? s.on : ""} onClick={() => setAnual(true)}>
+            Anual <span className={s.ahorro}>−{DESCUENTO_PCT}%</span>
+          </button>
+        </div>
+  );
   const convieneGrandes = profesionales >= UMBRAL_GRANDES;
 
   return (
-    <div className={s.page}>
+    <div className={s.page} id={portada ? "planes" : undefined}>
       <header className={s.hero}>
+        {portada ? <>
+          <h2 className={s.titulo}>Planes <span className={s.grad}>por profesional</span></h2>
+          <p className={s.bajada}>Empieza gratis con una agenda. Solo pagas por quienes atienden. Recepción y administración no pagan.</p>
+        </> : <>
         <p className={s.kicker}>Planes · por profesional</p>
         <h1 className={s.titulo}>Paga por quien atiende. La recepción no paga.</h1>
         <p className={s.bajada}>
@@ -116,17 +130,11 @@ export default function PlanesUsuario() {
         <div data-hero-registro style={{ marginBottom: 24 }}>
           <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />
         </div>
-        <div className={s.toggle} role="group" aria-label="Forma de pago" data-toggle-anual>
-          <button type="button" aria-pressed={!anual} className={!anual ? s.on : ""} onClick={() => setAnual(false)}>
-            Mensual
-          </button>
-          <button type="button" aria-pressed={anual} className={anual ? s.on : ""} onClick={() => setAnual(true)}>
-            Anual <span className={s.ahorro}>−{DESCUENTO_PCT}%</span>
-          </button>
-        </div>
+        </>}
+        {selector}
       </header>
 
-      <section className={s.clinico} data-clinico-todos aria-labelledby="clinico-tit">
+      {!portada && <section className={s.clinico} data-clinico-todos aria-labelledby="clinico-tit">
         <div className={s.clinicoCabeza}>
           <p className={s.clinicoKicker}>Incluido en todos los planes</p>
           <h2 id="clinico-tit" className={s.clinicoTit}>
@@ -146,7 +154,7 @@ export default function PlanesUsuario() {
             <li key={x}>{x}</li>
           ))}
         </ul>
-      </section>
+      </section>}
 
       <section className={s.grid} aria-label="Planes">
         {PLANES_USUARIO.map((p) => (
@@ -157,7 +165,12 @@ export default function PlanesUsuario() {
             </div>
             <p className={s.cardBajada}>{p.bajada}</p>
             <Precio p={p} anual={anual} />
-            <NotaPrecio p={p} anual={anual} />
+            {portada && p.mensualUsd ? (
+              <p className={s.nota} aria-live="polite">
+                <strong>Con pago {anual ? "anual" : "mensual"}</strong><br />
+                {anual ? "Mensual" : "Anual"} · {usd(precioPorProfesional(p.mensualUsd, !anual))}/mes
+              </p>
+            ) : <NotaPrecio p={p} anual={anual} />}
             <div className={s.cardCta}>
               <CtaPlan p={p} />
             </div>
@@ -177,6 +190,7 @@ export default function PlanesUsuario() {
         Precios en dólares, por profesional con agenda. Si ya eres cliente, mantienes tu plan y tu precio.
       </p>
 
+      {!portada && <>
       <section className={s.sumas} aria-labelledby="sumas-tit" data-adicionales>
         <h2 id="sumas-tit" className={s.sumasTit}>Puedes sumar</h2>
         <p className={s.sumasNota}>Se elige después, dentro de la plataforma.</p>
@@ -199,10 +213,12 @@ export default function PlanesUsuario() {
         </ul>
       </section>
 
+      </>}
       <section className={s.calc} aria-labelledby="calc-tit" data-calculadora>
         <div className={s.calcIzq}>
           <h2 id="calc-tit" className={s.secTit}>¿Cuánto pagaría tu clínica?</h2>
           <p className={s.calcTexto}>Mueve el control según los profesionales con agenda. Recepción y administración no suman.</p>
+          {portada && <div style={{marginBottom:18}} data-periodo-calculadora>{selector}</div>}
           <label className={s.calcLabel} htmlFor="calc-prof">
             Profesionales con agenda
           </label>
@@ -252,6 +268,7 @@ export default function PlanesUsuario() {
         </div>
       </section>
 
+      {!portada && <>
       <section className={s.faq} aria-labelledby="faq-tit">
         <h2 id="faq-tit" className={s.secTit}>Preguntas</h2>
         <dl className={s.faqLista}>
@@ -269,6 +286,7 @@ export default function PlanesUsuario() {
         <p className={s.cierreTexto}>Empieza gratis con un profesional o escríbenos y lo vemos con tu clínica.</p>
         <CtaPar centrado registroDatos={{ "data-plan-elegido": "gratis" }} />
       </section>
+      </>}
     </div>
   );
 }

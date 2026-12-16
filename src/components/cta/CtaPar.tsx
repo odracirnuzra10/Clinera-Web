@@ -8,6 +8,7 @@
 // El principal conserva la query de la visita (utm, gclid, fbclid) para que el Lead de la landing
 // quede atribuido. Saca `plan`, `pago` y `carrito`: con esas claves /contrata abre el carrito de Flux.
 
+import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type CSSProperties } from "react";
 import { GRAD } from "@/components/brand-v3/Brand";
 
@@ -107,10 +108,11 @@ export function CtaRegistro({
 }) {
   void corto;
   const search = useSearch();
+  const portada = usePathname() === "/";
   return (
     <a
       {...datos}
-      href={registroHref(search)}
+      href={portada ? "#registro-gratis" : registroHref(search)}
       suppressHydrationWarning
       data-cta-registro
       className={className}
