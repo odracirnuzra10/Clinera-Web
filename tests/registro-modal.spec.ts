@@ -131,3 +131,25 @@ for (const width of [320, 390, 1440]) {
     expect(q.get("gbraid")).toBe("sample");
   });
 }
+
+test("en móvil el chat y los pasos del inicio se leen sin superposición", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/#como", { waitUntil: "domcontentloaded" });
+    const chat = page.locator("#como .escena");
+    await expect(chat).toHaveCSS("position", "static");
+    await expect(page.locator("#como .chat .horas")).toHaveCSS("opacity", "1");
+    const pasos = page.locator("#como .paso");
+    await expect(pasos).toHaveCount(7);
+    const caja = await chat.boundingBox();
+    const inicio = await pasos.first().boundingBox();
+    expect(caja!.y + caja!.height).toBeLessThanOrEqual(inicio!.y);
+    expect(caja!.x + caja!.width).toBeLessThanOrEqual(width);
+    await pasos.last().scrollIntoViewIfNeeded();
+    await expect(pasos.last()).toHaveCSS("opacity", "1");
+    await expect(chat).not.toBeInViewport();
+    await expect(page.locator("[data-home-sticky]")).not.toBeVisible();
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator("#como .escena")).toHaveCSS("position", "sticky");
+});
