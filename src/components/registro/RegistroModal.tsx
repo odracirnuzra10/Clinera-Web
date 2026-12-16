@@ -144,15 +144,28 @@ function visto(video: HTMLVideoElement) {
   return fin;
 }
 
+const DURACION_TOUR = 30;
+
 function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: () => void }) {
+  const [segundos, setSegundos] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  const [cargando, setCargando] = useState(true);
   const [completo, setCompleto] = useState(false);
   const [fallo, setFallo] = useState(false);
+  const faltan = Math.max(1, Math.ceil(DURACION_TOUR - segundos));
+  const porcentaje = completo ? 100 : Math.min(99, segundos * 100 / DURACION_TOUR);
+  const etiqueta = completo ? "Crear mi cuenta gratis →"
+    : fallo ? "Registro pendiente"
+    : pausado ? "Video en pausa · " + faltan + " s restantes"
+    : cargando ? "Cargando video…"
+    : "Registro disponible en " + faltan + " s";
   const dialog = useRef<HTMLDialogElement>(null);
 
   function reproducir(video: HTMLVideoElement) {
     void video.play().catch(() => {
       // El navegador puede exigir una acción directa. Se mantienen los controles.
       if (video.error) setFallo(true);
+      else if (video.paused) setPausado(true);
     });
   }
 
@@ -162,6 +175,7 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
     else node.setAttribute("open", "");
     const video = node.querySelector("video")!;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) reproducir(video);
+    else setPausado(true);
     const pausar = () => { if (document.hidden) video.pause(); };
     document.addEventListener("visibilitychange", pausar);
     const overflow = document.body.style.overflow;
@@ -182,7 +196,7 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
 
   function terminar(video: HTMLVideoElement) {
     if (completo) return;
-    if (video.ended && Math.abs(video.duration - 45) < 0.1 && visto(video) >= video.duration - 0.05) {
+    if (video.ended && Math.abs(video.duration - DURACION_TOUR) < 0.1 && visto(video) >= video.duration - 0.05) {
       setCompleto(true);
     } else limitar(video);
   }
@@ -195,31 +209,49 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
       <style>{`dialog[data-tour-registro]::backdrop{background:rgba(12,11,34,.7)}`}</style>
       <div style={{ padding: "12px clamp(12px,3vw,24px) 20px", textAlign: "center" }}>
         <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", gap:8}}>
-          <h2 id="tour-title" style={{fontSize:"clamp(17px,3vw,24px)", margin:0}}>Clinera en 45 segundos</h2>
+          <h2 id="tour-title" style={{fontSize:"clamp(17px,3vw,24px)", margin:0}}>Clinera en {DURACION_TOUR} segundos</h2>
           <button type="button" aria-label="Cerrar video" onClick={() => cerrar()}
             style={{border:0, background:"transparent", color:"inherit", cursor:"pointer", fontSize:28, minWidth:44, minHeight:44}}>×</button>
         </div>
-        <video src="/videos/clinera-45.mp4" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA."
+        <video src="/videos/clinera-30.mp4" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA."
           controls playsInline preload="metadata" controlsList="noplaybackrate" disablePictureInPicture
+          onPlaying={() => { setCargando(false); setPausado(false); }}
+          onWaiting={() => setCargando(true)}
+          onPause={e => { if (!e.currentTarget.ended) setPausado(true); }}
+          onTimeUpdate={e => {
+            const video = e.currentTarget;
+            if (!video.seeking && !completo) setSegundos(visto(video));
+          }}
           onSeeking={e => limitar(e.currentTarget)}
           onRateChange={e => { if (e.currentTarget.playbackRate > 1) e.currentTarget.playbackRate = 1; }}
           onEnded={e => terminar(e.currentTarget)}
           onError={() => setFallo(true)}
           style={{display:"block",width:"100%",aspectRatio:"8/5",maxHeight:"54dvh",borderRadius:12,background:"#111125",marginTop:8}}>
-          <track kind="captions" src="/videos/clinera-45.es.vtt" srcLang="es" label="Español" />
+          <track kind="captions" src="/videos/clinera-30.es.vtt" srcLang="es" label="Español" />
         </video>
         <div role="status" style={{fontSize:14,lineHeight:1.4,margin:"14px 0",color:"#4b5563"}}>
           {completo ? "Ya puedes crear tu cuenta gratis, sin tarjeta." : fallo ? (
             <>No se pudo cargar el video. <button type="button" onClick={() => {
               const video = dialog.current!.querySelector("video")!;
               setFallo(false);
+              setSegundos(0);
+              setPausado(false);
+              setCargando(true);
               video.load();
               reproducir(video);
             }}>Volver a intentar</button></>
-          ) : "Mira el video completo para habilitar el registro gratis."}
+          ) : pausado ? "Pulsa reproducir para continuar." : "Al terminar el video podrás crear tu cuenta gratis."}
         </div>
         <button type="button" disabled={!completo} onClick={() => { if (completo) continuar(); }} data-continuar-alta
-          style={{width:"100%",maxWidth:380,minHeight:50,borderRadius:30,border:0,background:completo ? "linear-gradient(110deg,#2563eb,#7c3aed,#b821cb)" : "#e8e8f1",fontSize:16,fontWeight:700,color:completo ? "#fff" : "#55556a",cursor:completo ? "pointer" : "not-allowed"}}>Crear mi cuenta gratis →</button>
+          style={{position:"relative",overflow:"hidden",width:"100%",maxWidth:400,minHeight:54,borderRadius:30,border:0,
+            background:"#efedfb",fontSize:"clamp(14px,3.3vw,16px)",fontWeight:700,color:"#352363",
+            cursor:completo ? "pointer" : "not-allowed",opacity:1,padding:0}}>
+          <span style={{display:"block",padding:"14px 4px"}}>{etiqueta}</span>
+          <span aria-hidden="true" style={{position:"absolute",inset:0,display:"grid",placeItems:"center",padding:"14px 4px",
+            color:"white",background:"linear-gradient(110deg,#2563eb,#7136df,#ab21c3)",
+            clipPath:`inset(0 ${100 - porcentaje}% 0 0)`,
+            transition:completo ? "none" : "clip-path .22s linear"}}>{etiqueta}</span>
+        </button>
       </div>
     </dialog>
   );

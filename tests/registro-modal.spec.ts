@@ -10,13 +10,13 @@ test("el alta del home exige ver todo el recorrido sin saltos ni leads previos",
   await page.locator('[data-home2-registro="hero"]').click();
   const demo = page.locator("[data-tour-registro]");
   await expect(demo).toBeVisible();
-  await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-45.mp4");
+  await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-30.mp4");
   await expect(demo.locator("video")).toHaveJSProperty("muted", false);
-  await expect(demo.locator("video")).toHaveJSProperty("duration", 45);
+  await expect(demo.locator("video")).toHaveJSProperty("duration", 30);
   await expect(demo.locator('track[kind="captions"]')).toHaveAttribute("srcLang", "es");
   const continuar = demo.locator("[data-continuar-alta]");
   await expect(continuar).toBeDisabled();
-  await demo.locator("video").evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 44.9; });
+  await demo.locator("video").evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 29.9; });
   await expect.poll(() => demo.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(5);
   await expect(continuar).toBeDisabled();
   await page.keyboard.press("Escape");
@@ -24,7 +24,9 @@ test("el alta del home exige ver todo el recorrido sin saltos ni leads previos",
   await page.locator('[data-home2-registro="hero"]').click();
   await expect(continuar).toBeDisabled();
   await demo.locator("video").evaluate((v: HTMLVideoElement) => v.play());
+  await expect(continuar).toContainText("Registro disponible en");
   await expect(continuar).toBeEnabled({ timeout: 60000 });
+  await expect(continuar).toHaveAccessibleName("Crear mi cuenta gratis →");
   await continuar.click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
@@ -129,3 +131,25 @@ for (const width of [320, 390, 1440]) {
     expect(q.get("gbraid")).toBe("sample");
   });
 }
+
+test("en móvil el chat y los pasos del inicio se leen sin superposición", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/#como", { waitUntil: "domcontentloaded" });
+    const chat = page.locator("#como .escena");
+    await expect(chat).toHaveCSS("position", "static");
+    await expect(page.locator("#como .chat .horas")).toHaveCSS("opacity", "1");
+    const pasos = page.locator("#como .paso");
+    await expect(pasos).toHaveCount(7);
+    const caja = await chat.boundingBox();
+    const inicio = await pasos.first().boundingBox();
+    expect(caja!.y + caja!.height).toBeLessThanOrEqual(inicio!.y);
+    expect(caja!.x + caja!.width).toBeLessThanOrEqual(width);
+    await pasos.last().scrollIntoViewIfNeeded();
+    await expect(pasos.last()).toHaveCSS("opacity", "1");
+    await expect(chat).not.toBeInViewport();
+    await expect(page.locator("[data-home-sticky]")).not.toBeVisible();
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator("#como .escena")).toHaveCSS("position", "sticky");
+});

@@ -10,6 +10,10 @@ export const CLINICAS_LOGOS = [
   // Everest viene sobre un fondo azul sólido: `everest-mono.png` es el mismo logo sin el recuadro.
   { src: "/presentacion/clientes/everest-mono.png", alt: "Everest Clínicas Dentales" },
   { src: "/presentacion/clientes/sonrie.png", alt: "Sonríe" },
+  { src: "/presentacion/clientes/destensa.jpg", alt: "Destensa Salud" },
+  { src: "/presentacion/clientes/altacura.svg", alt: "Altacura" },
+  { src: "/presentacion/clientes/denali.jpg", alt: "Denali Monterrey" },
+  { src: "/presentacion/clientes/sajuria.svg", alt: "Dr. Marcelo Sajuria" },
 ] as const;
 
 export const CLINICAS_LOGOS_TITULO = "Usado por clínicas líderes en Chile y LATAM";

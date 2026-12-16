@@ -100,7 +100,7 @@ test("el bloque de planes de /contrata coincide con planes-usuario.ts", async ({
   const incluye = planes.locator("[data-incluye-todos]");
   for (const f of INCLUYE_TODOS) await expect(incluye).toContainText(f);
   await expect(planes.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
-  await expect(planes.locator('[data-plan-card="vertex"]')).toContainText("Constructor web con IA conectado a tu agenda");
+  await expect(planes.locator('[data-plan-card="vertex"]')).not.toContainText("Constructor web");
   await expect(planes.locator('[data-plan-card="lux"]')).not.toContainText("Constructor web");
 
   for (const p of PLANES_USUARIO) {
