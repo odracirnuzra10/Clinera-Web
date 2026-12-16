@@ -10,13 +10,13 @@ test("el alta del home exige ver todo el recorrido sin saltos ni leads previos",
   await page.locator('[data-home2-registro="hero"]').click();
   const demo = page.locator("[data-tour-registro]");
   await expect(demo).toBeVisible();
-  await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-45.mp4");
+  await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-30.mp4");
   await expect(demo.locator("video")).toHaveJSProperty("muted", false);
-  await expect(demo.locator("video")).toHaveJSProperty("duration", 45);
+  await expect(demo.locator("video")).toHaveJSProperty("duration", 30);
   await expect(demo.locator('track[kind="captions"]')).toHaveAttribute("srcLang", "es");
   const continuar = demo.locator("[data-continuar-alta]");
   await expect(continuar).toBeDisabled();
-  await demo.locator("video").evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 44.9; });
+  await demo.locator("video").evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 29.9; });
   await expect.poll(() => demo.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(5);
   await expect(continuar).toBeDisabled();
   await page.keyboard.press("Escape");
@@ -24,7 +24,9 @@ test("el alta del home exige ver todo el recorrido sin saltos ni leads previos",
   await page.locator('[data-home2-registro="hero"]').click();
   await expect(continuar).toBeDisabled();
   await demo.locator("video").evaluate((v: HTMLVideoElement) => v.play());
+  await expect(continuar).toContainText("Registro disponible en");
   await expect(continuar).toBeEnabled({ timeout: 60000 });
+  await expect(continuar).toHaveAccessibleName("Crear mi cuenta gratis →");
   await continuar.click();
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());

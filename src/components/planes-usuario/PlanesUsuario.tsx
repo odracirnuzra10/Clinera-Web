@@ -191,6 +191,12 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
       </p>
 
       {!portada && <>
+      <details style={{maxWidth:760, margin:"24px auto", textAlign:"center"}}>
+      <summary style={{color:"#6026bb", fontWeight:700, cursor:"pointer", padding:12}}>Ver demo de Clinera · 30 s</summary>
+      <video controls playsInline preload="none" aria-label="Recorrido por Clinera" style={{width:"100%", borderRadius:16}} src="/videos/clinera-30.mp4">
+        <track kind="captions" src="/videos/clinera-30.es.vtt" srcLang="es" label="Español" />
+      </video>
+    </details>
       <section className={s.sumas} aria-labelledby="sumas-tit" data-adicionales>
         <h2 id="sumas-tit" className={s.sumasTit}>Puedes sumar</h2>
         <p className={s.sumasNota}>Se elige después, dentro de la plataforma.</p>

@@ -42,8 +42,7 @@ test.describe("/planes", () => {
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText(
       "2.000 créditos IA por profesional (unas 100 a 200 conversaciones)",
     );
-    // Ricardo, 11-dic-2026: Vertex incluye un constructor web conectado a la agenda.
-    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Constructor web con IA conectado a tu agenda");
+    await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Constructor web");
     await expect(page.locator('[data-plan-card="lux"]')).not.toContainText("Constructor web");
     await expect(page.locator('[data-plan-card="gratis"]')).not.toContainText("Constructor web");
     await expect(page.locator('[data-plan-card="vertex"]')).not.toContainText("Clinera Intelligence");
@@ -87,7 +86,7 @@ test.describe("/planes", () => {
     await expect(page.locator("main")).toContainText("Gratis para siempre");
     await expect(page.locator("main")).toContainText("plan de pago");
     // Prueba social (logos reales) y cierre con los dos CTA del sitio.
-    await expect(page.locator("[data-clinicas-logos] img")).toHaveCount(6);
+    await expect(page.locator("[data-clinicas-logos] img")).toHaveCount(10);
     await expect(page.locator('section[aria-labelledby="cierre-tit"] [data-cta-par]')).toBeVisible();
     // La calculadora avisa cuando conviene Clínicas grandes.
     const rango = page.locator("#calc-prof");
