@@ -153,3 +153,20 @@ test("en móvil el chat y los pasos del inicio se leen sin superposición", asyn
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(page.locator("#como .escena")).toHaveCSS("position", "sticky");
 });
+
+test("el paso central se destaca sin desvanecer los demás en escritorio", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#como");
+  await page.mouse.move(1300, 450);
+  const pasos = page.locator("#como .paso");
+  await expect(pasos).toHaveCount(7);
+  for (const i of [0, 1, 3, 6, 2, 0]) {
+    const paso = pasos.nth(i);
+    await paso.locator("h3").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(paso).toHaveClass(/\bon\b/);
+    await expect(paso).toHaveCSS("opacity", "1");
+    await expect(paso.locator("p")).toHaveCSS("color", "rgb(32, 35, 48)");
+    const minimo = await pasos.evaluateAll(els => Math.min(...els.map(el => Number(getComputedStyle(el).opacity))));
+    expect(minimo).toBeGreaterThanOrEqual(0.8);
+  }
+});
