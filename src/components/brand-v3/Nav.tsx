@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { GRAD, Wordmark } from "./Brand";
 import { CtaRegistro, CtaAsistencia } from "@/components/cta/CtaPar";
@@ -28,6 +29,17 @@ export default function NavV3(_props: NavV3Props) {
   const burger = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // Página actual: el menú la marca (aria-current y subrayado en degradado). Un artículo del blog cuenta como «Blog».
+  const ruta = usePathname() ?? "";
+  const actual = (href: string) =>
+    href === "/novedades"
+      ? ruta.startsWith("/novedades") || ruta.startsWith("/blog")
+      : ruta === href || ruta.startsWith(href + "/");
+  const linkProps = (href: string) => ({
+    href,
+    className: "nav-v3-link",
+    "aria-current": actual(href) ? ("page" as const) : undefined,
+  });
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 8);
@@ -71,13 +83,13 @@ export default function NavV3(_props: NavV3Props) {
       }}
     >
       {/* Top bar */}
-      <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA" }}>
+      <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA", padding: "0 40px" }} className="nav-v3-top-wrap">
         <div
           className="nav-v3-top"
           style={{
             maxWidth: 1200,
             margin: "0 auto",
-            padding: "6px 80px",
+            padding: "6px 0",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -103,13 +115,14 @@ export default function NavV3(_props: NavV3Props) {
         </div>
       </div>
 
-      {/* Main nav */}
+      {/* Main nav. Ricardo, 19-dic-2026: el contenido del menú mide lo mismo que el de las páginas y el pie
+          (1200 px); antes eran 1040 px y en /planes el logo y los botones quedaban más adentro que las tarjetas. */}
       <div
         className="nav-v3-main"
         style={{
-          maxWidth: 1200,
+          maxWidth: 1280,
           margin: "0 auto",
-          padding: "14px 80px",
+          padding: "14px 40px",
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
@@ -132,9 +145,7 @@ export default function NavV3(_props: NavV3Props) {
         >
           {/* Ricardo, 7-nov-2026: el menú es Software · Planes · Blog. PMFC (artículo del blog) queda
               escondido, no borrado: MENU_PMFC = true lo vuelve a mostrar. */}
-          <Link href="/funciones" style={{ color: "#0A0A0A", textDecoration: "none" }}>
-            Software
-          </Link>
+          <Link {...linkProps("/funciones")}>Software</Link>
           {MENU_PMFC ? (
           <Link
             href="/blog/metodologia-pmfc-rentabilidad-clinicas-esteticas"
@@ -150,12 +161,8 @@ export default function NavV3(_props: NavV3Props) {
             PMFC
           </Link>
           ) : null}
-          <Link href="/planes" style={{ color: "#0A0A0A", textDecoration: "none" }}>
-            Planes
-          </Link>
-          <Link href="/novedades" style={{ color: "#0A0A0A", textDecoration: "none" }}>
-            Blog
-          </Link>
+          <Link {...linkProps("/planes")}>Planes</Link>
+          <Link {...linkProps("/novedades")}>Blog</Link>
         </nav>
 
         <div className="nav-v3-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -198,10 +205,10 @@ export default function NavV3(_props: NavV3Props) {
       {mobileOpen && (
         <div className="nav-v3-mobile" id="menu-clinera" onClick={(e) => { if ((e.target as Element).closest("a")) setMobileOpen(false); }}>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <Link href="/funciones" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link">Software</Link>
+            <Link href="/funciones" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" aria-current={actual("/funciones") ? "page" : undefined}>Software</Link>
             {MENU_PMFC ? <Link href="/blog/metodologia-pmfc-rentabilidad-clinicas-esteticas" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" style={{ color: "#7C3AED" }}>PMFC</Link> : null}
-            <Link href="/planes" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link">Planes</Link>
-            <Link href="/novedades" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link">Blog</Link>
+            <Link href="/planes" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" aria-current={actual("/planes") ? "page" : undefined}>Planes</Link>
+            <Link href="/novedades" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" aria-current={actual("/novedades") ? "page" : undefined}>Blog</Link>
             <Link href="/ayuda" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link-sub">Ayuda y soporte</Link>
             <a
               href="https://app.clinera.io/"
@@ -219,6 +226,33 @@ export default function NavV3(_props: NavV3Props) {
       )}
 
       <style jsx>{`
+        :global(.nav-v3-link) {
+          position: relative;
+          color: #374151;
+          text-decoration: none;
+          padding: 6px 0;
+          transition: color 0.15s;
+        }
+        :global(.nav-v3-link:hover),
+        :global(.nav-v3-link[aria-current="page"]) {
+          color: #0a0a0a;
+        }
+        :global(.nav-v3-link[aria-current="page"])::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: -2px;
+          height: 2px;
+          border-radius: 2px;
+          background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
+        }
+        :global(.nav-v3-mobile-link[aria-current="page"]) {
+          background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
         .nav-v3-hex-movil {
           display: none;
         }
@@ -256,7 +290,7 @@ export default function NavV3(_props: NavV3Props) {
           border-bottom: 1px solid #f3f2f0;
         }
         @media (max-width: 980px) {
-          :global(.nav-v3-top) { display: none !important; }
+          :global(.nav-v3-top), :global(.nav-v3-top-wrap) { display: none !important; }
           :global(.nav-v3-links) { display: none !important; }
           :global(.nav-v3-actions) { display: none !important; }
           .nav-v3-burger { display: inline-flex; }

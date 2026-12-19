@@ -2781,3 +2781,33 @@ main > .hero-v2:first-child {
   .trust-strip--tertiary .trust-strip__badge img { height: 44px; }
   .trust-strip--tertiary .trust-strip__logos { gap: 16px 24px; }
 }
+
+/* Botones del par (CtaPar) y los de registro del home: responden al mouse y al toque (Ricardo, 19-dic-2026).
+   Antes eran estilos en línea sin hover, así que el botón principal no daba ninguna señal al pasar encima. */
+a[data-cta-registro],
+a[data-cta-asistencia] {
+  transition: filter .15s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease, transform .1s ease;
+}
+@media (hover: hover) {
+  a[data-cta-registro]:hover {
+    filter: brightness(1.07) saturate(1.05);
+    box-shadow: 0 10px 24px -12px rgba(124, 58, 237, .6);
+  }
+  a[data-cta-asistencia][data-tono="claro"]:hover {
+    background-color: #F9FAFB !important;
+    border-color: #9CA3AF !important;
+  }
+  a[data-cta-asistencia][data-tono="oscuro"]:hover {
+    border-color: #fff !important;
+  }
+}
+a[data-cta-registro]:active,
+a[data-cta-asistencia]:active {
+  transform: translateY(1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  a[data-cta-registro],
+  a[data-cta-asistencia] { transition: none; }
+  a[data-cta-registro]:active,
+  a[data-cta-asistencia]:active { transform: none; }
+}

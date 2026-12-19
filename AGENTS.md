@@ -1865,3 +1865,13 @@ El HTML compartido por /contrata, /prueba-gratis y /kimi-gratis conserva noindex
 El home usa PlanesUsuario en modo portada, con selector anual/mensual y calculadora compartidos. CNN vuelve a la portada. **Video obligatorio antes del alta (Ricardo, 19-dic-2026, antes solo en /):** todo «Regístrate gratis» del sitio abre el pop up «Mira este video y luego crea tu cuenta» con el video de 30 s (`public/videos/clinera-30.mp4`, voz y subtítulos). El alta se habilita solo al terminarlo entero, sin saltos; si el celular no deja partir con sonido, parte en silencio con «Activar sonido». En Next vive en `RegistroModal.tsx` (`TourRegistro`); en las landings HTML (/prueba-gratis, /contrata, /kimi-gratis, /contrata-mx, /home2) es la copia `public/js/video-registro.js`, que también frena cualquier enlace a app.clinera.io/auth/register. Si cambia uno, cambia el otro. Los eventos registro_ir_app y prueba_gratis_ir_app (más InitiateCheckout en las landings) se disparan al continuar. Se sacó el desplegable «Ver demo de Clinera · 30 s» de /planes y /prueba-gratis: el video vive solo en el pop up. Guardianes: `tests/registro-modal.spec.ts`, `tests/kimi-gratis.spec.ts`.
 
 En móvil, el relato del home muestra el chat y los pasos sin fijarlos al hacer scroll. El registro queda en la navegación superior.
+
+# Un solo ancho de contenido: 1200 px (Ricardo, 19-dic-2026)
+
+Menú (`NavV3`), pie (`FooterV3`), home (`.hm .wrap` de `public/home-mix/index.html` y `HomeNuevo.tsx`) y `/planes`
+(`PlanesUsuario.module.css`) miden 1200 px de contenido. Antes el menú medía 1040 y en `/planes` el logo y los botones
+quedaban más adentro que las tarjetas. Una sección nueva usa el mismo ancho. En el celular el margen lateral es 16–20 px
+(antes `/funciones`, el blog y el pie usaban 32 px). El menú marca la página actual con `aria-current` y una línea en
+degradado; los botones del par (`data-cta-registro`, `data-cta-asistencia`) tienen hover y toque en `globals.css`.
+**Fuentes del home:** Plus Jakarta Sans y Geist Mono se sirven desde `src/app/fonts.css`; el generador del home ya no
+mete el `@import` a Google (encadenaba una petición más y bajaba Plus Jakarta dos veces).

@@ -146,6 +146,7 @@ export function CtaAsistencia({
       target="_blank"
       rel="noopener noreferrer"
       data-cta-asistencia
+      data-tono={oscuro ? "oscuro" : "claro"}
       className={className}
       style={{ ...estiloSecundario(tam, oscuro), ...style }}
     >
