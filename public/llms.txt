@@ -30,8 +30,8 @@ https://www.clinera.io/efectividad. Equipo: https://www.clinera.io/equipo
 Cuatro planes. Se cobra solo al profesional con agenda; recepción y administración no pagan. El plan Gratis es para siempre (1 profesional): no es una prueba de 7 días. Con pago anual cada profesional cuesta un 20 % menos. Detalle: https://www.clinera.io/planes
 
 - GRATIS — USD 0 — 1 profesional · agenda, fichas y recetas · WhatsApp, Instagram y Facebook.
-- LUX — USD 15 por profesional al mes (USD 12 con pago anual) — profesionales y sucursales sin límite.
-- VERTEX — USD 29 por profesional al mes (USD 23 con pago anual, recomendado) — agente IA · 2.000 créditos IA por profesional · constructor web con IA · automatizaciones y webhooks.
+- LUX — USD 15 por profesional al mes (USD 12 con pago anual) — profesionales y sucursales sin límite · telemedicina · conexión con Google Calendar.
+- VERTEX — USD 29 por profesional al mes (USD 23 con pago anual, recomendado) — todo lo de Lux · agente IA · 2.000 créditos IA por profesional · constructor web con IA · automatizaciones y webhooks.
 - CLÍNICAS GRANDES — a medida, desde 15 profesionales — precio por volumen · API pública.
 
 Sin costo de implementación. Sin permanencia.

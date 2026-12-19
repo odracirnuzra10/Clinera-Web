@@ -1775,6 +1775,7 @@ aparece como algo que Lux suma.
 agenda, fichas, recetas, consentimientos), con borde en degradado; Intelligence, cobros y datos en Chile van debajo (`INCLUYE_TODOS`).
 Automatizaciones y webhooks van en Vertex; Clínicas grandes suma «API pública» (Ricardo, 4-dic-2026).
 Vertex incluye «Constructor web con IA conectado a tu agenda» (Ricardo, 11-dic-2026).
+Lux suma «Telemedicina» y «Conexión con Google Calendar»; Vertex los trae por «Todo lo de Lux, más» (Ricardo, 19-dic-2026).
 **Desde el 14-dic-2026 este catálogo es `/planes`** (Ricardo: «actualiza los nuevos planes2 en clinera.io/planes»).
 `/planes2` y `/planes-usuario` hacen 308 a `/planes` y conservan la query (`next.config.ts`). El 308 se cachea:
 por eso no es 307. `/planes` se indexa, canonical `https://www.clinera.io/planes`, FAQPage y offers de Gratis, Lux

@@ -4,6 +4,7 @@
 // Nombres (Ricardo, 30-nov-2026): Esencial pasa a Lux y Pro pasa a Vertex.
 // Ricardo, 4-dic-2026: Clinera Intelligence va en todos los planes; Vertex trae 2.000 créditos IA por profesional.
 // Gratis conecta WhatsApp, Instagram y Facebook; su único límite es 1 profesional (sin tope de sucursal).
+// Ricardo, 19-dic-2026: telemedicina y conexión con Google Calendar van en Lux (y Vertex, que trae todo lo de Lux).
 
 export const ANUAL_DESCUENTO = 0.2;
 
@@ -41,6 +42,8 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     suma: [
       "Profesionales y sucursales sin límite",
       "Roles y permisos por persona",
+      "Telemedicina",
+      "Conexión con Google Calendar",
       "Recepción y administración no pagan",
     ],
     cta: "registro",
