@@ -66,7 +66,9 @@ def scope(block):
 css = re.sub(r'/\*.*?\*/','',css,flags=re.S)
 css = scope(css)
 css = css.replace("overflow-x:hidden","overflow-x:clip")
-css = "@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap');\n" + css + "\n.hm h1,.hm h2,.hm h3,.hm p{margin:0}\n"
+# Plus Jakarta Sans y Geist Mono se sirven desde src/app/fonts.css (19-dic-2026): sin @import a Google,
+# que encadenaba una petición más antes de pintar el home y bajaba Plus Jakarta dos veces.
+css = css + "\n.hm h1,.hm h2,.hm h3,.hm p{margin:0}\n"
 
 tsx = '''// @ts-nocheck
 /* eslint-disable */

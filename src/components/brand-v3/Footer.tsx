@@ -81,13 +81,13 @@ export default function FooterV3() {
       href.startsWith("http") || href.startsWith("mailto:") || href.endsWith(".txt");
     if (external) {
       return (
-        <a key={label} href={href} style={style}>
+        <a key={label} href={href} style={style} className="footer-v3-link">
           {label}
         </a>
       );
     }
     return (
-      <Link key={label} href={href} style={style}>
+      <Link key={label} href={href} style={style} className="footer-v3-link">
         {label}
       </Link>
     );
@@ -97,7 +97,8 @@ export default function FooterV3() {
     <footer
       style={{
         background: "#FAFAFA",
-        padding: "72px 80px 32px",
+        // Mismo margen lateral que el menú (Ricardo, 19-dic-2026): el pie y el menú miden 1200 px de contenido.
+        padding: "72px 40px 32px",
         borderTop: "1px solid #F0F0F0",
       }}
     >
@@ -244,8 +245,11 @@ export default function FooterV3() {
             grid-column: 1 / -1;
           }
         }
+        :global(.footer-v3-link:hover) { text-decoration: underline !important; text-underline-offset: 3px; }
         @media (max-width: 720px) {
-          :global(footer) { padding-left: 32px !important; padding-right: 32px !important; }
+          :global(footer) { padding-left: 20px !important; padding-right: 20px !important; }
+          /* En el celular cada link del pie mide al menos 32 px de alto: con 14 px de letra eran blancos de ~19 px. */
+          :global(.footer-v3-link) { display: inline-block; padding: 6px 0; }
         }
         @media (max-width: 520px) {
           :global(.footer-v3-grid) {

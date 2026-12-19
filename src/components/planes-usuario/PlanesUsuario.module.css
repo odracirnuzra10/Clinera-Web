@@ -3,7 +3,8 @@
 
 /* `.page.page` gana por especificidad al `main > div:first-child { padding-top: 112px }` de globals.css,
    pensado para el header fijo viejo: NavV3 es sticky y está en el flujo, así que ese alto sobraba. */
-.page.page{max-width:1160px;margin:0 auto;padding:56px 20px 96px;color:#0A0A0A;background:#fff;font-family:inherit}
+/* 19-dic-2026: 1240 px con 20 de margen = 1200 px de contenido, el mismo ancho que el menú y el pie. «Puedes sumar» va centrado como el resto de la página. */
+.page.page{max-width:1240px;margin:0 auto;padding:56px 20px 96px;color:#0A0A0A;background:#fff;font-family:inherit}
 
 /* ---------- Hero ---------- */
 .hero{text-align:center;max-width:760px;margin:0 auto 36px}
@@ -61,10 +62,10 @@
 .piePlanes{text-align:center;font-size:13px;color:#6B7280;margin:18px 0 0}
 
 /* El pack de créditos, en la misma fila de adicionales que /planes (precio arriba, qué incluye abajo). */
-.sumas{margin-top:28px}
+.sumas{margin-top:28px;text-align:center}
 .sumasTit{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
 .sumasNota{font-size:14px;color:#6B7280;margin:0 0 14px}
-.sumas ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden}
+.sumas ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden}
 .sumas li{padding:16px 20px;display:grid;gap:2px;min-width:0}
 .sumas b{font-size:18px;font-weight:800;color:#0A0A0A}
 .sumas span{font-size:16px;line-height:1.4;color:#4B5563}

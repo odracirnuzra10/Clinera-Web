@@ -59,7 +59,7 @@ export default function FuncionesV3() {
           }
         }
         @media (max-width: 720px) {
-          main > section { padding-left: 32px !important; padding-right: 32px !important; }
+          main > section { padding-left: 20px !important; padding-right: 20px !important; }
         }
       `}</style>
 

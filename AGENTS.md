@@ -1865,3 +1865,13 @@ El HTML compartido por /contrata, /prueba-gratis y /kimi-gratis conserva noindex
 El home usa PlanesUsuario en modo portada, con selector anual/mensual y calculadora compartidos. CNN vuelve a la portada. Solo en /, el registro muestra el recorrido obligatorio de 30 segundos con voz y subtítulos. Solo se habilita el alta tras reproducir todo el video. El evento registro_ir_app se dispara al continuar. Se conserva la atribución y el alta gratis. Las demás rutas mantienen sus flujos.
 
 En móvil, el relato del home muestra el chat y los pasos sin fijarlos al hacer scroll. El registro queda en la navegación superior.
+
+# Un solo ancho de contenido: 1200 px (Ricardo, 19-dic-2026)
+
+Menú (`NavV3`), pie (`FooterV3`), home (`.hm .wrap` de `public/home-mix/index.html` y `HomeNuevo.tsx`) y `/planes`
+(`PlanesUsuario.module.css`) miden 1200 px de contenido. Antes el menú medía 1040 y en `/planes` el logo y los botones
+quedaban más adentro que las tarjetas. Una sección nueva usa el mismo ancho. En el celular el margen lateral es 16–20 px
+(antes `/funciones`, el blog y el pie usaban 32 px). El menú marca la página actual con `aria-current` y una línea en
+degradado; los botones del par (`data-cta-registro`, `data-cta-asistencia`) tienen hover y toque en `globals.css`.
+**Fuentes del home:** Plus Jakarta Sans y Geist Mono se sirven desde `src/app/fonts.css`; el generador del home ya no
+mete el `@import` a Google (encadenaba una petición más y bajaba Plus Jakarta dos veces).
