@@ -1156,6 +1156,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 .flecha-cta{position:absolute;left:300px;top:-46px;width:90px;height:70px;overflow:visible;pointer-events:none}
 @media (max-width:900px){.flecha-cta{display:none}}
 </style>
+<script src="/js/video-registro.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -2234,6 +2235,11 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     if(!ventana) location.href=url;
   }
   function irAlta(){
+    // Ricardo, 19-dic-2026: antes del alta se ve el video de 30 s entero (public/js/video-registro.js).
+    if(window.clineraVideoRegistro){ window.clineraVideoRegistro(function(){ irAltaYa(); }); return; }
+    irAltaYa();
+  }
+  function irAltaYa(){
     var plan=PLANES[planElegido]||PLANES.vortex;
     var demo=document.getElementById("demo-clinica");
     var clinica=demo&&demo.value?demo.value.trim():"";
@@ -2337,7 +2343,8 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
       var listoDatos=cuentaDatos(cuentaForm);
       if(!listoDatos) return;
       guardarCuenta(listoDatos);
-      location.assign(urlAlta(listoDatos));
+      if(window.clineraVideoRegistro) window.clineraVideoRegistro(function(){ location.assign(urlAlta(listoDatos)); });
+      else location.assign(urlAlta(listoDatos));
       return;
     }
     var elegir=ev.target.closest("[data-elegir]");

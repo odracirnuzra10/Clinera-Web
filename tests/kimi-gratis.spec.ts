@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { verVideoYContinuar } from "./video-registro-helpers";
 import {
   ANUAL_DESCUENTO,
   CLINICO_TODOS,
@@ -271,6 +272,7 @@ test("/kimi-gratis: el relato del celular no apila tarjetas ni textos", async ({
 // Ricardo, 13-dic-2026: el alta va directo a app.clinera.io con plan=gratis, sin formulario previo.
 // «Solicita asistencia» sí sigue pidiendo los datos.
 test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidiendo datos", async ({ page }) => {
+  test.setTimeout(300000);
   await page.setViewportSize({ width: 390, height: 844 });
   const llamadas: string[] = [];
   await page.route("**/api/wizard", (r) => { llamadas.push("wizard"); return r.fulfill({ status: 200, body: "{}" }); });
@@ -279,6 +281,9 @@ test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidie
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
   await page.locator(".hero").getByRole("button", { name: "Prueba gratis sin tarjeta" }).click();
+  await page.waitForTimeout(500);
+  expect(page.url()).not.toContain("app.clinera.io");
+  await verVideoYContinuar(page);
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
   expect(alta.searchParams.get("plan")).toBe("gratis");
@@ -290,11 +295,13 @@ test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidie
   // Lux y Vertex también abren la cuenta gratis: el plan de pago es para más profesionales.
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   await page.locator('[data-plan-card="lux"]').getByRole("button", { name: "Empieza gratis" }).click();
+  await verVideoYContinuar(page);
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
 
   await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
   await page.locator('[data-plan-card="vertex"]').getByRole("button", { name: "Empieza gratis" }).click();
+  await verVideoYContinuar(page);
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
 
@@ -312,6 +319,7 @@ test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidie
 
 // Ricardo, 9-nov-2026: demo viva del inicio. El doctor escribe su clínica y ve a la IA atender con ese nombre.
 test("/prueba-gratis: la demo viva personaliza el chat y deja el nombre en el formulario", async ({ page }) => {
+  test.setTimeout(120000);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/prueba-gratis", { waitUntil: "domcontentloaded" });
   const demo = page.locator("[data-demo-viva]");
@@ -330,6 +338,7 @@ test("/prueba-gratis: la demo viva personaliza el chat y deja el nombre en el fo
   // 10-nov-2026: el botón va directo al registro de la plataforma, con la clínica escrita en la demo.
   await page.route("https://app.clinera.io/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "alta" }));
   await boton.click();
+  await verVideoYContinuar(page);
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   const alta = new URL(page.url());
   expect(alta.searchParams.get("clinica")).toBe("Clínica <b>Navia</b>");
@@ -347,6 +356,7 @@ test("/contrata no menciona una prueba de 7 días", async ({ page }) => {
 
 for (const width of [320, 390, 768, 1440]) {
   test(`/contrata: alta y navegación a ${width}px`, async ({ page }) => {
+    test.setTimeout(120000);
     await page.setViewportSize({ width, height: 800 });
     await page.route("https://app.clinera.io/**", route => route.fulfill({ status: 200, body: "ok" }));
     await page.goto("/contrata?utm_source=prueba&gbraid=abc", { waitUntil: "domcontentloaded" });
@@ -360,6 +370,7 @@ for (const width of [320, 390, 768, 1440]) {
     await page.goBack();
     await expect(page).toHaveURL(/gbraid=abc$/);
     await page.locator("header .alta-nav").click();
+    await verVideoYContinuar(page);
     await page.waitForURL("https://app.clinera.io/auth/register**");
     const q = new URL(page.url()).searchParams;
     expect(q.get("plan")).toBe("gratis");

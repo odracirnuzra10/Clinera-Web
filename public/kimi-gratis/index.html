@@ -1311,6 +1311,7 @@ details[open]>summary::after{content:"−"}
  footer nav{flex-wrap:wrap}
 }
 </style>
+<script src="/js/video-registro.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -1521,12 +1522,6 @@ details[open]>summary::after{content:"−"}
         <a class="btn outline" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia">Solicita asistencia</a>
       </article>
     </div>
-    <details style="max-width:760px;margin:24px auto;text-align:center">
-      <summary style="color:#6026bb;font-weight:700;cursor:pointer;padding:12px">Ver demo de Clinera · 30 s</summary>
-      <video controls playsinline preload="none" aria-label="Recorrido por Clinera" style="width:100%;border-radius:16px" src="/videos/clinera-30.mp4">
-        <track kind="captions" src="/videos/clinera-30.es.vtt" srclang="es" label="Español" />
-      </video>
-    </details>
     <div class="sumas" data-testid="kimi-gratis-addons">
       <h3>Puedes sumar</h3>
       <!-- Frase de etiquetaPackCreditosUsuario() / precioPackCreditosUsuario() en src/content/planes-usuario.ts. Ricardo, 15-dic-2026: único adicional, 10.000 créditos. -->
@@ -2428,6 +2423,11 @@ details[open]>summary::after{content:"−"}
     if(!ventana) location.href=url;
   }
   function irAlta(boton){
+    // Ricardo, 19-dic-2026: antes del alta se ve el video de 30 s entero (public/js/video-registro.js).
+    if(window.clineraVideoRegistro){ window.clineraVideoRegistro(function(){ irAltaYa(boton); }); return; }
+    irAltaYa(boton);
+  }
+  function irAltaYa(boton){
     var demo=document.getElementById("demo-clinica");
     var clinica=demo&&demo.value?demo.value.trim():"";
     if(clinica.length<2) clinica="";
@@ -2507,7 +2507,8 @@ details[open]>summary::after{content:"−"}
       var listoDatos=cuentaDatos(cuentaForm);
       if(!listoDatos) return;
       guardarCuenta(listoDatos);
-      location.assign(urlAlta(listoDatos));
+      if(window.clineraVideoRegistro) window.clineraVideoRegistro(function(){ location.assign(urlAlta(listoDatos)); });
+      else location.assign(urlAlta(listoDatos));
       return;
     }
     var elegir=ev.target.closest("[data-elegir]");
