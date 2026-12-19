@@ -52,6 +52,12 @@ test.describe("/planes", () => {
     await expect(gratis).toContainText("WhatsApp, Instagram y Facebook");
     await expect(gratis).not.toContainText("sucursal");
     await expect(page.locator('[data-plan-card="lux"]')).not.toContainText("Bandeja");
+    // Telemedicina y Google Calendar van en Lux; Vertex los trae por «Todo lo de Lux, más» (Ricardo, 19-dic-2026).
+    const lux = page.locator('[data-plan-card="lux"]');
+    await expect(lux).toContainText("Telemedicina");
+    await expect(lux).toContainText("Conexión con Google Calendar");
+    await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Todo lo de Lux, más");
+    await expect(gratis).not.toContainText("Telemedicina");
     // Nada del modelo anterior de /planes2.
     await expect(page.locator("main")).not.toContainText(/Ecosistema|Vortex|Hex\b|Esencial|\bPro\b/);
   });

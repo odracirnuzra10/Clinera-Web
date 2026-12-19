@@ -114,8 +114,8 @@ Tarifario de créditos de IA:
 - Fiscalización de LIA (próximamente): 0 créditos.
 
 - **GRATIS — USD 0** — 1 profesional, agenda, fichas y recetas, WhatsApp, Instagram y Facebook. Es para siempre, no una prueba de 7 días.
-- **LUX — USD 15 por profesional al mes** (USD 12 con pago anual) — profesionales y sucursales sin límite. Recepción y administración no pagan.
-- **VERTEX — USD 29 por profesional al mes** (USD 23 con pago anual, recomendado) — agente IA, 2.000 créditos IA por profesional, constructor web con IA, automatizaciones y webhooks.
+- **LUX — USD 15 por profesional al mes** (USD 12 con pago anual) — profesionales y sucursales sin límite, telemedicina y conexión con Google Calendar. Recepción y administración no pagan.
+- **VERTEX — USD 29 por profesional al mes** (USD 23 con pago anual, recomendado) — todo lo de Lux, más agente IA, 2.000 créditos IA por profesional, constructor web con IA, automatizaciones y webhooks.
 - **CLÍNICAS GRANDES — a medida**, desde 15 profesionales — precio por volumen y API pública.
 
 Sin costo de implementación. Con pago anual, 20 % menos por profesional.
