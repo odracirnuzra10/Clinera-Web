@@ -1,5 +1,25 @@
 import { expect, test } from "@playwright/test";
 import { planDeAlta } from "../src/lib/plan-de-alta";
+import { verVideoYContinuar } from "./video-registro-helpers";
+
+// Ricardo, 19-dic-2026: ya no solo el home; cualquier «Regístrate gratis» del sitio pasa por el video.
+test("fuera del home el registro también exige el video y no navega antes", async ({ page }) => {
+  await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
+  for (const ruta of ["/planes", "/funciones"]) {
+    await page.goto(ruta, { waitUntil: "networkidle" });
+    await page.locator("header a[data-cta-registro]").first().click();
+    const demo = page.locator("[data-tour-registro]");
+    await expect(demo.getByRole("heading")).toHaveText("Mira este video y luego crea tu cuenta");
+    await expect(demo.locator("[data-continuar-alta]")).toBeDisabled();
+    await page.waitForTimeout(500);
+    expect(page.url()).not.toContain("app.clinera.io");
+    await page.keyboard.press("Escape");
+    await expect(demo).toHaveCount(0);
+  }
+  // El desplegable «Ver demo de Clinera · 30 s» salió de /planes (Ricardo, 19-dic-2026).
+  await page.goto("/planes", { waitUntil: "domcontentloaded" });
+  await expect(page.getByText("Ver demo de Clinera")).toHaveCount(0);
+});
 
 test("el alta del home exige ver todo el recorrido sin saltos ni leads previos", async ({ page }) => {
   test.setTimeout(90000);
@@ -37,10 +57,12 @@ test("el alta del home exige ver todo el recorrido sin saltos ni leads previos",
 });
 
 test("en /planes Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", async ({ page }) => {
+  test.setTimeout(300000);
   await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
   for (const id of ["gratis", "lux", "vertex"]) {
     await page.goto("/planes", { waitUntil: "networkidle" });
     await page.locator(`[data-plan-card="${id}"] [data-cta-registro]`).click();
+    await verVideoYContinuar(page);
     await page.waitForURL(/app\.clinera\.io\/auth\/register/);
     const alta = new URL(page.url());
     expect(alta.searchParams.get("plan")).toBe("gratis");
@@ -48,6 +70,7 @@ test("en /planes Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", as
   }
   await page.goto("/planes2", { waitUntil: "networkidle" });
   await page.locator('section[aria-labelledby="cierre-tit"] [data-cta-registro]').click();
+  await verVideoYContinuar(page);
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
 });

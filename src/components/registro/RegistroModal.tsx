@@ -1,6 +1,7 @@
 "use client";
 
-// El home ofrece el recorrido antes del alta. La asistencia mantiene su formulario.
+// Ricardo, 19-dic-2026: todo «Regístrate gratis» del sitio abre el video de 30 s y el alta se habilita
+// solo al terminarlo. La asistencia mantiene su formulario.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { planDeAlta } from "@/lib/plan-de-alta";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
@@ -152,6 +153,7 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
   const [cargando, setCargando] = useState(true);
   const [completo, setCompleto] = useState(false);
   const [fallo, setFallo] = useState(false);
+  const [sinSonido, setSinSonido] = useState(false);
   const faltan = Math.max(1, Math.ceil(DURACION_TOUR - segundos));
   const porcentaje = completo ? 100 : Math.min(99, segundos * 100 / DURACION_TOUR);
   const etiqueta = completo ? "Crear mi cuenta gratis →"
@@ -163,9 +165,11 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
 
   function reproducir(video: HTMLVideoElement) {
     void video.play().catch(() => {
-      // El navegador puede exigir una acción directa. Se mantienen los controles.
-      if (video.error) setFallo(true);
-      else if (video.paused) setPausado(true);
+      if (video.error) { setFallo(true); return; }
+      // Si el navegador no deja partir con sonido (pasa en celulares), parte en silencio con el botón de sonido.
+      video.muted = true;
+      setSinSonido(true);
+      void video.play().catch(() => { if (video.error) setFallo(true); else if (video.paused) setPausado(true); });
     });
   }
 
@@ -209,13 +213,14 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
       <style>{`dialog[data-tour-registro]::backdrop{background:rgba(12,11,34,.7)}`}</style>
       <div style={{ padding: "12px clamp(12px,3vw,24px) 20px", textAlign: "center" }}>
         <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", gap:8}}>
-          <h2 id="tour-title" style={{fontSize:"clamp(17px,3vw,24px)", margin:0}}>Clinera en {DURACION_TOUR} segundos</h2>
+          <h2 id="tour-title" style={{fontSize:"clamp(17px,3.4vw,24px)", lineHeight:1.2, margin:0, textAlign:"left", fontWeight:800, letterSpacing:"-.02em"}}>Mira este video y luego crea tu cuenta</h2>
           <button type="button" aria-label="Cerrar video" onClick={() => cerrar()}
             style={{border:0, background:"transparent", color:"inherit", cursor:"pointer", fontSize:28, minWidth:44, minHeight:44}}>×</button>
         </div>
         <video src="/videos/clinera-30.mp4" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA."
           controls playsInline preload="metadata" controlsList="noplaybackrate" disablePictureInPicture
           onPlaying={() => { setCargando(false); setPausado(false); }}
+          onVolumeChange={e => setSinSonido(e.currentTarget.muted || e.currentTarget.volume === 0)}
           onWaiting={() => setCargando(true)}
           onPause={e => { if (!e.currentTarget.ended) setPausado(true); }}
           onTimeUpdate={e => {
@@ -229,6 +234,15 @@ function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: ()
           style={{display:"block",width:"100%",aspectRatio:"8/5",maxHeight:"54dvh",borderRadius:12,background:"#111125",marginTop:8}}>
           <track kind="captions" src="/videos/clinera-30.es.vtt" srcLang="es" label="Español" />
         </video>
+        {sinSonido && !completo ? (
+          <button type="button" data-activar-sonido onClick={() => {
+            const video = dialog.current!.querySelector("video")!;
+            video.muted = false;
+            if (video.volume === 0) video.volume = 1;
+            if (video.paused) reproducir(video);
+          }} style={{marginTop:10,minHeight:40,padding:"8px 16px",borderRadius:999,border:"1.5px solid #ddd6fe",
+            background:"white",color:"#5b21b6",fontWeight:700,fontSize:14,cursor:"pointer"}}>🔊 Activar sonido</button>
+        ) : null}
         <div role="status" style={{fontSize:14,lineHeight:1.4,margin:"14px 0",color:"#4b5563"}}>
           {completo ? "Ya puedes crear tu cuenta gratis, sin tarjeta." : fallo ? (
             <>No se pudo cargar el video. <button type="button" onClick={() => {
@@ -275,7 +289,6 @@ export default function RegistroModal() {
     campaign();
     function alClic(e: MouseEvent) {
       if (e.defaultPrevented || e.button !== 0) return;
-      if ((e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && rutaActual() !== "/") return;
       const el = e.target as Element | null;
       const wa = el?.closest?.(`a[data-cta-asistencia][href="${WA_ASISTENCIA}"]`);
       if (wa) {
@@ -304,9 +317,7 @@ export default function RegistroModal() {
         } catch {}
         location.assign(urlAlta(null, planFinal, "", (a.getAttribute("data-clinica") || "").slice(0, 120)));
       };
-      if (rutaActual() === "/") {
-        setTour(() => continuar);
-      } else continuar();
+      setTour(() => continuar);
     }
     document.addEventListener("click", alClic);
     return () => document.removeEventListener("click", alClic);
