@@ -119,7 +119,13 @@ export function textoPackCreditosUsuario(): string {
  * por 4 sesiones de soporte. Si quiere soporte otro mes, paga otros US$ 98 ese mes.
  * Lo mismo dice el prompt de AURA; si cambia aquí, cambia allá.
  */
-export const SOPORTE_DEDICADO = { usd: 98, sesionesMes: 4 } as const;
+// Payment Link de Stripe que dio Ricardo el 21-dic-2026 para contratarlo. Si cambia el precio en Stripe,
+// cambia `usd` y el link a la vez. Es el único link de pago de /planes.
+export const SOPORTE_DEDICADO = {
+  usd: 98,
+  sesionesMes: 4,
+  pagoUrl: "https://buy.stripe.com/8x23cxdBn8aC6kH3JN1441Q",
+} as const;
 
 export function precioSoporteDedicado(): string {
   return `US$ ${SOPORTE_DEDICADO.usd} al mes`;
