@@ -37,7 +37,9 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
     }
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Recomendado");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Onboarding con un ejecutivo");
-    await expect(page.locator("main a[href*=\"buy.stripe.com\"]")).toHaveCount(0);
+    // Ricardo, 21-dic-2026: el único link de pago de /planes es el del soporte dedicado.
+    await expect(page.locator("main a[href*=\"buy.stripe.com\"]")).toHaveCount(1);
+    await expect(page.locator("[data-plan-card] a[href*=\"buy.stripe.com\"]")).toHaveCount(0);
     await expect(page.locator("[data-planes-trial]")).toHaveCount(0);
     const texto = await page.locator("main").innerText();
     for (const viejo of ["Flux", "Hex", "Xcale", "Vortex", "Ecosistema", "Hurricane", "Nexus", "Summit", "Atlas", "CU" + "KI", "PENDIENTE", "US$ 79", "US$ 179", "US$ 279", "7 días"]) {
@@ -72,6 +74,9 @@ test.describe("planes: soporte dedicado", () => {
     const soporte = page.locator("[data-soporte-dedicado]");
     await expect(soporte).toContainText("US$ 98 al mes");
     await expect(soporte).toContainText("Soporte dedicado: 4 sesiones al mes");
+    const pago = soporte.locator('a[href*="buy.stripe.com"]');
+    await expect(pago).toHaveText("Contratar soporte dedicado");
+    await expect(pago).toHaveAttribute("data-plan-value", "98");
     const faq = page.locator("dd").filter({ hasText: "sesiones de soporte" });
     await expect(faq).toHaveCount(1);
     await expect(faq).toContainText("US$ 98 al mes por 4 sesiones de soporte");

@@ -9,6 +9,7 @@ import {
   CLINICO_TODOS,
   INCLUYE_TODOS,
   PLANES_USUARIO,
+  SOPORTE_DEDICADO,
   etiquetaPackCreditosUsuario,
   etiquetaSoporteDedicado,
   faqPlanesUsuario,
@@ -205,6 +206,17 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
           <li data-soporte-dedicado>
             <b>{precioSoporteDedicado()}</b>
             <span>{etiquetaSoporteDedicado()}</span>
+            {/* Ricardo, 21-dic-2026: «Agrega el link a la web». Enlace pelado con data-plan*: el clic lo cuenta Analytics.tsx. */}
+            <a
+              href={SOPORTE_DEDICADO.pagoUrl}
+              className={s.sumasCta}
+              data-plan="soporte_dedicado"
+              data-plan-name="Soporte dedicado"
+              data-plan-value={SOPORTE_DEDICADO.usd}
+              suppressHydrationWarning
+            >
+              Contratar soporte dedicado
+            </a>
           </li>
         </ul>
       </section>

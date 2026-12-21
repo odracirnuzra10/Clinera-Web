@@ -70,6 +70,8 @@
 .sumas li+li{border-top:1px solid #E5E7EB}
 .sumas b{font-size:18px;font-weight:800;color:#0A0A0A}
 .sumas span{font-size:16px;line-height:1.4;color:#4B5563}
+.sumasCta{justify-self:center;margin-top:10px;padding:8px 16px;border:1px solid #E5E7EB;border-radius:999px;font-size:14px;font-weight:700;color:#0A0A0A;text-decoration:none}
+.sumasCta:hover{border-color:#7C3AED;color:#7C3AED}
 
 /* ---------- Logos (prueba social) ---------- */
 .logos{margin:56px 0 0;padding:28px 0 0;border-top:1px solid #F3F4F6;text-align:center}
