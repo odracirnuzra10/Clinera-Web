@@ -67,6 +67,7 @@
 .sumasNota{font-size:14px;color:#6B7280;margin:0 0 14px}
 .sumas ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:minmax(0,1fr);width:fit-content;max-width:100%;border:1px solid #E5E7EB;border-radius:16px;overflow:hidden}
 .sumas li{padding:16px 20px;display:grid;gap:2px;min-width:0}
+.sumas li+li{border-top:1px solid #E5E7EB}
 .sumas b{font-size:18px;font-weight:800;color:#0A0A0A}
 .sumas span{font-size:16px;line-height:1.4;color:#4B5563}
 

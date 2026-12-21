@@ -114,6 +114,22 @@ export function textoPackCreditosUsuario(): string {
   return `${precioPackCreditosUsuario()} por ${etiquetaPackCreditosUsuario()}`;
 }
 
+/**
+ * Soporte dedicado (Ricardo, 21-dic-2026): se cobra aparte del plan. US$ 100 al mes
+ * por 4 sesiones de soporte. Si quiere soporte otro mes, paga otros US$ 100 ese mes.
+ * Lo mismo dice el prompt de AURA; si cambia aquí, cambia allá.
+ */
+export const SOPORTE_DEDICADO = { usd: 100, sesionesMes: 4 } as const;
+
+export function precioSoporteDedicado(): string {
+  return `US$ ${SOPORTE_DEDICADO.usd} al mes`;
+}
+
+/** «Soporte dedicado: 4 sesiones al mes». */
+export function etiquetaSoporteDedicado(): string {
+  return `Soporte dedicado: ${SOPORTE_DEDICADO.sesionesMes} sesiones al mes`;
+}
+
 export function precioPorProfesional(mensualUsd: number, anual: boolean): number {
   return anual ? Math.round(mensualUsd * (1 - ANUAL_DESCUENTO)) : mensualUsd;
 }
@@ -165,6 +181,10 @@ export function faqPlanesUsuario(): { q: string; a: string }[] {
     {
       q: "¿Qué pasa si se acaban los créditos de IA?",
       a: `En Vertex cada profesional trae ${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos IA, unas ${CREDITOS_VERTEX.conversacionesMin} a ${CREDITOS_VERTEX.conversacionesMax} conversaciones. ${textoPackCreditosUsuario()}.`,
+    },
+    {
+      q: "¿El soporte dedicado viene incluido?",
+      a: `No, se contrata aparte: US$ ${SOPORTE_DEDICADO.usd} al mes por ${SOPORTE_DEDICADO.sesionesMes} sesiones de soporte. Si quieres más soporte otro mes, pagas US$ ${SOPORTE_DEDICADO.usd} por ese mes.`,
     },
     {
       q: "¿Puedo cambiar de plan?",

@@ -10,9 +10,11 @@ import {
   INCLUYE_TODOS,
   PLANES_USUARIO,
   etiquetaPackCreditosUsuario,
+  etiquetaSoporteDedicado,
   faqPlanesUsuario,
   precioPackCreditosUsuario,
   precioPorProfesional,
+  precioSoporteDedicado,
   type PlanUsuario,
 } from "@/content/planes-usuario";
 import s from "./PlanesUsuario.module.css";
@@ -194,11 +196,15 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
       {/* Ricardo, 19-dic-2026: se sacó el desplegable «Ver demo de Clinera · 30 s»; el video vive solo en el pop up del registro. */}
       <section className={s.sumas} aria-labelledby="sumas-tit" data-adicionales>
         <h2 id="sumas-tit" className={s.sumasTit}>Puedes sumar</h2>
-        <p className={s.sumasNota}>Se elige después, dentro de la plataforma.</p>
+        <p className={s.sumasNota}>Se suman aparte del plan, cuando los necesites.</p>
         <ul>
           <li>
             <b>{precioPackCreditosUsuario()}</b>
             <span>{etiquetaPackCreditosUsuario()}</span>
+          </li>
+          <li data-soporte-dedicado>
+            <b>{precioSoporteDedicado()}</b>
+            <span>{etiquetaSoporteDedicado()}</span>
           </li>
         </ul>
       </section>
