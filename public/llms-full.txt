@@ -121,7 +121,7 @@ Tarifario de créditos de IA:
 Sin costo de implementación. Con pago anual, 20 % menos por profesional.
 
 Si se acaban los créditos de IA: US$ 50 por 20.000 créditos IA (aprox. 500 conversaciones). Si faltan conversaciones: 1.000 por US$ 48.
-Soporte dedicado: se cobra aparte del plan, US$ 100 al mes por 4 sesiones de soporte. Si quiere más soporte otro mes, paga US$ 100 por ese mes.
+Soporte dedicado: se cobra aparte del plan, US$ 98 al mes por 4 sesiones de soporte. Si quiere más soporte otro mes, paga US$ 98 por ese mes.
 
 Referencia de valor: Clinera reemplaza el trabajo de una recepcionista
 (~USD 950/mes) por una fracción del costo. Más profesionales o más IA: se
