@@ -115,11 +115,11 @@ export function textoPackCreditosUsuario(): string {
 }
 
 /**
- * Soporte dedicado (Ricardo, 21-dic-2026): se cobra aparte del plan. US$ 100 al mes
- * por 4 sesiones de soporte. Si quiere soporte otro mes, paga otros US$ 100 ese mes.
+ * Soporte dedicado (Ricardo, 21-dic-2026; precio US$ 98, corrección del mismo día): se cobra aparte del plan. US$ 98 al mes
+ * por 4 sesiones de soporte. Si quiere soporte otro mes, paga otros US$ 98 ese mes.
  * Lo mismo dice el prompt de AURA; si cambia aquí, cambia allá.
  */
-export const SOPORTE_DEDICADO = { usd: 100, sesionesMes: 4 } as const;
+export const SOPORTE_DEDICADO = { usd: 98, sesionesMes: 4 } as const;
 
 export function precioSoporteDedicado(): string {
   return `US$ ${SOPORTE_DEDICADO.usd} al mes`;
