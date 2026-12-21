@@ -66,6 +66,18 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
   });
 });
 
+test.describe("planes: soporte dedicado", () => {
+  test("el soporte dedicado se suma aparte a US$ 100 por 4 sesiones al mes", async ({ page }) => {
+    await page.goto("/planes", { waitUntil: "domcontentloaded" });
+    const soporte = page.locator("[data-soporte-dedicado]");
+    await expect(soporte).toContainText("US$ 100 al mes");
+    await expect(soporte).toContainText("Soporte dedicado: 4 sesiones al mes");
+    const faq = page.locator("dd").filter({ hasText: "sesiones de soporte" });
+    await expect(faq).toHaveCount(1);
+    await expect(faq).toContainText("US$ 100 al mes por 4 sesiones de soporte");
+  });
+});
+
 test.describe("home: logos reales", () => {
   test("el home trae los logos reales y no los nombres inventados", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
