@@ -68,6 +68,17 @@ export function esIpPrivada(ip: string): boolean {
   return x === "::" || x === "::1" || x.startsWith("fc") || x.startsWith("fd") || x.startsWith("fe80");
 }
 
+// Sitios antiguos escriben «depilaci&oacute;n»: sin esto la palabra queda cortada.
+const TILDE: Record<string, string> = { acute: "\u0301", tilde: "\u0303", uml: "\u0308", grave: "\u0300", cedil: "\u0327", circ: "\u0302" };
+function entidades(s: string): string {
+  return s
+    .replace(/&([a-zA-Z])(acute|tilde|uml|grave|cedil|circ);/g, (_, l: string, t: string) => (l + TILDE[t]).normalize("NFC"))
+    .replace(/&#(x[0-9a-f]{1,6}|\d{1,7});/gi, (_, n: string) => {
+      const c = n[0] === "x" || n[0] === "X" ? parseInt(n.slice(1), 16) : Number(n);
+      return c > 31 && c <= 0x10ffff ? String.fromCodePoint(c) : " ";
+    });
+}
+
 /** Título, descripción y texto visible de una página, acotado para la IA. */
 export function extraerTexto(html: string, max = 6000): string {
   const titulo = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
@@ -79,7 +90,7 @@ export function extraerTexto(html: string, max = 6000): string {
     .replace(/<(script|style|noscript|svg|template)[\s\S]*?<\/\1>/gi, " ")
     .replace(/<[^>]+>/g, " ");
   const limpiar = (s: string) =>
-    s
+    entidades(s)
       .replace(/&nbsp;/g, " ")
       .replace(/&amp;/g, "&")
       .replace(/&#?\w+;/g, " ")

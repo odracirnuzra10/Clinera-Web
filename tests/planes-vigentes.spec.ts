@@ -33,7 +33,7 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
       const card = page.locator(`[data-plan-card="${id}"]`);
       await expect(card.locator("a[data-cta-registro]")).toHaveText("Empieza gratis");
       await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("data-plan-elegido", id);
-      await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("href", "/prueba-gratis?utm_source=google");
+      await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("href", "/crear-cuenta?utm_source=google");
     }
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Recomendado");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Onboarding con un ejecutivo");

@@ -1,8 +1,9 @@
 "use client";
 
-// Ricardo, 19-dic-2026: todo «Regístrate gratis» del sitio abre el video de 30 s y el alta se habilita
-// solo al terminarlo. La asistencia mantiene su formulario.
+// Ricardo, 24-dic-2026: todo «Regístrate gratis» del sitio lleva a /crear-cuenta, el registro paso a paso (antes abría el
+// video de 30 s). La asistencia mantiene su formulario.
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { REGISTRO_PATH } from "@/components/cta/CtaPar";
 import { planDeAlta } from "@/lib/plan-de-alta";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 
@@ -111,7 +112,7 @@ function campaign() {
   return params;
 }
 
-function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo = ""): string {
+export function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo = ""): string {
   const u = new URL("https://app.clinera.io/auth/register");
   if (datos) {
     u.searchParams.set("nombre", datos.nombre);
@@ -134,145 +135,7 @@ function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo
   return u.toString();
 }
 
-// El tiempo del reproductor puede saltar. Solo cuenta el tramo reproducido sin huecos desde cero.
-function visto(video: HTMLVideoElement) {
-  const ranges = video.played;
-  let fin = 0;
-  for (let i = 0; i < ranges.length; i++) {
-    if (ranges.start(i) > fin + 0.05) break;
-    fin = ranges.end(i);
-  }
-  return fin;
-}
-
-const DURACION_TOUR = 30;
-
-function TourRegistro({ continuar, cerrar }: { continuar: () => void; cerrar: () => void }) {
-  const [segundos, setSegundos] = useState(0);
-  const [pausado, setPausado] = useState(false);
-  const [cargando, setCargando] = useState(true);
-  const [completo, setCompleto] = useState(false);
-  const [fallo, setFallo] = useState(false);
-  const [sinSonido, setSinSonido] = useState(false);
-  const faltan = Math.max(1, Math.ceil(DURACION_TOUR - segundos));
-  const porcentaje = completo ? 100 : Math.min(99, segundos * 100 / DURACION_TOUR);
-  const etiqueta = completo ? "Crear mi cuenta gratis →"
-    : fallo ? "Registro pendiente"
-    : pausado ? "Video en pausa · " + faltan + " s restantes"
-    : cargando ? "Cargando video…"
-    : "Registro disponible en " + faltan + " s";
-  const dialog = useRef<HTMLDialogElement>(null);
-
-  function reproducir(video: HTMLVideoElement) {
-    void video.play().catch(() => {
-      if (video.error) { setFallo(true); return; }
-      // Si el navegador no deja partir con sonido (pasa en celulares), parte en silencio con el botón de sonido.
-      video.muted = true;
-      setSinSonido(true);
-      void video.play().catch(() => { if (video.error) setFallo(true); else if (video.paused) setPausado(true); });
-    });
-  }
-
-  useEffect(() => {
-    const node = dialog.current!;
-    if (typeof node.showModal === "function") node.showModal();
-    else node.setAttribute("open", "");
-    const video = node.querySelector("video")!;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) reproducir(video);
-    else setPausado(true);
-    const pausar = () => { if (document.hidden) video.pause(); };
-    document.addEventListener("visibilitychange", pausar);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("visibilitychange", pausar);
-      video.pause();
-      node.close?.();
-      document.body.style.overflow = overflow;
-    };
-  }, []);
-
-  function limitar(video: HTMLVideoElement) {
-    if (completo) return;
-    const fin = visto(video);
-    if (video.currentTime > fin + 0.05) video.currentTime = Math.max(0, fin - 0.1);
-  }
-
-  function terminar(video: HTMLVideoElement) {
-    if (completo) return;
-    if (video.ended && Math.abs(video.duration - DURACION_TOUR) < 0.1 && visto(video) >= video.duration - 0.05) {
-      setCompleto(true);
-    } else limitar(video);
-  }
-
-  return (
-    <dialog ref={dialog} aria-labelledby="tour-title" data-tour-registro
-      onCancel={() => cerrar()}
-      onClick={e => { if (e.target === e.currentTarget) cerrar(); }}
-      style={{ width: "min(800px, 96vw)", maxWidth: "96vw", maxHeight: "94dvh", margin: "auto", padding: 0, border: 0, borderRadius: 20, background: "white", color: "#111125" }}>
-      <style>{`dialog[data-tour-registro]::backdrop{background:rgba(12,11,34,.7)}`}</style>
-      <div style={{ padding: "12px clamp(12px,3vw,24px) 20px", textAlign: "center" }}>
-        <div style={{display:"flex", alignItems:"center", justifyContent:"space-between", gap:8}}>
-          <h2 id="tour-title" style={{fontSize:"clamp(17px,3.4vw,24px)", lineHeight:1.2, margin:0, textAlign:"left", fontWeight:800, letterSpacing:"-.02em"}}>Mira este video y luego crea tu cuenta</h2>
-          <button type="button" aria-label="Cerrar video" onClick={() => cerrar()}
-            style={{border:0, background:"transparent", color:"inherit", cursor:"pointer", fontSize:28, minWidth:44, minHeight:44}}>×</button>
-        </div>
-        <video src="/videos/clinera-30.mp4" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA."
-          controls playsInline preload="metadata" controlsList="noplaybackrate" disablePictureInPicture
-          onPlaying={() => { setCargando(false); setPausado(false); }}
-          onVolumeChange={e => setSinSonido(e.currentTarget.muted || e.currentTarget.volume === 0)}
-          onWaiting={() => setCargando(true)}
-          onPause={e => { if (!e.currentTarget.ended) setPausado(true); }}
-          onTimeUpdate={e => {
-            const video = e.currentTarget;
-            if (!video.seeking && !completo) setSegundos(visto(video));
-          }}
-          onSeeking={e => limitar(e.currentTarget)}
-          onRateChange={e => { if (e.currentTarget.playbackRate > 1) e.currentTarget.playbackRate = 1; }}
-          onEnded={e => terminar(e.currentTarget)}
-          onError={() => setFallo(true)}
-          style={{display:"block",width:"100%",aspectRatio:"8/5",maxHeight:"54dvh",borderRadius:12,background:"#111125",marginTop:8}}>
-          <track kind="captions" src="/videos/clinera-30.es.vtt" srcLang="es" label="Español" />
-        </video>
-        {sinSonido && !completo ? (
-          <button type="button" data-activar-sonido onClick={() => {
-            const video = dialog.current!.querySelector("video")!;
-            video.muted = false;
-            if (video.volume === 0) video.volume = 1;
-            if (video.paused) reproducir(video);
-          }} style={{marginTop:10,minHeight:40,padding:"8px 16px",borderRadius:999,border:"1.5px solid #ddd6fe",
-            background:"white",color:"#5b21b6",fontWeight:700,fontSize:14,cursor:"pointer"}}>🔊 Activar sonido</button>
-        ) : null}
-        <div role="status" style={{fontSize:14,lineHeight:1.4,margin:"14px 0",color:"#4b5563"}}>
-          {completo ? "Ya puedes crear tu cuenta gratis, sin tarjeta." : fallo ? (
-            <>No se pudo cargar el video. <button type="button" onClick={() => {
-              const video = dialog.current!.querySelector("video")!;
-              setFallo(false);
-              setSegundos(0);
-              setPausado(false);
-              setCargando(true);
-              video.load();
-              reproducir(video);
-            }}>Volver a intentar</button></>
-          ) : pausado ? "Pulsa reproducir para continuar." : "Al terminar el video podrás crear tu cuenta gratis."}
-        </div>
-        <button type="button" disabled={!completo} onClick={() => { if (completo) continuar(); }} data-continuar-alta
-          style={{position:"relative",overflow:"hidden",width:"100%",maxWidth:400,minHeight:54,borderRadius:30,border:0,
-            background:"#efedfb",fontSize:"clamp(14px,3.3vw,16px)",fontWeight:700,color:"#352363",
-            cursor:completo ? "pointer" : "not-allowed",opacity:1,padding:0}}>
-          <span style={{display:"block",padding:"14px 4px"}}>{etiqueta}</span>
-          <span aria-hidden="true" style={{position:"absolute",inset:0,display:"grid",placeItems:"center",padding:"14px 4px",
-            color:"white",background:"linear-gradient(110deg,#2563eb,#7136df,#ab21c3)",
-            clipPath:`inset(0 ${100 - porcentaje}% 0 0)`,
-            transition:completo ? "none" : "clip-path .22s linear"}}>{etiqueta}</span>
-        </button>
-      </div>
-    </dialog>
-  );
-}
-
 export default function RegistroModal() {
-  const [tour, setTour] = useState<(() => void) | null>(null);
   const [abierto, setAbierto] = useState(false);
   const [modo, setModo] = useState<Modo>("registro");
   const [plan, setPlan] = useState("gratis");
@@ -284,7 +147,7 @@ export default function RegistroModal() {
 
   const cerrar = useCallback(() => setAbierto(false), []);
 
-  // Cualquier enlace «Regístrate gratis» del sitio abre el modal (sin JS, el enlace sigue llevando a la landing).
+  // Cualquier enlace «Regístrate gratis» del sitio abre /crear-cuenta (sin JS, el enlace también llega a /crear-cuenta).
   useEffect(() => {
     campaign();
     function alClic(e: MouseEvent) {
@@ -303,21 +166,14 @@ export default function RegistroModal() {
       const a = el?.closest?.("a[data-cta-registro]");
       if (!a) return;
       e.preventDefault();
-      const planFinal = planDeAlta(a.getAttribute("data-plan-elegido"), rutaActual());
-      const periodo = a.closest("#planes")?.querySelector("[data-toggle-anual] button:nth-child(2)")?.getAttribute("aria-pressed");
-      const continuar = () => {
-        try {
-          const w = window as unknown as { dataLayer?: unknown[] };
-          (w.dataLayer = w.dataLayer || []).push({ event: "registro_ir_app", plan: planFinal, source_path: rutaActual(),
-            ...(periodo ? { periodo_interes: periodo === "true" ? "anual" : "mensual" } : {}),
-            plan_interes: a.getAttribute("data-plan-elegido") || planFinal,
-            ubicacion: a.closest("[data-plan-card]") ? "tarjeta" : a.closest(".nav-v3-main, .nav-v3-mobile") ? "menu" :
-              a.closest("[data-calc-cta]") ? "calculadora" : a.closest(".flota-cta") ? "flotante" : a.closest(".hero, [data-hero-registro]") ? "hero" :
-              a.closest("footer") ? "pie" : a.closest(".cierre") ? "cierre" : "contenido" });
-        } catch {}
-        location.assign(urlAlta(null, planFinal, "", (a.getAttribute("data-clinica") || "").slice(0, 120)));
-      };
-      setTour(() => continuar);
+      // Lo que la persona ya hizo viaja al registro: su campaña, el plan que miraba y el nombre que escribió en la demo.
+      const q = campaign();
+      const interes = a.getAttribute("data-plan-elegido");
+      const clinica = (a.getAttribute("data-clinica") || "").slice(0, 120);
+      if (interes) q.set("plan_interes", interes);
+      if (clinica) q.set("clinica", clinica);
+      q.set("desde", rutaActual());
+      location.assign(`${REGISTRO_PATH}?${q}`);
     }
     document.addEventListener("click", alClic);
     return () => document.removeEventListener("click", alClic);
@@ -370,7 +226,6 @@ export default function RegistroModal() {
     location.assign(urlAlta(datos, plan, eventId));
   }
 
-  if (tour) return <TourRegistro continuar={tour} cerrar={() => setTour(null)} />;
   if (!abierto) return null;
   const celInvalido = !!error && error.startsWith("Revisa el celular");
 

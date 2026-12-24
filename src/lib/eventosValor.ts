@@ -5,6 +5,7 @@
 //   NavegacionProfunda  US$ 5  3 páginas distintas, o pasó por /planes, o 60 s
 //                              activos; una vez cada 30 días por navegador
 //   Contact             US$ 7  clic a WhatsApp (wa.me / api.whatsapp.com)
+//   RegistroIniciado    terminó /crear-cuenta y pasó a app.clinera.io (24-dic-2026). La cuenta creada es StartTrial, de n8n.
 //
 // Cada uno sale por el pixel y por /api/meta/capi con el MISMO event_id, para
 // que Meta lo cuente una sola vez. Las reglas de decisión son puras (abajo) y
@@ -15,7 +16,7 @@ import { sendMetaEvent } from "@/lib/metaEvents";
 
 // Desde el 15-nov-2026 son SEÑALES sin valor (Ricardo): arman públicos de remarketing, pero Meta
 // solo aprende de los 5 eventos del embudo (Lead, Videollamada, Trial, Uso real, Contrata).
-export const VALOR_USD = { VisitaWeb: 0, NavegacionProfunda: 0, Contact: 0 } as const;
+export const VALOR_USD = { VisitaWeb: 0, NavegacionProfunda: 0, Contact: 0, RegistroIniciado: 0 } as const;
 export type EventoValor = keyof typeof VALOR_USD;
 
 /** Días que tarda en volver a contar una navegación profunda del mismo navegador. */

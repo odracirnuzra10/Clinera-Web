@@ -1,78 +1,19 @@
 import { expect, test } from "@playwright/test";
 import { planDeAlta } from "../src/lib/plan-de-alta";
-import { verVideoYContinuar } from "./video-registro-helpers";
 
-// Ricardo, 19-dic-2026: ya no solo el home; cualquier «Regístrate gratis» del sitio pasa por el video.
-test("fuera del home el registro también exige el video y no navega antes", async ({ page }) => {
-  await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
-  for (const ruta of ["/planes", "/funciones"]) {
-    await page.goto(ruta, { waitUntil: "networkidle" });
+// Ricardo, 24-dic-2026: todo «Regístrate gratis» del sitio lleva al registro paso a paso, con su campaña y el plan que miraba.
+test("los botones de registro del sitio llevan a /crear-cuenta con la campaña y el plan", async ({ page }) => {
+  for (const ruta of ["/", "/planes", "/funciones"]) {
+    await page.goto(`${ruta}?utm_source=prueba`, { waitUntil: "networkidle" });
     await page.locator("header a[data-cta-registro]").first().click();
-    const demo = page.locator("[data-tour-registro]");
-    await expect(demo.getByRole("heading")).toHaveText("Mira este video y luego crea tu cuenta");
-    await expect(demo.locator("[data-continuar-alta]")).toBeDisabled();
-    await page.waitForTimeout(500);
-    expect(page.url()).not.toContain("app.clinera.io");
-    await page.keyboard.press("Escape");
-    await expect(demo).toHaveCount(0);
+    await page.waitForURL(/\/crear-cuenta\?/);
+    const q = new URL(page.url()).searchParams;
+    expect(q.get("utm_source")).toBe("prueba");
+    expect(q.get("desde")).toBe(ruta);
   }
-  // El desplegable «Ver demo de Clinera · 30 s» salió de /planes (Ricardo, 19-dic-2026).
-  await page.goto("/planes", { waitUntil: "domcontentloaded" });
-  await expect(page.getByText("Ver demo de Clinera")).toHaveCount(0);
-});
-
-test("el alta del home exige ver todo el recorrido sin saltos ni leads previos", async ({ page }) => {
-  test.setTimeout(90000);
-  const llamadas: string[] = [];
-  await page.route("**/api/wizard", (r) => { llamadas.push("wizard"); return r.fulfill({ status: 200, body: "{}" }); });
-  await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
-  await page.goto("/?utm_source=prueba", { waitUntil: "networkidle" });
-  await page.locator('[data-home2-registro="hero"]').click();
-  const demo = page.locator("[data-tour-registro]");
-  await expect(demo).toBeVisible();
-  await expect(demo.locator("video")).toHaveAttribute("src", "/videos/clinera-30.mp4");
-  await expect(demo.locator("video")).toHaveJSProperty("muted", false);
-  await expect(demo.locator("video")).toHaveJSProperty("duration", 30);
-  await expect(demo.locator('track[kind="captions"]')).toHaveAttribute("srcLang", "es");
-  const continuar = demo.locator("[data-continuar-alta]");
-  await expect(continuar).toBeDisabled();
-  await demo.locator("video").evaluate((v: HTMLVideoElement) => { v.pause(); v.currentTime = 29.9; });
-  await expect.poll(() => demo.locator("video").evaluate((v: HTMLVideoElement) => v.currentTime)).toBeLessThan(5);
-  await expect(continuar).toBeDisabled();
-  await page.keyboard.press("Escape");
-  await expect(demo).toHaveCount(0);
-  await page.locator('[data-home2-registro="hero"]').click();
-  await expect(continuar).toBeDisabled();
-  await demo.locator("video").evaluate((v: HTMLVideoElement) => v.play());
-  await expect(continuar).toContainText("Registro disponible en");
-  await expect(continuar).toBeEnabled({ timeout: 60000 });
-  await expect(continuar).toHaveAccessibleName("Crear mi cuenta gratis →");
-  await continuar.click();
-  await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  const alta = new URL(page.url());
-  expect(alta.searchParams.get("plan")).toBe("gratis");
-  expect(alta.searchParams.get("utm_source")).toBe("prueba");
-  expect(alta.searchParams.get("nombre")).toBeNull();
-  expect(llamadas).toEqual([]);
-});
-
-test("en /planes Gratis, Lux y Vertex abren la cuenta gratis, no plan=xcale", async ({ page }) => {
-  test.setTimeout(300000);
-  await page.route("https://app.clinera.io/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "ok" }));
-  for (const id of ["gratis", "lux", "vertex"]) {
-    await page.goto("/planes", { waitUntil: "networkidle" });
-    await page.locator(`[data-plan-card="${id}"] [data-cta-registro]`).click();
-    await verVideoYContinuar(page);
-    await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-    const alta = new URL(page.url());
-    expect(alta.searchParams.get("plan")).toBe("gratis");
-    expect(alta.searchParams.has("plan_interes")).toBe(false);
-  }
-  await page.goto("/planes2", { waitUntil: "networkidle" });
-  await page.locator('section[aria-labelledby="cierre-tit"] [data-cta-registro]').click();
-  await verVideoYContinuar(page);
-  await page.waitForURL(/app\.clinera\.io\/auth\/register/);
-  expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
+  await page.goto("/planes", { waitUntil: "networkidle" });
+  await page.locator('[data-plan-card="vertex"] [data-cta-registro]').click();
+  await page.waitForURL(/plan_interes=vertex/);
 });
 
 test("desde /contrata el alta no manda lux, vertex ni xcale", () => {

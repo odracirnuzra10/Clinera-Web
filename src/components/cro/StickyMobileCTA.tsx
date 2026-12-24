@@ -21,6 +21,7 @@ const HIDDEN_PREFIXES = [
   "/gracias",
   "/contrata",
   "/prueba-gratis",
+  "/crear-cuenta",
   "/go",
   "/empleado-digital",
   "/vision-2027",

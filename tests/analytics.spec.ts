@@ -136,7 +136,7 @@ test.describe("Meta Pixel & dataLayer events", () => {
     await expect(cta).toBeVisible({ timeout: 10_000 });
     await expect(cta).toHaveText("Empieza gratis");
     await expect(cta).toHaveAttribute("data-plan-elegido", "vertex");
-    await expect(cta).toHaveAttribute("href", "/prueba-gratis");
+    await expect(cta).toHaveAttribute("href", "/crear-cuenta");
     await expect(page.locator('main a[href*="buy.stripe.com"]')).toHaveCount(0);
   });
 

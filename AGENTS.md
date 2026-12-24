@@ -1862,7 +1862,7 @@ En el sitio principal, «Prueba gratis sin tarjeta» abre una cuenta Gratis perm
 El HTML compartido por /contrata, /prueba-gratis y /kimi-gratis conserva noindex. La cabecera fija reemplaza la tarjeta flotante y se respeta Atrás. La demostración de Vertex se puede personalizar sin pasar por un formulario antes del registro. El evento prueba_gratis_ir_app conserva el plan de alta gratis y distingue ubicación y plan de interés. Usar account_created para medir el alta real. Si la portada adopta esta estructura, mantener la ruta / de Next con sus metadatos y el catálogo compartido. No redirigir / a la landing publicitaria.
 
 ### Portada y registro (15-dic-2026)
-El home usa PlanesUsuario en modo portada, con selector anual/mensual y calculadora compartidos. CNN vuelve a la portada. **Video obligatorio antes del alta (Ricardo, 19-dic-2026, antes solo en /):** todo «Regístrate gratis» del sitio abre el pop up «Mira este video y luego crea tu cuenta» con el video de 30 s (`public/videos/clinera-30.mp4`, voz y subtítulos). El alta se habilita solo al terminarlo entero, sin saltos; si el celular no deja partir con sonido, parte en silencio con «Activar sonido». En Next vive en `RegistroModal.tsx` (`TourRegistro`); en las landings HTML (/prueba-gratis, /contrata, /kimi-gratis, /contrata-mx, /home2) es la copia `public/js/video-registro.js`, que también frena cualquier enlace a app.clinera.io/auth/register. Si cambia uno, cambia el otro. Los eventos registro_ir_app y prueba_gratis_ir_app (más InitiateCheckout en las landings) se disparan al continuar. Se sacó el desplegable «Ver demo de Clinera · 30 s» de /planes y /prueba-gratis: el video vive solo en el pop up. Guardianes: `tests/registro-modal.spec.ts`, `tests/kimi-gratis.spec.ts`.
+El home usa PlanesUsuario en modo portada, con selector anual/mensual y calculadora compartidos. CNN vuelve a la portada. **Video obligatorio antes del alta (Ricardo, 19-dic-2026): desde el 24-dic-2026 solo en las landings HTML; en las páginas de Next el registro es `/crear-cuenta` (ver al final).** Antes, todo «Regístrate gratis» del sitio abría el pop up «Mira este video y luego crea tu cuenta» con el video de 30 s (`public/videos/clinera-30.mp4`, voz y subtítulos). El alta se habilita solo al terminarlo entero, sin saltos; si el celular no deja partir con sonido, parte en silencio con «Activar sonido». Vive en `public/js/video-registro.js` (/prueba-gratis, /contrata, /kimi-gratis, /contrata-mx, /home2), que también frena cualquier enlace a app.clinera.io/auth/register. Los eventos registro_ir_app y prueba_gratis_ir_app (más InitiateCheckout en las landings) se disparan al continuar. Se sacó el desplegable «Ver demo de Clinera · 30 s» de /planes y /prueba-gratis: el video vive solo en el pop up. Guardianes: `tests/registro-modal.spec.ts`, `tests/kimi-gratis.spec.ts`.
 
 En móvil, el relato del home muestra el chat y los pasos sin fijarlos al hacer scroll. El registro queda en la navegación superior.
 
@@ -1875,3 +1875,19 @@ quedaban más adentro que las tarjetas. Una sección nueva usa el mismo ancho. E
 degradado; los botones del par (`data-cta-registro`, `data-cta-asistencia`) tienen hover y toque en `globals.css`.
 **Fuentes del home:** Plus Jakarta Sans y Geist Mono se sirven desde `src/app/fonts.css`; el generador del home ya no
 mete el `@import` a Google (encadenaba una petición más y bajaba Plus Jakarta dos veces).
+
+# `/crear-cuenta`: registro paso a paso (Ricardo, 24-dic-2026)
+
+Página de llegada de anuncios y registro del sitio a la vez, para quien se implementa solo. Tres pasos: sitio web → lo que
+encontramos → «Activar mi cuenta gratis», que abre `app.clinera.io/auth/register?plan=gratis` con utm, fbclid, gclid, fbp y fbc.
+- Todo `a[data-cta-registro]` de las páginas de Next llega acá (`REGISTRO_PATH`); `RegistroModal.tsx` le suma la campaña, `plan_interes`,
+  `desde` y el nombre escrito en la demo viva. Las landings HTML siguen con su video y su propio registro.
+- **El video de 30 s no es obligatorio acá:** está más abajo, para quien quiera verlo.
+- Textos en `src/content/crear-cuenta.ts`; planes y precios salen de `planes-usuario.ts`. Los pasos describen lo que la app pide hoy.
+- **Lectura del sitio:** `POST /api/leer-sitio`, portada más cuatro páginas. `comprobar` (`src/lib/ficha-clinica.ts`) bota todo lo que
+  la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
+  Los topes viven en memoria: el techo de gasto es el límite de la llave en la consola de Anthropic.
+- **No prometer que lo leído queda cargado:** hoy la app solo recibe la campaña. La persona escribe los datos de su clínica allá.
+- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al apretar el último botón, `registro_sitio` / `registro_paso` / `registro_ir_app` en
+  dataLayer. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
+- Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`.
