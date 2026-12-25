@@ -27,7 +27,23 @@
 .boton{font:inherit;font-size:18px;font-weight:700;width:100%;min-height:58px;padding:12px 20px;border:0;border-radius:16px;background:var(--g);color:#fff;cursor:pointer}
 .boton:hover:not(:disabled){filter:brightness(1.07)}
 .boton:disabled{cursor:default;opacity:.7}
-.page :is(button,a):focus-visible{outline:2.5px solid #2563EB;outline-offset:3px}
+.botonClaro{font:inherit;font-size:18px;font-weight:700;width:100%;min-height:58px;padding:12px 20px;border:1.5px solid #CFC4F3;border-radius:16px;background:#fff;color:#5B21B6;cursor:pointer}
+.botonClaro:hover:not(:disabled){background:#F7F4FF}
+.botonClaro:disabled{cursor:default;opacity:.7}
+.page :is(button,a,select):focus-visible{outline:2.5px solid #2563EB;outline-offset:3px}
+
+/* Las dos salidas del último paso. */
+.opciones{display:grid;gap:14px;margin:28px 0 0;text-align:left}
+.opciones section{padding:20px;border:1.5px solid var(--line);border-radius:22px}
+.opciones section:first-child{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--g) border-box}
+.opciones h2{font-size:21px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.opciones p{margin:5px 0 16px;font-size:16px;line-height:1.45;color:var(--ink2)}
+.fono{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;margin-top:7px}
+.fono input{margin-top:0}
+.junto{white-space:nowrap}
+.fono select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:18px;font-weight:500;height:58px;padding:0 10px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink)}
+.error{color:#B42318!important;font-size:15px;font-weight:600;line-height:1.45;text-align:left}
+.paso [data-registro-recibida] .botonClaro{margin-top:26px}
 
 .avance p{white-space:nowrap}
 .avance{display:flex;align-items:center;gap:14px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink3)}
@@ -41,7 +57,7 @@
 .leido>b{display:block;font-size:15px;color:var(--ink);margin-bottom:5px}
 .fichas{display:flex;flex-wrap:wrap;gap:6px}
 .fichas li{padding:6px 12px;border-radius:10px;background:#F3EEFF;color:#4C1D95;font-size:14.5px;font-weight:600}
-.pasosApp{display:grid;gap:16px;margin:28px 0!important;text-align:left}
+.pasosApp{display:grid;gap:16px;text-align:left}
 .pasosApp li{display:flex;gap:14px;font-size:15.5px;line-height:1.45;color:var(--ink2)}
 .pasosApp i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#F3EEFF;color:#5B21B6;font-style:normal;font-size:15px;font-weight:800}
 .pasosApp b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.01em}
@@ -76,12 +92,9 @@
 .trae .canales svg{width:16px;height:16px}
 .ayudas{display:grid;gap:10px;font-size:16px;line-height:1.45;color:var(--ink2)}
 .ayudas b{color:var(--ink)}
-.mano{display:grid;gap:10px}
-.mano li{padding:17px 20px;border-radius:16px;background:#fff;font-size:17px;font-weight:600}
-.plan{padding:20px;border-radius:20px;background:#fff}
-.plan p{display:flex;justify-content:space-between;font-size:18px}
-.plan span{font-weight:800}
-.plan ul{display:grid;gap:6px;margin-top:12px;font-size:16px;color:var(--ink2)}
+.panel .pasosApp{margin-block:0!important;padding:22px;border-radius:22px;background:#fff}
+.mano{font-size:16px;line-height:1.5;color:var(--ink2);overflow-wrap:anywhere}
+.mano b{color:var(--ink)}
 
 .preguntas{max-width:760px;margin:0 auto;padding:88px 24px 60px}
 .preguntas h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.04em;margin-bottom:22px}

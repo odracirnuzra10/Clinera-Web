@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, VERTEX } from "../src/content/crear-cuenta";
+import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, OPCIONES, VERTEX } from "../src/content/crear-cuenta";
 import { PLANES_USUARIO } from "../src/content/planes-usuario";
 
 // /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso que termina en la cuenta Gratis de app.clinera.io.
@@ -48,6 +48,48 @@ test("sin sitio, o si no se deja leer, la persona llega igual a su cuenta", asyn
   await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
   await expect(page.locator("[data-registro-aviso]")).toBeVisible();
   await expect(page.locator("[data-registro-activar]")).toBeEnabled();
+});
+
+test("en el último paso se puede solicitar asistencia: queda como lead, con lo respondido y su campaña, y la cuenta va con los mismos datos", async ({ page }) => {
+  let destino = "";
+  const leads: Record<string, string>[] = [];
+  let caido = true;
+  await page.route("https://app.clinera.io/**", (r) => { destino = r.request().url(); return r.fulfill({ contentType: "text/html", body: "ok" }); });
+  await page.route("**/api/leer-sitio", (r) => r.fulfill({ json: { ok: true, ficha } }));
+  await page.route("**/api/wizard", (r) => {
+    if (caido) return r.fulfill({ status: 502, json: { ok: false } });
+    leads.push(r.request().postDataJSON());
+    return r.fulfill({ json: { ok: true } });
+  });
+  await page.goto("/crear-cuenta?utm_source=meta&utm_campaign=autodidactas&fbclid=abc", { waitUntil: "networkidle" });
+  await page.getByLabel("El sitio de tu clínica").fill("www.clinicaaurora.cl");
+  await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
+  await page.locator("[data-registro-seguir]").click();
+  await expect(page.locator("[data-registro-opciones] button")).toHaveText([OPCIONES.cuenta.boton, OPCIONES.asistencia.boton]);
+  await page.locator("[data-registro-asistencia]").click();
+  await expect(page.locator("input[name=clinica]")).toHaveValue("Clínica Aurora");
+  const enviar = page.locator("[data-registro-form-asistencia] button[type=submit]");
+  await page.locator("input[name=nombre]").fill("Ana");
+  await page.locator("input[name=email]").fill("ana@prueba.cl");
+  await page.locator("input[name=celular]").fill("987");
+  await enviar.click();
+  await expect(page.locator("[data-registro-error]")).toContainText("Revisa el celular");
+  await page.locator("input[name=celular]").fill("987123456");
+  await enviar.click();
+  await expect(page.locator("[data-registro-error]")).toContainText("No pudimos enviar");
+  await expect(page.locator("input[name=nombre]")).toHaveValue("Ana");
+  caido = false;
+  await enviar.click();
+  await expect(page.locator("[data-registro-recibida]")).toBeVisible();
+  expect(leads).toHaveLength(1);
+  expect(leads[0]).toMatchObject({
+    lead_stage: "contact", nombre: "Ana", email: "ana@prueba.cl", clinica: "Clínica Aurora", celular_prefix: "+56", celular_digits: "987123456",
+    lead_source: "meta-ads", utm_campaign: "autodidactas", fbclid: "abc", sitio_web: "https://www.clinicaaurora.cl", fuente: "Web /crear-cuenta — asistencia",
+  });
+  expect(leads[0].necesidad).toContain("Depilación láser");
+  await page.locator("[data-registro-activar]").click();
+  await expect.poll(() => destino).toContain("/auth/register");
+  expect(Object.fromEntries(new URL(destino).searchParams)).toMatchObject({ plan: "gratis", email: "ana@prueba.cl", lead_event_id: leads[0].event_id, fbclid: "abc" });
 });
 
 test("un sitio mal escrito se corrige ahí mismo", async ({ page }) => {

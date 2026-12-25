@@ -1,24 +1,25 @@
 "use client";
 
-// /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso para quien se implementa solo. Tres pasos en la web y termina
-// abriendo la cuenta Gratis en app.clinera.io. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
+// /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso para quien se implementa solo. Tres pasos en la web y dos
+// salidas en el último (25-dic-2026): crear la cuenta Gratis en app.clinera.io, o solicitar asistencia, que queda como lead. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
 // cómo se ve Clinera con lo que ya sabemos de su clínica. El primer paso es la página de llegada de los anuncios.
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Wordmark } from "@/components/brand-v3/Brand";
 import { ASISTENCIA_URL, useSearch } from "@/components/cta/CtaPar";
-import { urlAlta } from "@/components/registro/RegistroModal";
+import { campaign, cookie, cuerpoLead, PREFIJOS, sha256, urlAlta, type Datos } from "@/components/registro/RegistroModal";
 import type { MotivoSinFicha, RespuestaLectura } from "@/app/api/leer-sitio/route";
 import { IconoCanal } from "@/components/portada/Escenas";
-import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, PASOS_WEB, TEN_A_MANO, VERTEX } from "@/content/crear-cuenta";
+import { EN_LA_APP, FAQ_CREAR_CUENTA, LUX, OPCIONES, PASOS_WEB, TEN_A_MANO, VERTEX } from "@/content/crear-cuenta";
 import { dispararEventoValor } from "@/lib/eventosValor";
 import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
+import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 import s from "./CrearCuenta.module.css";
 
-type Paso = "sitio" | "hallazgo" | "activar";
-const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, activar: 3 };
+type Paso = "sitio" | "hallazgo" | "activar" | "asistencia";
+const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, activar: 3, asistencia: 3 };
 
 const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
@@ -83,6 +84,13 @@ export default function CrearCuenta() {
   const [ficha, setFicha] = useState<FichaClinica | null>(null);
   const [nombre, setNombre] = useState("");
   const [yendo, setYendo] = useState(false);
+  /** El sitio que existe, aunque no se haya dejado leer. Uno mal escrito o una red social no se guarda. */
+  const [sitioReal, setSitioReal] = useState("");
+  const [persona, setPersona] = useState({ nombre: "", email: "", prefijo: "+56", celular: "" });
+  const [errorAsistencia, setErrorAsistencia] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  /** La solicitud ya guardada. Si después crea su cuenta, va con los mismos datos y no queda dos veces. */
+  const [solicitud, setSolicitud] = useState<{ datos: Datos; eventId: string } | null>(null);
   const lectura = useRef<AbortController | null>(null);
   const partio = useRef(false);
   const raiz = useRef<HTMLDivElement>(null);
@@ -141,6 +149,7 @@ export default function CrearCuenta() {
     }
     setLeyendo(false);
     medir("registro_sitio", { resultado: r.ok ? "leido" : r.motivo });
+    setSitioReal(r.ok || r.motivo === "sin_leer" || r.motivo === "tope" ? valor.trim() : "");
     if (r.ok) {
       setFicha(r.ficha);
       setNombre(r.ficha.nombre?.valor ?? "");
@@ -170,6 +179,7 @@ export default function CrearCuenta() {
     setLeyendo(false);
     setAviso("");
     setFicha(null);
+    setSitioReal("");
     medir("registro_sitio", { resultado: "sin_sitio" });
     ir("activar");
   }
@@ -186,11 +196,65 @@ export default function CrearCuenta() {
       source_path: q.get("desde") || "/crear-cuenta",
       con_sitio,
     });
-    // Se espera al evento, pero poco: el registro sigue aunque falle la medición.
-    if (shouldInitMetaPixel(location.hostname)) {
+    // Se espera al evento, pero poco: el registro sigue aunque falle la medición. Quien pidió asistencia ya se midió como tal.
+    if (!solicitud && shouldInitMetaPixel(location.hostname)) {
       await Promise.race([dispararEventoValor("RegistroIniciado", { con_sitio }), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]);
     }
-    location.assign(urlAlta(null, "gratis", "", (nombre.trim() || q.get("clinica") || "").slice(0, 120)));
+    location.assign(solicitud ? urlAlta(solicitud.datos, "gratis", solicitud.eventId) : urlAlta(null, "gratis", "", (nombre.trim() || q.get("clinica") || "").slice(0, 120)));
+  }
+
+  function pedirAsistencia() {
+    if (!nombre.trim()) setNombre((new URLSearchParams(search).get("clinica") || "").slice(0, 120));
+    setErrorAsistencia("");
+    ir("asistencia");
+  }
+
+  /** La otra salida: guarda la solicitud como lead, con lo que ya respondió y su campaña. */
+  async function enviarAsistencia(e: FormEvent) {
+    e.preventDefault();
+    if (enviando) return;
+    const { prefijo } = persona;
+    const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim();
+    const celular = fonoOk(prefijo, persona.celular);
+    if (!quien || !clinica || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErrorAsistencia("Completa tu nombre, tu correo y el nombre de la clínica.");
+    if (!celular) return setErrorAsistencia(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
+    setErrorAsistencia("");
+    setEnviando(true);
+    const datos: Datos = { nombre: quien, email, clinica, prefijo, celular, telefono: prefijo + celular };
+    const eventId = `asistencia_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    const leido = ficha && [
+      n > 0 && `Tratamientos: ${ficha.tratamientos.slice(0, 12).map((x) => x.valor).join(", ")}`,
+      ficha.sedes.length > 0 && `Sedes: ${ficha.sedes.map((x) => x.valor).join(", ")}`,
+      equipo > 0 && `Personas que atienden: ${equipo}`,
+    ].filter(Boolean).join(". ");
+    let guardada = false;
+    try {
+      const res = await fetch("/api/wizard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...cuerpoLead(datos, "gratis", eventId, "asistencia"),
+          ...Object.fromEntries(campaign()),
+          fbp: cookie("_fbp"),
+          fbc: cookie("_fbc"),
+          sitio_web: sitioReal && (/^https?:\/\//i.test(sitioReal) ? sitioReal : `https://${sitioReal}`),
+          necesidad: `Solicita asistencia para empezar.${leido ? ` En su sitio leímos: ${leido}.` : ""}`,
+        }),
+      });
+      guardada = res.ok;
+    } catch {
+      /* Sin conexión: se muestra el error y lo escrito queda en el formulario. */
+    }
+    setEnviando(false);
+    if (!guardada) return setErrorAsistencia("No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.");
+    setSolicitud({ datos, eventId });
+    window.scrollTo({ top: 0 });
+    raiz.current?.focus({ preventScroll: true });
+    medir("registro_asistencia", { con_sitio: ficha ? "si" : "no" });
+    if (shouldInitMetaPixel(location.hostname)) {
+      const [em, ph] = await Promise.all([sha256(email.toLowerCase()), sha256(datos.telefono.replace(/\D/g, ""))]);
+      void dispararEventoValor("SolicitaAsistencia", { con_sitio: ficha ? "si" : "no" }, { eventId, userData: { ...(em && { em }), ...(ph && { ph }) } });
+    }
   }
 
   const n = ficha?.tratamientos.length ?? 0;
@@ -244,18 +308,64 @@ export default function CrearCuenta() {
             {paso === "activar" && (
               <>
                 {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
-                <h1 className={s.titulo}>Activa tu <span className={s.grad}>cuenta gratis.</span></h1>
-                <p className={s.bajada}>Se abre la app y la configuras tú. Son cuatro cosas.</p>
-                <ol className={s.pasosApp} data-registro-pasos>
-                  {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
-                </ol>
-                <button type="button" className={s.boton} onClick={() => void activar()} disabled={yendo} data-registro-activar>
-                  {yendo ? "Abriendo tu cuenta…" : "Activar mi cuenta gratis"}
-                </button>
-                <p className={s.nota}>Sin tarjeta. No vence.</p>
+                <h1 className={s.titulo}>¿Cómo quieres <span className={s.grad}>empezar?</span></h1>
+                <div className={s.opciones} data-registro-opciones>
+                  <section>
+                    <h2>{OPCIONES.cuenta.titulo}</h2>
+                    <p>{OPCIONES.cuenta.texto}</p>
+                    <button type="button" className={s.boton} onClick={() => void activar()} disabled={yendo} data-registro-activar>
+                      {yendo ? "Abriendo tu cuenta…" : OPCIONES.cuenta.boton}
+                    </button>
+                  </section>
+                  <section>
+                    <h2>{OPCIONES.asistencia.titulo}</h2>
+                    <p>{OPCIONES.asistencia.texto}</p>
+                    <button type="button" className={s.botonClaro} onClick={pedirAsistencia} data-registro-asistencia>{OPCIONES.asistencia.boton}</button>
+                  </section>
+                </div>
               </>
             )}
-            <Ayuda />
+
+            {paso === "asistencia" && !solicitud && (
+              <>
+                <h1 className={s.titulo}>¿A quién <span className={s.grad}>contactamos?</span></h1>
+                <form className={s.formulario} onSubmit={(e) => void enviarAsistencia(e)} noValidate data-registro-form-asistencia>
+                  <label className={s.campo}>Tu nombre
+                    <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
+                  </label>
+                  <div className={s.campo}><label htmlFor="cc-celular">Tu celular</label>
+                    <span className={s.fono}>
+                      <select name="prefijo" aria-label="Prefijo del país" value={persona.prefijo}
+                        onChange={(e) => setPersona({ ...persona, prefijo: e.target.value, celular: limitarFono(e.target.value, persona.celular) })}>
+                        {PREFIJOS.map((p) => <option key={p}>{p}</option>)}
+                      </select>
+                      <input id="cc-celular" name="celular" type="tel" inputMode="numeric" autoComplete="tel-national" required placeholder={FONO_EJEMPLO[persona.prefijo]}
+                        value={persona.celular} onChange={(e) => setPersona({ ...persona, celular: limitarFono(persona.prefijo, e.target.value) })} maxLength={FONO[persona.prefijo] ? undefined : 15} />
+                    </span>
+                  </div>
+                  <label className={s.campo}>Tu correo
+                    <input name="email" type="email" inputMode="email" value={persona.email} onChange={(e) => setPersona({ ...persona, email: e.target.value })} autoComplete="email" autoCapitalize="none" required maxLength={120} />
+                  </label>
+                  <label className={s.campo}>Nombre de la clínica
+                    <input name="clinica" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="organization" required maxLength={120} />
+                  </label>
+                  {errorAsistencia && <p className={s.error} role="alert" data-registro-error>{errorAsistencia}</p>}
+                  <button type="submit" className={s.boton} disabled={enviando}>{enviando ? "Enviando…" : OPCIONES.asistencia.boton}</button>
+                </form>
+              </>
+            )}
+
+            {paso === "asistencia" && solicitud && (
+              <div role="status" data-registro-recibida>
+                <h1 className={s.titulo}>Recibimos <span className={s.grad}>tu solicitud.</span></h1>
+                <p className={s.bajada}>Una persona del equipo te contacta al <span className={s.junto}>{solicitud.datos.prefijo} {solicitud.datos.celular}</span>.</p>
+                <button type="button" className={s.botonClaro} onClick={() => void activar()} disabled={yendo} data-registro-activar>
+                  {yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta mientras tanto"}
+                </button>
+                <p className={s.nota}>Sin tarjeta. Usa el mismo correo, así no repites tus datos.</p>
+              </div>
+            )}
+            {paso !== "activar" && <Ayuda />}
           </div>
           <div className={s.avance}>
             <p>Paso {NUMERO[paso]} de {PASOS_WEB}</p>
@@ -290,12 +400,18 @@ export default function CrearCuenta() {
           )}
           {paso === "activar" && (
             <>
-              <Globo>Ten esto a mano y la dejas andando de una vez.</Globo>
-              <ul className={s.mano}>{TEN_A_MANO.map((x) => <li key={x}>{x}</li>)}</ul>
-              <div className={s.plan}>
-                <p><b>Tu plan {GRATIS.nombre}</b><span>US$ 0</span></p>
-                <ul>{GRATIS.suma.map((x) => <li key={x}>{x}</li>)}</ul>
-              </div>
+              <Globo>Si la creas tú, en la app son cuatro pasos.</Globo>
+              <ol className={s.pasosApp} data-registro-pasos>
+                {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
+              </ol>
+              <p className={s.mano}><b>Ten a mano:</b> {TEN_A_MANO}</p>
+            </>
+          )}
+          {paso === "asistencia" && (
+            <>
+              <Globo>{ficha ? "Esto ya lo sabemos de tu clínica. No tienes que repetirlo." : "Así se ve la agenda de una clínica en Clinera."}</Globo>
+              <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : ["Evaluación", "Control", "Limpieza"]} equipo={equipo ? ficha!.equipo.map((x) => x.valor) : ["Tu equipo"]} />
+              {sitioReal && <p className={s.mano}><b>Tu sitio:</b> {sitioReal}</p>}
             </>
           )}
         </aside>
