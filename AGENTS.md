@@ -1882,13 +1882,13 @@ mete el `@import` a Google (encadenaba una petición más y bajaba Plus Jakarta 
 
 # `/crear-cuenta`: registro paso a paso (Ricardo, 24-dic-2026)
 
-Página de llegada de anuncios y registro del sitio a la vez, para quien se implementa solo. Tres pasos: sitio web → lo que
-encontramos → dos salidas (25-dic-2026): «Crear cuenta gratis», que abre `app.clinera.io/auth/register?plan=gratis` con utm, fbclid, gclid, fbp
-y fbc, o «Solicitar asistencia», que pide nombre, celular y correo y manda el lead por `/api/wizard`.
+Página de llegada de anuncios y registro del sitio a la vez, para quien se implementa solo. Orden (25-dic-2026): sitio web → lo que encontramos →
+sus datos → demo de 20 s → cuatro pasos → «Crear cuenta gratis», que abre `app.clinera.io/auth/register?plan=gratis` con utm, fbclid, gclid, fbp
+y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead por `/api/wizard`.
 - **Asistencia:** el cuerpo sale de `cuerpoLead` (`RegistroModal.tsx`), más la campaña, `sitio_web` y `necesidad` con lo leído del sitio. Solo dice
   «Recibimos tu solicitud» si el servidor respondió bien. Si después crea su cuenta, va con el mismo correo, celular y `lead_event_id`.
-- **Correo y celular antes de la app (Ricardo, 25-dic-2026):** «Crear cuenta gratis» los pide, con el aviso de privacidad al lado y sin casilla.
-  `POST /api/registro-iniciado` avisa a su propio flujo de n8n (`clinera-registro-iniciado`, no el del wizard) y devuelve un código cifrado que
+- **Sus datos se guardan al enviarlos, antes de la demo (Ricardo, 25-dic-2026):** nombre, correo y celular, con el aviso de privacidad al lado y sin
+  casilla; la clínica se pregunta solo si no salió de su sitio. Se avisa una vez por cada dato distinto. `POST /api/registro-iniciado` avisa a su propio flujo de n8n (`clinera-registro-iniciado`, no el del wizard) y devuelve un código cifrado que
   vence en 30 min; va después del «#» como `pre=`. La app lo cambia por los datos en `/api/registro-iniciado/precarga` (solo su origen, por POST).
   Mientras la app no lo use, todo sigue igual y la persona escribe sus datos allá. **Nunca poner correo, celular ni nombre en la dirección.**
 - Todo `a[data-cta-registro]` de las páginas de Next llega acá (`REGISTRO_PATH`); `RegistroModal.tsx` le suma la campaña, `plan_interes`,
@@ -1899,14 +1899,17 @@ y fbc, o «Solicitar asistencia», que pide nombre, celular y correo y manda el 
   o repetir «www.» queda bien (`restoSitio` / `conPrefijo`), y si el sitio solo abre sin «www.» se guarda sin él.
 - **Los cuatro pasos no se saltan (Ricardo, 25-dic-2026):** cada uno pasa con «Siguiente» y «Comenzar» sale recién en el cuarto. No avanzan solos,
   tocar un paso no lleva ahí, un doble clic avanza uno, «Atrás» vuelve de a uno y recargar parte de nuevo. No reponer «Saltar» ni el avance automático.
-- **El video de 30 s no es obligatorio acá.** Vive en la portada.
+- **La demo de 20 s es obligatoria** (`DemoInicio.tsx`, `DEMO_INICIO.obligatoria`): «Siguiente» se activa al terminar. Si el video no parte, se pega, o la
+  persona pidió menos movimiento o ahorro de datos, deja seguir. Muestra los cuatro pasos: si cambian, hay que rehacer `public/videos/demo-inicio*`.
+- **En el celular cada paso es una pantalla fija (Ricardo, 25-dic-2026):** nada queda más abajo y el botón siempre se ve, también con el teclado abierto
+  (`useAlto.ts`). Lo que va en `.medio` cede el espacio. Al sumar o alargar un texto, volver a medir desde 360×560. Privacidad y Términos van en la primera.
 - Textos en `src/content/crear-cuenta.ts`; planes y precios salen de `planes-usuario.ts`. Los pasos describen lo que la app pide hoy.
 - **Lectura del sitio:** `POST /api/leer-sitio`, portada más cuatro páginas. `comprobar` (`src/lib/ficha-clinica.ts`) bota todo lo que
   la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
   Los topes viven en memoria: el techo de gasto es el límite de la llave en la consola de Anthropic.
 - **No prometer que lo leído queda cargado:** hoy la app solo recibe la campaña (y el código de precarga, cuando lo lea). La persona escribe los datos de su clínica allá.
-- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al terminar los 4 pasos y seguir a crear la cuenta, una vez por visita, con la huella de correo y celular; quien solo deja sus datos queda guardado y no sale a Meta, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` / `registro_ir_app` en
-  dataLayer. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
+- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al terminar los 4 pasos y seguir a crear la cuenta, una vez por visita, con la huella de correo y celular; quien solo deja sus datos queda guardado y no sale a Meta, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` /
+  `registro_datos` / `registro_demo_inicio` / `registro_demo_fin` / `registro_ir_app` en dataLayer y directo en GA4 (`window.clineraGa4`), sin datos de la persona. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
 - Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`.
 
 # La portada (`/`) desde el 24-dic-2026
