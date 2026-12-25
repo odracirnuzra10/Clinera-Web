@@ -4,8 +4,8 @@
 // · Principal «Regístrate gratis», en degradado. Lleva a /crear-cuenta, el registro paso a paso (Ricardo, 24-dic-2026).
 //   RegistroModal.tsx le suma la campaña y el plan que miraba. /prueba-gratis sigue viva para los anuncios que ya circulan.
 // · Secundario «Solicita asistencia» → el formulario de asistencia de /crear-cuenta (Ricardo, 25-dic-2026: «que envien una
-//   solicitud por correo y que llegue a mi»). Antes abría WhatsApp. Es un enlace de texto, no un botón: «que el 80% vaya a
-//   crear su cuenta y el 20% formulario» (Ricardo, 25-dic-2026).
+//   solicitud por correo y que llegue a mi»). Antes abría WhatsApp. Es un enlace de texto, no un botón:
+//   lo principal es crear la cuenta (Ricardo, 25-dic-2026).
 // El principal conserva la query de la visita (utm, gclid, fbclid) para que el Lead de la landing
 // quede atribuido. Saca `plan`, `pago` y `carrito`: con esas claves /contrata abre el carrito de Flux.
 

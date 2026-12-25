@@ -582,7 +582,7 @@ const nextConfig: NextConfig = {
       },
       // Ricardo, 25-dic-2026: nadie agenda solo. «que envien una solicitud por correo y que llegue a mi»; la reunión se ve
       // en la conversación. Las páginas que abrían un calendario llevan a crear la cuenta, con «Solicita asistencia» como segunda
-      // salida («que el 80% vaya a crear su cuenta y el 20% formulario»). Temporal (307) y con la query.
+      // salida. Temporal (307) y con la query.
       // /agenda es el QR impreso de la expo (antes abría /prueba-gratis). `?calendario=1` deja ver la página de siempre:
       // lo usan las pruebas. Para volver atrás, se borra este bloque y se devuelve /agenda a /prueba-gratis.
       ...['/agenda', '/hablar-con-ventas', '/agenda-google', '/ventas', '/reserva-tu-hora', '/contacto'].map((source) => ({

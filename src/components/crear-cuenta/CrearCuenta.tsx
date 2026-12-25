@@ -87,7 +87,7 @@ function Globo({ children }: { children: React.ReactNode }) {
   return <p className={s.globo}><i aria-hidden="true">c</i><span>{children}</span></p>;
 }
 
-/** Ayuda a la vista, como enlace: lo principal es crear la cuenta (Ricardo, 25-dic-2026: «80%… 20% formulario»). */
+/** Ayuda a la vista, como enlace: lo principal es crear la cuenta (Ricardo, 25-dic-2026). */
 function Ayuda({ pedir }: { pedir: () => void }) {
   return (
     <button type="button" className={s.enlace} onClick={pedir} data-registro-asistencia>

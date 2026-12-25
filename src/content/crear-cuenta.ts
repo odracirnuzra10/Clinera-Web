@@ -11,7 +11,7 @@ export const VERTEX = plan("vertex");
 
 export const PASOS_WEB = 3;
 
-/** Las dos salidas del último paso (Ricardo, 25-dic-2026): cuenta gratis, el botón, o asistencia, un enlace («80%… 20%»). */
+/** Las dos salidas del último paso (Ricardo, 25-dic-2026): cuenta gratis, el botón, o asistencia, un enlace.  */
 export const OPCIONES = {
   cuenta: { texto: "La configuras tú en la app. Sin tarjeta y no vence.", boton: "Crear cuenta gratis" },
   asistencia: { boton: "Solicita asistencia" },
