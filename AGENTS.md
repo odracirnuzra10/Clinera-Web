@@ -1905,3 +1905,11 @@ clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y ci
 - **SEO:** `page.tsx` conserva título, descripción, canonical, JSON-LD, frase de entidad y FAQ. El H1 no cambió.
 - `NavV3 simple` es el menú de la portada: sin barra superior, «Iniciar sesión» y un botón. «Solicita asistencia» sigue en planes, cierre y pie.
 - Guardián: `tests/portada.spec.ts`.
+
+# Los anuncios de Google llegan a la portada (Ricardo, 24-dic-2026)
+
+`/prueba-gratis` con `gclid`, `gbraid`, `wbraid`, `gad_source` o `utm_source=google` redirige a `/` (307, con la query completa):
+`redirects()` de `next.config.ts`. Reemplaza lo del 7-nov-2026 («los anuncios de Google van a `/prueba-gratis`»). Sin esas marcas,
+`/prueba-gratis` sigue sirviendo la landing: la usan `/agenda` (el QR impreso) y los enlaces que ya circulan.
+En la portada mide GTM: etiqueta de Google Ads, enlazador de conversiones y los eventos del dataLayer hacia GA4 (`registro_ir_app` incluido).
+Guardián: `tests/google-portada.spec.ts`.
