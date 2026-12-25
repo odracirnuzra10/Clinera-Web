@@ -5,6 +5,8 @@
 // Regla: se muestra solo lo que está escrito en el sitio. Cada dato que propone la IA se busca en el texto de las
 // páginas leídas; si no aparece, se descarta. El que queda guarda la página de donde salió.
 
+import { extraerTexto } from "@/lib/verificar-sitio";
+
 /** Mismos slugs que ClinicCategory en la app (clinera-backend, seed-clinic-categories.ts). */
 export const CATEGORIAS = [
   ["estetica", "Medicina estética"],
@@ -121,4 +123,61 @@ export function comprobar(p: Propuesta, leidas: PaginaLeida[], whatsapp: boolean
 /** ¿Alcanza para mostrar «Esto encontramos»? Si no, la clínica escribe sus datos. */
 export function sirve(f: FichaClinica): boolean {
   return f.nombre !== null || f.tratamientos.length > 0;
+}
+
+// Lo que se ofrece en clínicas de la región. Se busca tal cual en el texto; el más largo gana.
+const TRATAMIENTOS_CONOCIDOS = [
+  "Toxina botulínica", "Botox", "Ácido hialurónico", "Relleno de labios", "Rinomodelación", "Armonización facial", "Bioestimuladores", "Hilos tensores", "Hilos PDO",
+  "Mesoterapia capilar", "Mesoterapia facial", "Mesoterapia", "Plasma rico en plaquetas", "Exosomas", "Injerto capilar", "Endolaser", "HIFU facial", "HIFU corporal", "HIFU",
+  "Limpieza facial profunda", "Limpieza facial", "Peeling químico", "Peeling", "Dermapen", "Microneedling", "Hydrafacial", "Lifting facial", "Lifting de pestañas",
+  "Depilación láser diodo", "Depilación láser", "Eliminación de tatuajes", "Láser CO2", "Luz pulsada", "Radiofrecuencia fraccionada", "Radiofrecuencia",
+  "Criolipólisis", "Cavitación", "Carboxiterapia", "Lipoescultura", "Liposucción", "Lipopapada", "Enzimas", "Drenaje linfático", "Maderoterapia", "Masaje reductivo", "Masaje descontracturante", "Presoterapia", "Electroestimulación",
+  "Abdominoplastia", "Mamoplastia", "Blefaroplastia", "Rinoplastia", "Bichectomía",
+  "Ortodoncia", "Alineadores invisibles", "Invisalign", "Implantes dentales", "Blanqueamiento dental", "Carillas", "Endodoncia", "Periodoncia", "Odontopediatría", "Limpieza dental", "Extracción de muelas", "Prótesis dental", "Coronas", "Bruxismo",
+  "Kinesiología deportiva", "Kinesiología", "Fisioterapia", "Rehabilitación", "Punción seca", "Osteopatía", "Quiropraxia", "Acupuntura", "Reiki",
+  "Nutrición deportiva", "Nutrición", "Psicoterapia", "Psicología infantil", "Psicología", "Terapia de pareja", "Psiquiatría", "Fonoaudiología", "Terapia ocupacional",
+  "Dermatología", "Oftalmología", "Ginecología", "Pediatría", "Cardiología", "Traumatología", "Gastroenterología", "Endocrinología", "Urología", "Medicina general", "Ecografía", "Escleroterapia", "Podología clínica", "Podología",
+];
+const NOMBRE_PROPIO = "[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+";
+const PROFESIONAL = new RegExp(`(?<![\\p{L}])(?:Dra?|Klga?|Nta|Mat)\\.\\s+${NOMBRE_PROPIO}(?:\\s+(?:de|del|la|De|Del|La))?(?:\\s+${NOMBRE_PROPIO}){1,2}`, "gu");
+const DIRECCION = new RegExp(`(?<![\\p{L}])(?:Av\\.|Avda\\.|Avenida|Calle|Pasaje|Camino)\\s+(?:\\p{L}+\\.?\\s+){1,5}(?:N[°º]\\s*)?\\d{2,5}(?!\\d)`, "gu");
+
+const meta = (html: string, prop: string) =>
+  html.match(new RegExp(`<meta\\b(?=[^>]*(?:property|name)\\s*=\\s*["']${prop}["'])[^>]*\\bcontent\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i"));
+
+/**
+ * Lectura sin IA: se usa cuando la llave falta o la IA no responde, para que la persona igual vea algo de su clínica.
+ * Reconoce menos que la IA, pero sale todo del texto del sitio y pasa por el mismo `comprobar`.
+ */
+export function proponerSinIa(portadaHtml: string, host: string, leidas: PaginaLeida[]): Propuesta {
+  const texto = leidas.map((p) => p.texto).join("\n");
+  const buscable = ` ${plano(texto)} `;
+  const dominio = sinWww(host).split(".")[0].replace(/[^a-z0-9]/g, "");
+  const og = meta(portadaHtml, "og:site_name");
+  const titulo = portadaHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+  const candidatos = [og?.[1] ?? og?.[2] ?? "", ...titulo.split(/\s*[|—–·•:]\s*|\s+-\s+/)]
+    .map((c) => extraerTexto(`<p>${c}</p>`, 200).replace(/^[\s·]+|[\s·]+$/g, ""))
+    .filter((c) => c.length >= 3 && c.length <= 60 && buscable.includes(` ${plano(c)} `));
+  // El que se parece al dominio es el nombre; «Inicio» o «Clínica estética en Santiago» no lo son.
+  const parecido = (c: string) => {
+    const junto = plano(c).replace(/ /g, "");
+    return junto.includes(dominio) || dominio.includes(junto);
+  };
+  const nombre = candidatos.find(parecido) ?? (og && candidatos[0]) ?? "";
+  let resto = buscable;
+  const tratamientos: string[] = [];
+  for (const t of [...TRATAMIENTOS_CONOCIDOS].sort((a, b) => b.length - a.length)) {
+    const clave = ` ${plano(t)} `;
+    if (!resto.includes(clave)) continue;
+    tratamientos.push(t);
+    resto = resto.replaceAll(clave, " · ");
+  }
+  const orden = (t: string) => buscable.indexOf(` ${plano(t)} `);
+  return {
+    nombre,
+    categorias: [],
+    tratamientos: tratamientos.sort((a, b) => orden(a) - orden(b)),
+    sedes: texto.match(DIRECCION) ?? [],
+    equipo: texto.match(PROFESIONAL) ?? [],
+  };
 }

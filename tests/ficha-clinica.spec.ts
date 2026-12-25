@@ -1,6 +1,6 @@
 // Lectura del sitio de la clínica (paso 1 de /crear-cuenta): qué páginas se leen y que nada inventado llegue a pantalla.
 import { expect, test } from "@playwright/test";
-import { comprobar, enlazaWhatsapp, paginasParaLeer, sirve } from "../src/lib/ficha-clinica";
+import { comprobar, enlazaWhatsapp, paginasParaLeer, proponerSinIa, sirve } from "../src/lib/ficha-clinica";
 import { extraerTexto } from "../src/lib/verificar-sitio";
 
 test("lee la portada más las páginas de tratamientos, equipo y sedes del mismo sitio", () => {
@@ -43,4 +43,18 @@ test("no corta palabras con tildes escritas como entidades y reconoce el enlace 
   expect(extraerTexto("<p>Depilaci&oacute;n l&#225;ser y a&ntilde;os &#xE9;</p>")).toContain("Depilación láser y años é");
   expect(enlazaWhatsapp('<a href="https://wa.me/56900000000">Escríbenos</a>')).toBe(true);
   expect(enlazaWhatsapp("<p>También por WhatsApp</p>")).toBe(false);
+});
+
+test("sin IA igual reconoce nombre, tratamientos, equipo y dirección, todo escrito en el sitio", () => {
+  const html = `<head><title>KM Estética Profesional | Katherine Meza — Los Ángeles</title></head><body><h1>Medicina estética</h1>
+    <p>KM Estética Profesional</p><ul><li>Toxina botulínica</li><li>Depilación láser diodo</li><li>Mesoterapia</li></ul>
+    <p>Dr. Eugenio Castro atiende en Avenida Gabriela Mistral 269, Los Ángeles</p></body>`;
+  const leidas = [{ url: "https://kmestetica.cl/", texto: extraerTexto(html, 12000) }];
+  const f = comprobar(proponerSinIa(html, "www.kmestetica.cl", leidas), leidas, false);
+  expect(f.nombre?.valor).toBe("KM Estética Profesional");
+  expect(f.tratamientos.map((t) => t.valor)).toEqual(["Toxina botulínica", "Depilación láser diodo", "Mesoterapia"]);
+  expect(f.equipo.map((t) => t.valor)).toEqual(["Dr. Eugenio Castro"]);
+  expect(f.sedes.map((t) => t.valor)).toEqual(["Avenida Gabriela Mistral 269"]);
+  const vacio = [{ url: "https://x.cl/", texto: "Bienvenidos a nuestro sitio" }];
+  expect(sirve(comprobar(proponerSinIa("<title>Inicio</title>", "x.cl", vacio), vacio, false))).toBe(false);
 });

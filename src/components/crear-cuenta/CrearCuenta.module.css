@@ -1,6 +1,8 @@
 /* /crear-cuenta: pantalla partida en dos. Mismos tokens que Portada.module.css. */
 .page{--ink:#0B0B12;--ink2:#3F4351;--ink3:#676C7C;--line:#E1E3EB;--g:linear-gradient(100deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%);
   font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+/* globals.css le pone letra y color propios a títulos y párrafos. */
+.page :where(h1,h2,p){font-family:inherit;color:inherit}
 .page :is(h1,h2,p,ul,ol,dl,dd){margin:0}
 .page :is(ul,ol){padding:0;list-style:none}
 .grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
