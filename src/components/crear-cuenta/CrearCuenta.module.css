@@ -19,6 +19,7 @@
 .nota{margin-top:12px!important;font-size:14px;line-height:1.5;color:var(--ink3)}
 
 .formulario{display:grid;gap:14px;margin:28px 0 8px}
+.campos{display:grid;gap:14px}
 .campo{display:block;font-size:15px;font-weight:600;text-align:left}
 .campo input{font:inherit;font-size:18px;font-weight:500;display:block;width:100%;height:58px;margin-top:7px;padding:0 18px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink);box-sizing:border-box}
 .campo textarea{font:inherit;font-size:17px;font-weight:500;line-height:1.45;display:block;width:100%;min-height:148px;margin-top:7px;padding:14px 18px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink);box-sizing:border-box;resize:vertical}
@@ -80,6 +81,9 @@
 .vistaCel{display:none}
 .escena{height:306px;box-sizing:border-box;padding:20px 22px 22px;font-size:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(40,20,90,.06),0 30px 60px -40px rgba(60,20,120,.55);animation:entra .35s cubic-bezier(.2,.8,.2,1)}
 .escena .agendaTit{margin-bottom:14px}
+/* La app del celular: un dato, no un botón. */
+.app{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4;color:var(--ink2);text-align:left}
+.app svg{flex:none;width:26px;height:26px;fill:none;stroke:#7C3AED;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .filas{display:grid;gap:10px}
 .filas li{display:flex;align-items:center;gap:14px;min-height:66px;padding:0 16px;border-radius:16px;background:#F8F8FC;box-sizing:border-box;animation:entra .4s both}
 .filas li>svg{flex:none;width:28px;height:28px}
@@ -103,6 +107,19 @@
 .charla p:nth-child(3) span{min-width:0}
 .charla p:nth-child(3) b{display:block;font-size:16.5px}
 .charla small{display:block;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* La demo de 20 segundos, sola en la pantalla. */
+.partida[data-demo]{grid-template-columns:minmax(0,1fr)}
+.partida[data-demo] .panel{display:none}
+.partida[data-demo] .paso{max-width:min(860px,calc((100svh - 330px)*1.78));padding:18px 0}
+.partida[data-demo] .boton{display:block;max-width:440px;margin-inline:auto}
+.demo{position:relative;margin:22px 0 20px}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:#F6F4FE url(/videos/demo-inicio.webp) center/cover no-repeat;box-shadow:0 0 0 1px rgba(40,20,90,.08)}
+.demo button{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:rgba(11,11,18,.62);color:#fff;cursor:pointer}
+.demo svg{width:22px;height:22px;fill:currentColor}
+
+/* Solo en el celular. */
+.legal,.hilo,.atrasCel,.pasoCel,.tituloCel,.bajadaCel,.soloCel,.sigueCel,.mas{display:none}
 
 .panel{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0;padding:44px clamp(20px,4vw,64px);border-radius:28px;box-sizing:border-box;
   background:radial-gradient(60% 50% at 12% 8%,rgba(59,130,246,.17),transparent 70%),radial-gradient(60% 55% at 92% 94%,rgba(217,70,239,.16),transparent 70%),#F6F4FE}
@@ -146,36 +163,141 @@
 .preguntas p{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:28px;font-size:15px}
 .preguntas a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2)}
 
+/* En el celular cada paso es una pantalla: título, contenido y botón a la vista, sin bajar (Ricardo, 25-dic-2026).
+   `--alto` es lo que queda a la vista, también con el teclado abierto (useAlto). Lo que está en `.medio` cede el espacio que falte. */
 @media (max-width:900px){
-  .partida{display:block;min-height:0;padding:0 0 12px}
-  .lado{padding:6px 20px 8px}
-  .paso{padding:26px 0 14px}
-  .avance{max-width:440px;margin:0 auto;width:100%}
-  .panel{margin:14px 12px 0;padding:26px 16px;border-radius:24px;gap:18px}
-  /* En el celular la imagen va bajo los pasos y el botón queda a la vista. */
-  .panel[data-vista]{display:none}
-  .vista{gap:0;margin:14px 0 12px!important}
-  .vista li{min-height:44px;padding:4px 10px;gap:12px;border-radius:13px}
-  .vista i{width:28px;height:28px;border-radius:9px;font-size:14px}
-  .vista b{font-size:16px}
-  .vista small{margin-top:0;font-size:13px}
-  .vistaCel{display:block;margin:0 0 14px;padding:12px;border-radius:22px;background:#F3F0FE;text-align:left}
-  .tituloVista{font-size:clamp(24px,7.4vw,32px)}
-  .escena{height:226px;padding:14px 14px 12px;border-radius:16px;box-shadow:none}
+  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:min(var(--alto,100svh),100svh);overflow:hidden}
+  .legal{display:flex;justify-content:center;gap:26px;font-size:13.5px}
+  .legal a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;color:var(--ink3);text-decoration:underline;text-decoration-color:#D5D7E0;text-underline-offset:3px}
+  .partida{display:block;height:100%;min-height:0;padding:0}
+  .lado{height:100%;box-sizing:border-box;padding:0 18px calc(10px + env(safe-area-inset-bottom))}
+  .panel,.preguntas,.avance{display:none}
+  .cab{flex:none;min-height:48px}
+  .cab .enlace{font-size:14.5px}
+  .page:not([data-registro="sitio"]) .cab a.enlace{display:none}
+  .cab .atrasCel{display:inline-flex;margin-left:auto}
+  .hilo{flex:none;display:block;height:4px;border-radius:9px;background:#E9E9F1;overflow:hidden}
+  .hilo i{display:block;height:100%;border-radius:9px;background:var(--g);transition:width .3s}
+
+  .paso{flex:1 1 0;min-height:0;display:flex;flex-direction:column;max-width:460px;margin:0 auto;padding:16px 0 0;box-sizing:border-box}
+  .paso>*{flex:none}
+  .medio{flex:1 1 0!important;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .titulo{font-size:clamp(25px,7.6vw,34px);line-height:1.08}
+  .titulo .grad{display:inline-block;white-space:nowrap}
+  .bajada{margin-top:8px!important;font-size:16.5px;line-height:1.4}
+  .boton,.botonClaro{min-height:52px;padding:8px 16px;font-size:17.5px}
+  .error{font-size:14.5px;line-height:1.35}
+  .campos:has(.error){gap:8px 10px!important}
+  .paso>.enlace{margin:0 auto;font-size:clamp(13.5px,3.9vw,15px);padding:0;white-space:nowrap}
+  .aviso{margin:10px 0 0!important;padding:9px 13px}
+  .page[data-registro="datos"] .aviso:has(+.formulario .error){display:none}
+
+  .partida[data-demo] .paso{max-width:460px;padding:16px 0 0}
+  .demo{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin:12px 0;overflow:hidden}
+  /* Crece con el alto que haya, sin pasar el ancho: así no se corta ni deja bandas. */
+  .demo video{width:auto;height:100%;max-height:calc((min(100vw,496px) - 36px)*1.25);aspect-ratio:4/5;border-radius:18px;background-image:url(/videos/demo-inicio-movil.webp)}
+  .demo button{right:8px;bottom:8px}
+
+  .formulario{flex:1 1 0!important;min-height:0;display:flex;flex-direction:column;gap:12px;margin:16px 0 0}
+  .formulario>*{flex:none}
+  /* Un poco de aire para que el borde del campo activo no se corte. */
+  .campos{align-content:start;gap:12px;margin:0 -4px;padding:0 4px 4px}
+  .campo :is(input,select),.sitio{height:52px}
+  .campo :is(input,select,textarea),.sitio{margin-top:5px;border-radius:14px}
+  .sitio input,.fono :is(input,select){margin-top:0}
+  .sitio input{height:100%}
+  .fono{margin-top:5px;grid-template-columns:92px minmax(0,1fr)}
+  .privacidad{font-size:13.5px;line-height:1.4}
+
+  .hallado{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;margin:16px -4px 12px;padding:0 4px}
+  .leido{font-size:15.5px;line-height:1.4}
+  .leido>b{font-size:14.5px;margin-bottom:5px}
+  p.leido{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  p.leido>b{display:inline;margin:0 8px 0 0}
+  .fichas li{max-width:100%;box-sizing:border-box;padding:5px 11px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fichas li:nth-child(n+6):not(.mas){display:none}
+  .fichas .mas{display:block;background:#F1F2F7;color:var(--ink2)}
+
+  /* La vista previa: un paso por pantalla. */
+  .vista,.tituloVista{display:none}
+  .pasoCel{display:flex;align-items:center;justify-content:center;gap:8px;min-height:24px;font-size:14px;font-weight:700;color:#6D28D9}
+  .pasoCel b{padding:3px 9px;border-radius:8px;background:#F3EEFF;font-size:13px}
+  .tituloCel{display:block;margin-top:4px!important}
+  .bajadaCel{display:block}
+  .vistaCel{display:grid;align-content:center;margin:10px 0 12px;text-align:left}
+  .vistaCel{gap:12px}
+  .vistaCel>.escena{padding:16px 14px;border-radius:20px;background:#F3F0FE;box-shadow:none}
+  .app{gap:10px;padding:0 4px;font-size:15px;line-height:1.35}
+  .escena{height:auto}
   .escena .agendaTit{margin-bottom:10px;font-size:16px}
   .filas{gap:7px}
-  .filas li{min-height:48px;padding:0 12px;gap:10px;border-radius:13px}
+  .filas li{min-height:48px;padding:0 12px;gap:10px;border-radius:13px;background:#fff}
   .filas li>svg{width:24px;height:24px}
   .filas b{font-size:16px}
   .filas em{font-size:13.5px;padding:4px 9px 4px 6px}
   .notas{gap:8px}
-  .notas p{padding:10px 13px;font-size:15.5px;line-height:1.35;border-radius:13px}
+  .notas p{padding:10px 13px;font-size:15.5px;line-height:1.35;border-radius:13px;background:#fff}
   .charla{gap:7px}
-  .charla p{padding:8px 13px;font-size:15px}
+  .charla p{padding:8px 13px;font-size:15px;background:#fff}
   .charla p:nth-child(3){margin-top:0;padding:8px 12px;font-size:14px}
   .charla p:nth-child(3) b{font-size:15px}
-  .rejilla{grid-template-columns:38px repeat(3,minmax(0,1fr))}
-  .rejilla :is(b,i):is([style*="/ 5"],[style*="/ 6"],[style*="/5"],[style*="/6"]){display:none}
-  .preguntas{padding:56px 20px 40px}
+
+  .soloCel{display:grid;align-content:center;gap:16px;margin:12px 0}
+  .soloCel .pasosApp{gap:12px}
+  .soloCel .mano{padding:12px 14px;border-radius:14px;background:#F6F4FE;font-size:15px;line-height:1.4;text-align:left}
+  .botonSolo{margin:0}
+
+  /* La solicitud, en dos pantallas. */
+  /* Clínica y nombre comparten fila: así caben los cuatro datos, también con el teclado abierto. */
+  .formulario[data-dos]>.campos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .formulario[data-dos] :is(.campo,.error){grid-column:1/-1}
+  .formulario[data-dos] .campo.medioAncho{grid-column:auto}
+  .formulario[data-dos] .campo.medioAncho input{padding:0 12px}
+  .formulario[data-parte]>.campos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .formulario[data-parte] .campo{grid-column:1/-1;order:3}
+  .formulario[data-parte] .campo.medioAncho{grid-column:auto;order:2}
+  .formulario[data-parte] .campo.medioAncho input{padding:0 12px}
+  .formulario[data-parte] .error{grid-column:1/-1;order:1}
+  .formulario[data-parte="1"]>.campos{display:flex;flex-direction:column}
+  .formulario[data-parte="1"] .campo:not(.motivo),.formulario[data-parte="1"] [type=submit],.formulario[data-parte="2"] .motivo{display:none}
+  .formulario[data-parte="1"] .sigueCel{display:block}
+  .formulario[data-parte="1"] .motivo{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+  .motivo textarea{flex:1 1 0;min-height:64px;max-height:260px;resize:none}
+
+  /* Con el teclado abierto queda menos de media pantalla: solo el campo y el botón. */
+  .page[data-teclado] :is(.cab,.hilo,.titulo,.bajada,.enlace,.legal,.privacidad,.leido){display:none}
+  .page[data-teclado]:not([data-registro="sitio"]) .aviso{display:none}
+  .page[data-teclado][data-holgado][data-registro="sitio"] .titulo{display:block}
+  .page[data-teclado][data-holgado][data-registro="sitio"] .formulario{margin-top:12px}
+  .page[data-teclado] .paso{padding-top:10px}
+  .page[data-teclado] .formulario{margin:0;gap:8px}
+  .page[data-teclado] .lado{padding-bottom:8px}
+  .page[data-teclado] .campos{gap:8px 10px}
+  .page[data-teclado] .campo{font-size:14px}
+  .page[data-teclado] .campo :is(input,select),.page[data-teclado] .sitio{height:44px;margin-top:3px}
+  .page[data-teclado] .sitio input{height:100%;margin:0}
+  .page[data-teclado] .fono{margin-top:3px}
+  .page[data-teclado] .fono :is(input,select){margin-top:0}
+  .page[data-teclado] .boton{min-height:46px}
+  .page[data-teclado] .campos:has(.error) .campo{font-size:13px;line-height:1.2}
+  .page[data-teclado] .campos:has(.error) .campo :is(input,select){height:38px;margin-top:2px}
+  .page[data-teclado] .campos:has(.error) .fono{margin-top:2px}
+  .page[data-teclado] .error{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* Pantallas bajas: 360 × 640 con las barras del navegador, por ejemplo. */
+@media (max-width:900px) and (max-height:600px){
+  .paso,.partida[data-demo] .paso{padding-top:10px}
+  .titulo{font-size:clamp(23px,6.8vw,30px)}
+  .bajada{margin-top:6px!important;font-size:15.5px}
+  .vistaCel{margin:8px 0 10px}
+  .vistaCel>.escena{padding:12px}
+  .soloCel{gap:10px;margin:8px 0}
+  .soloCel .pasosApp{gap:8px}
+  .hallado{gap:11px;margin-block:12px 10px}
+  .page[data-registro="datos"] .aviso{margin-top:7px!important;padding:5px 8px;font-size:13.5px;line-height:1.4}
+  .page[data-registro="datos"]:not([data-teclado]) .aviso+.formulario{margin-top:10px}
+  .page[data-registro="datos"]:not([data-teclado]) .aviso+.formulario :is(input,select){height:48px}
+  /* Lo leído ocupa la pantalla: la ayuda está en el paso anterior y en el último. */
+  .page[data-registro="hallazgo"] .paso>[data-registro-asistencia]{display:none}
 }
 @media (prefers-reduced-motion:reduce){.page *{animation:none!important;transition:none!important}}

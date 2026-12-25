@@ -1,7 +1,7 @@
 // Lo único que sale hacia n8n cuando alguien deja su correo y celular en /crear-cuenta: lista cerrada y con tope de largo.
 import { emailValido, telefonoValido } from "@/app/api/wizard/validation";
 
-const LIBRES = ["clinica", "sitio_web", "event_id", "desde", "plan_interes", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "gbraid", "wbraid"] as const;
+const LIBRES = ["nombre", "clinica", "sitio_web", "event_id", "desde", "plan_interes", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "gbraid", "wbraid"] as const;
 
 export type Inicio = { correo: string; celular: string; prefijo: string; digitos: string } & Partial<Record<(typeof LIBRES)[number], string>>;
 
