@@ -196,8 +196,8 @@ export default function CrearCuenta() {
       source_path: q.get("desde") || "/crear-cuenta",
       con_sitio,
     });
-    // Se espera al evento, pero poco: el registro sigue aunque falle la medición.
-    if (shouldInitMetaPixel(location.hostname)) {
+    // Se espera al evento, pero poco: el registro sigue aunque falle la medición. Quien pidió asistencia ya se midió como tal.
+    if (!solicitud && shouldInitMetaPixel(location.hostname)) {
       await Promise.race([dispararEventoValor("RegistroIniciado", { con_sitio }), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]);
     }
     location.assign(solicitud ? urlAlta(solicitud.datos, "gratis", solicitud.eventId) : urlAlta(null, "gratis", "", (nombre.trim() || q.get("clinica") || "").slice(0, 120)));
