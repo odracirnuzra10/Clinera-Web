@@ -40,7 +40,8 @@
 .opciones p{margin:5px 0 16px;font-size:16px;line-height:1.45;color:var(--ink2)}
 .fono{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;margin-top:7px}
 .fono input{margin-top:0}
-.fono select{font:inherit;font-size:18px;font-weight:500;height:58px;padding:0 10px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink)}
+.junto{white-space:nowrap}
+.fono select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:18px;font-weight:500;height:58px;padding:0 10px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink)}
 .error{color:#B42318!important;font-size:15px;font-weight:600;line-height:1.45;text-align:left}
 .paso [data-registro-recibida] .botonClaro{margin-top:26px}
 

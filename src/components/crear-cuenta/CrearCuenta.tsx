@@ -358,7 +358,7 @@ export default function CrearCuenta() {
             {paso === "asistencia" && solicitud && (
               <div role="status" data-registro-recibida>
                 <h1 className={s.titulo}>Recibimos <span className={s.grad}>tu solicitud.</span></h1>
-                <p className={s.bajada}>Una persona del equipo te contacta al {solicitud.datos.prefijo} {solicitud.datos.celular}.</p>
+                <p className={s.bajada}>Una persona del equipo te contacta al <span className={s.junto}>{solicitud.datos.prefijo} {solicitud.datos.celular}</span>.</p>
                 <button type="button" className={s.botonClaro} onClick={() => void activar()} disabled={yendo} data-registro-activar>
                   {yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta mientras tanto"}
                 </button>
@@ -409,7 +409,7 @@ export default function CrearCuenta() {
           )}
           {paso === "asistencia" && (
             <>
-              <Globo>{solicitud ? "Ya tenemos esto. No tendrás que repetirlo." : "Esto ya lo sabemos. No tienes que repetirlo."}</Globo>
+              <Globo>{ficha ? "Esto ya lo sabemos de tu clínica. No tienes que repetirlo." : "Así se ve la agenda de una clínica en Clinera."}</Globo>
               <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : ["Evaluación", "Control", "Limpieza"]} equipo={equipo ? ficha!.equipo.map((x) => x.valor) : ["Tu equipo"]} />
               {sitioReal && <p className={s.mano}><b>Tu sitio:</b> {sitioReal}</p>}
             </>
