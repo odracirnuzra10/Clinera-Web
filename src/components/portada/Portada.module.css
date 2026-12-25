@@ -21,13 +21,14 @@
 /* 1. Titular */
 .hero{position:relative;isolation:isolate;min-height:calc(100svh - 72px);padding:40px 24px 88px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .hero::before{content:"";position:absolute;inset:-90px 0 0;z-index:-1;background:radial-gradient(38% 46% at 24% 30%,rgba(59,130,246,.13),transparent 70%),radial-gradient(38% 46% at 76% 26%,rgba(217,70,239,.12),transparent 70%),radial-gradient(34% 42% at 50% 74%,rgba(124,58,237,.08),transparent 70%)}
-.h1{font-size:clamp(46px,8.4vw,112px);line-height:1;letter-spacing:-.055em;font-weight:800;max-width:none}
+.h1{font-size:clamp(46px,8.4vw,112px);line-height:1.1;letter-spacing:-.055em;font-weight:800;max-width:none}
 .subrayado{position:relative;display:block;width:fit-content;margin:0 auto;white-space:nowrap}
 .subrayado .grad{padding-bottom:.12em}
-.subrayado svg{animation:trazo 1s .35s cubic-bezier(.65,0,.35,1) backwards;position:absolute;left:0;bottom:-.1em;width:100%;height:.2em;overflow:visible}
-.subrayado path{fill:none;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+/* El trazo va por debajo de la «g», no encima. */
+.subrayado svg{animation:trazo 1s .35s cubic-bezier(.65,0,.35,1) backwards;position:absolute;left:0;bottom:-.29em;width:100%;height:.2em;overflow:visible}
+.subrayado path{fill:none;stroke-width:max(4px,.06em);stroke-linecap:round;vector-effect:non-scaling-stroke}
 @keyframes trazo{from{clip-path:inset(-100% 100% -100% 0)}to{clip-path:inset(-100% -5% -100% 0)}}
-.canales{display:flex;align-items:center;gap:10px;margin-top:44px!important}
+.canales{display:flex;align-items:center;gap:10px;margin-top:62px!important}
 .canales i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 20px -12px rgba(40,20,90,.35)}
 .canales i svg{width:25px;height:25px}
 .flecha{width:58px;height:24px;margin:0 4px;fill:none;stroke:#7C3AED;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
@@ -163,9 +164,12 @@
   .oscura,.video,.cita,.logos,.plan,.todos,.grandes{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
 }
 
+/* «tu agenda médica.» mide unas 8 veces la letra y va en una sola línea: en el celular la letra sigue al ancho. */
+@media (max-width:640px){.h1{font-size:min(10.8vw,54px)}.subrayado svg{bottom:-.34em}}
+
 @media (max-width:900px){
   .hero{min-height:calc(100svh - 64px);padding:24px 20px 56px}
-  .canales{margin-top:34px!important}
+  .canales{margin-top:42px!important}
   .recorrido{padding-top:20px}
   .recorrido>.h2{padding-inline:20px;box-sizing:border-box}
   .recorrido>.h2 .grad{display:block;width:fit-content;margin-inline:auto;padding-inline:.06em}
