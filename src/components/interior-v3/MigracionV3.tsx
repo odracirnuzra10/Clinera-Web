@@ -1197,7 +1197,7 @@ function NewFeatureSection() {
             <CtaPrimary as={Link} href="/blog/importacion-masiva-tratamientos">
               Leer el artículo completo →
             </CtaPrimary>
-            <CtaSecondary as="a" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer">
+            <CtaSecondary as="a" href="/crear-cuenta?asistencia=1" data-cta-asistencia>
               Solicita asistencia
             </CtaSecondary>
           </div>
@@ -1486,7 +1486,7 @@ function KeepYourSystemSection() {
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <CtaPrimary
               as={Link}
-              href="/hablar-con-ventas"
+              href="/crear-cuenta?asistencia=1"
               style={{
                 background: "linear-gradient(135deg,#0E7490 0%,#0891B2 50%,#22D3EE 100%)",
                 boxShadow:
@@ -1722,7 +1722,7 @@ function FinalCTA() {
               Regístrate gratis <span>→</span>
             </Link>
             <Link
-              href="/hablar-con-ventas"
+              href="/crear-cuenta?asistencia=1"
               style={{
                 background: "rgba(255,255,255,.08)",
                 color: "#fff",

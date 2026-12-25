@@ -43,7 +43,7 @@ const cols: Col[] = [
     l: [
       ["Centro de ayuda", "/ayuda"],
       ["Migrar a Clinera", "/migracion"],
-      ["Solicita asistencia", "https://wa.me/56985581524?text=necesito%20asistencia"],
+      ["Solicita asistencia", "/crear-cuenta?asistencia=1"],
       // Ricardo, 20-oct-2026: se veían cruzados. /seguridad es la Ley 21.719 (datos
       // personales); /ley20584 es la seguridad de la ficha clínica (Ley 20.584).
       ["Ley 21.719 de datos personales", "/seguridad"],

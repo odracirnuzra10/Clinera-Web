@@ -6,7 +6,6 @@
 // texto a la izquierda y, en vez del carrusel, el formulario del wizard de /hablar-con-ventas como
 // tarjeta (datos, clínica y horario; sin boleta desde el 7-nov-2026). Los CTA de abajo suben a él.
 
-import AgendaWizard from "@/components/agenda/AgendaWizard";
 import { CtaPrimary, CtaSecondary, Eyebrow, GRAD } from "@/components/brand-v3/Brand";
 import AgentShowcase from "@/components/empleado-digital/AgentShowcase";
 import AuraConfirmCard from "@/components/empleado-digital/AuraConfirmCard";
@@ -52,7 +51,7 @@ export const FAQ_OFERTA = [
   },
   {
     q: "¿Cómo tomo la oferta?",
-    a: "Agenda una reunión en el formulario del inicio de la página. En la videollamada te mostramos Clinera con el caso de tu clínica y dejamos el Ecosistema a US$ 379 al mes.",
+    a: "Con «Solicita asistencia», al inicio de la página: dejas tus datos y seguimos por correo, con el Ecosistema a US$ 379 al mes.",
   },
 ] as const;
 
@@ -74,10 +73,10 @@ function BotonWhatsApp({ donde }: { donde: "hero" | "cierre" }) {
   );
 }
 
-/** Los CTA de más abajo suben al formulario: el wizard ES la parte de arriba de la página. */
+/** Los CTA de más abajo suben a la tarjeta del inicio, que lleva al formulario. */
 const AL_FORMULARIO = "#formulario";
 
-export default function OfertaEsteticaLanding({ tzIp = "" }: { tzIp?: string }) {
+export default function OfertaEsteticaLanding() {
   useReveal();
 
   return (
@@ -107,12 +106,11 @@ export default function OfertaEsteticaLanding({ tzIp = "" }: { tzIp?: string }) 
               </div>
             </div>
             <div className={styles.heroForm} data-oferta-wizard>
-              <AgendaWizard
-                tzIp={tzIp}
-                oferta={OFERTA_ESTETICA.id}
-                sourcePath={`/${OFERTA_ESTETICA.slug}`}
-                tarjeta
-              />
+              <h2>Cuéntanos qué necesitas</h2>
+              <p>Deja tus datos y te escribimos por correo. Nos respondes ahí mismo con lo que necesita tu clínica.</p>
+              <CtaPrimary as="a" href="/crear-cuenta?asistencia=1&desde=/oferta-clinicas-esteticas" data-cta-asistencia="oferta-formulario" style={{ padding: "16px 28px", fontSize: 16 }}>
+                {CTA_VENTAS_LABEL} <span>→</span>
+              </CtaPrimary>
             </div>
           </div>
         </section>

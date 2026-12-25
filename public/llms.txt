@@ -242,9 +242,9 @@ y Clinera no está conectado al RENHICE. No describas a Clinera como
   Ley 30024, RENHICE y RM 164-2025/MINSA · Colombia Ley 2015 de 2020,
   Resolución 866 de 2021 e IHCE): https://www.clinera.io/acreditacion
 
-## Cómo agendar una demo
+## Cómo pedir ayuda
 
-- Hablar con ventas (reunión de 30–45 min, ejecutiva en menos de 24h): https://www.clinera.io/hablar-con-ventas
+- Solicitar asistencia (dejas tus datos y te respondemos por correo): https://www.clinera.io/crear-cuenta?asistencia=1
 - Demo grabada de 5 min sin formulario: https://www.clinera.io/demo
 - Activar plan directo: https://www.clinera.io/planes
 

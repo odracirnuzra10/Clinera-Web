@@ -97,7 +97,7 @@ test.describe("Meta events — /ventas wizard", () => {
     await installFbqRecorder(page);
     const capi = mockNetwork(page);
 
-    await page.goto("/ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/ventas?calendario=1", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(400);
 
     await page.getByRole("button", { name: "AgendaPro", exact: true }).click();
@@ -156,7 +156,7 @@ test.describe("Meta events — /ventas wizard", () => {
     await installFbqRecorder(page);
     const capi = mockNetwork(page);
 
-    await page.goto("/ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/ventas?calendario=1", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(400);
 
     await page.getByRole("button", { name: "Medilink", exact: true }).click();
@@ -197,7 +197,7 @@ test.describe("Meta events — /ventas wizard", () => {
     }
 
     // 1er submit → 1 MQL
-    await page.goto("/ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/ventas?calendario=1", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(400);
     const firstMql = page.waitForRequest(
       (r) => r.url().includes("/api/meta/capi") && (() => { try { return (r.postDataJSON() as CapiBody).event_name === "MQL"; } catch { return false; } })(),

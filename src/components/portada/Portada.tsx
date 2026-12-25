@@ -262,7 +262,7 @@ function Cierre() {
         <input name="sitio" value={sitio} onChange={(e) => setSitio(e.target.value)} placeholder={ejemplo} aria-label="El sitio de tu clínica" inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} maxLength={300} />
         <button type="submit">{CTA_PORTADA}</button>
       </form>
-      <p className={s.nota}>Sin tarjeta. ¿Prefieres que te ayudemos? <a href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta-asistencia data-home2-cta="cierre">Solicita asistencia</a></p>
+      <p className={s.nota}>Sin tarjeta. ¿Prefieres que te ayudemos? <a href="/crear-cuenta?asistencia=1" data-cta-asistencia data-home2-cta="cierre">Solicita asistencia</a></p>
     </section>
   );
 }

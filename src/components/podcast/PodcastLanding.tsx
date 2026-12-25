@@ -541,7 +541,7 @@ function FinalCta() {
             margin: "0 0 24px",
           }}
         >
-          Agenda una reunión: te mostramos cómo Clinera conecta marketing,
+          Crea tu cuenta gratis y mira cómo Clinera conecta marketing,
           agenda, ficha y empleados digitales en un solo sistema.
         </p>
         <CtaPar oscuro />

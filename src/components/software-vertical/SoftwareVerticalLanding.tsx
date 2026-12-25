@@ -29,10 +29,10 @@ function subscribeLocation() {
   return () => {};
 }
 function getAgendaHref() {
-  return window.location.search ? "/hablar-con-ventas" + window.location.search : "/hablar-con-ventas";
+  return window.location.search ? "/crear-cuenta?asistencia=1&" + window.location.search.slice(1) : "/crear-cuenta?asistencia=1";
 }
 function getAgendaHrefServer() {
-  return "/hablar-con-ventas";
+  return "/crear-cuenta?asistencia=1";
 }
 
 export default function SoftwareVerticalLanding({
@@ -124,7 +124,7 @@ export default function SoftwareVerticalLanding({
         />
         <IntelligencePlataformaSection
           ctaHref={agendaHref}
-          ctaLabel="Hablar con ventas"
+          ctaLabel="Solicita asistencia"
         />
         <CrmBand content={content} />
         <Testimonios />
@@ -542,7 +542,7 @@ function FinalCta({
           }}
         />
         <div style={{ position: "relative", maxWidth: 640 }}>
-          <Eyebrow style={{ color: "#D946EF" }}>Agenda tu demo</Eyebrow>
+          <Eyebrow style={{ color: "#D946EF" }}>Empieza hoy</Eyebrow>
           <h2
             style={{
               fontFamily: "Inter",

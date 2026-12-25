@@ -56,7 +56,7 @@ test("/kimi-gratis abre la cuenta gratis, sin prueba de 7 días", async ({ page 
   await expect(page.locator("#mobile-cta .mcta-row")).not.toContainText("Vortex");
   await expect(page.locator("#comenzar").getByRole("link", { name: "Solicita asistencia" })).toHaveAttribute(
     "href",
-    "https://wa.me/56985581524?text=necesito%20asistencia",
+    "/crear-cuenta?asistencia=1",
   );
   await expect(page.locator(".hero")).toContainText("Gratis para siempre");
   await expect(page.locator(".hero")).not.toContainText("Prueba gratis, sin compromiso");
@@ -118,7 +118,7 @@ test("el bloque de planes de /contrata coincide con planes-usuario.ts", async ({
     if (p.mensualUsd === null) {
       await expect(card.getByRole("link", { name: textoCta(p) })).toHaveAttribute(
         "href",
-        "https://wa.me/56985581524?text=necesito%20asistencia",
+        "/crear-cuenta?asistencia=1",
       );
       await expect(card.locator("[data-abrir-cuenta]")).toHaveCount(0);
     } else {
@@ -270,8 +270,8 @@ test("/kimi-gratis: el relato del celular no apila tarjetas ni textos", async ({
 });
 
 // Ricardo, 13-dic-2026: el alta va directo a app.clinera.io con plan=gratis, sin formulario previo.
-// «Solicita asistencia» sí sigue pidiendo los datos.
-test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidiendo datos", async ({ page }) => {
+// «Solicita asistencia» lleva al formulario de /crear-cuenta, con su campaña (25-dic-2026).
+test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia lleva al formulario", async ({ page }) => {
   test.setTimeout(300000);
   await page.setViewportSize({ width: 390, height: 844 });
   const llamadas: string[] = [];
@@ -305,16 +305,10 @@ test("/kimi-gratis: Empieza gratis abre la cuenta gratis; asistencia sigue pidie
   await page.waitForURL(/app\.clinera\.io\/auth\/register/);
   expect(new URL(page.url()).searchParams.get("plan")).toBe("gratis");
 
-  await page.goto("/kimi-gratis", { waitUntil: "domcontentloaded" });
-  const modal = page.locator("[data-cuenta]");
+  await page.goto("/kimi-gratis?utm_source=expo", { waitUntil: "domcontentloaded" });
   await page.locator("#comenzar").getByRole("link", { name: "Solicita asistencia" }).click();
-  await expect(modal).toBeVisible();
-  await modal.locator("[data-asistencia-enviar]").click();
-  await expect(modal.locator("[data-cuenta-error]")).toBeVisible();
-  // Celular chileno: 9 dígitos que empiezan con 9; lo que sobra se recorta al escribir.
-  const cel = modal.locator("input[name=celular]");
-  await cel.fill("+56 9 6503 1219");
-  await expect(cel).toHaveValue("965031219");
+  await page.waitForURL(/\/crear-cuenta\?/);
+  expect(Object.fromEntries(new URL(page.url()).searchParams)).toEqual({ utm_source: "expo", asistencia: "1", desde: "/kimi-gratis" });
 });
 
 // Ricardo, 9-nov-2026: demo viva del inicio. El doctor escribe su clínica y ve a la IA atender con ese nombre.

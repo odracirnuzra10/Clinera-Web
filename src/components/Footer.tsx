@@ -50,7 +50,7 @@ export default function Footer() {
           <div className={styles.footerLinks}>
             <h4>Soporte</h4>
             <Link href="/ayuda">Centro de ayuda</Link>
-            <a href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer">Solicita asistencia</a>
+            <a href="/crear-cuenta?asistencia=1" data-cta-asistencia>Solicita asistencia</a>
           </div>
 
           {/* Comparativas */}

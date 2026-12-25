@@ -3,7 +3,8 @@
 // Los dos únicos CTA del sitio (Ricardo, 7-nov-2026; reemplaza «Contratar Hex» + «Hablar con ventas» del 4-nov):
 // · Principal «Regístrate gratis», en degradado. Lleva a /crear-cuenta, el registro paso a paso (Ricardo, 24-dic-2026).
 //   RegistroModal.tsx le suma la campaña y el plan que miraba. /prueba-gratis sigue viva para los anuncios que ya circulan.
-// · Secundario «Solicita asistencia» → WhatsApp de ventas con «necesito asistencia», blanco con borde.
+// · Secundario «Solicita asistencia» → el formulario de asistencia de /crear-cuenta, blanco con borde (Ricardo, 25-dic-2026:
+//   «que envien una solicitud por correo y que llegue a mi»). Antes abría WhatsApp.
 // El principal conserva la query de la visita (utm, gclid, fbclid) para que el Lead de la landing
 // quede atribuido. Saca `plan`, `pago` y `carrito`: con esas claves /contrata abre el carrito de Flux.
 
@@ -14,7 +15,7 @@ import { GRAD } from "@/components/brand-v3/Brand";
 export const CTA_REGISTRO_LABEL = "Regístrate gratis";
 export const CTA_ASISTENCIA_LABEL = "Solicita asistencia";
 export const REGISTRO_PATH = "/crear-cuenta";
-export const ASISTENCIA_URL = "https://wa.me/56985581524?text=necesito%20asistencia";
+export const ASISTENCIA_URL = "/crear-cuenta?asistencia=1";
 
 const noop = () => () => {};
 const leerSearch = () => window.location.search;
@@ -75,17 +76,6 @@ export function estiloSecundario(tam: Tam = "md", oscuro = false): CSSProperties
   };
 }
 
-function IconoWhatsApp() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style={{ flex: "none" }}>
-      <path
-        fill="#25D366"
-        d="M12 2C6.5 2 2 6.3 2 11.6c0 1.9.5 3.7 1.5 5.3L2 22l5.3-1.4c1.5.8 3.2 1.3 4.7 1.3 5.5 0 10-4.3 10-9.6S17.5 2 12 2zm5.7 13.6c-.2.7-1.2 1.2-1.9 1.4-.5.1-1.1.2-3.6-.8-3.1-1.3-5.1-4.5-5.2-4.7-.2-.2-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.6.8 2 .8 2.1.1.2.1.3 0 .5-.1.2-.2.3-.3.5-.2.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1.3.1 1.9.9 2.2 1.1.3.1.5.2.6.3.1.2.1.8-.1 1.5z"
-      />
-    </svg>
-  );
-}
-
 /** Botón principal: «Regístrate gratis» → /contrata. */
 export function CtaRegistro({
   tam = "md",
@@ -122,7 +112,7 @@ export function CtaRegistro({
   );
 }
 
-/** Botón secundario: «Solicita asistencia» → WhatsApp de ventas. */
+/** Botón secundario: «Solicita asistencia» → el formulario. RegistroModal.tsx le suma la campaña y la página de origen. */
 export function CtaAsistencia({
   tam = "md",
   oscuro = false,
@@ -142,14 +132,11 @@ export function CtaAsistencia({
     <a
       {...datos}
       href={ASISTENCIA_URL}
-      target="_blank"
-      rel="noopener noreferrer"
       data-cta-asistencia
       data-tono={oscuro ? "oscuro" : "claro"}
       className={className}
       style={{ ...estiloSecundario(tam, oscuro), ...style }}
     >
-      <IconoWhatsApp />
       {CTA_ASISTENCIA_LABEL}
     </a>
   );

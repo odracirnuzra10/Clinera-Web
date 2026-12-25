@@ -24,7 +24,7 @@ async function recorrer(page: Page, ruta: string) {
   page.on("request", (req) => {
     if (req.url().includes("/api/wizard") && req.method() === "POST") cuerpos.push(req.postData() || "");
   });
-  await page.goto(ruta, { waitUntil: "domcontentloaded" });
+  await page.goto(`${ruta}?calendario=1`, { waitUntil: "domcontentloaded" });
   await expect(async () => {
     if (!(await page.locator('[data-agenda-paso="2"]').isVisible())) {
       await page.locator("[data-quiero-ahorrar]").click();
@@ -58,6 +58,6 @@ test("/hablar-con-ventas sigue atribuyendo organico sin señales", async ({ page
 });
 
 test("/agenda-google no se indexa", async ({ request }) => {
-  const html = await (await request.get("/agenda-google")).text();
+  const html = await (await request.get("/agenda-google?calendario=1")).text();
   expect(html).toMatch(/<meta name="robots" content="noindex/);
 });
