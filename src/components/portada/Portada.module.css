@@ -34,13 +34,13 @@
 .dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);max-width:1400px;margin:0 auto;padding:0 clamp(24px,4vw,64px)}
 .escena{grid-column:2;grid-row:1;position:sticky;top:96px;height:min(calc(100vh - 128px),720px);margin-top:48px;overflow:hidden;
   -webkit-mask-image:linear-gradient(#0000,#000 5%,#000 95%,#0000),linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 5%,#000 95%,#0000),linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);mask-composite:intersect}
-.mundo{position:absolute;left:0;top:0;width:1880px;height:1100px;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.65,0,.35,1);will-change:transform}
+/* La cámara la mueve Portada.tsx con el desplazamiento: left/top al centro y translate en %. */
+.mundo{position:absolute;left:50%;top:50%;width:1880px;height:1100px;transform-origin:0 0;will-change:transform}
 .plano{position:absolute;inset:0;width:100%;height:100%}
-.camino{fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:100;transition:stroke-dashoffset 1.1s cubic-bezier(.65,0,.35,1)}
+.camino{fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:100}
 .letrero{position:absolute;transform:translate(-50%,0);padding:5px 12px;border-radius:9px;background:#fff;box-shadow:0 1px 0 #DAD7EA;font:500 14px/1.3 "Geist Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;color:#3B3654}
 .letrero[data-noche]{background:#3B3667;color:#fff;box-shadow:none}
-.pantalla{position:absolute;width:380px;box-sizing:border-box;padding:16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(30,20,70,.07),0 28px 50px -26px rgba(40,20,90,.55);font-size:14px;line-height:1.4;opacity:0;transform:translate(-50%,-50%) scale(.94);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
-.pantalla[data-on]{opacity:1;transform:translate(-50%,-50%);transition-delay:.55s}
+.pantalla{position:absolute;width:380px;box-sizing:border-box;padding:16px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(30,20,70,.07),0 28px 50px -26px rgba(40,20,90,.55);font-size:14px;line-height:1.4;opacity:0;transform:translate(-50%,-50%);will-change:opacity,transform}
 .pantalla:has(.fono){width:300px;background:linear-gradient(165deg,#2C2870,#6D28D9 62%,#C026D3);padding:20px 18px 24px;border-radius:30px;box-shadow:0 0 0 7px #111019,0 28px 50px -22px #000}
 
 .fono{display:grid;gap:10px}
@@ -83,7 +83,7 @@
 .barras i{flex:1;border-radius:7px 7px 2px 2px;background:linear-gradient(#8B5CF6,#C4B5FD)}
 
 .pasos{grid-column:1;grid-row:1;padding:26vh 0 24vh!important}
-.pasos li{min-height:64vh;color:#B9BCC8;transition:color .3s}
+.pasos li{min-height:64vh;color:#8B90A0;transition:color .3s}
 .pasos li:last-child{min-height:0}
 .pasos li[data-on]{color:var(--ink)}
 .pasos h3{position:relative;font-size:clamp(27px,2.7vw,40px);line-height:1.08;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
@@ -152,9 +152,9 @@
   .canales{margin-top:34px!important}
   .recorrido{padding-top:20px}
   .dos{display:block;padding:0}
-  .escena{top:60px;z-index:2;height:min(46svh,400px);margin-top:26px;background:#fff;border-bottom:1px solid var(--line);-webkit-mask-image:none;mask-image:none}
+  .escena{top:68px;z-index:2;height:44vh;max-height:400px;margin-top:26px;background:#fff;border-bottom:1px solid var(--line);-webkit-mask-image:none;mask-image:none}
   .pasos{padding:34px 24px 0!important}
-  .pasos li{min-height:42svh}
+  .pasos li{min-height:44vh}
   .pasos li:last-child{padding-bottom:40px}
   .pasos p{font-size:17px;margin-top:10px;max-width:none}
   .oscuras,.tarjetas,.todos{grid-template-columns:minmax(0,1fr)}
@@ -164,6 +164,7 @@
   .cita{margin-top:44px!important}
   .todos .checks{grid-template-columns:minmax(0,1fr)}
 }
+@media (max-width:900px){@supports (height:1svh){.escena{height:44svh}.pasos li:not(:last-child){min-height:44svh}}}
 @media (max-width:480px){
   .partida{flex-direction:column;border-radius:26px;padding:10px}
   .partida input{text-align:center;flex:none}
