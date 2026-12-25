@@ -178,6 +178,13 @@ export function proponerSinIa(portadaHtml: string, host: string, leidas: PaginaL
     categorias: [],
     tratamientos: tratamientos.sort((a, b) => orden(a) - orden(b)),
     sedes: texto.match(DIRECCION) ?? [],
-    equipo: texto.match(PROFESIONAL) ?? [],
+    equipo: sinRepetir((texto.match(PROFESIONAL) ?? []).map((n) => n.replace(CARGO, ""))),
   };
+}
+
+/** «Dr. Eugenio Castro Médico» y «Dr. Eugenio Castro» son la misma persona. */
+const CARGO =
+  /(?:\s+(?:M[ée]dic[oa]|Cirujan[oa]|Dentista|Odont[óo]log[oa]|Dermat[óo]log[oa]|Kinesi[óo]log[oa]|Enfermer[oa]|Matr[oó]na?|Especialista|Director[a]?|Fundador[a]?|Cl[íi]nic[oa]|Est[ée]tic[oa]))+$/;
+function sinRepetir(nombres: string[]) {
+  return nombres.filter((n, i) => nombres.findIndex((m) => plano(m) === plano(n)) === i);
 }
