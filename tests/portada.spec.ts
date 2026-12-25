@@ -9,7 +9,7 @@ test("conserva lo que posiciona: título, canonical, datos estructurados, encabe
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/www\.clinera\.io\/?$/);
   await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("De WhatsApp a tu agenda.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("De WhatsApp a tu agenda médica.");
   await expect(page.locator("#faq")).toHaveCount(1);
   await expect(page.locator("footer")).toHaveCount(1);
   await expect(page.locator('main a[href="/planes"]').first()).toBeAttached();

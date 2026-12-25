@@ -270,7 +270,7 @@ export default function Portada() {
   return (
     <div className={s.page} data-portada>
       <section className={s.hero} data-home2="hero">
-        <h1 className={s.h1}>De WhatsApp a <span className={s.subrayado}><span className={s.grad}>tu agenda.</span>
+        <h1 className={s.h1}>De WhatsApp a <span className={s.subrayado}><span className={s.grad}>tu agenda médica.</span>
           <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="po-t"><stop offset="0" stopColor="#3B82F6" /><stop offset=".5" stopColor="#7C3AED" /><stop offset="1" stopColor="#D946EF" /></linearGradient></defs><path pathLength={100} d="M4 15C60 7 150 3 296 8" stroke="url(#po-t)" /></svg></span>
         </h1>
         <p className={s.canales} role="img" aria-label="WhatsApp, Instagram y Facebook, directo a tu agenda">
