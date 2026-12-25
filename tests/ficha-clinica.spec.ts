@@ -55,6 +55,8 @@ test("sin IA igual reconoce nombre, tratamientos, equipo y dirección, todo escr
   expect(f.tratamientos.map((t) => t.valor)).toEqual(["Toxina botulínica", "Depilación láser diodo", "Mesoterapia"]);
   expect(f.equipo.map((t) => t.valor)).toEqual(["Dr. Eugenio Castro"]);
   expect(f.sedes.map((t) => t.valor)).toEqual(["Avenida Gabriela Mistral 269"]);
+  const dos = [{ url: "https://l.cl/", texto: "Dr. Eugenio Castro Médico. Dr. Eugenio Castro, Dra. Ana Paz Cirujana Dentista. Peeling" }];
+  expect(comprobar(proponerSinIa("", "l.cl", dos), dos, false).equipo.map((t) => t.valor)).toEqual(["Dr. Eugenio Castro", "Dra. Ana Paz"]);
   const vacio = [{ url: "https://x.cl/", texto: "Bienvenidos a nuestro sitio" }];
   expect(sirve(comprobar(proponerSinIa("<title>Inicio</title>", "x.cl", vacio), vacio, false))).toBe(false);
 });
