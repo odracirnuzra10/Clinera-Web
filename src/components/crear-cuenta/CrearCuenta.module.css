@@ -49,6 +49,8 @@
 .junto{white-space:nowrap}
 .fono select{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:18px;font-weight:500;height:58px;padding:0 10px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink)}
 .error{color:#B42318!important;font-size:15px;font-weight:600;line-height:1.45;text-align:left}
+.privacidad{font-size:14px;line-height:1.5;color:var(--ink3)}
+.privacidad a{color:var(--ink2);text-underline-offset:3px}
 .paso [data-registro-recibida] .botonClaro{margin-top:26px}
 
 .avance p{white-space:nowrap}

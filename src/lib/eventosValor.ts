@@ -5,7 +5,7 @@
 //   NavegacionProfunda  US$ 5  3 páginas distintas, o pasó por /planes, o 60 s
 //                              activos; una vez cada 30 días por navegador
 //   Contact             US$ 7  clic a WhatsApp (wa.me / api.whatsapp.com)
-//   RegistroIniciado    terminó /crear-cuenta y pasó a app.clinera.io (24-dic-2026). La cuenta creada es StartTrial, de n8n.
+//   RegistroIniciado    dejó su correo y celular en /crear-cuenta y pasó a app.clinera.io (24 y 25-dic-2026). La cuenta creada es StartTrial, de n8n.
 //   SolicitaAsistencia  en el último paso de /crear-cuenta pidió ayuda en vez de crear la cuenta (25-dic-2026). Va aparte de Lead
 //                       para que la campaña de registro no aprenda de quien pide ayuda.
 //

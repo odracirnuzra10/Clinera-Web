@@ -117,16 +117,11 @@ export function campaign() {
   return params;
 }
 
-export function urlAlta(datos: Datos | null, plan: string, eventId: string, clinicaDemo = ""): string {
+/** La dirección del alta. Nunca lleva el correo, el celular ni el nombre de la persona: quedarían en el historial, en los registros
+ *  y en los píxeles. Viajan en `codigo`, cifrado y con vencimiento, después del «#», que ni siquiera llega a un servidor. */
+export function urlAlta(plan: string, eventId: string, clinica = "", codigo = ""): string {
   const u = new URL("https://app.clinera.io/auth/register");
-  if (datos) {
-    u.searchParams.set("nombre", datos.nombre);
-    u.searchParams.set("email", datos.email);
-    u.searchParams.set("telefono", datos.telefono);
-    u.searchParams.set("clinica", datos.clinica);
-  }
-  // Demo viva del home (12-nov-2026): el nombre de la clínica que escribieron viaja al alta.
-  if (!datos && clinicaDemo) u.searchParams.set("clinica", clinicaDemo);
+  if (clinica) u.searchParams.set("clinica", clinica);
   u.searchParams.set("plan", plan);
   if (eventId) u.searchParams.set("lead_event_id", eventId);
   const fbp = cookie("_fbp"), fbc = cookie("_fbc");
@@ -137,6 +132,7 @@ export function urlAlta(datos: Datos | null, plan: string, eventId: string, clin
     const v = q.get(k);
     if (v) u.searchParams.set(k, v);
   }
+  if (codigo) u.hash = `pre=${codigo}`;
   return u.toString();
 }
 
@@ -228,7 +224,7 @@ export default function RegistroModal() {
     try {
       sessionStorage.setItem("clinera_cuenta", JSON.stringify({ ...datos, plan: PLAN_NOMBRE[plan] }));
     } catch {}
-    location.assign(urlAlta(datos, plan, eventId));
+    location.assign(urlAlta(plan, eventId, datos.clinica));
   }
 
   if (!abierto) return null;
