@@ -1617,6 +1617,11 @@ Guardián: `tests/voz.spec.ts`.
 de red de Vercel, no del código: se arregla con otro build (un merge nuevo a `main`). Si un link nuevo da 404 más de
 15 min después del merge, revisa primero `GET api.vercel.com/v6/deployments?target=production`: `state: ERROR` es esto.
 
+Se repitió el 24-dic-2026 con el merge #524: `clinera-website` falló a los 22 s y `clinera-web-preview` compiló el
+mismo SHA; la vista previa del mismo árbol también había compilado en `clinera-website`. No se leyó el registro del
+build, así que la causa no está confirmada. **Se puede ver sin acceso a Vercel:** `GET /repos/{repo}/commits/{sha}/status`
+en GitHub trae el resultado de cada proyecto. Mientras falla, clinera.io sigue en la versión anterior.
+
 # Prueba social del inicio: probada y retirada (Ricardo, 11-nov-2026)
 
 El mismo día se puso y se sacó una píldora verde «La IA atiende 21.000 conversaciones y agenda 2.100 citas al
