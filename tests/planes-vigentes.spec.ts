@@ -83,20 +83,6 @@ test.describe("planes: soporte dedicado", () => {
   });
 });
 
-test.describe("home: logos reales", () => {
-  test("el home trae los logos reales y no los nombres inventados", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    // Ricardo, 7-nov-2026: la caja de logos es la misma de /prueba-gratis (MARCAS_FILAS).
-    const logos = page.locator('[data-home2="marcas"]');
-    await expect(logos).toHaveCount(1);
-    await expect(logos.locator('img[alt="Método Hebe"]').first()).toBeAttached();
-    const texto = await page.locator("main").innerText();
-    for (const falso of ["Hospital del Valle", "Centro Estético Aurora", "Vitaderma", "Nuevo Ser"]) {
-      expect(texto).not.toContain(falso);
-    }
-  });
-});
-
 // Ricardo, 19-oct-2026: 4 reuniones de marketing al mes (1 por semana) y onboarding dedicado con un
 // ejecutivo humano en las dos opciones.
 test.describe("reuniones de marketing y onboarding dedicado", () => {

@@ -1862,13 +1862,12 @@ En el sitio principal, «Prueba gratis sin tarjeta» abre una cuenta Gratis perm
 El HTML compartido por /contrata, /prueba-gratis y /kimi-gratis conserva noindex. La cabecera fija reemplaza la tarjeta flotante y se respeta Atrás. La demostración de Vertex se puede personalizar sin pasar por un formulario antes del registro. El evento prueba_gratis_ir_app conserva el plan de alta gratis y distingue ubicación y plan de interés. Usar account_created para medir el alta real. Si la portada adopta esta estructura, mantener la ruta / de Next con sus metadatos y el catálogo compartido. No redirigir / a la landing publicitaria.
 
 ### Portada y registro (15-dic-2026)
-El home usa PlanesUsuario en modo portada, con selector anual/mensual y calculadora compartidos. CNN vuelve a la portada. **Video obligatorio antes del alta (Ricardo, 19-dic-2026): desde el 24-dic-2026 solo en las landings HTML; en las páginas de Next el registro es `/crear-cuenta` (ver al final).** Antes, todo «Regístrate gratis» del sitio abría el pop up «Mira este video y luego crea tu cuenta» con el video de 30 s (`public/videos/clinera-30.mp4`, voz y subtítulos). El alta se habilita solo al terminarlo entero, sin saltos; si el celular no deja partir con sonido, parte en silencio con «Activar sonido». Vive en `public/js/video-registro.js` (/prueba-gratis, /contrata, /kimi-gratis, /contrata-mx, /home2), que también frena cualquier enlace a app.clinera.io/auth/register. Los eventos registro_ir_app y prueba_gratis_ir_app (más InitiateCheckout en las landings) se disparan al continuar. Se sacó el desplegable «Ver demo de Clinera · 30 s» de /planes y /prueba-gratis: el video vive solo en el pop up. Guardianes: `tests/registro-modal.spec.ts`, `tests/kimi-gratis.spec.ts`.
+(La portada cambió el 24-dic-2026: ver al final.) **Video obligatorio antes del alta (Ricardo, 19-dic-2026): desde el 24-dic-2026 solo en las landings HTML; en las páginas de Next el registro es `/crear-cuenta` (ver al final).** Antes, todo «Regístrate gratis» del sitio abría el pop up «Mira este video y luego crea tu cuenta» con el video de 30 s (`public/videos/clinera-30.mp4`, voz y subtítulos). El alta se habilita solo al terminarlo entero, sin saltos; si el celular no deja partir con sonido, parte en silencio con «Activar sonido». Vive en `public/js/video-registro.js` (/prueba-gratis, /contrata, /kimi-gratis, /contrata-mx, /home2), que también frena cualquier enlace a app.clinera.io/auth/register. Los eventos registro_ir_app y prueba_gratis_ir_app (más InitiateCheckout en las landings) se disparan al continuar. Se sacó el desplegable «Ver demo de Clinera · 30 s» de /planes y /prueba-gratis: el video vive solo en el pop up. Guardianes: `tests/registro-modal.spec.ts`, `tests/kimi-gratis.spec.ts`.
 
-En móvil, el relato del home muestra el chat y los pasos sin fijarlos al hacer scroll. El registro queda en la navegación superior.
 
 # Un solo ancho de contenido: 1200 px (Ricardo, 19-dic-2026)
 
-Menú (`NavV3`), pie (`FooterV3`), home (`.hm .wrap` de `public/home-mix/index.html` y `HomeNuevo.tsx`) y `/planes`
+Menú (`NavV3`), pie (`FooterV3`), home (`.hm .wrap` de `public/home-mix/index.html` y `Portada.module.css`) y `/planes`
 (`PlanesUsuario.module.css`) miden 1200 px de contenido. Antes el menú medía 1040 y en `/planes` el logo y los botones
 quedaban más adentro que las tarjetas. Una sección nueva usa el mismo ancho. En el celular el margen lateral es 16–20 px
 (antes `/funciones`, el blog y el pie usaban 32 px). El menú marca la página actual con `aria-current` y una línea en
@@ -1882,7 +1881,9 @@ Página de llegada de anuncios y registro del sitio a la vez, para quien se impl
 encontramos → «Activar mi cuenta gratis», que abre `app.clinera.io/auth/register?plan=gratis` con utm, fbclid, gclid, fbp y fbc.
 - Todo `a[data-cta-registro]` de las páginas de Next llega acá (`REGISTRO_PATH`); `RegistroModal.tsx` le suma la campaña, `plan_interes`,
   `desde` y el nombre escrito en la demo viva. Las landings HTML siguen con su video y su propio registro.
-- **El video de 30 s no es obligatorio acá:** está más abajo, para quien quiera verlo.
+- **Pantalla partida:** a la izquierda, lo que la persona hace; a la derecha, la agenda de ejemplo con los tratamientos y el equipo que leímos de su sitio.
+- `?sitio=` llega desde el cierre de la portada y se lee sin volver a pedirlo.
+- **El video de 30 s no es obligatorio acá.** Vive en la portada.
 - Textos en `src/content/crear-cuenta.ts`; planes y precios salen de `planes-usuario.ts`. Los pasos describen lo que la app pide hoy.
 - **Lectura del sitio:** `POST /api/leer-sitio`, portada más cuatro páginas. `comprobar` (`src/lib/ficha-clinica.ts`) bota todo lo que
   la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
@@ -1891,3 +1892,16 @@ encontramos → «Activar mi cuenta gratis», que abre `app.clinera.io/auth/regi
 - **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al apretar el último botón, `registro_sitio` / `registro_paso` / `registro_ir_app` en
   dataLayer. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
 - Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`.
+
+# La portada (`/`) desde el 24-dic-2026
+
+`src/components/portada/`: hero de pantalla completa con **un solo botón** («Empieza gratis»), «El día de tu clínica», preguntas a la
+clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y cierre con el sitio web de la persona. Reemplaza a `HomeNuevo.tsx`.
+- **El plano ilustrado** (`Plano.tsx`) es dibujo propio en SVG. Con el scroll, la cámara va a la pieza de cada paso y se dibuja el camino.
+  Las pantallas de cada pieza están en `Escenas.tsx`; son de ejemplo. Un paso nuevo pide su texto en `RECORRIDO`, su pieza en `PIEZAS` y su escena.
+- **La IA se nombra solo «con Vertex»**: la cuenta Gratis no la trae.
+- **Precios desde `planes-usuario.ts`**, nunca escritos a mano. La calculadora vive en `/planes`.
+- **Logos:** solo los de `clinicas-logos.ts`, clínicas reales. CNN queda como enlace.
+- **SEO:** `page.tsx` conserva título, descripción, canonical, JSON-LD, frase de entidad y FAQ. El H1 no cambió.
+- `NavV3 simple` es el menú de la portada: sin barra superior, «Iniciar sesión» y un botón. «Solicita asistencia» sigue en planes, cierre y pie.
+- Guardián: `tests/portada.spec.ts`.

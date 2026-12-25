@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import NavV3 from "@/components/brand-v3/Nav";
 import FooterV3 from "@/components/brand-v3/Footer";
-import HomeNuevo from "@/components/formato/HomeNuevo";
-import { Faq } from "@/components/home-v3/sections";
+import Portada from "@/components/portada/Portada";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   definedTermSetSchema,
@@ -58,10 +57,9 @@ export default function Home() {
       <p data-entity-phrase className="sr-only">
         {ENTITY_PHRASE}
       </p>
-      <NavV3 />
+      <NavV3 simple />
       <main>
-        <HomeNuevo />
-        <Faq />
+        <Portada />
         <PageUpdated path="/" />
       </main>
       <FooterV3 />

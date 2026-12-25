@@ -46,7 +46,7 @@ test("«Solicita asistencia» abre el modal en modo asistencia y después WhatsA
   await page.route("**/api/meta/capi", (r) => r.fulfill({ status: 200, body: "{}" }));
   await context.route("https://wa.me/**", (r) => r.fulfill({ status: 200, body: "wa" }));
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator('[data-home2-cta="hero"]').click();
+  await page.locator('[data-home2-cta="cierre"]').click();
   const modal = page.locator("[data-registro-modal]");
   await expect(modal.getByRole("heading")).toHaveText("Solicita asistencia");
   await modal.locator("input[name=nombre]").fill("Ana");
@@ -57,80 +57,4 @@ test("«Solicita asistencia» abre el modal en modo asistencia y después WhatsA
   expect(wa.url()).toContain("wa.me/56985581524");
   await expect(modal).toHaveCount(0);
   expect(llamadas[0]).toContain("asistencia");
-});
-
-for (const width of [320, 390, 1440]) {
-  test(`registro desde portada y calculadora a ${width}px`, async ({ page }) => {
-    test.setTimeout(90000);
-    await page.setViewportSize({ width, height: 844 });
-    await page.route("https://app.clinera.io/**", r => r.fulfill({ status: 200, body: "ok" }));
-    await page.goto("/?utm_source=test&utm_campaign=clinera&gbraid=sample");
-    await expect(page.locator("[data-home2-registro]")).toHaveText("Prueba gratis sin tarjeta");
-    await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux/);
-    await expect(page.locator("[data-home2-registro]")).toBeInViewport();
-    await page.locator(".comparar").click();
-    await expect(page.locator(".flota, #marcaHero")).toHaveCount(0);
-    await expect(page.locator("#prensa iframe")).toHaveAttribute("src", /1205127087/);
-    await expect(page.locator("#planes [data-plan-card]")).toHaveCount(4);
-    await expect(page.locator("[data-calc-vertex]")).toContainText("115");
-    await page.locator("#planes header").getByRole("button", { name: "Mensual", exact: true }).click();
-    await expect(page.locator("[data-calc-lux]")).toContainText("75");
-    await expect(page.locator("[data-calc-vertex]")).toContainText("145");
-    await page.locator("[data-periodo-calculadora] button").last().click();
-    await expect(page.locator("[data-calc-lux]")).toContainText("60");
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.locator("#calc-prof").press("End");
-    await expect(page.locator("[data-calc-cta] [data-cta-asistencia]")).toBeVisible();
-    await page.locator("#calc-prof").press("Home");
-    await page.locator("[data-calc-cta] [data-cta-registro]").click();
-    const boton = page.locator("[data-continuar-alta]");
-    await expect(boton).toBeDisabled();
-    await page.locator("[data-tour-registro] video").evaluate((v: HTMLVideoElement) => v.play());
-    await expect(boton).toBeEnabled({ timeout: 60000 });
-    await boton.click();
-    await page.waitForURL("https://app.clinera.io/auth/register**");
-    const q = new URL(page.url()).searchParams;
-    expect(q.get("plan")).toBe("gratis");
-    expect(q.get("utm_campaign")).toBe("clinera");
-    expect(q.get("gbraid")).toBe("sample");
-  });
-}
-
-test("en móvil el chat y los pasos del inicio se leen sin superposición", async ({ page }) => {
-  for (const width of [320, 390]) {
-    await page.setViewportSize({ width, height: 740 });
-    await page.goto("/#como", { waitUntil: "domcontentloaded" });
-    const chat = page.locator("#como .escena");
-    await expect(chat).toHaveCSS("position", "static");
-    await expect(page.locator("#como .chat .horas")).toHaveCSS("opacity", "1");
-    const pasos = page.locator("#como .paso");
-    await expect(pasos).toHaveCount(7);
-    const caja = await chat.boundingBox();
-    const inicio = await pasos.first().boundingBox();
-    expect(caja!.y + caja!.height).toBeLessThanOrEqual(inicio!.y);
-    expect(caja!.x + caja!.width).toBeLessThanOrEqual(width);
-    await pasos.last().scrollIntoViewIfNeeded();
-    await expect(pasos.last()).toHaveCSS("opacity", "1");
-    await expect(chat).not.toBeInViewport();
-    await expect(page.locator("[data-home-sticky]")).not.toBeVisible();
-  }
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await expect(page.locator("#como .escena")).toHaveCSS("position", "sticky");
-});
-
-test("el paso central se destaca sin desvanecer los demás en escritorio", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#como");
-  await page.mouse.move(1300, 450);
-  const pasos = page.locator("#como .paso");
-  await expect(pasos).toHaveCount(7);
-  for (const i of [0, 1, 3, 6, 2, 0]) {
-    const paso = pasos.nth(i);
-    await paso.locator("h3").evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
-    await expect(paso).toHaveClass(/\bon\b/);
-    await expect(paso).toHaveCSS("opacity", "1");
-    await expect(paso.locator("p")).toHaveCSS("color", "rgb(32, 35, 48)");
-    const minimo = await pasos.evaluateAll(els => Math.min(...els.map(el => Number(getComputedStyle(el).opacity))));
-    expect(minimo).toBeGreaterThanOrEqual(0.8);
-  }
 });
