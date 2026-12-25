@@ -62,6 +62,44 @@
 .pasosApp i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:#F3EEFF;color:#5B21B6;font-style:normal;font-size:15px;font-weight:800}
 .pasosApp b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.01em}
 
+/* Vista previa de los cuatro pasos. */
+.vista{display:grid;gap:4px;margin:24px 0 22px!important;text-align:left}
+.vista button{font:inherit;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 12px;border:0;border-radius:16px;background:none;color:var(--ink3);text-align:left;cursor:pointer;transition:background .25s,color .25s}
+.vista button:hover{background:#F8F7FC}
+.vista button[aria-current]{background:#F3EEFF;color:var(--ink)}
+.vista button[data-hecho]{color:var(--ink2)}
+.vista i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#EEEFF5;color:var(--ink3);font-style:normal;font-size:16px;font-weight:800;transition:background .25s,color .25s}
+.vista [aria-current] i{background:#7C3AED;color:#fff}
+.vista [data-hecho] i{background:#E9E0FF;color:#5B21B6}
+.vista b{display:block;font-size:17.5px;line-height:1.25;font-weight:700;letter-spacing:-.015em}
+.vista small{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:#6D28D9}
+.vistaCel{display:none}
+.escena{height:306px;box-sizing:border-box;padding:20px 22px 22px;font-size:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(40,20,90,.06),0 30px 60px -40px rgba(60,20,120,.55);animation:entra .35s cubic-bezier(.2,.8,.2,1)}
+.escena .agendaTit{margin-bottom:14px}
+.filas{display:grid;gap:10px}
+.filas li{display:flex;align-items:center;gap:14px;min-height:66px;padding:0 16px;border-radius:16px;background:#F8F8FC;box-sizing:border-box;animation:entra .4s both}
+.filas li>svg{flex:none;width:28px;height:28px}
+.filas b{flex:1;min-width:0;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filas span{flex:none;color:var(--ink3);font-size:15px}
+.filas em{flex:none;display:inline-flex;align-items:center;gap:5px;padding:6px 11px 6px 8px;border-radius:99px;background:#E7F8EE;color:#11663A;font-style:normal;font-size:14px;font-weight:700;animation:entra .35s .45s both}
+.filas li:nth-child(2){animation-delay:.18s}.filas li:nth-child(2) em{animation-delay:.75s}
+.filas li:nth-child(3){animation-delay:.36s}.filas li:nth-child(3) em{animation-delay:1.05s}
+.escena em svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.escena i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#7C3AED;color:#fff}
+.escena i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.notas{display:grid;gap:12px}
+.notas p{padding:20px;border-radius:16px;background:#F8F8FC;font-size:18px;line-height:1.4;animation:entra .4s both}
+.notas p+p{animation-delay:.5s}
+.notas small{display:block;margin-bottom:3px;font-size:14px;font-weight:700;color:#6D28D9}
+.charla{display:flex;flex-direction:column;gap:10px}
+.charla p{max-width:86%;padding:12px 16px;border-radius:18px 18px 18px 5px;background:#F1F2F7;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere;animation:entra .4s both}
+.charla p:nth-child(2){align-self:flex-end;border-radius:18px 18px 5px 18px;background:#7C3AED;color:#fff;animation-delay:.45s}
+.charla p:nth-child(3){display:flex;align-items:center;gap:12px;max-width:none;margin-top:4px;border-radius:16px;background:#E7F8EE;color:#11663A;font-size:15px;animation-delay:.95s}
+.charla p:nth-child(3) i{background:#11663A}
+.charla p:nth-child(3) span{min-width:0}
+.charla p:nth-child(3) b{display:block;font-size:16.5px}
+.charla small{display:block;font-size:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .panel{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0;padding:44px clamp(20px,4vw,64px);border-radius:28px;box-sizing:border-box;
   background:radial-gradient(60% 50% at 12% 8%,rgba(59,130,246,.17),transparent 70%),radial-gradient(60% 55% at 92% 94%,rgba(217,70,239,.16),transparent 70%),#F6F4FE}
 .panel>*{width:100%;max-width:600px;margin-inline:auto!important;box-sizing:border-box}
@@ -110,6 +148,28 @@
   .paso{padding:26px 0 14px}
   .avance{max-width:440px;margin:0 auto;width:100%}
   .panel{margin:14px 12px 0;padding:26px 16px;border-radius:24px;gap:18px}
+  /* En el celular la imagen va bajo los pasos y el botón queda a la vista. */
+  .panel[data-vista]{display:none}
+  .vista{gap:0;margin:14px 0 12px!important}
+  .vista button{min-height:44px;padding:4px 10px;gap:12px;border-radius:13px}
+  .vista i{width:28px;height:28px;border-radius:9px;font-size:14px}
+  .vista b{font-size:16px}
+  .vista small{margin-top:0;font-size:13px}
+  .vistaCel{display:block;margin:0 0 14px;padding:12px;border-radius:22px;background:#F3F0FE;text-align:left}
+  .tituloVista{font-size:clamp(24px,7.4vw,32px)}
+  .escena{height:226px;padding:14px 14px 12px;border-radius:16px;box-shadow:none}
+  .escena .agendaTit{margin-bottom:10px;font-size:16px}
+  .filas{gap:7px}
+  .filas li{min-height:48px;padding:0 12px;gap:10px;border-radius:13px}
+  .filas li>svg{width:24px;height:24px}
+  .filas b{font-size:16px}
+  .filas em{font-size:13.5px;padding:4px 9px 4px 6px}
+  .notas{gap:8px}
+  .notas p{padding:10px 13px;font-size:15.5px;line-height:1.35;border-radius:13px}
+  .charla{gap:7px}
+  .charla p{padding:8px 13px;font-size:15px}
+  .charla p:nth-child(3){margin-top:0;padding:8px 12px;font-size:14px}
+  .charla p:nth-child(3) b{font-size:15px}
   .rejilla{grid-template-columns:38px repeat(3,minmax(0,1fr))}
   .rejilla :is(b,i):is([style*="/ 5"],[style*="/ 6"],[style*="/5"],[style*="/6"]){display:none}
   .preguntas{padding:56px 20px 40px}
