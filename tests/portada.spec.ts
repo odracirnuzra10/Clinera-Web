@@ -101,6 +101,16 @@ test("en el celular el menú baja sobre la página sin empujarla, y se cierra co
   await expect(page.getByRole("button", { name: "Abrir menú" })).toBeFocused();
 });
 
+test("a media página el menú abre a la vista y la página no se mueve", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo({ top: 2400, behavior: "instant" }));
+  const antes = await page.evaluate(() => Math.round(window.scrollY));
+  await page.getByRole("button", { name: "Abrir menú" }).click();
+  await expect(page.locator("#menu-clinera")).toBeInViewport();
+  expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(antes);
+});
+
 test("en el celular el pie trae los grupos plegados, con sus enlaces en el HTML, y las preguntas ocupan el ancho", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "networkidle" });

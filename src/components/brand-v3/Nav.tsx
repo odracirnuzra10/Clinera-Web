@@ -56,8 +56,10 @@ export default function NavV3({ simple = false }: NavV3Props) {
 
   useEffect(() => {
     if (!mobileOpen) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    // Se frena <html>, no <body>: con <body> en hidden el encabezado fijo se suelta y, a media página, el menú abría arriba, fuera de la vista.
+    const raiz = document.documentElement;
+    const previous = raiz.style.overflow;
+    raiz.style.overflow = "hidden";
     const desktop = window.matchMedia("(min-width: 981px)");
     const close = () => setMobileOpen(false);
     function onKey(event: KeyboardEvent) {
@@ -73,7 +75,7 @@ export default function NavV3({ simple = false }: NavV3Props) {
     document.addEventListener("keydown", onKey);
     document.addEventListener("pointerdown", onTap);
     return () => {
-      document.body.style.overflow = previous;
+      raiz.style.overflow = previous;
       desktop.removeEventListener("change", close);
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onTap);
