@@ -77,3 +77,37 @@ test("el sitio escrito en el cierre llega al registro y se lee solo", async ({ p
   expect(new URL(page.url()).searchParams.get("utm_source")).toBe("prueba");
   await expect(page.getByLabel("Nombre de la clínica")).toHaveValue("Clínica Aurora");
 });
+
+test("el encabezado llega armado sin esperar al JavaScript: en el celular no pinta el menú de computador", async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto("/", { waitUntil: "load" });
+  await expect(page.locator(".nav-v3-burger")).toBeVisible();
+  await expect(page.locator(".nav-v3-links")).toBeHidden();
+  expect((await page.locator("header.nav-v3").boundingBox())!.height).toBeLessThanOrEqual(66);
+  await ctx.close();
+});
+
+test("en el celular el menú baja sobre la página sin empujarla, y se cierra con Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const y = () => page.locator("h1").evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  const antes = await y();
+  await page.getByRole("button", { name: "Abrir menú" }).click();
+  await expect(page.locator("#menu-clinera")).toBeVisible();
+  expect(await y()).toBe(antes);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#menu-clinera")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Abrir menú" })).toBeFocused();
+});
+
+test("en el celular el pie trae los grupos plegados, con sus enlaces en el HTML, y las preguntas ocupan el ancho", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const planes = page.locator('footer a[href="/planes"]');
+  await expect(planes).toBeAttached();
+  await expect(planes).toBeHidden();
+  await page.locator("footer").getByRole("button", { name: "Producto" }).click();
+  await expect(planes).toBeVisible();
+  expect((await page.locator("#faq button").first().boundingBox())!.width).toBeGreaterThanOrEqual(340);
+});

@@ -17,7 +17,7 @@ export function PageUpdated({ path }: { path: string }) {
         textAlign: "center",
         fontFamily: "Inter, system-ui, sans-serif",
         fontSize: 12,
-        color: "#9CA3AF",
+        color: "#6B7280",
       }}
     >
       Actualizado el {formatted}

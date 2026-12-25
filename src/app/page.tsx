@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import NavV3 from "@/components/brand-v3/Nav";
 import FooterV3 from "@/components/brand-v3/Footer";
 import Portada from "@/components/portada/Portada";
@@ -31,7 +32,11 @@ export const metadata: Metadata = {
   },
 };
 
+// La letra de los títulos se pide junto con la página, para que el titular no cambie de letra a la vista.
+const LETRA = "/fonts/plusjakartasans-LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yygg_vb.woff2";
+
 export default function Home() {
+  preload(LETRA, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <>
       <JsonLd
@@ -58,7 +63,7 @@ export default function Home() {
         {ENTITY_PHRASE}
       </p>
       <NavV3 simple />
-      <main>
+      <main id="contenido" style={{ background: "#fff" }}>
         <Portada />
         <PageUpdated path="/" />
       </main>

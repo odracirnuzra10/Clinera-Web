@@ -21,7 +21,7 @@
 .formulario{display:grid;gap:14px;margin:28px 0 8px}
 .campo{display:block;font-size:15px;font-weight:600;text-align:left}
 .campo input{font:inherit;font-size:18px;font-weight:500;display:block;width:100%;height:58px;margin-top:7px;padding:0 18px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink);box-sizing:border-box}
-.campo input::placeholder{color:#7A7F8F;opacity:1}
+.campo input::placeholder{color:#6B7080;opacity:1}
 .campo input:focus-visible{outline:2.5px solid #7C3AED;outline-offset:0;border-color:transparent}
 .aviso{margin:18px 0!important;padding:12px 16px;border-radius:14px;background:#FFF8E6;color:#73380C;font-size:15px;line-height:1.45}
 .boton{font:inherit;font-size:18px;font-weight:700;width:100%;min-height:58px;padding:12px 20px;border:0;border-radius:16px;background:var(--g);color:#fff;cursor:pointer}
@@ -56,10 +56,11 @@
 .agendaTit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px;letter-spacing:-.02em}
 .agendaTit b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .agendaTit span{flex:none;font-size:13px;letter-spacing:0;color:var(--ink3)}
-.rejilla{display:grid;grid-template:26px repeat(4,56px)/44px repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
+.rejilla{display:grid;grid-template:26px repeat(4,60px)/44px repeat(5,minmax(0,1fr));gap:5px;margin-top:12px}
 .rejilla b,.rejilla time{font-size:12.5px;font-weight:600;color:var(--ink3);align-self:center}
 .rejilla time{align-self:start;padding-top:7px}
 .rejilla i{font-style:normal;font-size:12px;font-weight:700;line-height:1.2;padding:7px 8px;border-radius:10px;background:#EAF2FF;color:#1D4ED8;overflow:hidden;display:block;transition:opacity .3s}
+.rejilla i span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;hyphens:auto;overflow-wrap:break-word}
 .rejilla i[data-c="1"]{background:#F3EEFF;color:#6D28D9}
 .rejilla i[data-c="2"]{background:#FCEBFD;color:#A21CAF}
 .rejilla small{display:block;margin-top:2px;font-size:11px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
