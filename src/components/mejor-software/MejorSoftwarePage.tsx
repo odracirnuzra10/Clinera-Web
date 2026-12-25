@@ -663,8 +663,8 @@ export function MejorSoftwarePage({ ranking, pageUrl, breadcrumbLabel, parentLin
                 maxWidth: 620,
               }}
             >
-              Agenda una reunión con un ingeniero de Clinera. Te mostramos AURA con tu
-              flujo real en menos de 30 minutos — sin presentación genérica.
+              Crea tu cuenta gratis y prueba AURA con tu flujo real. Si prefieres ayuda, deja tus
+              datos y te respondemos por correo.
             </p>
             <CtaPar oscuro />
           </section>

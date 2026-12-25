@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Wordmark } from "@/components/brand-v3/Brand";
-import { ASISTENCIA_URL, useSearch } from "@/components/cta/CtaPar";
+import { useSearch } from "@/components/cta/CtaPar";
 import { campaign, cookie, cuerpoLead, PREFIJOS, sha256, urlAlta, type Datos } from "@/components/registro/RegistroModal";
 import type { MotivoSinFicha, RespuestaLectura } from "@/app/api/leer-sitio/route";
 import { IconoCanal } from "@/components/portada/Escenas";
@@ -73,11 +73,11 @@ function Globo({ children }: { children: React.ReactNode }) {
 }
 
 /** Ayuda a la vista en cada paso. */
-function Ayuda() {
+function Ayuda({ pedir }: { pedir: () => void }) {
   return (
-    <a className={s.enlace} href={ASISTENCIA_URL} target="_blank" rel="noopener noreferrer" data-registro-ayuda>
-      ¿Te trabaste? Escríbenos por WhatsApp
-    </a>
+    <button type="button" className={s.enlace} onClick={pedir} data-registro-ayuda>
+      ¿Te trabaste? Solicita asistencia
+    </button>
   );
 }
 
@@ -100,6 +100,7 @@ export default function CrearCuenta() {
   const [solicitud, setSolicitud] = useState<{ datos: Datos; eventId: string } | null>(null);
   const lectura = useRef<AbortController | null>(null);
   const partio = useRef(false);
+  const mandando = useRef(false); // un doble toque no manda dos solicitudes: cada una dispara un correo
   const raiz = useRef<HTMLDivElement>(null);
   const campoSitio = useRef<HTMLInputElement>(null);
   /** El paso de la vista previa en pantalla, hasta dónde llegó y si ya los pasó todos. */
@@ -202,6 +203,17 @@ export default function CrearCuenta() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
+  // «Solicita asistencia» de cualquier página, y las que antes abrían un calendario, llegan directo al formulario.
+  useEffect(() => {
+    const q = new URLSearchParams(search);
+    if (!q.has("asistencia") || partio.current) return;
+    partio.current = true;
+    setNombre((q.get("clinica") || "").slice(0, 120));
+    history.replaceState({ ...(history.state as object | null), registro: "asistencia" }, "");
+    setPaso("asistencia");
+    medir("registro_paso", { paso: NUMERO.asistencia });
+  }, [search]);
+
   function seguirSinSitio() {
     lectura.current?.abort();
     setLeyendo(false);
@@ -258,16 +270,20 @@ export default function CrearCuenta() {
   /** La otra salida: guarda la solicitud como lead, con lo que ya respondió y su campaña. */
   async function enviarAsistencia(e: FormEvent) {
     e.preventDefault();
-    if (enviando) return;
+    if (mandando.current) return;
     const { prefijo } = persona;
     const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim();
     const celular = fonoOk(prefijo, persona.celular);
     if (!quien || !clinica || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErrorAsistencia("Completa tu nombre, tu correo y el nombre de la clínica.");
     if (!celular) return setErrorAsistencia(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
     setErrorAsistencia("");
+    mandando.current = true;
     setEnviando(true);
     const datos: Datos = { nombre: quien, email, clinica, prefijo, celular, telefono: prefijo + celular };
     const eventId = `asistencia_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    // La página desde donde llegó, para saber qué botón la trajo.
+    const desde = new URLSearchParams(search).get("desde") || "";
+    const origen = /^\/[\w/-]{0,80}$/.test(desde) ? desde : "";
     const leido = ficha && [
       n > 0 && `Tratamientos: ${ficha.tratamientos.slice(0, 12).map((x) => x.valor).join(", ")}`,
       ficha.sedes.length > 0 && `Sedes: ${ficha.sedes.map((x) => x.valor).join(", ")}`,
@@ -280,6 +296,7 @@ export default function CrearCuenta() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...cuerpoLead(datos, "gratis", eventId, "asistencia"),
+          ...(origen && { fuente: `Web ${origen} — asistencia`, source_path: origen }),
           ...Object.fromEntries(campaign()),
           fbp: cookie("_fbp"),
           fbc: cookie("_fbc"),
@@ -291,8 +308,9 @@ export default function CrearCuenta() {
     } catch {
       /* Sin conexión: se muestra el error y lo escrito queda en el formulario. */
     }
+    mandando.current = false;
     setEnviando(false);
-    if (!guardada) return setErrorAsistencia("No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.");
+    if (!guardada) return setErrorAsistencia("No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.");
     setSolicitud({ datos, eventId });
     window.scrollTo({ top: 0 });
     raiz.current?.focus({ preventScroll: true });
@@ -393,7 +411,8 @@ export default function CrearCuenta() {
 
             {paso === "asistencia" && !solicitud && (
               <>
-                <h1 className={s.titulo}>¿A quién <span className={s.grad}>contactamos?</span></h1>
+                <h1 className={s.titulo}>Cuéntanos <span className={s.grad}>qué necesitas.</span></h1>
+                <p className={s.bajada}>Deja tus datos y te escribimos por correo. Nos respondes ahí mismo con lo que necesitas.</p>
                 <form className={s.formulario} onSubmit={(e) => void enviarAsistencia(e)} noValidate data-registro-form-asistencia>
                   <label className={s.campo}>Tu nombre
                     <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
@@ -423,14 +442,14 @@ export default function CrearCuenta() {
             {paso === "asistencia" && solicitud && (
               <div role="status" data-registro-recibida>
                 <h1 className={s.titulo}>Recibimos <span className={s.grad}>tu solicitud.</span></h1>
-                <p className={s.bajada}>Una persona del equipo te contacta al <span className={s.junto}>{solicitud.datos.prefijo} {solicitud.datos.celular}</span>.</p>
+                <p className={s.bajada}>Te escribimos a <span className={s.junto}>{solicitud.datos.email}</span>. Responde ese correo y cuéntanos qué necesitas.</p>
                 <button type="button" className={s.botonClaro} onClick={() => void activar()} disabled={yendo} data-registro-activar>
                   {yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta mientras tanto"}
                 </button>
                 <p className={s.nota}>Sin tarjeta. Usa el mismo correo, así no repites tus datos.</p>
               </div>
             )}
-            {paso !== "activar" && paso !== "vista" && <Ayuda />}
+            {(paso === "sitio" || paso === "hallazgo") && <Ayuda pedir={pedirAsistencia} />}
           </div>
           <div className={s.avance}>
             <p>{paso === "vista" ? "Vista previa" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>

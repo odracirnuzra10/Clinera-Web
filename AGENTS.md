@@ -1476,7 +1476,7 @@ Reemplaza «Contratar Hex» + «Hablar con ventas» (4-nov) y «Agendar reunión
 `src/components/cta/CtaPar.tsx` (`CtaPar`, `CtaRegistro`, `CtaAsistencia`); una sección nueva usa eso.
 - **Principal «Regístrate gratis»** → `/contrata` (la landing de la demo de 7 días) con la query de la visita,
   **sin** `plan`, `pago`, `carrito` ni `session_id`: con esas claves `/contrata` abre el carrito de Flux.
-- **Secundario «Solicita asistencia»** → `https://wa.me/56985581524?text=necesito%20asistencia`, blanco con borde e ícono verde.
+- **Secundario «Solicita asistencia»** → el formulario de `/crear-cuenta` (desde el 25-dic-2026; ver al final), blanco con borde.
 - Menú, pie, barra fija del celular (en escritorio solo el principal; el `display:none` lleva `!important` porque el
   botón trae display en línea), home, landings `software-vertical`, blog y secciones que ya usaban el par.
 - Fuera de la regla, igual que antes: formularios (`/agenda`, `/reserva-tu-hora`, `/reunion`), partners, `/oferta-clinicas-esteticas`,
@@ -1537,7 +1537,7 @@ mismo `event_id` (`lead_web_…`, `content_name: web_registro`; el CAPI sale ant
 (`fuente: "Web <ruta> — registro <plan>"`) y después `app.clinera.io/auth/register` con los datos, el plan (`data-plan-elegido`
 de la tarjeta; por defecto xcale), `lead_event_id`, fbp/fbc y utm. Guardián: `tests/registro-modal.spec.ts`.
 
-**«Solicita asistencia» también abre el modal (Ricardo, 7-nov-2026)**, en modo asistencia: título «Solicita asistencia»,
+(Reemplazado el 25-dic-2026: ver al final.) **«Solicita asistencia» también abre el modal (Ricardo, 7-nov-2026)**, en modo asistencia: título «Solicita asistencia»,
 pide los mismos datos, manda `Lead` (`content_name: web_asistencia`) y el lead (`fuente: "Web <ruta> — asistencia"`) y
 recién ahí abre WhatsApp de ventas. Solo se intercepta el enlace con `data-cta-asistencia` cuyo href es exactamente
 `https://wa.me/56985581524?text=necesito%20asistencia`: `/oferta-clinicas-esteticas` y `/super-promo` tienen su propio
@@ -1925,6 +1925,20 @@ clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y ci
 
 `/prueba-gratis` con `gclid`, `gbraid`, `wbraid`, `gad_source` o `utm_source=google` redirige a `/` (307, con la query completa):
 `redirects()` de `next.config.ts`. Reemplaza lo del 7-nov-2026 («los anuncios de Google van a `/prueba-gratis`»). Sin esas marcas,
-`/prueba-gratis` sigue sirviendo la landing: la usan `/agenda` (el QR impreso) y los enlaces que ya circulan.
+`/prueba-gratis` sigue sirviendo la landing: la usan los enlaces que ya circulan.
 En la portada mide GTM: etiqueta de Google Ads, enlazador de conversiones y los eventos del dataLayer hacia GA4 (`registro_ir_app` incluido).
 Guardián: `tests/google-portada.spec.ts`.
+
+# Nadie agenda solo: todo llega a un formulario (Ricardo, 25-dic-2026)
+
+«La idea es que no agenden de una, si no que envien una solicitud por correo y que llegue a mi, luego si en la conversacion quieren
+reunirse lo hacemos, pero la idea es evitar la videollamada».
+- **El formulario es el de asistencia de `/crear-cuenta`**, que se abre directo con `?asistencia=1`. Al guardar la solicitud, n8n le manda
+  a la persona un correo de Ricardo que le pregunta qué necesita. `servicio_interes_label` es exactamente «Solicita asistencia»: n8n parte de ahí.
+- **`?desde=/ruta`** dice qué página la trajo: viaja en `fuente` y `source_path`. `RegistroModal.tsx` ya no es un modal: suma la campaña y
+  `desde` a los botones `data-cta-registro` y `data-cta-asistencia`. «Solicita asistencia» ya no abre WhatsApp ni manda `Lead` (manda `SolicitaAsistencia`).
+- **`/agenda`, `/hablar-con-ventas`, `/agenda-google`, `/ventas`, `/reserva-tu-hora` y `/contacto`** redirigen al formulario (307, con la query).
+  Con `?calendario=1` se ve la página de siempre: es para las pruebas, no para enlazar. Volver atrás es borrar ese bloque de `next.config.ts`.
+- Una sección nueva no ofrece reunión, demo ni videollamada: dice que respondemos por correo.
+- Siguen con su propio botón a WhatsApp `/super-promo` y `/oferta-clinicas-esteticas`: no dicen «Solicita asistencia» y son la atribución de sus anuncios.
+- Guardianes: `tests/registro-modal.spec.ts`, `tests/crear-cuenta.spec.ts`, `tests/oferta-clinicas-esteticas.spec.ts`.

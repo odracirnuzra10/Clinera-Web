@@ -578,16 +578,18 @@ const nextConfig: NextConfig = {
         destination: '/hablar-con-ventas',
         permanent: true,
       },
-      // Ricardo, 10-nov-2026: el QR impreso de la expo apunta a /agenda y no se puede cambiar.
-      // /agenda abre la prueba gratis (temporal, con la query) y el formulario de ventas
-      // vive en /hablar-con-ventas.
-      {
-        source: '/agenda',
-        destination: '/prueba-gratis',
+      // Ricardo, 25-dic-2026: nadie agenda solo. «que envien una solicitud por correo y que llegue a mi»; la reunión se ve
+      // en la conversación. Las páginas que abrían un calendario llevan al formulario, temporal (307) y con la query.
+      // /agenda es el QR impreso de la expo (antes abría /prueba-gratis). `?calendario=1` deja ver la página de siempre:
+      // lo usan las pruebas. Para volver atrás, se borra este bloque y se devuelve /agenda a /prueba-gratis.
+      ...['/agenda', '/hablar-con-ventas', '/agenda-google', '/ventas', '/reserva-tu-hora', '/contacto'].map((source) => ({
+        source,
+        missing: [{ type: 'query' as const, key: 'calendario' }],
+        destination: `/crear-cuenta?asistencia=1&desde=${source}`,
         permanent: false,
-      },
+      })),
       // Ricardo, 24-dic-2026: quien llega desde un anuncio de Google a /prueba-gratis abre la portada.
-      // Solo Google: un enlace directo o el QR (/agenda) siguen viendo la landing. Temporal y con la
+      // Solo Google: un enlace directo sigue viendo la landing. Temporal y con la
       // query completa, para no perder el clic (gclid, gbraid, wbraid) ni los utm.
       ...[
         { type: 'query' as const, key: 'gclid' },

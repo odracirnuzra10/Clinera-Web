@@ -260,17 +260,17 @@ export default function FluxCarrito({
         return;
       }
       setAbierto(true);
-      setError("El pago en línea no está disponible todavía. Agenda una reunión y lo activamos contigo.");
+      setError("El pago en línea no está disponible todavía. Solicita asistencia y lo activamos contigo.");
     } catch (e) {
       console.error("[contrata] checkout", e);
       setAbierto(true);
-      setError("El pago en línea no está disponible todavía. Agenda una reunión y lo activamos contigo.");
+      setError("El pago en línea no está disponible todavía. Solicita asistencia y lo activamos contigo.");
     } finally {
       setEnviando(false);
     }
   }
 
-  const agenda = `/hablar-con-ventas${search}`;
+  const agenda = `/crear-cuenta?asistencia=1${search ? `&${search.slice(1)}` : ""}`;
   const pulso = aviso ? styles.badgePulso : "";
   const lineas = ITEM_IDS.filter((id) => carrito[id] > 0);
 
@@ -471,7 +471,7 @@ export default function FluxCarrito({
             listo={fluxEnCarrito}
             onClick={pagar}
           />
-          <a className={styles.secundario} href={agenda} data-cta="agendar-reunion">Agendar reunión</a>
+          <a className={styles.secundario} href={agenda} data-cta="solicitar-asistencia">Solicita asistencia</a>
         </div>
       </aside>
     </div>

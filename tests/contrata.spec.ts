@@ -197,15 +197,15 @@ test.describe("/contrata", () => {
     expect(page.url()).toContain("/contrata");
   });
 
-  test("sin Stripe el botón ofrece agendar una reunión", async ({ page }) => {
+  test("sin Stripe el botón ofrece solicitar asistencia", async ({ page }) => {
     await ir(page, "/contrata?carrito=1&utm_source=ads", "2026-11-05T12:00:00-03:00");
     await page.locator("[data-flux-base]").getByRole("button", { name: "Agregar al carrito" }).click();
     await page.locator("[data-carrito-icon]").click();
     await page.getByRole("button", { name: "Activar" }).click();
     await expect(page.locator("[data-pago-error]")).toBeVisible();
     await expect(page.locator("[data-urgencia]").first()).toContainText("50%");
-    const link = page.locator("[data-cta=agendar-reunion]");
-    await expect(link).toHaveAttribute("href", /\/hablar-con-ventas\?/);
+    const link = page.locator("[data-cta=solicitar-asistencia]");
+    await expect(link).toHaveAttribute("href", /\/crear-cuenta\?asistencia=1/);
     await expect(link).toHaveAttribute("href", /utm_source=ads/);
   });
 

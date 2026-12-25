@@ -649,7 +649,7 @@ footer a.ext{color:var(--text);font-weight:500}
     <p class="apuro">No pierdas más tu tiempo</p>
     <button class="btn grad block" type="button" data-cta="carrito-checkout" data-plan="flux_modular" data-plan-value="0">Activar</button>
     <p class="err" data-error hidden></p>
-    <p hidden data-agenda><a href="/hablar-con-ventas" data-cta="agendar-reunion">Agendar reunión</a></p>
+    <p hidden data-agenda><a href="/crear-cuenta?asistencia=1" data-cta="solicitar-asistencia">Solicita asistencia</a></p>
   </footer>
 </aside>
 <div class="toast" data-toast hidden>Agregado al carrito</div>
@@ -752,7 +752,6 @@ footer a.ext{color:var(--text);font-weight:500}
         <div class="offer-cta">
           <!-- TODO: reemplazar [LINK CHECKOUT FLUX 50%] por el link real de checkout de Flux con 50% de descuento -->
           <a class="btn grad block" id="wiz-offer-link" href="/contrata?plan=flux" data-contrata-link data-cta="oferta-popup" data-plan="Flux">Aprovechar oferta</a>
-          <button class="btn outline block" type="button" id="wiz-agendar" data-testid="wiz-agendar">Agendar reunión</button>
         </div>
         <p class="offer-ventas micro" id="wiz-offer-ventas" hidden>Igual un especialista te contactará pronto.</p>
       </div>
@@ -944,13 +943,13 @@ footer a.ext{color:var(--text);font-weight:500}
         if(json&&json.ok&&json.url){location.assign(json.url);return;}
         abierto=true;
         errorEl.hidden=false;
-        errorEl.textContent="El pago en línea no está disponible todavía. Agenda una reunión y lo activamos contigo.";
+        errorEl.textContent="El pago en línea no está disponible todavía. Solicita asistencia y lo activamos contigo.";
         agenda.hidden=false;
       })
       .catch(function(){
         abierto=true;
         errorEl.hidden=false;
-        errorEl.textContent="El pago en línea no está disponible todavía. Agenda una reunión y lo activamos contigo.";
+        errorEl.textContent="El pago en línea no está disponible todavía. Solicita asistencia y lo activamos contigo.";
         agenda.hidden=false;
       })
       .then(function(){enviando=false;pintar();});
@@ -1236,7 +1235,7 @@ footer a.ext{color:var(--text);font-weight:500}
     var f=proximoDiaHabil();q.set('fecha',f);q.set('date',f);
     return EMBED_BASE+'?'+q.toString();
   }
-  agendarBtn.addEventListener('click',function(){
+  if(agendarBtn)agendarBtn.addEventListener('click',function(){
     if(!done)return;
     view='agenda';
     if(!agendaFrame.getAttribute('src'))agendaFrame.src=embedSrc();

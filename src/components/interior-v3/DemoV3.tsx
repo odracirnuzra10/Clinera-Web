@@ -28,7 +28,7 @@ export default function DemoV3() {
         id="precios"
         titulo="Elige cómo"
         tituloAcento="quieres partir."
-        bajada="Software con IA, o software más marketing de performance. Lo vemos contigo en una videollamada."
+        bajada="Software con IA, o software más marketing de performance. Si tienes dudas, te respondemos por correo."
       />
       <DemoFinalCTA />
     </>
@@ -302,7 +302,7 @@ function DemoFinalCTA() {
               color: "#fff",
             }}
           >
-            Hablemos en vivo.
+            Cuéntanos qué necesitas.
           </h2>
           <p
             style={{
@@ -314,7 +314,7 @@ function DemoFinalCTA() {
               maxWidth: 540,
             }}
           >
-            Coordina una reunión de 30 min por videollamada o escríbenos directo por WhatsApp — te respondemos al tiro.
+            Crea tu cuenta gratis o deja tus datos: te respondemos por correo.
           </p>
           {/* Ricardo, 4-nov-2026: los dos CTA del sitio (reemplazan agenda + WhatsApp). */}
           <CtaPar oscuro centrado />
