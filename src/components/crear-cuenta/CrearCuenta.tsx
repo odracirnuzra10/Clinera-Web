@@ -17,12 +17,14 @@ import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 import { conPrefijo, PREFIJO_SITIO, restoSitio, sinWww, sitioVacio } from "@/lib/verificar-sitio";
+import DemoInicio, { type FinDemo } from "./DemoInicio";
+import { useAlto } from "./useAlto";
 import { EscenaVista } from "./VistaPrevia";
 import s from "./CrearCuenta.module.css";
 
-type Paso = "sitio" | "hallazgo" | "vista" | "activar" | "datos" | "asistencia";
-/** La vista previa no cuenta como paso: no pide nada. */
-const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, vista: 2, activar: 3, datos: 3, asistencia: 3 };
+type Paso = "demo" | "sitio" | "hallazgo" | "vista" | "activar" | "datos" | "asistencia";
+/** Ni la demo ni la vista previa cuentan como paso: no piden nada. */
+const NUMERO: Record<Paso, number> = { demo: 1, sitio: 1, hallazgo: 2, vista: 2, activar: 3, datos: 3, asistencia: 3 };
 
 const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
@@ -39,9 +41,15 @@ const ESPERA_CODIGO_MS = 2_500;
 /** Un doble clic, o dejar Enter apretado, no se salta un paso de la vista previa. */
 const ENTRE_PASOS_MS = 450;
 const ULTIMO = VISTA_PREVIA.length - 1;
+/** En el celular, cuánto del recorrido lleva: una pantalla por paso, contando las de la vista previa. */
+const PANTALLA: Record<Paso, number> = { demo: 1, sitio: 2, hallazgo: 3, vista: 4, activar: 5 + ULTIMO, datos: 6 + ULTIMO, asistencia: 6 + ULTIMO };
+const PANTALLAS = PANTALLA.datos;
+/** Los tratamientos que caben en el celular sin bajar. El resto se cuenta. */
+const CABEN = 5;
 
 /** Lo que la persona cuenta en «Solicita asistencia». Ricardo, 25-dic-2026: «un campo extenso del porque quiere contactarse». */
 const MOTIVO_MIN = 15;
+const FALTA_MOTIVO = "Cuéntanos por qué quieres contactarnos. Con una o dos frases basta.";
 /** El CRM guarda los primeros 2.000 caracteres: así llega completo a work y al correo. */
 const MOTIVO_MAX = 2_000;
 
@@ -98,7 +106,7 @@ function Ayuda({ pedir }: { pedir: () => void }) {
 
 export default function CrearCuenta() {
   const search = useSearch();
-  const [pedido, setPaso] = useState<Paso>("sitio");
+  const [pedido, setPaso] = useState<Paso>("demo");
   /** Lo que va después de «www.». */
   const [sitio, setSitio] = useState("");
   const [leyendo, setLeyendo] = useState(false);
@@ -123,6 +131,15 @@ export default function CrearCuenta() {
   /** El paso de la vista previa en pantalla, hasta dónde llegó y si ya los pasó todos. */
   const [vista, setVista] = useState(0);
   const visto = useRef({ hasta: 0, completa: false, desde: 0 });
+  /** La demo ya pasó: al volver a ella no se espera de nuevo. */
+  const [demoVista, setDemoVista] = useState(false);
+  /** Lo que se leyó del sitio mientras corría la demo. */
+  const trasDemo = useRef<Paso | null>(null);
+  const enDemo = useRef(true);
+  /** En el celular la solicitud va en dos pantallas: qué necesita y quién es. */
+  const [parte, setParte] = useState<1 | 2>(1);
+  const pagina = useRef<HTMLDivElement>(null);
+  useAlto(pagina);
   // Al recargar se pierde lo leído: sin eso no hay nada que mostrar en ese paso.
   const paso: Paso = pedido === "hallazgo" && !ficha ? "sitio" : pedido;
 
@@ -131,9 +148,11 @@ export default function CrearCuenta() {
     const volver = (e: PopStateEvent) => {
       lectura.current?.abort();
       setLeyendo(false);
-      const estado = e.state as { registro?: Paso; vista?: number } | null;
-      const destino = estado?.registro ?? "sitio";
-      const falta = !visto.current.completa && (destino === "activar" || destino === "datos" || destino === "asistencia");
+      const estado = e.state as { registro?: Paso; vista?: number; parte?: 1 | 2 } | null;
+      const destino = estado?.registro ?? "demo";
+      enDemo.current = destino === "demo";
+      setParte(estado?.parte ?? 1);
+      const falta = !visto.current.completa && (destino === "activar" || destino === "datos");
       setVista(Math.min(estado?.vista ?? 0, visto.current.hasta));
       setPaso(falta ? "vista" : destino);
     };
@@ -151,14 +170,29 @@ export default function CrearCuenta() {
   }, []);
 
   function ir(p: Paso) {
-    history.pushState({ ...(history.state as object | null), registro: p, vista: 0 }, "");
+    // La lectura terminó antes que la demo: se muestra al tocar «Siguiente».
+    if (enDemo.current && (p === "hallazgo" || p === "vista")) {
+      trasDemo.current = p;
+      return;
+    }
+    history.pushState({ ...(history.state as object | null), registro: p, vista: 0, parte: 1 }, "");
     setVista(0);
+    setParte(1);
     visto.current.desde = performance.now();
     setPaso(p);
     window.scrollTo({ top: 0 });
     raiz.current?.focus({ preventScroll: true });
     if (p === "vista") medir("registro_vista_previa");
     else medir("registro_paso", { paso: NUMERO[p] });
+  }
+
+  /** Pasada la demo, sigue el sitio; o lo que ya se leyó, si la portada lo mandó escrito. */
+  function seguirDemo({ como, segundos }: FinDemo) {
+    medir("registro_demo_fin", { como, segundos });
+    setDemoVista(true);
+    enDemo.current = false;
+    ir(trasDemo.current ?? "sitio");
+    trasDemo.current = null;
   }
 
   function enviar(e: FormEvent) {
@@ -228,6 +262,7 @@ export default function CrearCuenta() {
     const q = new URLSearchParams(search);
     if (!q.has("asistencia") || partio.current) return;
     partio.current = true;
+    enDemo.current = false;
     setNombre((q.get("clinica") || "").slice(0, 120));
     history.replaceState({ ...(history.state as object | null), registro: "asistencia" }, "");
     setPaso("asistencia");
@@ -328,7 +363,16 @@ export default function CrearCuenta() {
   /** Desde el formulario se puede volver a lo principal, sin perder lo escrito. */
   function mejorCuenta() {
     setError("");
-    ir(visto.current.completa ? "activar" : ficha ? "hallazgo" : "sitio");
+    if (!demoVista) enDemo.current = true;
+    ir(visto.current.completa ? "activar" : ficha ? "hallazgo" : demoVista ? "sitio" : "demo");
+  }
+
+  /** Solo en el celular: del motivo a los datos de contacto. */
+  function seguirMotivo() {
+    if (persona.motivo.trim().length < MOTIVO_MIN) return setError(FALTA_MOTIVO);
+    setError("");
+    history.pushState({ ...(history.state as object | null), registro: "asistencia", parte: 2 }, "");
+    setParte(2);
   }
 
   /** La otra salida: guarda la solicitud como lead, con lo que ya respondió y su campaña. */
@@ -338,7 +382,7 @@ export default function CrearCuenta() {
     const { prefijo } = persona;
     const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim(), motivo = persona.motivo.trim();
     const celular = fonoOk(prefijo, persona.celular);
-    if (motivo.length < MOTIVO_MIN) return setError("Cuéntanos por qué quieres contactarnos. Con una o dos frases basta.");
+    if (motivo.length < MOTIVO_MIN) return setError(FALTA_MOTIVO);
     if (!quien || !clinica || !CORREO.test(email)) return setError("Completa tu nombre, tu correo y el nombre de la clínica.");
     if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
     setError("");
@@ -408,29 +452,43 @@ export default function CrearCuenta() {
       <input name="email" type="email" inputMode="email" value={persona.email} onChange={(e) => setPersona({ ...persona, email: e.target.value })} autoComplete="email" autoCapitalize="none" required maxLength={120} />
     </label>
   );
+  const enLaApp = (
+    <>
+      <ol className={s.pasosApp} data-registro-pasos>
+        {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
+      </ol>
+      <p className={s.mano}><b>Ten a mano:</b> {TEN_A_MANO}</p>
+    </>
+  );
   const escena = <EscenaVista id={VISTA_PREVIA[vista].id} texto={VISTA_PREVIA[vista].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />;
 
   return (
-    <div className={s.page} data-registro={paso}>
-      <div className={s.partida}>
+    <div ref={pagina} className={s.page} data-registro={paso}>
+      <div className={s.partida} data-demo={paso === "demo" || undefined}>
         <main id="contenido" className={s.lado}>
           <header className={s.cab}>
             <Link href="/" aria-label="Clinera, inicio"><Wordmark size={22} /></Link>
             <a className={s.enlace} href="https://app.clinera.io/auth/login">Ya tengo cuenta</a>
+            {paso !== "demo" && paso !== "sitio" && <button type="button" className={`${s.enlace} ${s.atrasCel}`} onClick={() => history.back()}>Atrás</button>}
           </header>
+          <i className={s.hilo} aria-hidden="true"><i style={{ width: `${Math.round(((PANTALLA[paso] + (paso === "vista" ? vista : 0)) / PANTALLAS) * 100)}%` }} /></i>
           <div ref={raiz} tabIndex={-1} className={s.paso} key={paso}>
+            {paso === "demo" && <DemoInicio vista={demoVista} alSeguir={seguirDemo} />}
+
             {paso === "sitio" && (
               <>
                 <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica.</span></h1>
                 <p className={s.bajada}>Dinos tu sitio web y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
                 {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
                 <form className={s.formulario} onSubmit={enviar} noValidate>
+                  <div className={`${s.campos} ${s.medio}`}>
                   <label className={s.campo}>El sitio de tu clínica
                     <span className={s.sitio}><b>{PREFIJO_SITIO}</b>
                       <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(restoSitio(e.target.value))} placeholder="tuclinica.cl" inputMode="url" autoCapitalize="none"
                         autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={290} readOnly={leyendo} />
                     </span>
                   </label>
+                  </div>
                   <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>
                 </form>
                 <button type="button" className={s.enlace} data-registro-sin-sitio onClick={seguirSinSitio}>{leyendo ? "No esperar" : "No tengo sitio web"}</button>
@@ -440,13 +498,14 @@ export default function CrearCuenta() {
             {paso === "hallazgo" && ficha && (
               <>
                 <h1 className={s.titulo}>Esto encontramos <span className={s.grad}>en tu sitio.</span></h1>
-                <div className={s.hallado}>
+                <div className={`${s.hallado} ${s.medio}`}>
                   <label className={s.campo}>Nombre de la clínica
                     <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={120} autoComplete="organization" />
                   </label>
                   {n > 0 && (
                     <div className={s.leido}><b>{n === 1 ? "1 tratamiento" : `${n} tratamientos`}</b>
-                      <ul className={s.fichas}>{ficha.tratamientos.map(({ valor }) => <li key={valor}>{valor}</li>)}</ul>
+                      <ul className={s.fichas}>{ficha.tratamientos.map(({ valor }) => <li key={valor}>{valor}</li>)}
+                        {n > CABEN && <li className={s.mas} aria-hidden="true">y {n - CABEN} más</li>}</ul>
                     </div>
                   )}
                   {ficha.sedes.length > 0 && <p className={s.leido}><b>{ficha.sedes.length === 1 ? "Sede" : "Sedes"}</b>{ficha.sedes.map((x) => x.valor).join(" · ")}</p>}
@@ -459,6 +518,9 @@ export default function CrearCuenta() {
             {paso === "vista" && (
               <>
                 {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
+                <p className={s.pasoCel}>Paso {vista + 1} de {VISTA_PREVIA.length}{VISTA_PREVIA[vista].plan && <b>{VISTA_PREVIA[vista].plan}</b>}</p>
+                <h2 className={`${s.titulo} ${s.tituloCel}`} key={`t${vista}`}>{VISTA_PREVIA[vista].titulo}</h2>
+                <p className={`${s.bajada} ${s.bajadaCel}`} key={`b${vista}`}>{VISTA_PREVIA[vista].texto}</p>
                 <h1 className={`${s.titulo} ${s.tituloVista}`}>Así de fácil <span className={`${s.grad} ${s.junto}`}>es empezar.</span></h1>
                 <ol className={s.vista} data-registro-vista>
                   {VISTA_PREVIA.map((p, i) => (
@@ -467,7 +529,7 @@ export default function CrearCuenta() {
                     </li>
                   ))}
                 </ol>
-                <div className={s.vistaCel}>{escena}</div>
+                <div className={`${s.vistaCel} ${s.medio}`}>{escena}</div>
                 <button type="button" className={s.boton} onClick={avanzarVista} data-registro-vista-seguir>{vista < ULTIMO ? "Siguiente" : "Comenzar"}</button>
                 <p className="sr-only" role="status">{`${vista + 1} de ${VISTA_PREVIA.length}. ${VISTA_PREVIA[vista].titulo}. ${VISTA_PREVIA[vista].texto}`}</p>
               </>
@@ -477,6 +539,7 @@ export default function CrearCuenta() {
               <>
                 <h1 className={s.titulo}>Tu cuenta está <span className={s.grad}>a un paso.</span></h1>
                 <p className={s.bajada}>{OPCIONES.cuenta.texto}</p>
+                <div className={`${s.soloCel} ${s.medio}`}>{enLaApp}</div>
                 <button type="button" className={`${s.boton} ${s.botonSolo}`} onClick={pedirDatos} data-registro-activar>{OPCIONES.cuenta.boton}</button>
               </>
             )}
@@ -485,9 +548,11 @@ export default function CrearCuenta() {
               <>
                 <h1 className={s.titulo}>¿Con qué correo <span className={s.grad}>creas tu cuenta?</span></h1>
                 <form className={s.formulario} onSubmit={enviarDatos} noValidate data-registro-form-datos>
-                  {campoCorreo}
-                  {campoCelular}
-                  {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
+                  <div className={`${s.campos} ${s.medio}`}>
+                    {campoCorreo}
+                    {campoCelular}
+                    {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
+                  </div>
                   <button type="submit" className={s.boton} disabled={yendo} data-registro-ir>{yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta"}</button>
                   <p className={s.privacidad} data-registro-privacidad>Guardamos tu correo y tu celular para crear tu cuenta y ayudarte si no alcanzas a terminarla. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></p>
                 </form>
@@ -496,22 +561,29 @@ export default function CrearCuenta() {
 
             {paso === "asistencia" && !solicitud && (
               <>
-                <h1 className={s.titulo}>Cuéntanos <span className={s.grad}>qué necesitas.</span></h1>
-                <p className={s.bajada}>Leemos lo que nos escribas y te respondemos por correo.</p>
-                <form className={s.formulario} onSubmit={(e) => void enviarAsistencia(e)} noValidate data-registro-form-asistencia>
-                  <label className={s.campo}>¿Por qué quieres contactarnos?
+                {parte === 1 ? (
+                  <>
+                    <h1 className={s.titulo}>Cuéntanos <span className={s.grad}>qué necesitas.</span></h1>
+                    <p className={s.bajada}>Leemos lo que nos escribas y te respondemos por correo.</p>
+                  </>
+                ) : <h1 className={s.titulo}>¿A quién <span className={s.grad}>le respondemos?</span></h1>}
+                <form className={s.formulario} onSubmit={(e) => void enviarAsistencia(e)} noValidate data-registro-form-asistencia data-parte={parte}>
+                  <div className={`${s.campos} ${s.medio}`}>
+                  <label className={`${s.campo} ${s.motivo}`}>¿Por qué quieres contactarnos?
                     <textarea name="motivo" rows={5} value={persona.motivo} onChange={(e) => setPersona({ ...persona, motivo: e.target.value })} required maxLength={MOTIVO_MAX}
                       placeholder="Cuéntanos de tu clínica, qué quieres resolver y en qué necesitas ayuda." />
                   </label>
-                  <label className={s.campo}>Tu nombre
+                  <label className={`${s.campo} ${s.medioAncho}`}>Tu nombre
                     <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
                   </label>
                   {campoCelular}
                   {campoCorreo}
-                  <label className={s.campo}>Nombre de la clínica
+                  <label className={`${s.campo} ${s.medioAncho}`}>Nombre de la clínica
                     <input name="clinica" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="organization" required maxLength={120} />
                   </label>
                   {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
+                  </div>
+                  <button type="button" className={`${s.boton} ${s.sigueCel}`} onClick={seguirMotivo} data-registro-motivo-seguir>Siguiente</button>
                   <button type="submit" className={s.boton} disabled={enviando}>{enviando ? "Enviando…" : OPCIONES.asistencia.boton}</button>
                 </form>
                 <button type="button" className={s.enlace} onClick={mejorCuenta} data-registro-mejor-cuenta>Mejor creo mi cuenta gratis</button>
@@ -531,9 +603,9 @@ export default function CrearCuenta() {
             {(paso === "sitio" || paso === "hallazgo" || paso === "activar") && <Ayuda pedir={pedirAsistencia} />}
           </div>
           <div className={s.avance}>
-            <p>{paso === "vista" ? "Vista previa" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
+            <p>{paso === "demo" ? "Demo de 20 segundos" : paso === "vista" ? "Vista previa" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
             <span role="presentation">{[1, 2, 3].map((x) => <i key={x} data-on={x <= NUMERO[paso] || undefined} />)}</span>
-            {paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
+            {paso !== "demo" && paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
           </div>
         </main>
 
@@ -565,10 +637,7 @@ export default function CrearCuenta() {
           {(paso === "activar" || paso === "datos") && (
             <>
               <Globo>{paso === "datos" ? "Usa este mismo correo en la app: ahí te llega el código para entrar." : "Si la creas tú, al entrar la app te pide dos cosas. Después vienen los cuatro pasos que viste."}</Globo>
-              <ol className={s.pasosApp} data-registro-pasos>
-                {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
-              </ol>
-              <p className={s.mano}><b>Ten a mano:</b> {TEN_A_MANO}</p>
+              {enLaApp}
             </>
           )}
           {paso === "asistencia" && (
