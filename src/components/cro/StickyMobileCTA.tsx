@@ -75,7 +75,8 @@ export default function StickyMobileCTA() {
     return () => io.disconnect();
   }, [pathname]);
 
-  if (pathname === "/planes" || !enabled || dismissed || !scrolledPast || demoALaVista || relatoALaVista) return null;
+  // La portada nueva ya tiene su botón siempre a la vista en el menú (24-dic-2026).
+  if (pathname === "/" || pathname === "/planes" || !enabled || dismissed || !scrolledPast || demoALaVista || relatoALaVista) return null;
 
   const dismiss = () => {
     sessionStorage.setItem("sticky-cta-dismissed", "1");
@@ -86,7 +87,7 @@ export default function StickyMobileCTA() {
     <>
       {/* Ricardo, 7-nov-2026: tarjeta flotante oscura (inspirada en loops.so), en escritorio y celular.
           El principal va a /prueba-gratis con la query de la visita; en el celular suma «Solicita asistencia». */}
-      <aside data-home-sticky={pathname === "/" ? "" : undefined} className="flota-cta" aria-label="Activa tu cuenta gratis">
+      <aside className="flota-cta" aria-label="Activa tu cuenta gratis">
         <div className="flota-cab">
           <button type="button" onClick={dismiss} aria-label="Cerrar" className="flota-x">
             ×
@@ -248,9 +249,6 @@ export default function StickyMobileCTA() {
             text-decoration: underline;
             text-underline-offset: 3px;
           }
-        }
-        @media (max-width: 900px) {
-          .flota-cta[data-home-sticky] { display:none }
         }
         @media (prefers-reduced-motion: reduce) {
           .flota-cta {

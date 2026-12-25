@@ -1,6 +1,8 @@
 /* Portada. Blanco puro, tinta y el degradado de marca (docs/formato-diseno-clinera.md). */
 .page{--ink:#0B0B12;--ink2:#3F4351;--ink3:#676C7C;--line:#E7E8EF;--g:linear-gradient(100deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%);
   font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+/* globals.css le pone letra y color propios a títulos y párrafos. */
+.page :where(h1,h2,h3,p){font-family:inherit;color:inherit}
 .page :is(h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote){margin:0}
 .page :is(ul,ol){padding:0;list-style:none}
 .grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -14,12 +16,12 @@
 /* 1. Titular */
 .hero{position:relative;isolation:isolate;min-height:calc(100svh - 72px);padding:40px 24px 88px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .hero::before{content:"";position:absolute;inset:-90px 0 0;z-index:-1;background:radial-gradient(38% 46% at 24% 30%,rgba(59,130,246,.13),transparent 70%),radial-gradient(38% 46% at 76% 26%,rgba(217,70,239,.12),transparent 70%),radial-gradient(34% 42% at 50% 74%,rgba(124,58,237,.08),transparent 70%)}
-.h1{font-size:clamp(46px,8.4vw,112px);line-height:1;letter-spacing:-.055em;font-weight:800;max-width:11ch;text-wrap:balance}
-.subrayado{position:relative;display:inline-block;white-space:nowrap}
+.h1{font-size:clamp(46px,8.4vw,112px);line-height:1;letter-spacing:-.055em;font-weight:800;max-width:none}
+.subrayado{position:relative;display:block;width:fit-content;margin:0 auto;white-space:nowrap}
 .subrayado .grad{padding-bottom:.12em}
-.subrayado svg{position:absolute;left:0;bottom:-.1em;width:100%;height:.2em;overflow:visible}
-.subrayado path{fill:none;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:100;animation:trazo 1s .35s cubic-bezier(.65,0,.35,1) backwards}
-@keyframes trazo{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.subrayado svg{animation:trazo 1s .35s cubic-bezier(.65,0,.35,1) backwards;position:absolute;left:0;bottom:-.1em;width:100%;height:.2em;overflow:visible}
+.subrayado path{fill:none;stroke-width:7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+@keyframes trazo{from{clip-path:inset(-100% 100% -100% 0)}to{clip-path:inset(-100% -5% -100% 0)}}
 .canales{display:flex;align-items:center;gap:10px;margin-top:44px!important}
 .canales i{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line),0 8px 20px -12px rgba(40,20,90,.35)}
 .canales i svg{width:25px;height:25px}

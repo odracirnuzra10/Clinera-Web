@@ -8,7 +8,7 @@ export const PAGE_DATES: Record<
   string,
   { published: string; modified: string }
 > = {
-  "/": { published: "2025-01-01", modified: "2026-10-20" },
+  "/": { published: "2025-01-01", modified: "2026-12-24" },
   "/plataforma": { published: "2025-06-01", modified: "2026-09-03" },
   "/planes": { published: "2025-06-01", modified: "2026-12-14" },
   "/empleado-digital": { published: "2026-04-01", modified: "2026-09-03" },
