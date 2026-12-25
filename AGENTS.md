@@ -1905,6 +1905,9 @@ y fbc, o «Solicitar asistencia», que pide nombre, celular y correo y manda el 
 
 `src/components/portada/`: hero de pantalla completa con **un solo botón** («Empieza gratis»), «El día de tu clínica», preguntas a la
 clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y cierre con el sitio web de la persona. Reemplaza a `HomeNuevo.tsx`.
+- **Demo de 20 s del registro** (`DemoRegistro.tsx`, Ricardo, 25-dic-2026), entre el hero y el recorrido. Va sin audio; el archivo se pide
+  recién cuando se ve. Muestra los mismos pasos que `/crear-cuenta`: si cambian allá, hay que rehacer los videos (`public/videos/demo-registro*`).
+  El video de 30 s sigue más abajo: ese muestra la app por dentro.
 - **El plano ilustrado** (`Plano.tsx`) es dibujo propio en SVG. Con el scroll, la cámara va a la pieza de cada paso y se dibuja el camino.
   Las pantallas de cada pieza están en `Escenas.tsx`; son de ejemplo. Un paso nuevo pide su texto en `RECORRIDO`, su pieza en `PIEZAS` y su escena.
 - **La IA se nombra solo «con Vertex»**: la cuenta Gratis no la trae.

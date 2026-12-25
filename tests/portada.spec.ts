@@ -121,3 +121,20 @@ test("en el celular el pie trae los grupos plegados, con sus enlaces en el HTML,
   await expect(planes).toBeVisible();
   expect((await page.locator("#faq button").first().boundingBox())!.width).toBeGreaterThanOrEqual(340);
 });
+
+for (const [width, archivo] of [[390, "demo-registro-movil.mp4"], [1440, "demo-registro.mp4"]] as const) {
+  test(`a ${width}px la demo del registro no se descarga hasta verse, usa ${archivo} y se puede pausar`, async ({ page }) => {
+    const pedidos: string[] = [];
+    page.on("request", (r) => { if (r.url().includes("/videos/demo-registro") && r.url().includes(".mp4")) pedidos.push(r.url()); });
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    expect(pedidos).toEqual([]);
+    const demo = page.locator('[data-home2="demo-registro"]');
+    await demo.locator("video").scrollIntoViewIfNeeded();
+    await expect.poll(() => pedidos.some((u) => u.endsWith(archivo))).toBe(true);
+    await expect(demo.locator("video")).toHaveJSProperty("muted", true);
+    await demo.getByRole("button", { name: "Pausar la demo" }).click();
+    await expect(demo.locator("video")).toHaveJSProperty("paused", true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
