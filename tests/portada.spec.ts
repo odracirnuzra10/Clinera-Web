@@ -41,6 +41,18 @@ for (const width of [390, 1440]) {
   });
 }
 
+test("al deslizar rápido en el celular, la pieza que se ve es la del texto y no queda atrasada", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const pasos = page.locator("#como .paso");
+  for (const i of [0, 3, 6, 2]) {
+    await pasos.nth(i).locator("h3").evaluate((el) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 0.62, behavior: "instant" }));
+    await page.waitForTimeout(500);
+    const opacidades = await page.locator("#como [data-escena]").evaluateAll((x) => x.map((e) => Number((e as HTMLElement).style.opacity)));
+    expect(opacidades.map((o) => Math.round(o))).toEqual(RECORRIDO.map((_, k) => (k === i ? 1 : 0)));
+  }
+});
+
 test("los planes cambian entre anual y mensual", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const vertex = page.locator('#planes [data-plan-card="vertex"]');
