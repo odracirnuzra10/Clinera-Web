@@ -101,6 +101,23 @@ test("un sitio mal escrito se corrige ahí mismo", async ({ page }) => {
   await expect(page.locator('[data-registro="sitio"]')).toBeVisible();
 });
 
+test("el campo del sitio parte con «www.» y solo se escribe el resto", async ({ page }) => {
+  const pedidos: string[] = [];
+  await page.route("**/api/leer-sitio", (r) => { pedidos.push(r.request().postDataJSON().sitio); return r.fulfill({ json: { ok: false, motivo: "no_existe" } }); });
+  await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+  const campo = page.getByLabel("El sitio de tu clínica");
+  const enviar = page.locator("form").getByRole("button", { name: "Crear mi cuenta" });
+  await expect(campo).toHaveValue("www.");
+  await enviar.click();
+  await expect(page.locator("[data-registro-aviso]")).toContainText("Escribe el sitio completo");
+  await expect(campo).toBeFocused();
+  expect(pedidos).toHaveLength(0);
+  await page.keyboard.type("clinicaaurora.cl");
+  await expect(campo).toHaveValue("www.clinicaaurora.cl");
+  await enviar.click();
+  await expect.poll(() => pedidos).toEqual(["www.clinicaaurora.cl"]);
+});
+
 test("en el celular nada se sale del ancho", async ({ page }) => {
   for (const width of [360, 390, 430]) {
     await page.setViewportSize({ width, height: 740 });

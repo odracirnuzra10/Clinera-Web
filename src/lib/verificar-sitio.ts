@@ -49,6 +49,25 @@ export function normalizarSitio(valor: string): { url: string; host: string } | 
   return { url: `https://${host}${u.pathname === "/" ? "" : u.pathname}`, host };
 }
 
+/** El campo del registro parte con esto escrito, para que la persona agregue solo el resto (Ricardo, 25-dic-2026). */
+export const PREFIJO_SITIO = "www.";
+
+/** Pegar una dirección completa, un usuario o volver a escribir «www.» después del prefijo: manda lo que puso la persona. */
+export function limpiarSitio(valor: string): string {
+  return valor.replace(/^\s*(?:www\.\s*)+(?=https?:\/\/|www\.|@)/i, "");
+}
+
+/** Nada escrito, o solo el prefijo. */
+export function sitioVacio(valor: string): boolean {
+  return /^(?:https?:\/\/)?(?:www\.?)?$/i.test(valor.trim());
+}
+
+/** La misma dirección sin «www.», o null si no lo lleva o al quitarlo no queda un dominio. */
+export function sinWww(url: string): string | null {
+  const corta = url.replace(/^(https?:\/\/)www\./i, "$1");
+  return corta !== url && /^https?:\/\/[^/.]+\.[^/]/.test(corta) ? corta : null;
+}
+
 /** IPv4/IPv6 privada, local o reservada: el servidor nunca las visita. */
 export function esIpPrivada(ip: string): boolean {
   const v4 = ip.replace(/^::ffff:/i, "");

@@ -3,7 +3,7 @@
 // formulario no la llama; la ruta y su lógica quedan para otros usos y se prueban acá.
 
 import { expect, test } from "@playwright/test";
-import { esIpPrivada, extraerTexto, esEstacionado, normalizarSitio, pareceClinica } from "../src/lib/verificar-sitio";
+import { esIpPrivada, extraerTexto, esEstacionado, limpiarSitio, normalizarSitio, pareceClinica, sinWww, sitioVacio } from "../src/lib/verificar-sitio";
 
 test("normalizarSitio: dominios, redes sociales y basura", () => {
   expect(normalizarSitio("www.MetodoHebe.cl")).toEqual({ url: "https://www.metodohebe.cl", host: "www.metodohebe.cl" });
@@ -14,6 +14,25 @@ test("normalizarSitio: dominios, redes sociales y basura", () => {
   for (const v of ["", "abc", "no tengo", "localhost", "127.0.0.1", "http://clinica.cl:8080", "ftp://clinica.cl", "https://u:p@clinica.cl"]) {
     expect(normalizarSitio(v), v).toEqual({ motivo: "formato" });
   }
+});
+
+test("el campo con «www.» ya escrito acepta lo que la persona pegue o repita", () => {
+  const casos: [string, string][] = [
+    ["www.clinica.cl", "www.clinica.cl"], ["www.https://clinica.cl", "https://clinica.cl"], ["www.https://www.clinica.cl/inicio", "https://www.clinica.cl/inicio"],
+    ["www. http://clinica.cl", "http://clinica.cl"], ["www.www.clinica.cl", "www.clinica.cl"], ["WWW.www.clinica.cl", "www.clinica.cl"], ["www.@miclinica", "@miclinica"],
+    ["clinica.cl", "clinica.cl"], ["www.wwwclinica.cl", "www.wwwclinica.cl"], ["www.", "www."], ["", ""],
+  ];
+  for (const [entra, sale] of casos) expect(limpiarSitio(entra), entra).toBe(sale);
+  for (const v of ["", " ", "www", "www.", " WWW. ", "https://", "https://www."]) expect(sitioVacio(v), v).toBe(true);
+  for (const v of ["www.a", "clinica.cl", "https://www.clinica.cl"]) expect(sitioVacio(v), v).toBe(false);
+  expect(normalizarSitio("www.instagram.com/hebe")).toEqual({ motivo: "red_social" });
+  expect(normalizarSitio("www.")).toEqual({ motivo: "formato" });
+});
+
+test("si con «www.» no abre, se prueba sin él", () => {
+  expect(sinWww("https://www.clinica.cl/inicio")).toBe("https://clinica.cl/inicio");
+  expect(sinWww("https://www.agenda.clinica.cl")).toBe("https://agenda.clinica.cl");
+  for (const v of ["https://clinica.cl", "https://www.cl", "https://agenda.www.cl"]) expect(sinWww(v), v).toBeNull();
 });
 
 test("esIpPrivada: el servidor no visita la red interna", () => {
