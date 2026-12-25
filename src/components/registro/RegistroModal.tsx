@@ -7,7 +7,7 @@ import { REGISTRO_PATH } from "@/components/cta/CtaPar";
 import { planDeAlta } from "@/lib/plan-de-alta";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 
-const PREFIJOS = ["+56", "+52", "+57", "+51", "+54", "+593", "+598", "+1"];
+export const PREFIJOS = ["+56", "+52", "+57", "+51", "+54", "+593", "+598", "+1"];
 const PLAN_NOMBRE: Record<string, string> = { gratis: "Gratis", flux: "Flux", hex: "Hex", xcale: "Xcale" };
 const RESUMEN = "Prueba gratis sin tarjeta. El plan Gratis incluye un profesional y no vence.";
 const RESUMEN_ASISTENCIA = "Deja tus datos y te abrimos WhatsApp con nuestro equipo.";
@@ -18,12 +18,12 @@ const WA_ASISTENCIA = "https://wa.me/56985581524?text=necesito%20asistencia";
 
 type Modo = "registro" | "asistencia";
 
-function cookie(n: string): string {
+export function cookie(n: string): string {
   const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
   return m ? decodeURIComponent(m[1]) : "";
 }
 
-async function sha256(t: string): Promise<string> {
+export async function sha256(t: string): Promise<string> {
   try {
     const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
     return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -32,7 +32,7 @@ async function sha256(t: string): Promise<string> {
   }
 }
 
-type Datos = { nombre: string; email: string; clinica: string; prefijo: string; celular: string; telefono: string };
+export type Datos = { nombre: string; email: string; clinica: string; prefijo: string; celular: string; telefono: string };
 
 function rutaActual(): string {
   return location.pathname.replace(/\/+$/, "") || "/";
@@ -62,43 +62,48 @@ async function enviarLead(datos: Datos, modo: Modo): Promise<string> {
   return eventId;
 }
 
-function guardarLead(datos: Datos, plan: string, eventId: string, modo: Modo) {
+/** Lo que recibe /api/wizard. El modal y el último paso de /crear-cuenta mandan lo mismo. */
+export function cuerpoLead(datos: Datos, plan: string, eventId: string, modo: Modo): Record<string, unknown> {
   const q = campaign();
   let lead = "organico";
   if (q.get("gclid") || q.get("gbraid") || q.get("wbraid")) lead = "google-ads";
   else if (q.get("fbclid")) lead = "meta-ads";
   const nombrePlan = PLAN_NOMBRE[plan] ?? "Xcale";
+  return {
+    lead_stage: "contact",
+    booking_status: "pending",
+    nombre: datos.nombre,
+    email: datos.email,
+    nombre_clinica: datos.clinica,
+    clinica: datos.clinica,
+    telefono: datos.telefono,
+    celular: datos.telefono,
+    celular_prefix: datos.prefijo,
+    celular_digits: datos.celular,
+    lead_source: lead,
+    fuente: modo === "asistencia" ? `Web ${rutaActual()} — asistencia` : `Web ${rutaActual()} — registro ${nombrePlan}`,
+    source_path: rutaActual(),
+    landing_url: location.href,
+    plan,
+    servicio_interes_label: modo === "asistencia" ? "Solicita asistencia" : nombrePlan,
+    servicio_interes: "ambas",
+    event_id: eventId,
+  };
+}
+
+function guardarLead(datos: Datos, plan: string, eventId: string, modo: Modo) {
   void fetch("/api/wizard", {
     method: "POST",
     keepalive: true,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      lead_stage: "contact",
-      booking_status: "pending",
-      nombre: datos.nombre,
-      email: datos.email,
-      nombre_clinica: datos.clinica,
-      clinica: datos.clinica,
-      telefono: datos.telefono,
-      celular: datos.telefono,
-      celular_prefix: datos.prefijo,
-      celular_digits: datos.celular,
-      lead_source: lead,
-      fuente: modo === "asistencia" ? `Web ${rutaActual()} — asistencia` : `Web ${rutaActual()} — registro ${nombrePlan}`,
-      source_path: rutaActual(),
-      landing_url: location.href,
-      plan,
-      servicio_interes_label: modo === "asistencia" ? "Solicita asistencia" : nombrePlan,
-      servicio_interes: "ambas",
-      event_id: eventId,
-    }),
+    body: JSON.stringify(cuerpoLead(datos, plan, eventId, modo)),
   }).catch(() => {});
 }
 
 const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "fbclid", "gclid", "gbraid", "wbraid"];
 // Conservar la campaña dentro de la pestaña al comparar planes antes del alta.
 // Una nueva campaña reemplaza la anterior completa. Nunca guardar el resto de la URL.
-function campaign() {
+export function campaign() {
   const query = new URLSearchParams(location.search);
   const params = new URLSearchParams();
   for (const key of CAMPAIGN_KEYS) {

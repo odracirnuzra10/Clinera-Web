@@ -11,6 +11,12 @@ export const VERTEX = plan("vertex");
 
 export const PASOS_WEB = 3;
 
+/** Las dos salidas del último paso (Ricardo, 25-dic-2026): cuenta gratis o asistencia. */
+export const OPCIONES = {
+  cuenta: { titulo: "Por tu cuenta", texto: "La configuras tú en la app. Sin tarjeta y no vence.", boton: "Crear cuenta gratis" },
+  asistencia: { titulo: "Con una persona", texto: "Dejas tus datos y te contacta alguien del equipo.", boton: "Solicitar asistencia" },
+} as const;
+
 /** Lo que la persona hace en la app después de activar. */
 export const EN_LA_APP = [
   { titulo: "Crea tu clave y confirma tu correo", texto: "Te llega un código para comprobar que eres tú." },
@@ -19,7 +25,7 @@ export const EN_LA_APP = [
   { titulo: "Carga tus tratamientos y tu horario", texto: "Con eso ya puedes agendar." },
 ] as const;
 
-export const TEN_A_MANO = ["El celular con el WhatsApp de tu clínica", "Tus tratamientos, con precio", "Tu horario de atención"] as const;
+export const TEN_A_MANO = "el celular con el WhatsApp de tu clínica, tus tratamientos con su precio y tu horario.";
 
 export const FAQ_CREAR_CUENTA: { q: string; a: string }[] = [
   { q: "¿Necesito tarjeta?", a: "No. La cuenta Gratis se crea sin tarjeta y no vence." },
@@ -27,6 +33,6 @@ export const FAQ_CREAR_CUENTA: { q: string; a: string }[] = [
     q: "¿Cuándo pago?",
     a: `Cuando sumas profesionales o quieres que la IA agende. ${LUX.nombre} cuesta US$ ${LUX.mensualUsd} y ${VERTEX.nombre} US$ ${VERTEX.mensualUsd} por profesional al mes, o US$ ${precioPorProfesional(LUX.mensualUsd!, true)} y US$ ${precioPorProfesional(VERTEX.mensualUsd!, true)} con pago anual. Recepción y administración no pagan.`,
   },
-  { q: "¿Tengo que hablar con alguien?", a: "No. Creas la cuenta y la configuras tú. Si te trabas, nos escribes por WhatsApp." },
+  { q: "¿Tengo que hablar con alguien?", a: "No. Creas la cuenta y la configuras tú. Si prefieres ayuda, en el último paso puedes solicitar asistencia." },
   { q: "¿Qué hacen con mi sitio web?", a: "Leemos lo que ya está publicado, solo para mostrarte cómo te ayuda Clinera." },
 ];

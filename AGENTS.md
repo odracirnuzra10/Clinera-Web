@@ -1883,7 +1883,10 @@ mete el `@import` a Google (encadenaba una petición más y bajaba Plus Jakarta 
 # `/crear-cuenta`: registro paso a paso (Ricardo, 24-dic-2026)
 
 Página de llegada de anuncios y registro del sitio a la vez, para quien se implementa solo. Tres pasos: sitio web → lo que
-encontramos → «Activar mi cuenta gratis», que abre `app.clinera.io/auth/register?plan=gratis` con utm, fbclid, gclid, fbp y fbc.
+encontramos → dos salidas (25-dic-2026): «Crear cuenta gratis», que abre `app.clinera.io/auth/register?plan=gratis` con utm, fbclid, gclid, fbp
+y fbc, o «Solicitar asistencia», que pide nombre, celular y correo y manda el lead por `/api/wizard`.
+- **Asistencia:** el cuerpo sale de `cuerpoLead` (`RegistroModal.tsx`), más la campaña, `sitio_web` y `necesidad` con lo leído del sitio. Solo dice
+  «Recibimos tu solicitud» si el servidor respondió bien. Si después crea su cuenta, va con el mismo correo, celular y `lead_event_id`.
 - Todo `a[data-cta-registro]` de las páginas de Next llega acá (`REGISTRO_PATH`); `RegistroModal.tsx` le suma la campaña, `plan_interes`,
   `desde` y el nombre escrito en la demo viva. Las landings HTML siguen con su video y su propio registro.
 - **Pantalla partida:** a la izquierda, lo que la persona hace; a la derecha, la agenda de ejemplo con los tratamientos y el equipo que leímos de su sitio.
@@ -1894,7 +1897,7 @@ encontramos → «Activar mi cuenta gratis», que abre `app.clinera.io/auth/regi
   la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
   Los topes viven en memoria: el techo de gasto es el límite de la llave en la consola de Anthropic.
 - **No prometer que lo leído queda cargado:** hoy la app solo recibe la campaña. La persona escribe los datos de su clínica allá.
-- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al apretar el último botón, `registro_sitio` / `registro_paso` / `registro_ir_app` en
+- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al elegir la cuenta, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` / `registro_ir_app` en
   dataLayer. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
 - Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`.
 

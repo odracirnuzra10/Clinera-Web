@@ -6,6 +6,8 @@
 //                              activos; una vez cada 30 días por navegador
 //   Contact             US$ 7  clic a WhatsApp (wa.me / api.whatsapp.com)
 //   RegistroIniciado    terminó /crear-cuenta y pasó a app.clinera.io (24-dic-2026). La cuenta creada es StartTrial, de n8n.
+//   SolicitaAsistencia  en el último paso de /crear-cuenta pidió ayuda en vez de crear la cuenta (25-dic-2026). Va aparte de Lead
+//                       para que la campaña de registro no aprenda de quien pide ayuda.
 //
 // Cada uno sale por el pixel y por /api/meta/capi con el MISMO event_id, para
 // que Meta lo cuente una sola vez. Las reglas de decisión son puras (abajo) y
@@ -16,7 +18,7 @@ import { sendMetaEvent } from "@/lib/metaEvents";
 
 // Desde el 15-nov-2026 son SEÑALES sin valor (Ricardo): arman públicos de remarketing, pero Meta
 // solo aprende de los 5 eventos del embudo (Lead, Videollamada, Trial, Uso real, Contrata).
-export const VALOR_USD = { VisitaWeb: 0, NavegacionProfunda: 0, Contact: 0, RegistroIniciado: 0 } as const;
+export const VALOR_USD = { VisitaWeb: 0, NavegacionProfunda: 0, Contact: 0, RegistroIniciado: 0, SolicitaAsistencia: 0 } as const;
 export type EventoValor = keyof typeof VALOR_USD;
 
 /** Días que tarda en volver a contar una navegación profunda del mismo navegador. */
@@ -59,13 +61,14 @@ function esperarPixel(): Promise<void> {
   });
 }
 
-export async function dispararEventoValor(evento: EventoValor, extra: Record<string, unknown> = {}): Promise<void> {
+export async function dispararEventoValor(evento: EventoValor, extra: Record<string, unknown> = {}, de: { eventId?: string; userData?: { em?: string; ph?: string } } = {}): Promise<void> {
   // El seguimiento nunca corta la navegación.
   try {
     await esperarPixel();
     await sendMetaEvent({
       eventName: evento,
-      eventId: nuevoId(evento),
+      eventId: de.eventId || nuevoId(evento),
+      userData: de.userData,
       customData: {
         ...extra,
         ...(VALOR_USD[evento] ? { value: VALOR_USD[evento], currency: "USD" } : {}),

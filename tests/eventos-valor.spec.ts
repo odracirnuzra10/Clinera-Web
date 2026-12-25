@@ -10,7 +10,7 @@ import {
 
 test.describe("eventos con valor: reglas", () => {
   test("señales sin valor (Ricardo, 15-nov): Meta solo aprende del embudo", () => {
-    expect(VALOR_USD).toEqual({ VisitaWeb: 0, NavegacionProfunda: 0, Contact: 0, RegistroIniciado: 0 });
+    expect(VALOR_USD).toEqual({ VisitaWeb: 0, NavegacionProfunda: 0, Contact: 0, RegistroIniciado: 0, SolicitaAsistencia: 0 });
   });
 
   test("navegación profunda: 3 páginas, /planes o 60 s", () => {
