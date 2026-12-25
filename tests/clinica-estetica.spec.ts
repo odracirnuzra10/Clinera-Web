@@ -14,18 +14,18 @@ test.describe("redirects a /hablar-con-ventas", () => {
     test(`${vieja} redirige con la query`, async ({ request }) => {
       const r = await request.get(`${vieja}?gclid=abc&utm_source=google`, { maxRedirects: 0 });
       expect(r.status()).toBe(308);
-      expect(r.headers()["location"]).toBe(`${CTA_VENTAS_PATH}?gclid=abc&utm_source=google`);
+      expect(r.headers()["location"]).toBe(`/hablar-con-ventas?gclid=abc&utm_source=google`);
     });
   }
 });
 
 test.describe("home", () => {
-  test("el Nav lleva «Regístrate gratis» a /crear-cuenta con la query y «Solicita asistencia» a WhatsApp (7-nov-2026)", async ({ page }) => {
+  test("el Nav lleva «Regístrate gratis» a /crear-cuenta con la query y «Solicita asistencia» al formulario (25-dic-2026)", async ({ page }) => {
     await page.goto("/?gclid=abc&plan=flux", { waitUntil: "domcontentloaded" });
     const registro = page.locator("header a[data-cta-registro]").first();
     // Sin `plan`: con esa clave /contrata abre el carrito de Flux.
     await expect(registro).toHaveAttribute("href", "/crear-cuenta?gclid=abc");
-    await expect(page.locator("header a[data-cta-asistencia]").first()).toHaveAttribute("href", "https://wa.me/56985581524?text=necesito%20asistencia");
+    await expect(page.locator("header a[data-cta-asistencia]").first()).toHaveAttribute("href", "/crear-cuenta?asistencia=1");
   });
 
   test("hero del ecosistema y las dos opciones; el marketing de performance vive en /ecosistema", async ({ page }) => {
@@ -40,7 +40,7 @@ test.describe("home", () => {
     await expect(page.locator("[data-marketing-performance] [data-marketing-bloque]")).toHaveCount(4);
     // Ricardo, 4-nov-2026: el bloque de marketing cierra con los dos CTA del sitio.
     await expect(page.locator("[data-marketing-performance] [data-cta-registro]")).toHaveAttribute("href", "/crear-cuenta");
-    await expect(page.locator("[data-marketing-performance] [data-cta-asistencia]")).toHaveAttribute("href", "https://wa.me/56985581524?text=necesito%20asistencia");
+    await expect(page.locator("[data-marketing-performance] [data-cta-asistencia]")).toHaveAttribute("href", "/crear-cuenta?asistencia=1");
     await page.goto("/", { waitUntil: "domcontentloaded" });
     for (const viejo of [/Vortex/, /Hurricane/, /Atlas/, /Summit/, new RegExp("CU" + "KI")]) {
       await expect(page.locator("body")).not.toContainText(viejo);

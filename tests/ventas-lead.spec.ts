@@ -71,7 +71,7 @@ test.describe("Ventas wizard — software + tamaño + payload n8n", () => {
     const nonce = makeNonce();
     const hits = recordWebhookHits(page);
 
-    await page.goto("/ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/ventas?calendario=1", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(400);
 
     // Paso 1 — Software
@@ -164,7 +164,7 @@ test.describe("Ventas wizard — software + tamaño + payload n8n", () => {
 
   test("tramo alto: más de 1000 pacientes → strategic y prioridad alta", async ({ page }) => {
     const hits = recordWebhookHits(page);
-    await page.goto("/ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/ventas?calendario=1", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(400);
 
     await page.getByRole("button", { name: "AgendaPro", exact: true }).click();
@@ -187,7 +187,7 @@ test.describe("Ventas wizard — software + tamaño + payload n8n", () => {
   });
 
   test('"No es para mí" no bloquea el paso y lleva al cierre suave', async ({ page }) => {
-    await page.goto("/ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/ventas?calendario=1", { waitUntil: "domcontentloaded" });
     await page.waitForTimeout(400);
     await page.getByRole("button", { name: "AgendaPro", exact: true }).click();
     await expect(page.getByText("¿De qué tamaño es tu operación mensual?")).toBeVisible();

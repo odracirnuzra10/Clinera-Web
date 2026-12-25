@@ -4,7 +4,7 @@ import { faqSchema, orgSchema, webPageSchema } from "@/components/seo/schemas";
 
 const TITLE = "Centro de ayuda";
 const DESCRIPTION =
-  "FAQ y tutoriales de Clinera: WhatsApp Business API, AURA, agenda, ficha clínica e implementación. Si no encuentras la respuesta, agenda una reunión.";
+  "FAQ y tutoriales de Clinera: WhatsApp Business API, AURA, agenda, ficha clínica e implementación. Si no encuentras la respuesta, solicita asistencia.";
 
 const AYUDA_FAQ = [
   {

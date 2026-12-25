@@ -45,7 +45,7 @@ export const PLANES_FAQ = [
   },
   {
     q: "¿Cómo parto?",
-    a: "Con «Agendar reunión»: nos cuentas de tu clínica, eliges qué servicio te interesa y reservas una videollamada de 30 minutos con el equipo.",
+    a: "Creas tu cuenta gratis en el sitio. Si prefieres ayuda, con «Solicita asistencia» dejas tus datos y te respondemos por correo.",
   },
   {
     q: "¿Puedo elegir el modelo de IA?",

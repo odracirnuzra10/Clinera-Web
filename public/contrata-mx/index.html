@@ -1501,7 +1501,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     </ol>
     <div class="cta par rv" style="--i:3" data-testid="kimi-asistencia-media">
       <button class="btn grad" type="button" data-abrir-cuenta data-elegir="vortex">Registra y activa tu clínica</button>
-      <a class="btn wa wa-sec" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia"><svg class="wa-ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Solicita asistencia</span></a>
+      <a class="btn wa wa-sec" href="/crear-cuenta?asistencia=1" data-cta="asistencia"><span>Solicita asistencia</span></a>
     </div>
   </div>
 </section>
@@ -1594,7 +1594,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     <p class="lead rv" style="--i:2">7 días para hacer crecer tu clínica con IA. No pierdes nada: sin tarjeta de crédito y sin costo de implementación.</p>
     <div class="cta par rv" style="--i:3">
       <button class="btn grad btn-gratis" type="button" data-abrir-cuenta data-elegir="vortex">Crea tu cuenta <span class="gratis-chip">GRATIS</span></button>
-      <a class="btn wa wa-sec claro" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia"><svg class="wa-ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Solicita asistencia</span></a>
+      <a class="btn wa wa-sec claro" href="/crear-cuenta?asistencia=1" data-cta="asistencia"><span>Solicita asistencia</span></a>
     </div>
     <p class="micro rv" style="--i:3">✓ 7 días gratis · ✓ Sin tarjeta de crédito · ✓ Sin costo de implementación</p>
   </div>
@@ -1680,7 +1680,6 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     <a class="btn grad" href="#planes" data-cuenta-pagar data-plan="flux" data-plan-name="Clinera Flux" data-plan-value="79" hidden>Pagar</a>
     <button class="btn grad cuenta-listo" type="button" data-cuenta-listo>Registra y activa tu clínica</button>
     <p class="cuenta-sig" data-cuenta-sig><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Después terminas tu registro en app.clinera.io. Sin tarjeta de crédito.</p>
-    <button class="btn wa" type="button" data-asistencia-enviar hidden><svg class="wa-ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Abrir WhatsApp</span></button>
   </form>
 </div>
 
@@ -1701,7 +1700,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
   <div class="mcta-row">
     <button class="flota-go" type="button" data-abrir-cuenta data-elegir="vortex" data-bar-accion>Crea tu cuenta <span class="gratis-chip">GRATIS</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
   </div>
-  <a class="btn wa mcta-asistencia" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia" data-asistencia-fin hidden><svg class="wa-ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Solicita asistencia</span></a>
+  <a class="btn wa wa-sec claro mcta-asistencia" href="/crear-cuenta?asistencia=1" data-cta="asistencia" data-asistencia-fin hidden><span>Solicita asistencia</span></a>
 </div>
 
 <div class="wiz" id="wizard" data-testid="wizard" role="dialog" aria-modal="true" aria-labelledby="wiz-title" hidden>
@@ -1795,7 +1794,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
         <div class="offer-cta">
           <!-- TODO: reemplazar [LINK CHECKOUT FLUX 50%] por el link real de checkout de Flux con 50% de descuento -->
           <a class="btn grad block" id="wiz-offer-link" href="/contrata?plan=flux" data-contrata-link data-cta="oferta-popup" data-plan="Flux">Aprovechar oferta</a>
-          <a class="btn wa block" href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" data-cta="asistencia"><svg class="wa-ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Solicita asistencia</span></a>
+          <a class="btn wa wa-sec block" href="/crear-cuenta?asistencia=1" data-cta="asistencia"><span>Solicita asistencia</span></a>
         </div>
         <p class="offer-ventas micro" id="wiz-offer-ventas" hidden>Igual un especialista te contactará pronto.</p>
       </div>
@@ -2229,10 +2228,13 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"].forEach(function(k){ if(q.get(k)) u.searchParams.set(k,q.get(k)); });
     return u.toString();
   }
-  function abrirWhatsApp(){
-    var url="https://wa.me/56985581524?text=necesito%20asistencia";
-    var ventana=window.open(url,"_blank","noopener,noreferrer");
-    if(!ventana) location.href=url;
+  // Ricardo, 25-dic-2026: «Solicita asistencia» lleva al formulario de /crear-cuenta, ya no a WhatsApp.
+  function irAsistencia(){
+    var q=new URLSearchParams(), v=new URLSearchParams(location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid","wbraid","gbraid"].forEach(function(k){ if(v.get(k)) q.set(k,v.get(k)); });
+    q.set("asistencia","1");
+    q.set("desde",location.pathname.replace(/\/+$/,"")||"/");
+    location.assign("/crear-cuenta?"+q);
   }
   function irAlta(){
     // Ricardo, 19-dic-2026: antes del alta se ve el video de 30 s entero (public/js/video-registro.js).
@@ -2319,17 +2321,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
 
   document.addEventListener("click",function(ev){
     if(ev.target.closest("[data-cuenta-cerrar]")){cerrarCuenta();return;}
-    var enviarWa=ev.target.closest("[data-asistencia-enviar]");
-    if(enviarWa){
-      ev.preventDefault();
-      var datosWa=cuentaDatos(cuentaForm);
-      if(!datosWa) return;
-      guardarCuenta(datosWa,"asistencia");
-      cerrarCuenta();
-      abrirWhatsApp();
-      return;
-    }
-    if(ev.target.closest("[data-cta=asistencia]")){ev.preventDefault();abrirCuenta("asistencia");return;}
+    if(ev.target.closest("[data-cta=asistencia]")){ev.preventDefault();irAsistencia();return;}
     var pagarCuenta=ev.target.closest("[data-cuenta-pagar]");
     if(pagarCuenta){
       var datos=cuentaDatos(cuentaForm);

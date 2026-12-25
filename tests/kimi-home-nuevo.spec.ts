@@ -105,7 +105,7 @@ test("el pie de /home-nuevo también enlaza Términos y Privacidad", async ({ pa
 });
 
 for (const ruta of ["/kimi", "/home-nuevo"]) {
-  test(`${ruta}: el popup llega a la oferta y el embed lleva fecha`, async ({ page }) => {
+  test(`${ruta}: el popup llega a la oferta y no abre un calendario`, async ({ page }) => {
     const errores: string[] = [];
     page.on("pageerror", (err) => errores.push(String(err)));
     await page.route(/clarity\.ms|facebook\.net|facebook\.com|googletagmanager|google-analytics|hotjar/, (route) => route.abort());
@@ -125,7 +125,7 @@ for (const ruta of ["/kimi", "/home-nuevo"]) {
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", /^\/contrata\?plan=flux/);
     expect(errores).toEqual([]);
-    await page.locator("#wiz-agendar").click();
-    await expect(page.locator("#wiz-agenda-frame")).toHaveAttribute("src", /fecha=/);
+    // Nadie agenda solo (Ricardo, 25-dic-2026): el popup ya no abre un calendario.
+    await expect(page.locator("#wiz-agendar")).toHaveCount(0);
   });
 }

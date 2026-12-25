@@ -36,7 +36,7 @@ export type PlanNuevo = {
 export const PRUEBA_URL = "https://app.clinera.io";
 export const RECOMENDADO_LABEL = "Recomendado";
 export const PRUEBA_LABEL = "Prueba gratis";
-export const VENTAS_LABEL = "Hablar con ventas";
+export const VENTAS_LABEL = "Solicita asistencia";
 
 const BASE = ["Presupuestos y planes de tratamiento", "Panel de ventas"] as const;
 
@@ -209,7 +209,7 @@ export const PLANES2_FAQ: readonly { q: string; a: string }[] = [
 export function conPlan(base: string, plan: PlanNuevoId, search = ""): string {
   const q = new URLSearchParams(search);
   q.set("plan", plan);
-  return `${base}?${q.toString()}`;
+  return `${base}${base.includes("?") ? "&" : "?"}${q.toString()}`;
 }
 
 /** Quita las notas internas `[PENDIENTE: …]`: /planes no las publica (4-nov-2026). */

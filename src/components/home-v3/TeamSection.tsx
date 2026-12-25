@@ -338,7 +338,7 @@ export function TeamSection() {
             }}
           >
             <Link
-              href="/hablar-con-ventas"
+              href="/crear-cuenta?asistencia=1"
               className="team-primary"
               style={{
                 display: "inline-flex",
@@ -358,7 +358,7 @@ export function TeamSection() {
                 lineHeight: 1,
               }}
             >
-              Agenda una demo
+              Solicita asistencia
             </Link>
             <Link
               href="/estructura"

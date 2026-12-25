@@ -233,7 +233,7 @@ export default function AcreditacionPage() {
                     se encuentran en curso.
                   </p>
                   <div className={s.ctaRow}>
-                    <Link href="https://wa.me/56985581524?text=necesito%20asistencia" target="_blank" rel="noopener noreferrer" className={s.ctaLink}>
+                    <Link href="/crear-cuenta?asistencia=1" data-cta-asistencia className={s.ctaLink}>
                       Solicita asistencia
                       <span className={s.arrow} aria-hidden="true">
                         →

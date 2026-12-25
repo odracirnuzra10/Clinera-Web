@@ -43,15 +43,25 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-  /* Arriba, no al centro: el formulario crece en el paso del calendario y el texto no debe saltar. */
-  align-items: start;
+  align-items: center;
   gap: 56px;
-}
-.heroGrid > :first-child {
-  padding-top: 110px;
 }
 .heroForm {
   min-width: 0;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 16px;
+}
+.heroForm h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.heroForm p {
+  margin: 10px 0 22px;
+  line-height: 1.55;
+  color: #4b5563;
 }
 .h1 {
   font-size: clamp(2.05rem, 3.35vw, 2.85rem);
@@ -283,9 +293,6 @@
   .ofertaCaja {
     grid-template-columns: 1fr;
   }
-  .heroGrid > :first-child {
-    padding-top: 0;
-  }
   .grilla {
     grid-template-columns: 1fr 1fr;
   }
@@ -307,6 +314,9 @@
   }
   .heroGrid {
     gap: 28px;
+  }
+  .heroForm {
+    padding: 24px 20px;
   }
   .grilla {
     grid-template-columns: 1fr;

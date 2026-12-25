@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useScrollPastPercent } from "@/components/cro/useScrollPastPercent";
-import { CTA_VENTAS_PATH } from "@/content/planes";
 import {
   ASISTENCIA_URL,
   CTA_ASISTENCIA_LABEL,
@@ -16,7 +15,7 @@ import {
 const SCROLL_REVEAL_PERCENT = 30;
 
 const HIDDEN_PREFIXES = [
-  CTA_VENTAS_PATH,
+  "/hablar-con-ventas",
   "/reserva-tu-hora",
   "/gracias",
   "/contrata",
@@ -107,7 +106,7 @@ export default function StickyMobileCTA() {
             <path d="M7 17 17 7M9 7h8v8" />
           </svg>
         </a>
-        <a href={ASISTENCIA_URL} target="_blank" rel="noopener noreferrer" data-cta-asistencia data-sticky="asistencia" className="flota-wa">
+        <a href={ASISTENCIA_URL} data-cta-asistencia data-sticky="asistencia" className="flota-wa">
           {CTA_ASISTENCIA_LABEL}
         </a>
       </aside>
