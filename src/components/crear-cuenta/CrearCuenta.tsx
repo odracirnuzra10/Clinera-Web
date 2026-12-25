@@ -30,8 +30,8 @@ const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
   red_social: "Eso es una red social. Escribe tu sitio web, o sigue sin sitio.",
   no_existe: "No pudimos abrir ese sitio. Revisa que esté bien escrito, o sigue sin sitio.",
-  sin_leer: "Ese sitio no se dejó leer. No importa, seguimos igual.",
-  tope: "Por hoy no podemos leer más sitios. No importa, seguimos igual.",
+  sin_leer: "No pudimos leer tu sitio. Sigue con tus datos.",
+  tope: "Por hoy no podemos leer más sitios. Sigue con tus datos.",
 };
 /** Espera máxima de la lectura antes de seguir sin ella. */
 const ESPERA_MS = 35_000;
@@ -313,6 +313,7 @@ export default function CrearCuenta() {
     if (!CORREO.test(email)) return setError("Escribe tu correo completo, por ejemplo hola@tuclinica.cl.");
     if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[persona.prefijo] ?? ""}`);
     setError("");
+    setAviso("");
     guardar({ nombre: quien, email, prefijo: persona.prefijo, celular });
     ir("demo");
   }
@@ -568,7 +569,6 @@ export default function CrearCuenta() {
 
             {paso === "vista" && (
               <>
-                {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
                 <p className={s.pasoCel}>Paso {vista + 1} de {VISTA_PREVIA.length}{VISTA_PREVIA[vista].plan && <b>{VISTA_PREVIA[vista].plan}</b>}</p>
                 <h2 className={`${s.titulo} ${s.tituloCel}`} key={`t${vista}`}>{VISTA_PREVIA[vista].titulo}</h2>
                 <p className={`${s.bajada} ${s.bajadaCel}`} key={`b${vista}`}>{VISTA_PREVIA[vista].texto}</p>
@@ -598,6 +598,7 @@ export default function CrearCuenta() {
             {paso === "datos" && (
               <>
                 <h1 className={s.titulo}>¿A nombre de quién <span className={s.grad}>va la cuenta?</span></h1>
+                {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
                 <form className={s.formulario} onSubmit={enviarDatos} noValidate data-registro-form-datos data-dos={pideClinica || undefined}>
                   <div className={`${s.campos} ${s.medio}`}>
                     {pideClinica && campoClinica}
@@ -650,6 +651,8 @@ export default function CrearCuenta() {
               </div>
             )}
             {(paso === "sitio" || paso === "hallazgo" || paso === "activar") && <Ayuda pedir={pedirAsistencia} />}
+            {/* En el celular las preguntas de abajo no se muestran: lo legal queda a la vista aquí. */}
+            {paso === "sitio" && <p className={s.legal} data-registro-legal><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link></p>}
           </div>
           <div className={s.avance}>
             <p>{paso === "demo" ? "Demo de 20 segundos" : paso === "vista" ? "Vista previa" : paso === "activar" ? "Último paso" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>

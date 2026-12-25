@@ -119,7 +119,7 @@
 .demo svg{width:22px;height:22px;fill:currentColor}
 
 /* Solo en el celular. */
-.hilo,.atrasCel,.pasoCel,.tituloCel,.bajadaCel,.soloCel,.sigueCel,.mas{display:none}
+.legal,.hilo,.atrasCel,.pasoCel,.tituloCel,.bajadaCel,.soloCel,.sigueCel,.mas{display:none}
 
 .panel{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0;padding:44px clamp(20px,4vw,64px);border-radius:28px;box-sizing:border-box;
   background:radial-gradient(60% 50% at 12% 8%,rgba(59,130,246,.17),transparent 70%),radial-gradient(60% 55% at 92% 94%,rgba(217,70,239,.16),transparent 70%),#F6F4FE}
@@ -166,7 +166,9 @@
 /* En el celular cada paso es una pantalla: título, contenido y botón a la vista, sin bajar (Ricardo, 25-dic-2026).
    `--alto` es lo que queda a la vista, también con el teclado abierto (useAlto). Lo que está en `.medio` cede el espacio que falte. */
 @media (max-width:900px){
-  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:var(--alto,100dvh);overflow:hidden}
+  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:min(var(--alto,100svh),100svh);overflow:hidden}
+  .legal{display:flex;justify-content:center;gap:26px;font-size:13.5px}
+  .legal a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;color:var(--ink3);text-decoration:underline;text-decoration-color:#D5D7E0;text-underline-offset:3px}
   .partida{display:block;height:100%;min-height:0;padding:0}
   .lado{height:100%;box-sizing:border-box;padding:0 18px calc(10px + env(safe-area-inset-bottom))}
   .panel,.preguntas,.avance{display:none}
@@ -188,6 +190,7 @@
   .campos:has(.error){gap:8px 10px!important}
   .paso>.enlace{margin:0 auto;font-size:clamp(13.5px,3.9vw,15px);padding:0;white-space:nowrap}
   .aviso{margin:10px 0 0!important;padding:9px 13px}
+  .page[data-registro="datos"] .aviso:has(+.formulario .error){display:none}
 
   .partida[data-demo] .paso{max-width:460px;padding:16px 0 0}
   .demo{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin:12px 0;overflow:hidden}
@@ -262,7 +265,10 @@
   .motivo textarea{flex:1 1 0;min-height:64px;max-height:260px;resize:none}
 
   /* Con el teclado abierto queda menos de media pantalla: solo el campo y el botón. */
-  .page[data-teclado] :is(.cab,.hilo,.titulo,.bajada,.enlace,.privacidad,.leido){display:none}
+  .page[data-teclado] :is(.cab,.hilo,.titulo,.bajada,.enlace,.legal,.privacidad,.leido){display:none}
+  .page[data-teclado]:not([data-registro="sitio"]) .aviso{display:none}
+  .page[data-teclado][data-holgado][data-registro="sitio"] .titulo{display:block}
+  .page[data-teclado][data-holgado][data-registro="sitio"] .formulario{margin-top:12px}
   .page[data-teclado] .paso{padding-top:10px}
   .page[data-teclado] .formulario{margin:0;gap:8px}
   .page[data-teclado] .lado{padding-bottom:8px}
@@ -288,6 +294,9 @@
   .soloCel{gap:10px;margin:8px 0}
   .soloCel .pasosApp{gap:8px}
   .hallado{gap:11px;margin-block:12px 10px}
+  .page[data-registro="datos"] .aviso{margin-top:7px!important;padding:5px 8px;font-size:13.5px;line-height:1.4}
+  .page[data-registro="datos"]:not([data-teclado]) .aviso+.formulario{margin-top:10px}
+  .page[data-registro="datos"]:not([data-teclado]) .aviso+.formulario :is(input,select){height:48px}
   /* Lo leído ocupa la pantalla: la ayuda está en el paso anterior y en el último. */
   .page[data-registro="hallazgo"] .paso>[data-registro-asistencia]{display:none}
 }
