@@ -36,6 +36,7 @@ const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
 /** Espera máxima de la lectura antes de seguir sin ella. */
 const ESPERA_MS = 35_000;
 const ESPERA_MEDICION_MS = 900;
+const YA_AVISADO = "clinera_registro_meta";
 /** Lo que se espera el código de precarga. Sin él la persona pasa igual a la app y escribe sus datos ahí. */
 const ESPERA_CODIGO_MS = 2_500;
 /** Un doble clic, o dejar Enter apretado, no se salta un paso de la vista previa. */
@@ -139,7 +140,7 @@ export default function CrearCuenta() {
   /** La demo ya pasó: al volver a ella no se espera de nuevo. */
   const [demoVista, setDemoVista] = useState(false);
   /** Lo que dejó para crear su cuenta. Se guarda al enviarlo, antes de la demo: si se va, igual queda. */
-  const inicio = useRef<{ clave: string; eventId: string; codigo: Promise<string>; medicion: Promise<unknown> | null } | null>(null);
+  const inicio = useRef<{ clave: string; eventId: string; codigo: Promise<string>; huella: ReturnType<typeof huellas> } | null>(null);
   /** Se pregunta el nombre de la clínica solo si no salió de su sitio. */
   const [pideClinica, setPideClinica] = useState(true);
   /** En el celular la solicitud va en dos pantallas: qué necesita y quién es. */
@@ -325,10 +326,8 @@ export default function CrearCuenta() {
     const eventId = inicio.current?.eventId ?? solicitud?.eventId ?? `registro_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     medir("registro_datos", { con_sitio });
     medir("registro_elige", { opcion: "cuenta" });
-    // Quien pidió asistencia ya se midió como tal.
-    const medicion = !solicitud && !inicio.current && shouldInitMetaPixel(location.hostname)
-      ? huellas(de).then((userData) => dispararEventoValor("RegistroIniciado", { con_sitio }, { eventId, userData })) : (inicio.current?.medicion ?? null);
-    inicio.current = { clave, eventId, codigo: guardarInicio(de, eventId, clinica), medicion };
+    // Meta no se entera todavía: solo de quien termina los pasos y sigue a crear su cuenta (avisarMeta).
+    inicio.current = { clave, eventId, codigo: guardarInicio(de, eventId, clinica), huella: huellas(de).catch(() => ({})) };
   }
 
   /** Avisa que empezó su registro y devuelve el código con que la app precarga el correo y el celular ("" si no llega a tiempo). */
@@ -346,6 +345,20 @@ export default function CrearCuenta() {
     }).then(async (r) => (r.ok ? String((await r.json()).codigo || "") : "")).catch(() => "");
   }
 
+  /** La señal con que aprende la campaña: vio los pasos y sigue a crear su cuenta. Una vez por visita, aunque vuelva y repita. */
+  async function avisarMeta({ eventId, huella }: { eventId: string; huella: ReturnType<typeof huellas> }) {
+    // Quien pidió asistencia ya se midió como tal.
+    if (solicitud || !shouldInitMetaPixel(location.hostname)) return;
+    try {
+      if (sessionStorage.getItem(YA_AVISADO)) return;
+      sessionStorage.setItem(YA_AVISADO, eventId);
+    } catch {
+      /* Sin almacenamiento se avisa igual: Meta junta los repetidos por su identificador. */
+    }
+    // A esta altura el pixel ya cargó o está bloqueado: no se espera, porque la página se va.
+    await dispararEventoValor("RegistroIniciado", { con_sitio: ficha ? "si" : "no" }, { eventId, userData: await huella, sinEspera: true });
+  }
+
   /** Abre la cuenta Gratis en la app con lo que la persona ya dejó. */
   async function activar() {
     const de = inicio.current;
@@ -359,10 +372,10 @@ export default function CrearCuenta() {
       source_path: q.get("desde") || "/crear-cuenta",
       con_sitio: ficha ? "si" : "no",
     });
-    // Casi siempre ya están, porque salieron antes de la demo. Si no, se espera poco: el registro sigue igual.
+    // El código casi siempre ya está, porque se pidió antes de la demo. Se espera poco: el registro sigue igual.
     const [codigo] = await Promise.all([
       Promise.race([de.codigo, new Promise<string>((f) => setTimeout(f, ESPERA_CODIGO_MS, ""))]),
-      de.medicion && Promise.race([de.medicion, new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]),
+      Promise.race([avisarMeta(de), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]),
     ]);
     location.assign(urlAlta("gratis", de.eventId, nombre.trim().slice(0, 120), codigo));
   }

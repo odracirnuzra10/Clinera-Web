@@ -5,7 +5,8 @@
 //   NavegacionProfunda  US$ 5  3 páginas distintas, o pasó por /planes, o 60 s
 //                              activos; una vez cada 30 días por navegador
 //   Contact             US$ 7  clic a WhatsApp (wa.me / api.whatsapp.com)
-//   RegistroIniciado    dejó su correo y celular en /crear-cuenta y pasó a app.clinera.io (24 y 25-dic-2026). La cuenta creada es StartTrial, de n8n.
+//   RegistroIniciado    dejó sus datos en /crear-cuenta, terminó los 4 pasos y pasó a app.clinera.io (25-dic-2026). Quien solo deja
+//                       sus datos queda guardado, pero no sale a Meta. La cuenta creada es StartTrial, de n8n.
 //   SolicitaAsistencia  en el último paso de /crear-cuenta pidió ayuda en vez de crear la cuenta (25-dic-2026). Va aparte de Lead
 //                       para que la campaña de registro no aprenda de quien pide ayuda.
 //
@@ -61,10 +62,11 @@ function esperarPixel(): Promise<void> {
   });
 }
 
-export async function dispararEventoValor(evento: EventoValor, extra: Record<string, unknown> = {}, de: { eventId?: string; userData?: { em?: string; ph?: string } } = {}): Promise<void> {
+export async function dispararEventoValor(evento: EventoValor, extra: Record<string, unknown> = {}, de: { eventId?: string; userData?: { em?: string; ph?: string }; sinEspera?: boolean } = {}): Promise<void> {
   // El seguimiento nunca corta la navegación.
   try {
-    await esperarPixel();
+    // Sin el pixel igual sale por el servidor.
+    if (!de.sinEspera) await esperarPixel();
     await sendMetaEvent({
       eventName: evento,
       eventId: de.eventId || nuevoId(evento),

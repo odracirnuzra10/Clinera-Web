@@ -1905,7 +1905,7 @@ y fbc, o «Solicitar asistencia», que pide nombre, celular y correo y manda el 
   la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
   Los topes viven en memoria: el techo de gasto es el límite de la llave en la consola de Anthropic.
 - **No prometer que lo leído queda cargado:** hoy la app solo recibe la campaña (y el código de precarga, cuando lo lea). La persona escribe los datos de su clínica allá.
-- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al dejar correo y celular para crear la cuenta, con la huella de ambos, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` / `registro_ir_app` en
+- **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al terminar los 4 pasos y seguir a crear la cuenta, una vez por visita, con la huella de correo y celular; quien solo deja sus datos queda guardado y no sale a Meta, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` / `registro_ir_app` en
   dataLayer. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
 - Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`.
 
