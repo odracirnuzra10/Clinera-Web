@@ -23,6 +23,12 @@
 .campo input{font:inherit;font-size:18px;font-weight:500;display:block;width:100%;height:58px;margin-top:7px;padding:0 18px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;color:var(--ink);box-sizing:border-box}
 .campo input::placeholder{color:#6B7080;opacity:1}
 .campo input:focus-visible{outline:2.5px solid #7C3AED;outline-offset:0;border-color:transparent}
+/* «www.» va fijo: el borde es de la caja y la persona escribe solo el resto. */
+.sitio{display:flex;align-items:center;height:58px;margin-top:7px;border:1.5px solid #CFD1DC;border-radius:16px;background:#fff;box-sizing:border-box;cursor:text}
+.sitio b{flex:none;padding-left:18px;font-size:18px;font-weight:500;color:var(--ink2);user-select:none;-webkit-user-select:none}
+.sitio input{flex:1;min-width:0;height:100%;margin:0;padding:0 18px 0 1px;border:0;border-radius:0 15px 15px 0;background:none}
+.sitio input:focus-visible{outline:0}
+.sitio:focus-within{outline:2.5px solid #7C3AED;outline-offset:0;border-color:transparent}
 .aviso{margin:18px 0!important;padding:12px 16px;border-radius:14px;background:#FFF8E6;color:#73380C;font-size:15px;line-height:1.45}
 .boton{font:inherit;font-size:18px;font-weight:700;width:100%;min-height:58px;padding:12px 20px;border:0;border-radius:16px;background:var(--g);color:#fff;cursor:pointer}
 .boton:hover:not(:disabled){filter:brightness(1.07)}
@@ -64,10 +70,9 @@
 
 /* Vista previa de los cuatro pasos. */
 .vista{display:grid;gap:4px;margin:24px 0 22px!important;text-align:left}
-.vista button{font:inherit;display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:8px 12px;border:0;border-radius:16px;background:none;color:var(--ink3);text-align:left;cursor:pointer;transition:background .25s,color .25s}
-.vista button:hover{background:#F8F7FC}
-.vista button[aria-current]{background:#F3EEFF;color:var(--ink)}
-.vista button[data-hecho]{color:var(--ink2)}
+.vista li{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 12px;border-radius:16px;box-sizing:border-box;color:var(--ink3);text-align:left;transition:background .25s,color .25s}
+.vista li[aria-current]{background:#F3EEFF;color:var(--ink)}
+.vista li[data-hecho]{color:var(--ink2)}
 .vista i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#EEEFF5;color:var(--ink3);font-style:normal;font-size:16px;font-weight:800;transition:background .25s,color .25s}
 .vista [aria-current] i{background:#7C3AED;color:#fff}
 .vista [data-hecho] i{background:#E9E0FF;color:#5B21B6}
@@ -151,7 +156,7 @@
   /* En el celular la imagen va bajo los pasos y el botón queda a la vista. */
   .panel[data-vista]{display:none}
   .vista{gap:0;margin:14px 0 12px!important}
-  .vista button{min-height:44px;padding:4px 10px;gap:12px;border-radius:13px}
+  .vista li{min-height:44px;padding:4px 10px;gap:12px;border-radius:13px}
   .vista i{width:28px;height:28px;border-radius:9px;font-size:14px}
   .vista b{font-size:16px}
   .vista small{margin-top:0;font-size:13px}

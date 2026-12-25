@@ -1891,6 +1891,10 @@ y fbc, o «Solicitar asistencia», que pide nombre, celular y correo y manda el 
   `desde` y el nombre escrito en la demo viva. Las landings HTML siguen con su video y su propio registro.
 - **Pantalla partida:** a la izquierda, lo que la persona hace; a la derecha, la agenda de ejemplo con los tratamientos y el equipo que leímos de su sitio.
 - `?sitio=` llega desde el cierre de la portada y se lee sin volver a pedirlo.
+- **«www.» fijo (Ricardo, 25-dic-2026):** va delante del campo y no se puede borrar; la persona escribe solo el resto. Pegar la dirección completa
+  o repetir «www.» queda bien (`restoSitio` / `conPrefijo`), y si el sitio solo abre sin «www.» se guarda sin él.
+- **Los cuatro pasos no se saltan (Ricardo, 25-dic-2026):** cada uno pasa con «Siguiente» y «Comenzar» sale recién en el cuarto. No avanzan solos,
+  tocar un paso no lleva ahí, un doble clic avanza uno, «Atrás» vuelve de a uno y recargar parte de nuevo. No reponer «Saltar» ni el avance automático.
 - **El video de 30 s no es obligatorio acá.** Vive en la portada.
 - Textos en `src/content/crear-cuenta.ts`; planes y precios salen de `planes-usuario.ts`. Los pasos describen lo que la app pide hoy.
 - **Lectura del sitio:** `POST /api/leer-sitio`, portada más cuatro páginas. `comprobar` (`src/lib/ficha-clinica.ts`) bota todo lo que

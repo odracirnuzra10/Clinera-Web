@@ -49,12 +49,18 @@ export function normalizarSitio(valor: string): { url: string; host: string } | 
   return { url: `https://${host}${u.pathname === "/" ? "" : u.pathname}`, host };
 }
 
-/** El campo del registro parte con esto escrito, para que la persona agregue solo el resto (Ricardo, 25-dic-2026). */
+/** Va fijo delante del campo del registro: la persona escribe solo el resto y no lo puede borrar (Ricardo, 25-dic-2026). */
 export const PREFIJO_SITIO = "www.";
 
-/** Pegar una dirección completa, un usuario o volver a escribir «www.» después del prefijo: manda lo que puso la persona. */
-export function limpiarSitio(valor: string): string {
-  return valor.replace(/^\s*(?:www\.\s*)+(?=https?:\/\/|www\.|@)/i, "");
+/** Lo que va después del prefijo: si pegan la dirección completa o repiten «www.», sobra lo de adelante. */
+export function restoSitio(valor: string): string {
+  return valor.replace(/^\s*(?:(?:https?:\/\/|www\.)\s*)+/i, "").trimStart();
+}
+
+/** El resto escrito → la dirección que se guarda. Un «@usuario» va tal cual, para poder avisar que es una red social. */
+export function conPrefijo(resto: string): string {
+  const v = restoSitio(resto).trim();
+  return v.startsWith("@") ? v : PREFIJO_SITIO + v;
 }
 
 /** Nada escrito, o solo el prefijo. */

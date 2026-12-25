@@ -3,7 +3,7 @@
 // formulario no la llama; la ruta y su lógica quedan para otros usos y se prueban acá.
 
 import { expect, test } from "@playwright/test";
-import { esIpPrivada, extraerTexto, esEstacionado, limpiarSitio, normalizarSitio, pareceClinica, sinWww, sitioVacio } from "../src/lib/verificar-sitio";
+import { conPrefijo, esIpPrivada, extraerTexto, esEstacionado, restoSitio, normalizarSitio, pareceClinica, sinWww, sitioVacio } from "../src/lib/verificar-sitio";
 
 test("normalizarSitio: dominios, redes sociales y basura", () => {
   expect(normalizarSitio("www.MetodoHebe.cl")).toEqual({ url: "https://www.metodohebe.cl", host: "www.metodohebe.cl" });
@@ -16,13 +16,15 @@ test("normalizarSitio: dominios, redes sociales y basura", () => {
   }
 });
 
-test("el campo con «www.» ya escrito acepta lo que la persona pegue o repita", () => {
+test("con el «www.» fijo se guarda bien lo que la persona escriba, pegue o repita", () => {
   const casos: [string, string][] = [
-    ["www.clinica.cl", "www.clinica.cl"], ["www.https://clinica.cl", "https://clinica.cl"], ["www.https://www.clinica.cl/inicio", "https://www.clinica.cl/inicio"],
-    ["www. http://clinica.cl", "http://clinica.cl"], ["www.www.clinica.cl", "www.clinica.cl"], ["WWW.www.clinica.cl", "www.clinica.cl"], ["www.@miclinica", "@miclinica"],
-    ["clinica.cl", "clinica.cl"], ["www.wwwclinica.cl", "www.wwwclinica.cl"], ["www.", "www."], ["", ""],
+    ["clinica.cl", "www.clinica.cl"], ["www.clinica.cl", "www.clinica.cl"], ["https://clinica.cl", "www.clinica.cl"], ["https://www.clinica.cl/inicio", "www.clinica.cl/inicio"],
+    [" http://clinica.cl ", "www.clinica.cl"], ["www.www.clinica.cl", "www.clinica.cl"], ["WWW.https://www.clinica.cl", "www.clinica.cl"], ["wwwclinica.cl", "www.wwwclinica.cl"],
+    ["agenda.clinica.cl", "www.agenda.clinica.cl"], ["@miclinica", "@miclinica"], ["www.@miclinica", "@miclinica"], ["www.", "www."], ["", "www."],
   ];
-  for (const [entra, sale] of casos) expect(limpiarSitio(entra), entra).toBe(sale);
+  for (const [entra, sale] of casos) expect(conPrefijo(entra), entra).toBe(sale);
+  // Al escribir letra por letra no desaparece nada antes de tiempo.
+  for (const v of ["w", "ww", "www", "http", "https:/", "clinica."]) expect(restoSitio(v), v).toBe(v);
   for (const v of ["", " ", "www", "www.", " WWW. ", "https://", "https://www."]) expect(sitioVacio(v), v).toBe(true);
   for (const v of ["www.a", "clinica.cl", "https://www.clinica.cl"]) expect(sitioVacio(v), v).toBe(false);
   expect(normalizarSitio("www.instagram.com/hebe")).toEqual({ motivo: "red_social" });

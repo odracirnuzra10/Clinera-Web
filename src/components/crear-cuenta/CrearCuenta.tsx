@@ -5,7 +5,7 @@
 // cómo se ve Clinera con lo que ya sabemos de su clínica. El primer paso es la página de llegada de los anuncios.
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Wordmark } from "@/components/brand-v3/Brand";
 import { useSearch } from "@/components/cta/CtaPar";
 import { campaign, cookie, cuerpoLead, PREFIJOS, sha256, urlAlta, type Datos } from "@/components/registro/RegistroModal";
@@ -16,8 +16,8 @@ import { dispararEventoValor } from "@/lib/eventosValor";
 import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
-import { limpiarSitio, PREFIJO_SITIO, sinWww, sitioVacio } from "@/lib/verificar-sitio";
-import { EscenaVista, useVista } from "./VistaPrevia";
+import { conPrefijo, PREFIJO_SITIO, restoSitio, sinWww, sitioVacio } from "@/lib/verificar-sitio";
+import { EscenaVista } from "./VistaPrevia";
 import s from "./CrearCuenta.module.css";
 
 type Paso = "sitio" | "hallazgo" | "vista" | "activar" | "asistencia";
@@ -34,6 +34,9 @@ const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
 /** Espera máxima de la lectura antes de seguir sin ella. */
 const ESPERA_MS = 35_000;
 const ESPERA_MEDICION_MS = 900;
+/** Un doble clic, o dejar Enter apretado, no se salta un paso de la vista previa. */
+const ENTRE_PASOS_MS = 450;
+const ULTIMO = VISTA_PREVIA.length - 1;
 
 function medir(nombre: string, datos: Record<string, unknown> = {}) {
   try {
@@ -42,13 +45,6 @@ function medir(nombre: string, datos: Record<string, unknown> = {}) {
   } catch {
     /* El registro sigue aunque falle la medición. */
   }
-}
-
-/** Con solo «www.» escrito, el cursor queda después del punto: se toca el campo y se escribe el resto. */
-function cursorAlFinal(e: FocusEvent<HTMLInputElement>) {
-  const campo = e.currentTarget;
-  if (campo.value !== PREFIJO_SITIO) return;
-  requestAnimationFrame(() => campo.setSelectionRange(campo.value.length, campo.value.length));
 }
 
 const HORAS = ["10:00", "11:30", "15:00", "16:30"];
@@ -87,8 +83,9 @@ function Ayuda({ pedir }: { pedir: () => void }) {
 
 export default function CrearCuenta() {
   const search = useSearch();
-  const [paso, setPaso] = useState<Paso>("sitio");
-  const [sitio, setSitio] = useState(PREFIJO_SITIO);
+  const [pedido, setPaso] = useState<Paso>("sitio");
+  /** Lo que va después de «www.». */
+  const [sitio, setSitio] = useState("");
   const [leyendo, setLeyendo] = useState(false);
   const [aviso, setAviso] = useState("");
   const [ficha, setFicha] = useState<FichaClinica | null>(null);
@@ -106,14 +103,22 @@ export default function CrearCuenta() {
   const mandando = useRef(false); // un doble toque no manda dos solicitudes: cada una dispara un correo
   const raiz = useRef<HTMLDivElement>(null);
   const campoSitio = useRef<HTMLInputElement>(null);
-  const vista = useVista(paso === "vista", VISTA_PREVIA.length);
+  /** El paso de la vista previa en pantalla, hasta dónde llegó y si ya los pasó todos. */
+  const [vista, setVista] = useState(0);
+  const visto = useRef({ hasta: 0, completa: false, desde: 0 });
+  // Al recargar se pierde lo leído: sin eso no hay nada que mostrar en ese paso.
+  const paso: Paso = pedido === "hallazgo" && !ficha ? "sitio" : pedido;
 
   // El botón Atrás del teléfono vuelve un paso, no se sale del registro. Volver desde la app también deja el botón vivo.
   useEffect(() => {
     const volver = (e: PopStateEvent) => {
       lectura.current?.abort();
       setLeyendo(false);
-      setPaso((e.state as { registro?: Paso } | null)?.registro ?? "sitio");
+      const estado = e.state as { registro?: Paso; vista?: number } | null;
+      const destino = estado?.registro ?? "sitio";
+      const falta = !visto.current.completa && (destino === "activar" || destino === "asistencia");
+      setVista(Math.min(estado?.vista ?? 0, visto.current.hasta));
+      setPaso(falta ? "vista" : destino);
     };
     const revivir = () => setYendo(false);
     window.addEventListener("popstate", volver);
@@ -126,7 +131,9 @@ export default function CrearCuenta() {
   }, []);
 
   function ir(p: Paso) {
-    history.pushState({ ...(history.state as object | null), registro: p }, "");
+    history.pushState({ ...(history.state as object | null), registro: p, vista: 0 }, "");
+    setVista(0);
+    visto.current.desde = performance.now();
     setPaso(p);
     window.scrollTo({ top: 0 });
     raiz.current?.focus({ preventScroll: true });
@@ -136,12 +143,12 @@ export default function CrearCuenta() {
 
   function enviar(e: FormEvent) {
     e.preventDefault();
-    if (sitioVacio(sitio)) {
+    if (sitioVacio(conPrefijo(sitio))) {
       setAviso(AVISO_LECTURA.formato);
       campoSitio.current?.focus();
       return;
     }
-    void leer(sitio);
+    void leer(conPrefijo(sitio));
   }
 
   async function leer(valor: string) {
@@ -191,8 +198,8 @@ export default function CrearCuenta() {
     if (!deLaPortada || sitioVacio(deLaPortada) || partio.current) return;
     partio.current = true;
      
-    setSitio(deLaPortada);
-    void leer(deLaPortada);
+    setSitio(restoSitio(deLaPortada));
+    void leer(conPrefijo(deLaPortada));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
@@ -217,9 +224,20 @@ export default function CrearCuenta() {
     ir("vista");
   }
 
-  function salirDeLaVista() {
-    medir("registro_vista_fin", { como: vista.lista ? "completa" : "saltada" });
-    vista.terminar();
+  /** «Siguiente» pasa de a un paso; recién en el último se sigue a crear la cuenta. */
+  function avanzarVista() {
+    const ahora = performance.now();
+    if (ahora - visto.current.desde < ENTRE_PASOS_MS) return;
+    visto.current.desde = ahora;
+    if (vista < ULTIMO) {
+      const proximo = vista + 1;
+      visto.current.hasta = Math.max(visto.current.hasta, proximo);
+      history.pushState({ ...(history.state as object | null), registro: "vista", vista: proximo }, "");
+      setVista(proximo);
+      return;
+    }
+    visto.current.completa = true;
+    medir("registro_vista_fin", { como: "completa" });
     setAviso("");
     ir("activar");
   }
@@ -306,7 +324,7 @@ export default function CrearCuenta() {
   const n = ficha?.tratamientos.length ?? 0;
   const equipo = ficha?.equipo.length ?? 0;
   const clinica = nombre.trim() || "Tu clínica";
-  const escena = <EscenaVista id={VISTA_PREVIA[vista.actual].id} texto={VISTA_PREVIA[vista.actual].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />;
+  const escena = <EscenaVista id={VISTA_PREVIA[vista].id} texto={VISTA_PREVIA[vista].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />;
 
   return (
     <div className={s.page} data-registro={paso}>
@@ -322,10 +340,12 @@ export default function CrearCuenta() {
                 <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica.</span></h1>
                 <p className={s.bajada}>Dinos tu sitio web y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
                 {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
-                <form className={s.formulario} onSubmit={enviar}>
+                <form className={s.formulario} onSubmit={enviar} noValidate>
                   <label className={s.campo}>El sitio de tu clínica
-                    <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(limpiarSitio(e.target.value))} onFocus={cursorAlFinal} placeholder="www.tuclinica.cl" inputMode="url" autoCapitalize="none"
-                      autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={300} readOnly={leyendo} />
+                    <span className={s.sitio}><b>{PREFIJO_SITIO}</b>
+                      <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(restoSitio(e.target.value))} placeholder="tuclinica.cl" inputMode="url" autoCapitalize="none"
+                        autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={290} readOnly={leyendo} />
+                    </span>
                   </label>
                   <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>
                 </form>
@@ -358,15 +378,14 @@ export default function CrearCuenta() {
                 <h1 className={`${s.titulo} ${s.tituloVista}`}>Así de fácil <span className={`${s.grad} ${s.junto}`}>es empezar.</span></h1>
                 <ol className={s.vista} data-registro-vista>
                   {VISTA_PREVIA.map((p, i) => (
-                    <li key={p.id}>
-                      <button type="button" aria-current={i === vista.actual ? "step" : undefined} data-hecho={i < vista.actual || undefined} onClick={() => vista.ver(i)}>
-                        <i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.plan && <small>{p.plan}</small>}</span>
-                      </button>
+                    <li key={p.id} aria-current={i === vista ? "step" : undefined} data-hecho={i < vista || undefined}>
+                      <i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.plan && <small>{p.plan}</small>}</span>
                     </li>
                   ))}
                 </ol>
                 <div className={s.vistaCel}>{escena}</div>
-                <button type="button" className={vista.lista ? s.boton : s.botonClaro} onClick={salirDeLaVista} data-registro-vista-seguir>{vista.lista ? "Comenzar" : "Saltar"}</button>
+                <button type="button" className={s.boton} onClick={avanzarVista} data-registro-vista-seguir>{vista < ULTIMO ? "Siguiente" : "Comenzar"}</button>
+                <p className="sr-only" role="status">{`${vista + 1} de ${VISTA_PREVIA.length}. ${VISTA_PREVIA[vista].titulo}. ${VISTA_PREVIA[vista].texto}`}</p>
               </>
             )}
 
@@ -463,7 +482,7 @@ export default function CrearCuenta() {
               <p className={s.nota}>Es una vista de ejemplo. Tus datos los cargas tú en la app.</p>
             </>
           )}
-          {paso === "vista" && <><Globo>{VISTA_PREVIA[vista.actual].texto}</Globo>{escena}</>}
+          {paso === "vista" && <><Globo>{VISTA_PREVIA[vista].texto}</Globo>{escena}</>}
           {paso === "activar" && (
             <>
               <Globo>Si la creas tú, al entrar la app te pide dos cosas. Después vienen los cuatro pasos que viste.</Globo>

@@ -1,36 +1,9 @@
-"use client";
-
 // Vista previa de los cuatro pasos para empezar, antes de crear la cuenta (Ricardo, 25-dic-2026).
-// Avanza sola en pocos segundos, se puede saltar y tocar un paso la deja quieta ahí. No pide datos ni guarda nada.
+// La persona pasa cada paso con «Siguiente»: no avanza sola ni se puede saltar. No pide datos ni guarda nada.
 
-import { useCallback, useEffect, useState } from "react";
 import { IconoCanal } from "@/components/portada/Escenas";
 import { VISTA_PREVIA } from "@/content/crear-cuenta";
 import s from "./CrearCuenta.module.css";
-
-/** Lo que dura cada paso en pantalla. */
-const PASO_MS = 2600;
-
-export function useVista(activa: boolean, total: number) {
-  const [actual, setActual] = useState(0);
-  const [lista, setLista] = useState(false);
-  const ultimo = total - 1;
-
-  useEffect(() => {
-    if (!activa || lista) return;
-    // Quien pidió menos movimiento avanza a mano.
-    const quieta = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reloj = setTimeout(() => {
-      if (quieta || actual === ultimo) setLista(true);
-      else setActual(actual + 1);
-    }, quieta ? 0 : actual === ultimo ? PASO_MS / 2 : PASO_MS);
-    return () => clearTimeout(reloj);
-  }, [activa, lista, actual, ultimo]);
-
-  const ver = useCallback((i: number) => { setLista(true); setActual(i); }, []);
-  const terminar = useCallback(() => setLista(true), []);
-  return { actual, lista, ver, terminar };
-}
 
 const DE_EJEMPLO = ["Evaluación", "Control", "Limpieza"];
 const DURACIONES = ["30 min", "45 min", "60 min"];
