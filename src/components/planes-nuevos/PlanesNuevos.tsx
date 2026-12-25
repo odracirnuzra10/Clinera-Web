@@ -167,7 +167,7 @@ function Tarjeta({ plan, search, oferta, publico }: { plan: PlanNuevo; search: s
   const href =
     plan.cta === "pago"
       ? checkoutUrl(plan.id as PlanCheckoutId, { search })
-      : conPlan("/hablar-con-ventas", plan.id, search);
+      : conPlan("/crear-cuenta?asistencia=1", plan.id, search);
   const recomendado = plan.destacado === true;
   const onClick = () => {
     if (plan.cta === "prueba") {
@@ -304,7 +304,7 @@ function Tarjeta({ plan, search, oferta, publico }: { plan: PlanNuevo; search: s
       )}
       {plan.cta === "pago" && plan.id !== "flux" && (
         <a
-          href={conPlan("/hablar-con-ventas", plan.id, search)}
+          href={conPlan("/crear-cuenta?asistencia=1", plan.id, search)}
           suppressHydrationWarning
           data-cta="ventas"
           onClick={() => track("contact_sales_click", { plan: plan.id })}
@@ -372,17 +372,17 @@ function AgendaDemo({ search, publico }: { search: string; publico: boolean }) {
   return (
     <section className="p2-section" id="demo" style={{ background: "#fff" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", borderRadius: 20, padding: "48px 32px", background: "#0E1014", color: "#fff", textAlign: "center" }}>
-        <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.09em", color: "#C4B5FD" }}>AGENDA TU DEMO</div>
+        <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.09em", color: "#C4B5FD" }}>ESCRÍBENOS</div>
         <h2 style={{ fontFamily: "Inter", fontSize: 36, fontWeight: 800, letterSpacing: "-0.03em", margin: "12px 0 10px" }}>
-          {publico ? "¿Flux, Hex o Vortex? Hablemos de tu clínica." : "¿Hex, Vortex o Ecosistema? Hablemos de tu clínica."}
+          {publico ? "¿Flux, Hex o Vortex? Cuéntanos qué necesitas." : "¿Hex, Vortex o Ecosistema? Cuéntanos qué necesitas."}
         </h2>
         <p style={{ fontFamily: "Inter", fontSize: 16, color: "#D1D5DB", margin: "0 auto 24px", maxWidth: 560 }}>
           {publico
-            ? "Te mostramos las redes conectadas y el agente IA funcionando, y te decimos qué plan te conviene."
-            : "Te mostramos las redes conectadas, el agente IA y el marketing funcionando, y te decimos qué plan te conviene."}
+            ? "Deja tus datos y te respondemos por correo con el plan que te conviene."
+            : "Deja tus datos y te respondemos por correo con el plan que te conviene."}
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <a href={q ? `/hablar-con-ventas?${q}` : "/hablar-con-ventas"} suppressHydrationWarning style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.45)", padding: "13px 22px", borderRadius: 10, fontFamily: "Inter", fontWeight: 600, textDecoration: "none" }}>
+          <a href={q ? `/crear-cuenta?asistencia=1&${q}` : "/crear-cuenta?asistencia=1"} suppressHydrationWarning style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.45)", padding: "13px 22px", borderRadius: 10, fontFamily: "Inter", fontWeight: 600, textDecoration: "none" }}>
             {VENTAS_LABEL}
           </a>
           <a href={conPlan(PRUEBA_URL, "flux", search)} suppressHydrationWarning style={{ background: "#fff", color: "#0A0A0A", padding: "13px 22px", borderRadius: 10, fontFamily: "Inter", fontWeight: 600, textDecoration: "none" }}>

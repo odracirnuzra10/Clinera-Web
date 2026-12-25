@@ -746,7 +746,6 @@ footer .bottom{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-b
         <div class="offer-cta">
           <!-- TODO: reemplazar [LINK CHECKOUT FLUX 50%] por el link real de checkout de Flux con 50% de descuento -->
           <a class="btn grad block" id="wiz-offer-link" href="/contrata?plan=flux" data-contrata-link data-cta="oferta-popup" data-plan="Flux">Aprovechar oferta</a>
-          <button class="btn outline block" type="button" id="wiz-agendar" data-testid="wiz-agendar">Agendar reunión</button>
         </div>
         <p class="offer-ventas micro" id="wiz-offer-ventas" hidden>Igual un especialista te contactará pronto.</p>
       </div>
@@ -1048,7 +1047,7 @@ footer .bottom{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-b
     var f=proximoDiaHabil();q.set('fecha',f);q.set('date',f);
     return EMBED_BASE+'?'+q.toString();
   }
-  agendarBtn.addEventListener('click',function(){
+  if(agendarBtn)agendarBtn.addEventListener('click',function(){
     if(!done)return;
     view='agenda';
     if(!agendaFrame.getAttribute('src'))agendaFrame.src=embedSrc();

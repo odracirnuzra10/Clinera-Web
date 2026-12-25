@@ -40,21 +40,36 @@ test("en /planes no quedan las tarjetas Flux, Hex ni Xcale", async ({ page }) =>
   await expect(page.locator('[data-plan-card="xcale"]')).toHaveCount(0);
 });
 
-test("«Solicita asistencia» abre el modal en modo asistencia y después WhatsApp", async ({ page, context }) => {
-  const llamadas: string[] = [];
-  await page.route("**/api/wizard", (r) => { llamadas.push(r.request().postDataJSON().fuente); return r.fulfill({ status: 200, body: "{}" }); });
+// Ricardo, 25-dic-2026: «que envien una solicitud por correo y que llegue a mi». Ya no abre WhatsApp.
+test("«Solicita asistencia» lleva al formulario, y la solicitud promete un correo", async ({ page }) => {
+  const leads: Record<string, string>[] = [];
+  await page.route("**/api/wizard", (r) => { leads.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true } }); });
   await page.route("**/api/meta/capi", (r) => r.fulfill({ status: 200, body: "{}" }));
-  await context.route("https://wa.me/**", (r) => r.fulfill({ status: 200, body: "wa" }));
-  await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator('[data-home2-cta="cierre"]').click();
-  const modal = page.locator("[data-registro-modal]");
-  await expect(modal.getByRole("heading")).toHaveText("Solicita asistencia");
-  await modal.locator("input[name=nombre]").fill("Ana");
-  await modal.locator("input[name=celular]").fill("987123456");
-  await modal.locator("input[name=email]").fill("ana@prueba.cl");
-  await modal.locator("input[name=clinica]").fill("Clínica");
-  const [wa] = await Promise.all([context.waitForEvent("page"), modal.locator("[data-registro-enviar]").click()]);
-  expect(wa.url()).toContain("wa.me/56985581524");
-  await expect(modal).toHaveCount(0);
-  expect(llamadas[0]).toContain("asistencia");
+  await page.goto("/planes?utm_source=prueba", { waitUntil: "networkidle" });
+  await page.locator('footer a[href="/crear-cuenta?asistencia=1"], a[data-cta-asistencia]').first().click();
+  await page.waitForURL(/\/crear-cuenta\?.*asistencia=1/);
+  await page.locator("input[name=nombre]").fill("Ana");
+  await page.locator("input[name=celular]").fill("987123456");
+  await page.locator("input[name=email]").fill("ana@prueba.cl");
+  await page.locator("input[name=clinica]").fill("Clínica");
+  await page.locator("[data-registro-form-asistencia] button[type=submit]").click();
+  await expect(page.locator("[data-registro-recibida]")).toContainText("Te escribimos a ana@prueba.cl");
+  expect(leads).toHaveLength(1);
+  expect(leads[0]).toMatchObject({ servicio_interes_label: "Solicita asistencia", fuente: "Web /planes — asistencia", utm_source: "prueba" });
+});
+
+test("las páginas que abrían un calendario llevan al formulario, con la query de la visita", async ({ request }) => {
+  for (const ruta of ["/agenda", "/hablar-con-ventas", "/agenda-google", "/ventas", "/reserva-tu-hora", "/contacto"]) {
+    const r = await request.get(`${ruta}?utm_source=qr`, { maxRedirects: 0 });
+    expect(r.status(), ruta).toBe(307);
+    const destino = new URL(r.headers()["location"], "http://localhost");
+    expect(destino.pathname, ruta).toBe("/crear-cuenta");
+    expect(Object.fromEntries(destino.searchParams), ruta).toEqual({ utm_source: "qr", asistencia: "1", desde: ruta });
+  }
+});
+
+test("ningún «Solicita asistencia» queda en WhatsApp", async ({ request }) => {
+  for (const ruta of ["/", "/planes", "/funciones", "/migracion", "/acreditacion", "/prueba-gratis", "/contrata-mx"]) {
+    expect(await (await request.get(ruta)).text(), ruta).not.toContain("text=necesito%20asistencia");
+  }
 });

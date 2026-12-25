@@ -71,7 +71,7 @@ test("wizard: boleta «Quiero ahorrar» → tus datos → tu clínica (CRM + Lea
   page.on("request", (req) => {
     if (req.url().includes("/api/meta/capi") && req.method() === "POST") capi.push(JSON.parse(req.postData() || "{}"));
   });
-  await page.goto("/hablar-con-ventas", { waitUntil: "domcontentloaded" });
+  await page.goto("/hablar-con-ventas?calendario=1", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText(/videollamada/i);
 
   // Ricardo, 7-nov-2026: /hablar-con-ventas parte directo en los datos, sin la boleta del ahorro.
@@ -148,7 +148,7 @@ test("wizard: boleta «Quiero ahorrar» → tus datos → tu clínica (CRM + Lea
 
 test("?servicio= ya no cambia el flujo: siempre parte en los datos", async ({ page }) => {
   await mockRed(page);
-  await page.goto("/hablar-con-ventas?servicio=software", { waitUntil: "domcontentloaded" });
+  await page.goto("/hablar-con-ventas?calendario=1&servicio=software", { waitUntil: "domcontentloaded" });
   await expect(page.locator('[data-agenda-paso="2"]')).toBeVisible();
   await expect(page.locator("[data-servicio]")).toHaveCount(0);
 });
@@ -157,7 +157,7 @@ for (const [w, h] of [[390, 844], [360, 740], [375, 667], [1440, 900], [1280, 72
   test(`la página no hace scroll en ningún paso (${w}x${h})`, async ({ page }) => {
     await mockRed(page);
     await page.setViewportSize({ width: w, height: h });
-    await page.goto("/hablar-con-ventas", { waitUntil: "domcontentloaded" });
+    await page.goto("/hablar-con-ventas?calendario=1", { waitUntil: "domcontentloaded" });
     const sinScroll = () =>
       page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight && document.documentElement.scrollWidth <= window.innerWidth);
     await pasoBoleta(page);
@@ -179,7 +179,7 @@ for (const [w, h] of [[390, 844], [360, 740], [375, 667], [1440, 900], [1280, 72
 
 test("el panel muestra una imagen por pantalla y no hay cupón ni compra", async ({ page }) => {
   await mockRed(page);
-  await page.goto("/hablar-con-ventas", { waitUntil: "domcontentloaded" });
+  await page.goto("/hablar-con-ventas?calendario=1", { waitUntil: "domcontentloaded" });
   const pie = page.locator("[data-agenda-caption]");
   await pasoBoleta(page);
   await expect(pie).toContainText("Nuestro equipo activa tus campañas de marketing digital");
@@ -205,7 +205,7 @@ test("el formulario carga aunque GTM o el pixel tiren error (26-oct-2026)", asyn
       throw new TypeError("a[c] is not a function");
     };
   });
-  await page.goto("/hablar-con-ventas", { waitUntil: "domcontentloaded" });
+  await page.goto("/hablar-con-ventas?calendario=1", { waitUntil: "domcontentloaded" });
   await pasoBoleta(page);
   await expect(page.locator('[data-agenda-paso="2"]')).toBeVisible();
 });
@@ -228,7 +228,7 @@ test("config de n8n lenta: igual muestra el calendario propio, no el embed con h
       ] } }),
     });
   });
-  await page.goto("/hablar-con-ventas", { waitUntil: "domcontentloaded" });
+  await page.goto("/hablar-con-ventas?calendario=1", { waitUntil: "domcontentloaded" });
   await pasoBoleta(page);
   await llenarDatos(page);
   await enviarClinica(page);

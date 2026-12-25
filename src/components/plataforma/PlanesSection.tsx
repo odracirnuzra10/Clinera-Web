@@ -30,9 +30,8 @@ export default function PlanesSection() {
           contratar.
         </p>
         <a
-          href="https://wa.me/56985581524?text=necesito%20asistencia"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="/crear-cuenta?asistencia=1"
+          data-cta-asistencia
           className={styles.ghostCta}
           data-cta="planes-ventas"
           onClick={() =>

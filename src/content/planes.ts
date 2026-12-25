@@ -211,17 +211,17 @@ export const AHORRO = {
 
 export const NECESIDADES_LINEA = `Extras del software: profesional extra US$ ${EXTRAS[0].precioUsd}/mes · 1.000 conversaciones extra US$ ${EXTRAS[1].precioUsd} · 5.000 conversaciones extra US$ ${EXTRAS[2].precioUsd} · ${EXTRAS[3].detalle}.`;
 
-/** CTA único: lleva a /hablar-con-ventas, que termina en una videollamada con el equipo. */
+/** CTA único: lleva al formulario de asistencia de /crear-cuenta. Nadie agenda solo (Ricardo, 25-dic-2026). */
 // Ricardo, 4-nov-2026: el secundario de todo el sitio es «Hablar con ventas» (antes «Agendar reunión»).
-export const CTA_VENTAS_LABEL = "Hablar con ventas";
-export const CTA_VENTAS_PATH = "/hablar-con-ventas";
+export const CTA_VENTAS_LABEL = "Solicita asistencia";
+export const CTA_VENTAS_PATH = "/crear-cuenta?asistencia=1";
 
-/** `/hablar-con-ventas?servicio=ambas` + la query de la visita (utm, gclid, fbclid). */
+/** `/crear-cuenta?servicio=ambas&asistencia=1` + la query de la visita (utm, gclid, fbclid). */
 export function agendaHref(servicio: ServicioId | null, search = ""): string {
   const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
   if (servicio) params.set("servicio", servicio);
-  const q = params.toString();
-  return q ? `${CTA_VENTAS_PATH}?${q}` : CTA_VENTAS_PATH;
+  params.set("asistencia", "1");
+  return `/crear-cuenta?${params}`;
 }
 
 export const PLANES_TITULO = "Elige cómo";

@@ -82,7 +82,7 @@ for (const nombre of LISTA) {
 
     test("se puede rellenar todo el formulario hasta el horario", async ({ page }) => {
       await mockRed(page);
-      await page.goto("/hablar-con-ventas", { waitUntil: "domcontentloaded" });
+      await page.goto("/hablar-con-ventas?calendario=1", { waitUntil: "domcontentloaded" });
       // Ricardo, 7-nov-2026: sin boleta, parte directo en los datos.
       await expect(page.locator('[data-agenda-paso="2"]')).toBeVisible();
 

@@ -101,7 +101,7 @@ sitio (https://www.clinera.io/ventas y /efectividad). Cifras a abril 2026:
 ## Planes y precios
 
 Todos los precios en USD, vigentes desde el 18-oct-2026. Hay dos opciones y se
-contratan agendando una videollamada (https://www.clinera.io/hablar-con-ventas); no hay
+contratan por correo, con una solicitud (https://www.clinera.io/crear-cuenta?asistencia=1); no hay
 compra directa en la web. El primer cobro es el primer mes del plan. Sin permanencia ni plan anual publicados. Clinera
 opera en un único modo de agendamiento: Agentic (GLM 5.2, Gemini 3.7 Flash,
 Claude Opus 4.8 y Claude Sonnet 5 vía Vertex AI, Google Cloud) — la IA agenda
@@ -211,10 +211,10 @@ periodontograma/ortodoncia a profundidad de Dentalink, ni como ERP.
   (southamerica-west1) para datos clínicos — los datos residen en Chile, cifrados.
   Cumple Ley 19.628 y Ley 21.719 (Chile).
 
-## Cómo agendar una demo
+## Cómo pedir ayuda
 
-- Hablar con ventas (reunión de 30–45 min, ejecutiva contacta en menos de 24h):
-  https://www.clinera.io/hablar-con-ventas
+- Solicitar asistencia (dejas tus datos y te respondemos por correo):
+  https://www.clinera.io/crear-cuenta?asistencia=1
 - Demo grabada de 5 min sin formulario: https://www.clinera.io/demo
 - Ver los planes (Gratis, Lux y Vertex): https://www.clinera.io/planes
 

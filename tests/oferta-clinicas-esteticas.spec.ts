@@ -38,7 +38,9 @@ test("landing: sin menú, hero con el formulario del wizard a la derecha, funcio
   // El hero (primera sección) trae el texto y, a la derecha, el formulario: parte en los datos, sin boleta.
   const primero = await page.locator("main > section").first().getAttribute("id");
   expect(primero).toBe("formulario");
-  await expect(page.locator('[data-oferta-wizard] [data-agenda-paso="2"]')).toBeVisible();
+  // Ricardo, 25-dic-2026: ya no hay calendario; la tarjeta lleva al formulario, con la campaña y esta página como origen.
+  await expect(page.locator("[data-oferta-wizard] [data-agenda-paso]")).toHaveCount(0);
+  await expect(page.locator('[data-cta-asistencia="oferta-formulario"]')).toHaveAttribute("href", "/crear-cuenta?asistencia=1&desde=/oferta-clinicas-esteticas");
   await expect(page.locator("[data-oferta-wizard] [data-ahorro]")).toHaveCount(0);
   await expect(page.locator("#formulario h1 + p")).toContainText("ficha facial y corporal");
   // Escritorio: texto y formulario lado a lado, el formulario a la derecha.
@@ -67,23 +69,23 @@ test("landing: sin menú, hero con el formulario del wizard a la derecha, funcio
   await expect(page.locator("[data-oferta-wizard]")).toBeInViewport();
 });
 
-test("landing: el lead completa el wizard ahí mismo y el closer ve la oferta", async ({ page }) => {
+test("landing: la tarjeta lleva al formulario y el lead queda con esta página como origen", async ({ page }) => {
   await mockRed(page);
   const hits: Record<string, string>[] = [];
   page.on("request", (req: Request) => {
     if (req.url().includes("/api/wizard") && req.method() === "POST") hits.push(JSON.parse(req.postData() || "{}"));
   });
-  await page.goto("/oferta-clinicas-esteticas?fbclid=abc", { waitUntil: "domcontentloaded" });
-  await deslizar(page);
-  await pasarDatosPersonales(page, "[E2E TEST] Oferta landing", "e2e-oferta-landing@e2e.clinera.io");
-  await llenarClinica(page, "[E2E TEST] Estética");
-  await enviarClinica(page);
-  await expect(page.locator('[data-agenda-paso="4"]')).toBeVisible();
-  await expect.poll(() => hits.filter((h) => h.lead_stage === "contact").length).toBe(1);
-  const contacto = hits.find((h) => h.lead_stage === "contact")!;
-  expect(contacto.servicio_interes).toBe("ambas");
-  expect(contacto.servicio_interes_label).toContain("oferta US$ 379");
-  expect(JSON.stringify(contacto)).toContain("/oferta-clinicas-esteticas");
+  await page.goto("/oferta-clinicas-esteticas?fbclid=abc", { waitUntil: "networkidle" });
+  await page.locator('[data-cta-asistencia="oferta-formulario"]').click();
+  await page.waitForURL(/\/crear-cuenta\?/);
+  await page.locator("input[name=nombre]").fill("[E2E TEST] Oferta landing");
+  await page.locator("input[name=celular]").fill("987123456");
+  await page.locator("input[name=email]").fill("e2e-oferta-landing@e2e.clinera.io");
+  await page.locator("input[name=clinica]").fill("[E2E TEST] Estética");
+  await page.locator("[data-registro-form-asistencia] button[type=submit]").click();
+  await expect(page.locator("[data-registro-recibida]")).toContainText("e2e-oferta-landing@e2e.clinera.io");
+  expect(hits).toHaveLength(1);
+  expect(hits[0]).toMatchObject({ servicio_interes_label: "Solicita asistencia", source_path: "/oferta-clinicas-esteticas", lead_source: "meta-ads" });
 });
 
 test("/hablar-con-ventas con la oferta: sin boleta, y el closer ve la oferta en el CRM", async ({ page }) => {
@@ -92,7 +94,7 @@ test("/hablar-con-ventas con la oferta: sin boleta, y el closer ve la oferta en 
   page.on("request", (req: Request) => {
     if (req.url().includes("/api/wizard") && req.method() === "POST") hits.push(JSON.parse(req.postData() || "{}"));
   });
-  await page.goto("/hablar-con-ventas?servicio=ambas&oferta=estetica379", { waitUntil: "domcontentloaded" });
+  await page.goto("/hablar-con-ventas?calendario=1&servicio=ambas&oferta=estetica379", { waitUntil: "domcontentloaded" });
   await expect(page.locator("[data-ahorro]")).toHaveCount(0);
 
   await deslizar(page);
@@ -110,7 +112,7 @@ test("/hablar-con-ventas con la oferta: sin boleta, y el closer ve la oferta en 
 // Ricardo, 7-nov-2026: sin oferta (o con un valor inventado) /hablar-con-ventas parte en los datos, sin boleta.
 test("/hablar-con-ventas sin oferta o con un valor inventado parte en los datos, sin boleta", async ({ page }) => {
   await mockRed(page);
-  for (const url of ["/hablar-con-ventas", "/hablar-con-ventas?oferta=gratis1"]) {
+  for (const url of ["/hablar-con-ventas?calendario=1", "/hablar-con-ventas?calendario=1&oferta=gratis1"]) {
     await page.goto(url, { waitUntil: "domcontentloaded" });
     await expect(page.locator('[data-agenda-paso="2"]')).toBeVisible();
     await expect(page.locator("[data-ahorro]")).toHaveCount(0);
@@ -126,7 +128,7 @@ test("móvil: sin scroll horizontal y la oferta se lee completa", async ({ brows
   expect(ancho).toBeLessThanOrEqual(390);
   // Celular: el formulario va bajo el texto y se ve al empezar a bajar.
   await expect(page.locator("[data-oferta-wizard]")).toBeInViewport();
-  const continuar = page.locator("[data-oferta-wizard]").getByRole("button", { name: /Continuar/ });
+  const continuar = page.locator('[data-cta-asistencia="oferta-formulario"]');
   await continuar.scrollIntoViewIfNeeded();
   await expect(continuar).toBeInViewport();
   const cta = page.locator('a[data-cta-asistencia="oferta-cierre"]');

@@ -33,7 +33,7 @@ const ARTICLE_FAQS: Array<{ q: string; a: string }> = [
   },
   {
     q: "¿Cómo aplico esto en mi clínica hoy?",
-    a: "Si usas Clinera, el modo de respuesta con timing humano puede activarse desde el panel de configuración de tu agente. Si aún no usas Clinera, agenda una demo y te mostramos los dos modos en vivo sobre un clon de tu propia clínica.",
+    a: "Si usas Clinera, el modo de respuesta con timing humano puede activarse desde el panel de configuración de tu agente. Si aún no usas Clinera, crea tu cuenta gratis y prueba los dos modos con tu propia clínica.",
   },
   {
     q: "¿Habrá actualizaciones de este estudio?",
@@ -484,11 +484,10 @@ function ArticleFinalCta() {
               color: "#fff",
             }}
           >
-            Agenda una demo y descubre cómo la IA puede convertir más pacientes sin perder el factor humano.
+            Descubre cómo la IA puede convertir más pacientes sin perder el factor humano.
           </h2>
           <p style={{ fontFamily: "Inter", fontSize: 16, color: "#A0A6B2", margin: "0 0 24px", lineHeight: 1.6 }}>
-            Te mostramos Clinera corriendo sobre un clon de tu clínica — con tus servicios, tus horarios y el
-            modo de timing que más convierte. 30 minutos, sin compromiso.
+            Prueba Clinera con tus servicios y tus horarios. Si prefieres ayuda, deja tus datos y te respondemos por correo.
           </p>
           {/* Ricardo, 4-nov-2026: los dos CTA del sitio. */}
           <CtaPar oscuro />

@@ -174,7 +174,7 @@ export const PARTNERS_FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "¿Cómo se atribuye el referido?",
-    a: "Con un código o enlace tuyo. La clínica tiene que entrar por ahí para que cuente el bono. Agenda una reunión y te activamos.",
+    a: "Con un código o enlace tuyo. La clínica tiene que entrar por ahí para que cuente el bono. Escríbenos y te activamos.",
   },
   {
     q: "¿Hay un convenio si soy doctor?",

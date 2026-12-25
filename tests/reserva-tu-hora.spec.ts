@@ -140,7 +140,7 @@ function urlConDatos(id: string) {
     tamano: "P_500_1000",
     leadgen_id: LEADGEN_ID,
   });
-  return `/reserva-tu-hora?${p.toString()}`;
+  return `/reserva-tu-hora?calendario=1&${p.toString()}`;
 }
 
 test.describe("/reserva-tu-hora — destino del Instant Form", () => {
@@ -209,7 +209,7 @@ test.describe("/reserva-tu-hora — destino del Instant Form", () => {
     await mockRed(page);
     const wizard = grabarWizard(page);
 
-    await page.goto("/reserva-tu-hora", { waitUntil: "domcontentloaded" });
+    await page.goto("/reserva-tu-hora?calendario=1", { waitUntil: "domcontentloaded" });
     await expect(page.getByLabel("Tu nombre")).toBeVisible();
 
     // Con el formulario incompleto no se llega al calendario: el webhook del
@@ -242,7 +242,7 @@ test.describe("/reserva-tu-hora — destino del Instant Form", () => {
     const id = nonce();
     await mockRed(page);
 
-    await page.goto("/reserva-tu-hora", { waitUntil: "domcontentloaded" });
+    await page.goto("/reserva-tu-hora?calendario=1", { waitUntil: "domcontentloaded" });
     await page.getByLabel("Tu nombre").fill(`[E2E TEST] ${id}`);
     await page.getByLabel("Correo").fill(`${id}@e2e.clinera.io`);
 

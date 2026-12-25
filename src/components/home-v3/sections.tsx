@@ -4029,7 +4029,7 @@ export function FinalCTA() {
           }}
         >
           <div>
-            <Eyebrow style={{ color: "#D946EF" }}>Agenda una reunión</Eyebrow>
+            <Eyebrow style={{ color: "#D946EF" }}>Escríbenos</Eyebrow>
             <h2
               style={{
                 fontFamily: "Inter",
@@ -4042,7 +4042,7 @@ export function FinalCTA() {
               }}
               className="home-final-cta-title"
             >
-              Hablemos de tu clínica.
+              Cuéntanos qué necesitas.
             </h2>
             <p
               style={{
@@ -4054,7 +4054,7 @@ export function FinalCTA() {
                 lineHeight: 1.55,
               }}
             >
-              En 30 minutos revisamos tu clínica y te decimos qué te conviene: Vortex, el software con IA, o el Ecosistema, que además trae pacientes con marketing.
+              Deja tus datos y te respondemos por correo qué te conviene: Vortex, el software con IA, o el Ecosistema, que además trae pacientes con marketing.
             </p>
             <CtaPar oscuro />
             <div

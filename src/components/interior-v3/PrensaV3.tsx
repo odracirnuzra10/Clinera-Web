@@ -479,7 +479,7 @@ function PrensaCta() {
               maxWidth: 460,
             }}
           >
-            Agenda una demo y te mostramos en vivo cómo un empleado digital
+            Crea tu cuenta gratis y mira cómo un empleado digital
             atiende, agenda y cobra por WhatsApp 24/7.
           </p>
           <div
