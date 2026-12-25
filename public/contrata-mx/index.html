@@ -2216,7 +2216,7 @@ h2{font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.04em;font-we
     // Ricardo, 10-nov-2026: «Prueba gratis» va directo a app.clinera.io, sin el formulario previo.
     // El lead entra al CRM por el webhook de la plataforma (account_created), no por la landing.
     datos=datos||{};
-    ["nombre","email","telefono","clinica"].forEach(function(k){ if(datos[k]) u.searchParams.set(k,datos[k]); });
+    if(datos.clinica) u.searchParams.set("clinica",datos.clinica); // nunca correo, celular ni nombre en la dirección
     u.searchParams.set("plan",plan.nombre.toLowerCase());
     // Atribución para el Trial (cuenta creada): app.clinera.io la guarda y la devuelve en su webhook.
     var leadId=""; try{ leadId=sessionStorage.getItem("cl_lead_kimi_gratis_id")||""; }catch(e){}

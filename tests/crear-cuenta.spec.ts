@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, OPCIONES, VERTEX, VISTA_PREVIA } from "../src/content/crear-cuenta";
+import { leerInicio, urlInicio } from "../src/app/api/registro-iniciado/datos";
+import { abrirPrecarga, cerrarPrecarga, PRECARGA_VIGENCIA_MS } from "../src/lib/precarga-registro";
 import { PLANES_USUARIO } from "../src/content/planes-usuario";
 
 // /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso que termina en la cuenta Gratis de app.clinera.io.
@@ -22,6 +24,14 @@ async function verPasos(page: Page) {
 /** Vuelve desde el último paso hasta antes de la vista previa. */
 async function volverDeLaVista(page: Page) {
   for (let i = 0; i <= VISTA_PREVIA.length; i++) await page.goBack();
+}
+
+/** «Crear cuenta gratis» pide el correo y el celular antes de pasar a la app. */
+async function dejarDatos(page: Page, correo = "ana@prueba.cl", celular = "987123456") {
+  await page.locator("[data-registro-activar]").click();
+  await page.locator("input[name=email]").fill(correo);
+  await page.locator("input[name=celular]").fill(celular);
+  await page.locator("[data-registro-ir]").click();
 }
 
 test("los planes y precios son los del catálogo, y las preguntas no los contradicen", () => {
@@ -58,11 +68,73 @@ test("del sitio web a la cuenta Gratis, sin video ni datos personales en la dire
   await expect(page.getByLabel("Nombre de la clínica")).toHaveValue("Clínica Aurora");
   await page.locator("[data-registro-seguir]").click();
   await verPasos(page);
-  await page.locator("[data-registro-activar]").click();
+  await dejarDatos(page);
   await expect.poll(() => destino).toContain("/auth/register");
   const q = Object.fromEntries(new URL(destino).searchParams);
   expect(q).toMatchObject({ plan: "gratis", clinica: "Clínica Aurora", utm_source: "meta", fbclid: "abc" });
   expect(destino).not.toContain("Dra");
+  expect(decodeURIComponent(destino)).not.toMatch(/ana@prueba|987123456/);
+});
+
+test("antes de la app deja su correo y su celular: se avisa una vez, sin PII en la dirección, y sigue aunque el aviso falle", async ({ page }) => {
+  let destino = "";
+  const avisos: Record<string, string>[] = [];
+  let caido = false;
+  await page.route("https://app.clinera.io/**", (r) => { destino = r.request().url(); return r.fulfill({ contentType: "text/html", body: "ok" }); });
+  await page.route("**/api/registro-iniciado", (r) => {
+    avisos.push(r.request().postDataJSON());
+    return caido ? r.fulfill({ status: 503, json: { ok: false } }) : r.fulfill({ json: { ok: true, codigo: "abc_123" } });
+  });
+  const llegar = async () => {
+    await page.goto("/crear-cuenta?utm_source=meta&fbclid=abc", { waitUntil: "networkidle" });
+    await page.locator("[data-registro-sin-sitio]").click();
+    await verPasos(page);
+  };
+  await llegar();
+  await page.locator("[data-registro-activar]").click();
+  await expect(page.locator("select[name=prefijo]")).toHaveValue("+56");
+  await expect(page.locator("[data-registro-privacidad] a")).toHaveAttribute("href", "/privacidad");
+  await expect(page.locator("[data-registro-form-datos] input[type=checkbox]")).toHaveCount(0);
+  await page.locator("[data-registro-ir]").click();
+  await expect(page.locator("[data-registro-error]")).toContainText("correo");
+  await page.locator("input[name=email]").fill("ana@prueba.cl");
+  await page.locator("input[name=celular]").fill("987");
+  await page.locator("[data-registro-ir]").click();
+  await expect(page.locator("[data-registro-error]")).toContainText("Revisa el celular");
+  expect(avisos).toHaveLength(0);
+  await page.locator("input[name=celular]").fill("987123456");
+  await page.locator("[data-registro-ir]").click();
+  await expect.poll(() => destino).toContain("/auth/register");
+  expect(avisos).toHaveLength(1);
+  expect(avisos[0]).toMatchObject({ correo: "ana@prueba.cl", prefijo: "+56", celular: "987123456", utm_source: "meta", fbclid: "abc" });
+  expect(decodeURIComponent(destino)).not.toMatch(/ana@prueba|987123456/);
+  expect(new URL(destino).searchParams.get("lead_event_id")).toBe(avisos[0].event_id);
+  destino = "";
+  caido = true;
+  await llegar();
+  await dejarDatos(page);
+  await expect.poll(() => destino).toContain("/auth/register");
+});
+
+test("el código de precarga va cifrado, vence y no se puede alterar", () => {
+  const datos = { correo: "ana@prueba.cl", celular: "+56987123456" };
+  const codigo = cerrarPrecarga(datos, "s1", 1_000);
+  expect(abrirPrecarga(codigo, "s1", 2_000)).toEqual(datos);
+  expect(Buffer.from(codigo, "base64url").toString("latin1")).not.toContain("ana");
+  expect(codigo).toMatch(/^[\w-]{60,200}$/);
+  expect(abrirPrecarga(codigo, "s1", 1_000 + PRECARGA_VIGENCIA_MS)).toBeNull();
+  expect(abrirPrecarga(codigo, "s2", 2_000)).toBeNull();
+  expect(abrirPrecarga(codigo.slice(0, -2) + (codigo.endsWith("AA") ? "BB" : "AA"), "s1", 2_000)).toBeNull();
+  for (const malo of ["", "abc", "x".repeat(5_000)]) expect(abrirPrecarga(malo, "s1")).toBeNull();
+});
+
+test("el aviso de registro iniciado solo lleva campos conocidos y va a su propio flujo", () => {
+  expect(leerInicio({ correo: "Ana@Prueba.cl ", prefijo: "+56", celular: "9 8712 3456", clinica: "Aurora", fbclid: "x", otro: "no", nombre: 3 }))
+    .toEqual({ correo: "ana@prueba.cl", prefijo: "+56", digitos: "987123456", celular: "+56987123456", clinica: "Aurora", fbclid: "x" });
+  for (const malo of [{}, { correo: "ana@prueba.cl" }, { correo: "ana", prefijo: "+56", celular: "987123456" }, { correo: "ana@prueba.cl", prefijo: "+56", celular: "123" }])
+    expect(leerInicio(malo)).toBeNull();
+  expect(urlInicio("https://n8n.ejemplo.cl/webhook/abc")).toBe("https://n8n.ejemplo.cl/webhook/clinera-registro-iniciado");
+  expect(urlInicio("")).toBe("");
 });
 
 test("sin sitio, o si no se deja leer, la persona llega igual a su cuenta", async ({ page }) => {
@@ -119,7 +191,8 @@ test("en el último paso se puede solicitar asistencia: queda como lead, con lo 
   expect(leads[0].necesidad).toContain("Depilación láser");
   await page.locator("[data-registro-activar]").click();
   await expect.poll(() => destino).toContain("/auth/register");
-  expect(Object.fromEntries(new URL(destino).searchParams)).toMatchObject({ plan: "gratis", email: "ana@prueba.cl", lead_event_id: leads[0].event_id, fbclid: "abc" });
+  expect(Object.fromEntries(new URL(destino).searchParams)).toMatchObject({ plan: "gratis", clinica: "Clínica Aurora", lead_event_id: leads[0].event_id, fbclid: "abc" });
+  expect(decodeURIComponent(destino)).not.toMatch(/ana@prueba|987123456/);
 });
 
 test("los cuatro pasos se ven de a uno con «Siguiente»: no avanzan solos ni se pueden saltar", async ({ page }) => {

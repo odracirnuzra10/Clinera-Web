@@ -158,6 +158,8 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
+      // Única ruta que lee otro origen: la app cambia el código de precarga por el correo y el celular del registro.
+      { source: "/api/registro-iniciado/precarga", headers: [{ key: "Access-Control-Allow-Origin", value: "https://app.clinera.io" }] },
     ];
   },
   async rewrites() {

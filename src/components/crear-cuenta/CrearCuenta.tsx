@@ -20,9 +20,9 @@ import { conPrefijo, PREFIJO_SITIO, restoSitio, sinWww, sitioVacio } from "@/lib
 import { EscenaVista } from "./VistaPrevia";
 import s from "./CrearCuenta.module.css";
 
-type Paso = "sitio" | "hallazgo" | "vista" | "activar" | "asistencia";
+type Paso = "sitio" | "hallazgo" | "vista" | "activar" | "datos" | "asistencia";
 /** La vista previa no cuenta como paso: no pide nada. */
-const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, vista: 2, activar: 3, asistencia: 3 };
+const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, vista: 2, activar: 3, datos: 3, asistencia: 3 };
 
 const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
@@ -34,9 +34,19 @@ const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
 /** Espera máxima de la lectura antes de seguir sin ella. */
 const ESPERA_MS = 35_000;
 const ESPERA_MEDICION_MS = 900;
+/** Lo que se espera el código de precarga. Sin él la persona pasa igual a la app y escribe sus datos ahí. */
+const ESPERA_CODIGO_MS = 2_500;
 /** Un doble clic, o dejar Enter apretado, no se salta un paso de la vista previa. */
 const ENTRE_PASOS_MS = 450;
 const ULTIMO = VISTA_PREVIA.length - 1;
+
+const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** El correo y el celular van a Meta solo como huella. */
+async function huellas({ email, prefijo, celular }: { email: string; prefijo: string; celular: string }) {
+  const [em, ph] = await Promise.all([sha256(email.toLowerCase()), sha256((prefijo + celular).replace(/\D/g, ""))]);
+  return { ...(em && { em }), ...(ph && { ph }) };
+}
 
 function medir(nombre: string, datos: Record<string, unknown> = {}) {
   try {
@@ -94,12 +104,14 @@ export default function CrearCuenta() {
   /** El sitio que existe, aunque no se haya dejado leer. Uno mal escrito o una red social no se guarda. */
   const [sitioReal, setSitioReal] = useState("");
   const [persona, setPersona] = useState({ nombre: "", email: "", prefijo: "+56", celular: "" });
-  const [errorAsistencia, setErrorAsistencia] = useState("");
+  const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   /** La solicitud ya guardada. Si después crea su cuenta, va con los mismos datos y no queda dos veces. */
   const [solicitud, setSolicitud] = useState<{ datos: Datos; eventId: string } | null>(null);
   const lectura = useRef<AbortController | null>(null);
   const partio = useRef(false);
+  /** Un doble toque no avisa dos veces: el estado recién cambia en el próximo dibujo. */
+  const saliendo = useRef(false);
   const mandando = useRef(false); // un doble toque no manda dos solicitudes: cada una dispara un correo
   const raiz = useRef<HTMLDivElement>(null);
   const campoSitio = useRef<HTMLInputElement>(null);
@@ -116,11 +128,14 @@ export default function CrearCuenta() {
       setLeyendo(false);
       const estado = e.state as { registro?: Paso; vista?: number } | null;
       const destino = estado?.registro ?? "sitio";
-      const falta = !visto.current.completa && (destino === "activar" || destino === "asistencia");
+      const falta = !visto.current.completa && (destino === "activar" || destino === "datos" || destino === "asistencia");
       setVista(Math.min(estado?.vista ?? 0, visto.current.hasta));
       setPaso(falta ? "vista" : destino);
     };
-    const revivir = () => setYendo(false);
+    const revivir = () => {
+      saliendo.current = false;
+      setYendo(false);
+    };
     window.addEventListener("popstate", volver);
     window.addEventListener("pageshow", revivir);
     return () => {
@@ -242,28 +257,63 @@ export default function CrearCuenta() {
     ir("activar");
   }
 
-  /** Último paso: abre la cuenta Gratis en la app. */
-  async function activar() {
-    if (yendo) return;
+  /** «Crear cuenta gratis»: antes de pasar a la app se piden el correo y el celular (Ricardo, 25-dic-2026). */
+  function pedirDatos() {
+    setError("");
+    ir("datos");
+  }
+
+  function enviarDatos(e: FormEvent) {
+    e.preventDefault();
+    const email = persona.email.trim(), celular = fonoOk(persona.prefijo, persona.celular);
+    if (!CORREO.test(email)) return setError("Escribe tu correo completo, por ejemplo hola@tuclinica.cl.");
+    if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[persona.prefijo] ?? ""}`);
+    setError("");
+    void activar({ email, prefijo: persona.prefijo, celular });
+  }
+
+  /** Avisa que empezó su registro y devuelve el código con que la app precarga el correo y el celular ("" si no llega a tiempo). */
+  async function guardarInicio(de: { email: string; prefijo: string; celular: string }, eventId: string, clinica: string): Promise<string> {
+    const q = new URLSearchParams(search);
+    const pedido = fetch("/api/registro-iniciado", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        ...Object.fromEntries(campaign()),
+        correo: de.email, prefijo: de.prefijo, celular: de.celular, clinica, sitio_web: sitioReal, event_id: eventId,
+        desde: q.get("desde") || "/crear-cuenta", plan_interes: q.get("plan_interes") || "gratis",
+      }),
+    }).then(async (r) => (r.ok ? String((await r.json()).codigo || "") : "")).catch(() => "");
+    return Promise.race([pedido, new Promise<string>((f) => setTimeout(f, ESPERA_CODIGO_MS, ""))]);
+  }
+
+  /** Abre la cuenta Gratis en la app con lo que la persona ya escribió. */
+  async function activar(de: { email: string; prefijo: string; celular: string }) {
+    if (saliendo.current) return;
+    saliendo.current = true;
     setYendo(true);
     const q = new URLSearchParams(search);
     const con_sitio = ficha ? "si" : "no";
+    const clinica = (nombre.trim() || q.get("clinica") || "").slice(0, 120);
+    const eventId = solicitud?.eventId ?? `registro_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     medir("registro_ir_app", {
       plan: "gratis",
       plan_interes: q.get("plan_interes") || "gratis",
       source_path: q.get("desde") || "/crear-cuenta",
       con_sitio,
     });
-    // Se espera al evento, pero poco: el registro sigue aunque falle la medición. Quien pidió asistencia ya se midió como tal.
-    if (!solicitud && shouldInitMetaPixel(location.hostname)) {
-      await Promise.race([dispararEventoValor("RegistroIniciado", { con_sitio }), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]);
-    }
-    location.assign(solicitud ? urlAlta(solicitud.datos, "gratis", solicitud.eventId) : urlAlta(null, "gratis", "", (nombre.trim() || q.get("clinica") || "").slice(0, 120)));
+    // Se espera a la medición, pero poco: el registro sigue aunque falle. Quien pidió asistencia ya se midió como tal.
+    const medicion = !solicitud && shouldInitMetaPixel(location.hostname)
+      ? Promise.race([huellas(de).then((userData) => dispararEventoValor("RegistroIniciado", { con_sitio }, { eventId, userData })), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))])
+      : null;
+    const [codigo] = await Promise.all([guardarInicio(de, eventId, clinica), medicion]);
+    location.assign(urlAlta("gratis", eventId, clinica, codigo));
   }
 
   function pedirAsistencia() {
     if (!nombre.trim()) setNombre((new URLSearchParams(search).get("clinica") || "").slice(0, 120));
-    setErrorAsistencia("");
+    setError("");
     ir("asistencia");
   }
 
@@ -274,9 +324,9 @@ export default function CrearCuenta() {
     const { prefijo } = persona;
     const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim();
     const celular = fonoOk(prefijo, persona.celular);
-    if (!quien || !clinica || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErrorAsistencia("Completa tu nombre, tu correo y el nombre de la clínica.");
-    if (!celular) return setErrorAsistencia(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
-    setErrorAsistencia("");
+    if (!quien || !clinica || !CORREO.test(email)) return setError("Completa tu nombre, tu correo y el nombre de la clínica.");
+    if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
+    setError("");
     mandando.current = true;
     setEnviando(true);
     const datos: Datos = { nombre: quien, email, clinica, prefijo, celular, telefono: prefijo + celular };
@@ -310,20 +360,37 @@ export default function CrearCuenta() {
     }
     mandando.current = false;
     setEnviando(false);
-    if (!guardada) return setErrorAsistencia("No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.");
+    if (!guardada) return setError("No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.");
     setSolicitud({ datos, eventId });
     window.scrollTo({ top: 0 });
     raiz.current?.focus({ preventScroll: true });
     medir("registro_asistencia", { con_sitio: ficha ? "si" : "no" });
     if (shouldInitMetaPixel(location.hostname)) {
-      const [em, ph] = await Promise.all([sha256(email.toLowerCase()), sha256(datos.telefono.replace(/\D/g, ""))]);
-      void dispararEventoValor("SolicitaAsistencia", { con_sitio: ficha ? "si" : "no" }, { eventId, userData: { ...(em && { em }), ...(ph && { ph }) } });
+      const userData = await huellas(datos);
+      void dispararEventoValor("SolicitaAsistencia", { con_sitio: ficha ? "si" : "no" }, { eventId, userData });
     }
   }
 
   const n = ficha?.tratamientos.length ?? 0;
   const equipo = ficha?.equipo.length ?? 0;
   const clinica = nombre.trim() || "Tu clínica";
+  const campoCelular = (
+    <div className={s.campo}><label htmlFor="cc-celular">Tu celular</label>
+      <span className={s.fono}>
+        <select name="prefijo" aria-label="Prefijo del país" value={persona.prefijo}
+          onChange={(e) => setPersona({ ...persona, prefijo: e.target.value, celular: limitarFono(e.target.value, persona.celular) })}>
+          {PREFIJOS.map((p) => <option key={p}>{p}</option>)}
+        </select>
+        <input id="cc-celular" name="celular" type="tel" inputMode="numeric" autoComplete="tel-national" required placeholder={FONO_EJEMPLO[persona.prefijo]}
+          value={persona.celular} onChange={(e) => setPersona({ ...persona, celular: limitarFono(persona.prefijo, e.target.value) })} maxLength={FONO[persona.prefijo] ? undefined : 15} />
+      </span>
+    </div>
+  );
+  const campoCorreo = (
+    <label className={s.campo}>Tu correo
+      <input name="email" type="email" inputMode="email" value={persona.email} onChange={(e) => setPersona({ ...persona, email: e.target.value })} autoComplete="email" autoCapitalize="none" required maxLength={120} />
+    </label>
+  );
   const escena = <EscenaVista id={VISTA_PREVIA[vista].id} texto={VISTA_PREVIA[vista].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />;
 
   return (
@@ -396,9 +463,7 @@ export default function CrearCuenta() {
                   <section>
                     <h2>{OPCIONES.cuenta.titulo}</h2>
                     <p>{OPCIONES.cuenta.texto}</p>
-                    <button type="button" className={s.boton} onClick={() => void activar()} disabled={yendo} data-registro-activar>
-                      {yendo ? "Abriendo tu cuenta…" : OPCIONES.cuenta.boton}
-                    </button>
+                    <button type="button" className={s.boton} onClick={pedirDatos} data-registro-activar>{OPCIONES.cuenta.boton}</button>
                   </section>
                   <section>
                     <h2>{OPCIONES.asistencia.titulo}</h2>
@@ -406,6 +471,19 @@ export default function CrearCuenta() {
                     <button type="button" className={s.botonClaro} onClick={pedirAsistencia} data-registro-asistencia>{OPCIONES.asistencia.boton}</button>
                   </section>
                 </div>
+              </>
+            )}
+
+            {paso === "datos" && (
+              <>
+                <h1 className={s.titulo}>¿Con qué correo <span className={s.grad}>creas tu cuenta?</span></h1>
+                <form className={s.formulario} onSubmit={enviarDatos} noValidate data-registro-form-datos>
+                  {campoCorreo}
+                  {campoCelular}
+                  {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
+                  <button type="submit" className={s.boton} disabled={yendo} data-registro-ir>{yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta"}</button>
+                  <p className={s.privacidad} data-registro-privacidad>Guardamos tu correo y tu celular para crear tu cuenta y ayudarte si no alcanzas a terminarla. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></p>
+                </form>
               </>
             )}
 
@@ -417,23 +495,12 @@ export default function CrearCuenta() {
                   <label className={s.campo}>Tu nombre
                     <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
                   </label>
-                  <div className={s.campo}><label htmlFor="cc-celular">Tu celular</label>
-                    <span className={s.fono}>
-                      <select name="prefijo" aria-label="Prefijo del país" value={persona.prefijo}
-                        onChange={(e) => setPersona({ ...persona, prefijo: e.target.value, celular: limitarFono(e.target.value, persona.celular) })}>
-                        {PREFIJOS.map((p) => <option key={p}>{p}</option>)}
-                      </select>
-                      <input id="cc-celular" name="celular" type="tel" inputMode="numeric" autoComplete="tel-national" required placeholder={FONO_EJEMPLO[persona.prefijo]}
-                        value={persona.celular} onChange={(e) => setPersona({ ...persona, celular: limitarFono(persona.prefijo, e.target.value) })} maxLength={FONO[persona.prefijo] ? undefined : 15} />
-                    </span>
-                  </div>
-                  <label className={s.campo}>Tu correo
-                    <input name="email" type="email" inputMode="email" value={persona.email} onChange={(e) => setPersona({ ...persona, email: e.target.value })} autoComplete="email" autoCapitalize="none" required maxLength={120} />
-                  </label>
+                  {campoCelular}
+                  {campoCorreo}
                   <label className={s.campo}>Nombre de la clínica
                     <input name="clinica" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="organization" required maxLength={120} />
                   </label>
-                  {errorAsistencia && <p className={s.error} role="alert" data-registro-error>{errorAsistencia}</p>}
+                  {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
                   <button type="submit" className={s.boton} disabled={enviando}>{enviando ? "Enviando…" : OPCIONES.asistencia.boton}</button>
                 </form>
               </>
@@ -443,7 +510,7 @@ export default function CrearCuenta() {
               <div role="status" data-registro-recibida>
                 <h1 className={s.titulo}>Recibimos <span className={s.grad}>tu solicitud.</span></h1>
                 <p className={s.bajada}>Te escribimos a <span className={s.junto}>{solicitud.datos.email}</span>. Responde ese correo y cuéntanos qué necesitas.</p>
-                <button type="button" className={s.botonClaro} onClick={() => void activar()} disabled={yendo} data-registro-activar>
+                <button type="button" className={s.botonClaro} onClick={() => void activar(solicitud.datos)} disabled={yendo} data-registro-activar>
                   {yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta mientras tanto"}
                 </button>
                 <p className={s.nota}>Sin tarjeta. Usa el mismo correo, así no repites tus datos.</p>
@@ -483,9 +550,9 @@ export default function CrearCuenta() {
             </>
           )}
           {paso === "vista" && <><Globo>{VISTA_PREVIA[vista].texto}</Globo>{escena}</>}
-          {paso === "activar" && (
+          {(paso === "activar" || paso === "datos") && (
             <>
-              <Globo>Si la creas tú, al entrar la app te pide dos cosas. Después vienen los cuatro pasos que viste.</Globo>
+              <Globo>{paso === "datos" ? "Usa este mismo correo en la app: ahí te llega el código para entrar." : "Si la creas tú, al entrar la app te pide dos cosas. Después vienen los cuatro pasos que viste."}</Globo>
               <ol className={s.pasosApp} data-registro-pasos>
                 {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
               </ol>
