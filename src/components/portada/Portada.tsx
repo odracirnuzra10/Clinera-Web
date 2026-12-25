@@ -236,7 +236,7 @@ function Planes() {
         <h3>En todos los planes</h3>
         <ul className={s.checks}>{[...CLINICO_TODOS, ...INCLUYE_TODOS].map((x) => <li key={x}>{x}</li>)}</ul>
       </div>
-      <p className={s.grandes} data-plan-card="grandes"><span><b>{grandes.nombre}.</b> {grandes.bajada} Precio a medida.</span><CtaAsistencia tam="sm" /></p>
+      <p className={s.grandes} data-plan-card="grandes"><span><b>{grandes.nombre}.</b> {grandes.bajada} Precio a medida.</span><CtaAsistencia boton tam="sm" /></p>
       <Link className={s.mas} href="/planes">Ver el detalle y calcular lo que pagarías</Link>
     </section>
   );

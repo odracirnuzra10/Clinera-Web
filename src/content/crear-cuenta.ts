@@ -11,10 +11,10 @@ export const VERTEX = plan("vertex");
 
 export const PASOS_WEB = 3;
 
-/** Las dos salidas del último paso (Ricardo, 25-dic-2026): cuenta gratis o asistencia. */
+/** Las dos salidas del último paso (Ricardo, 25-dic-2026): cuenta gratis, el botón, o asistencia, un enlace.  */
 export const OPCIONES = {
-  cuenta: { titulo: "Por tu cuenta", texto: "La configuras tú en la app. Sin tarjeta y no vence.", boton: "Crear cuenta gratis" },
-  asistencia: { titulo: "Con una persona", texto: "Dejas tus datos y te escribimos por correo.", boton: "Solicitar asistencia" },
+  cuenta: { texto: "La configuras tú en la app. Sin tarjeta y no vence.", boton: "Crear cuenta gratis" },
+  asistencia: { boton: "Solicita asistencia" },
 } as const;
 
 /** Los cuatro pasos que se muestran antes de crear la cuenta (Ricardo, 25-dic-2026). Es una vista previa: no pide datos.
@@ -40,6 +40,6 @@ export const FAQ_CREAR_CUENTA: { q: string; a: string }[] = [
     q: "¿Cuándo pago?",
     a: `Cuando sumas profesionales o quieres que la IA agende. ${LUX.nombre} cuesta US$ ${LUX.mensualUsd} y ${VERTEX.nombre} US$ ${VERTEX.mensualUsd} por profesional al mes, o US$ ${precioPorProfesional(LUX.mensualUsd!, true)} y US$ ${precioPorProfesional(VERTEX.mensualUsd!, true)} con pago anual. Recepción y administración no pagan.`,
   },
-  { q: "¿Tengo que hablar con alguien?", a: "No. Creas la cuenta y la configuras tú. Si prefieres ayuda, en el último paso puedes solicitar asistencia." },
+  { q: "¿Tengo que hablar con alguien?", a: "No. Creas la cuenta y la configuras tú. Si prefieres ayuda, solicita asistencia y te respondemos por correo." },
   { q: "¿Qué hacen con mi sitio web?", a: "Leemos lo que ya está publicado, solo para mostrarte cómo te ayuda Clinera." },
 ];

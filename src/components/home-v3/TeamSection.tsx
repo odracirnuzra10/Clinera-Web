@@ -338,7 +338,8 @@ export function TeamSection() {
             }}
           >
             <Link
-              href="/crear-cuenta?asistencia=1"
+              href="/crear-cuenta"
+              data-cta-registro
               className="team-primary"
               style={{
                 display: "inline-flex",
@@ -358,7 +359,7 @@ export function TeamSection() {
                 lineHeight: 1,
               }}
             >
-              Solicita asistencia
+              Crear cuenta gratis
             </Link>
             <Link
               href="/estructura"

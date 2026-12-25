@@ -48,23 +48,24 @@ test("«Solicita asistencia» lleva al formulario, y la solicitud promete un cor
   await page.goto("/planes?utm_source=prueba", { waitUntil: "networkidle" });
   await page.locator('footer a[href="/crear-cuenta?asistencia=1"], a[data-cta-asistencia]').first().click();
   await page.waitForURL(/\/crear-cuenta\?.*asistencia=1/);
+  await page.locator("textarea[name=motivo]").fill("Tengo dos sedes y quiero dejar de perder horas por WhatsApp.");
   await page.locator("input[name=nombre]").fill("Ana");
   await page.locator("input[name=celular]").fill("987123456");
   await page.locator("input[name=email]").fill("ana@prueba.cl");
   await page.locator("input[name=clinica]").fill("Clínica");
   await page.locator("[data-registro-form-asistencia] button[type=submit]").click();
-  await expect(page.locator("[data-registro-recibida]")).toContainText("Te escribimos a ana@prueba.cl");
+  await expect(page.locator("[data-registro-recibida]")).toContainText("te respondemos a ana@prueba.cl");
   expect(leads).toHaveLength(1);
   expect(leads[0]).toMatchObject({ servicio_interes_label: "Solicita asistencia", fuente: "Web /planes — asistencia", utm_source: "prueba" });
 });
 
-test("las páginas que abrían un calendario llevan al formulario, con la query de la visita", async ({ request }) => {
+test("las páginas que abrían un calendario llevan a crear la cuenta, con la query de la visita y la asistencia como segunda salida", async ({ request }) => {
   for (const ruta of ["/agenda", "/hablar-con-ventas", "/agenda-google", "/ventas", "/reserva-tu-hora", "/contacto"]) {
     const r = await request.get(`${ruta}?utm_source=qr`, { maxRedirects: 0 });
     expect(r.status(), ruta).toBe(307);
     const destino = new URL(r.headers()["location"], "http://localhost");
     expect(destino.pathname, ruta).toBe("/crear-cuenta");
-    expect(Object.fromEntries(destino.searchParams), ruta).toEqual({ utm_source: "qr", asistencia: "1", desde: ruta });
+    expect(Object.fromEntries(destino.searchParams), ruta).toEqual({ utm_source: "qr", desde: ruta });
   }
 });
 

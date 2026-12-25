@@ -82,7 +82,7 @@ function NotaPrecio({ p, anual }: { p: PlanUsuario; anual: boolean }) {
 
 function CtaPlan({ p }: { p: PlanUsuario }) {
   const full = { width: "100%", justifyContent: "center" as const };
-  if (p.cta === "asistencia") return <CtaAsistencia tam="md" style={full} />;
+  if (p.cta === "asistencia") return <CtaAsistencia boton tam="md" style={full} />;
   // La cuenta que se abre es siempre la gratis. Vertex conserva el botón principal (degradado).
   const datos = { "data-plan-elegido": p.id };
   if (p.recomendado) return <CtaRegistro tam="md" texto="Empieza gratis" datos={datos} style={full} />;
@@ -282,7 +282,7 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
               : `Desde ${UMBRAL_GRANDES} profesionales conviene Clínicas grandes.`}
           </p>
           <div style={{ gridColumn: "1 / -1", textAlign: "center" }} data-calc-cta>
-            {convieneGrandes ? <CtaAsistencia /> : <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />}
+            {convieneGrandes ? <CtaAsistencia boton /> : <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />}
           </div>
         </div>
       </section>

@@ -63,6 +63,10 @@
   line-height: 1.55;
   color: #4b5563;
 }
+.heroForm .heroAyuda {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
 .h1 {
   font-size: clamp(2.05rem, 3.35vw, 2.85rem);
   font-weight: 700;

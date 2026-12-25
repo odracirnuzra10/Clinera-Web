@@ -40,7 +40,8 @@ test("landing: sin menú, hero con el formulario del wizard a la derecha, funcio
   expect(primero).toBe("formulario");
   // Ricardo, 25-dic-2026: ya no hay calendario; la tarjeta lleva al formulario, con la campaña y esta página como origen.
   await expect(page.locator("[data-oferta-wizard] [data-agenda-paso]")).toHaveCount(0);
-  await expect(page.locator('[data-cta-asistencia="oferta-formulario"]')).toHaveAttribute("href", "/crear-cuenta?asistencia=1&desde=/oferta-clinicas-esteticas");
+  await expect(page.locator('[data-cta-asistencia="oferta-formulario"]')).toHaveAttribute("href", "/crear-cuenta?asistencia=1");
+  await expect(page.locator("[data-oferta-registro]")).toHaveText("Crear cuenta gratis");
   await expect(page.locator("[data-oferta-wizard] [data-ahorro]")).toHaveCount(0);
   await expect(page.locator("#formulario h1 + p")).toContainText("ficha facial y corporal");
   // Escritorio: texto y formulario lado a lado, el formulario a la derecha.
@@ -63,7 +64,7 @@ test("landing: sin menú, hero con el formulario del wizard a la derecha, funcio
   await expect(oferta).toContainText("US$ 529/mes"); // precio regular, tachado
   await expect(oferta).toContainText("La inversión en anuncios se paga aparte");
   await expect(page.locator("main")).not.toContainText(/sincroniza con (AgendaPro|Reservo)/i);
-  const cta = oferta.locator('a[data-cta-asistencia="oferta-cierre"]');
+  const cta = oferta.locator('a[data-oferta-cierre]');
   await expect(cta).toHaveAttribute("href", "#formulario");
   await cta.click();
   await expect(page.locator("[data-oferta-wizard]")).toBeInViewport();
@@ -78,6 +79,7 @@ test("landing: la tarjeta lleva al formulario y el lead queda con esta página c
   await page.goto("/oferta-clinicas-esteticas?fbclid=abc", { waitUntil: "networkidle" });
   await page.locator('[data-cta-asistencia="oferta-formulario"]').click();
   await page.waitForURL(/\/crear-cuenta\?/);
+  await page.locator("textarea[name=motivo]").fill("Tengo dos sedes y quiero dejar de perder horas por WhatsApp.");
   await page.locator("input[name=nombre]").fill("[E2E TEST] Oferta landing");
   await page.locator("input[name=celular]").fill("987123456");
   await page.locator("input[name=email]").fill("e2e-oferta-landing@e2e.clinera.io");
@@ -131,7 +133,7 @@ test("móvil: sin scroll horizontal y la oferta se lee completa", async ({ brows
   const continuar = page.locator('[data-cta-asistencia="oferta-formulario"]');
   await continuar.scrollIntoViewIfNeeded();
   await expect(continuar).toBeInViewport();
-  const cta = page.locator('a[data-cta-asistencia="oferta-cierre"]');
+  const cta = page.locator('a[data-oferta-cierre]');
   await cta.scrollIntoViewIfNeeded();
   await expect(cta).toBeInViewport();
   await ctx.close();

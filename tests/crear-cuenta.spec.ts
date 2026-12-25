@@ -167,13 +167,19 @@ test("en el último paso se puede solicitar asistencia: queda como lead, con lo 
   await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
   await page.locator("[data-registro-seguir]").click();
   await verPasos(page);
-  await expect(page.locator("[data-registro-opciones] button")).toHaveText([OPCIONES.cuenta.boton, OPCIONES.asistencia.boton]);
+  // Lo principal es crear la cuenta; la asistencia es un enlace (Ricardo, 25-dic-2026).
+  await expect(page.locator("[data-registro-activar]")).toHaveText(OPCIONES.cuenta.boton);
+  await expect(page.locator("[data-registro-asistencia]")).toContainText(OPCIONES.asistencia.boton);
+  expect((await page.locator("[data-registro-activar]").boundingBox())!.height).toBeGreaterThan((await page.locator("[data-registro-asistencia]").boundingBox())!.height);
   await page.locator("[data-registro-asistencia]").click();
   await expect(page.locator("input[name=clinica]")).toHaveValue("Clínica Aurora");
   const enviar = page.locator("[data-registro-form-asistencia] button[type=submit]");
   await page.locator("input[name=nombre]").fill("Ana");
   await page.locator("input[name=email]").fill("ana@prueba.cl");
   await page.locator("input[name=celular]").fill("987");
+  await enviar.click();
+  await expect(page.locator("[data-registro-error]")).toContainText("por qué quieres contactarnos");
+  await page.locator("textarea[name=motivo]").fill("Tengo dos sedes y quiero dejar de perder horas por WhatsApp.");
   await enviar.click();
   await expect(page.locator("[data-registro-error]")).toContainText("Revisa el celular");
   await page.locator("input[name=celular]").fill("987123456");
@@ -188,6 +194,8 @@ test("en el último paso se puede solicitar asistencia: queda como lead, con lo 
     lead_stage: "contact", nombre: "Ana", email: "ana@prueba.cl", clinica: "Clínica Aurora", celular_prefix: "+56", celular_digits: "987123456",
     lead_source: "meta-ads", utm_campaign: "autodidactas", fbclid: "abc", sitio_web: "https://www.clinicaaurora.cl", fuente: "Web /crear-cuenta — asistencia",
   });
+  expect(leads[0].motivo).toBe("Tengo dos sedes y quiero dejar de perder horas por WhatsApp.");
+  expect(leads[0].necesidad).toContain(leads[0].motivo);
   expect(leads[0].necesidad).toContain("Depilación láser");
   await page.locator("[data-registro-activar]").click();
   await expect.poll(() => destino).toContain("/auth/register");
@@ -215,12 +223,12 @@ test("los cuatro pasos se ven de a uno con «Siguiente»: no avanzan solos ni se
   await page.locator("main").getByRole("button", { name: "Atrás" }).click();
   await expect(actual).toContainText(VISTA_PREVIA[0].titulo);
   await verPasos(page);
-  await expect(page.locator("[data-registro-opciones]")).toBeVisible();
+  await expect(page.locator("[data-registro-activar]")).toBeVisible();
   await page.reload({ waitUntil: "networkidle" });
   await expect(page.locator('[data-registro="sitio"]')).toBeVisible();
   await page.goBack();
   await page.goForward();
-  await expect(page.locator("[data-registro-opciones]")).toHaveCount(0);
+  await expect(page.locator("[data-registro-activar]")).toHaveCount(0);
   await expect(actual).toContainText(VISTA_PREVIA[0].titulo);
 });
 

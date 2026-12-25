@@ -29,10 +29,10 @@ function subscribeLocation() {
   return () => {};
 }
 function getAgendaHref() {
-  return window.location.search ? "/crear-cuenta?asistencia=1&" + window.location.search.slice(1) : "/crear-cuenta?asistencia=1";
+  return "/crear-cuenta" + window.location.search;
 }
 function getAgendaHrefServer() {
-  return "/crear-cuenta?asistencia=1";
+  return "/crear-cuenta";
 }
 
 export default function SoftwareVerticalLanding({
@@ -124,7 +124,7 @@ export default function SoftwareVerticalLanding({
         />
         <IntelligencePlataformaSection
           ctaHref={agendaHref}
-          ctaLabel="Solicita asistencia"
+          ctaLabel="Crear cuenta gratis"
         />
         <CrmBand content={content} />
         <Testimonios />
