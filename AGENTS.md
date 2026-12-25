@@ -1955,3 +1955,11 @@ Lo principal del sitio es crear la cuenta; quien prefiera ayuda nos escribe por 
 - **«¿Por qué quieres contactarnos?»** va primero en el formulario, es obligatorio (15 a 2.000 caracteres) y viaja como `motivo`; el mismo texto abre
   `necesidad`, que es lo que se ve en el CRM. El tope es el del CRM: si sube, subir los dos juntos.
 - **Medición:** `registro_elige` (`opcion: cuenta | asistencia`) en dataLayer; en Meta, `RegistroIniciado` contra `SolicitaAsistencia`.
+
+# `/conectar-whatsapp`: qué revisar en Meta antes de conectar (Ricardo, 25-dic-2026)
+
+Guía de pantallas cortas: conectar WhatsApp pide un Facebook con acceso total al portafolio de la clínica en Meta, y muchas veces lo tiene la agencia.
+- **Los nombres de menús y permisos son los de la ayuda oficial de Meta** (enlaces en `src/content/guia-whatsapp.ts`). Si Meta los cambia, se cambian ahí.
+- No pide datos ni suma pasos al registro. `noindex`, en `robots-txt.ts`, fuera del sitemap y sin la barra fija (`StickyMobileCTA`).
+- Cada pantalla cabe sin desplazarse desde 320×568: al alargar un texto, volver a medirlo.
+- Mide `guia_whatsapp` en dataLayer (pantalla y quién administra el Facebook). Falta su etiqueta en Tag Manager.
