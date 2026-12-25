@@ -11,9 +11,9 @@ import { CtaAsistencia, CtaRegistro, REGISTRO_PATH, estiloSecundario, registroHr
 import { Faq } from "@/components/home-v3/sections";
 import { CLINICAS_LOGOS } from "@/content/clinicas-logos";
 import { ANUAL_DESCUENTO, CLINICO_TODOS, INCLUYE_TODOS, PLANES_USUARIO, precioPorProfesional } from "@/content/planes-usuario";
-import { CTA_PORTADA, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO } from "@/content/portada";
+import { CTA_PORTADA, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO, type EscenaId } from "@/content/portada";
 import { ESCENAS, IconoCanal } from "./Escenas";
-import Plano, { MUNDO, PIEZAS } from "./Plano";
+import Plano, { MUNDO, PIEZAS, PISOS, Pieza } from "./Plano";
 import s from "./Portada.module.css";
 
 const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -54,9 +54,31 @@ function useVisto<T extends Element>(): [React.RefObject<T | null>, boolean] {
 const suave = (t: number) => t * t * (3 - 2 * t);
 const entre = (x: number) => Math.min(1, Math.max(0, x));
 
+/** El cuadro de un paso en el celular: la pieza con su pantalla entera, en el flujo de la página, antes de su texto. */
+function Cuadro({ id }: { id: EscenaId }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || quieto() || !("IntersectionObserver" in window) || el.getBoundingClientRect().top < innerHeight) return;
+    // Se esconde solo desde aquí: sin JavaScript queda a la vista.
+    el.dataset.espera = "";
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { delete el.dataset.espera; io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(el);
+    return () => { io.disconnect(); delete el.dataset.espera; };
+  }, []);
+  return (
+    <div className={s.cuadro} ref={ref} data-cuadro={id} style={{ background: PISOS[id][4] }} aria-hidden="true">
+      <Pieza id={id} />
+      <span className={s.letrero} data-noche={id === "mensaje" || undefined}>{PIEZAS[id].nombre}</span>
+      <div className={s.pantalla}>{ESCENAS[id]}</div>
+    </div>
+  );
+}
+
 /**
- * El recorrido va pegado al desplazamiento, sin animaciones por tiempo: así la pieza que se ve es siempre la del texto,
- * aunque en el celular se deslice rápido (Ricardo, 24-dic-2026: «en móvil se rompe la animación»).
+ * El día de la clínica. En celular y tableta son bloques en el flujo: el cuadro de cada paso y debajo su texto, sin nada fijo,
+ * así que el dibujo no puede tapar el texto (Ricardo, 24-dic-2026: «pisando la animación sobre el texto»).
+ * En computador el plano queda fijo al lado y la cámara va pegada al desplazamiento, sin animaciones por tiempo.
  * `avance` es continuo: −1 es el plano completo, 2 es la tercera pieza y 2,5 va a medio camino de la cuarta.
  */
 function Recorrido() {
@@ -72,27 +94,20 @@ function Recorrido() {
     const sinMovimiento = quieto();
     const pantallas = RECORRIDO.map((p) => m.querySelector<HTMLElement>(`[data-escena="${p.id}"]`));
     const conZoom = CSS.supports("zoom", "1");
-    let cuadro = 0, antes = 0, ancho = 0, alto = 0, avance = -1, meta = -1;
+    let cuadro = 0, antes = 0, avance = -1, meta = -1;
     let cerca = 1, lejos = 1, capa = 1;
 
     const medir = () => {
-      const chico = innerWidth <= 900;
-      // La barra del navegador del celular cambia el alto al deslizar: ahí solo cuenta si cambió el ancho.
-      if (!chico || ancho !== innerWidth) alto = innerHeight;
-      ancho = innerWidth;
       const w = caja.clientWidth, h = caja.clientHeight;
-      cerca = Math.min(w / 470, h / (chico ? 372 : 452));
+      cerca = Math.min(w / 470, h / 452);
       lejos = Math.min(w / (MUNDO.ancho - 40), h / (MUNDO.alto - 40));
-      // El plano se dibuja al tamaño en que se mira: nítido, y una capa chica en el celular.
+      // El plano se dibuja al tamaño en que se mira, para que quede nítido.
       capa = conZoom ? Math.min(1.25, cerca) : 1;
       m.style.setProperty("zoom", String(capa));
     };
 
     const leer = () => {
-      const chico = ancho <= 900;
-      const piso = chico ? caja.offsetHeight + 68 : 0;
-      const entra = chico ? alto : alto * 0.88;
-      const llega = chico ? piso + (alto - piso) * 0.5 : alto * 0.58;
+      const entra = innerHeight * 0.88, llega = innerHeight * 0.58;
       let k = -1;
       for (const li of lista.children) {
         const t = entre((entra - li.getBoundingClientRect().top) / (entra - llega));
@@ -131,13 +146,16 @@ function Recorrido() {
       cuadro = avance === meta ? 0 : requestAnimationFrame(seguir);
       if (!cuadro) antes = 0;
     };
-    const pedir = () => { if (!cuadro) cuadro = requestAnimationFrame(seguir); };
-    const cambiar = () => { medir(); pedir(); };
+    // Bajo 900 px el plano no se muestra (mide 0) y no hay nada que mover.
+    const pedir = () => { if (!cuadro && caja.clientWidth) cuadro = requestAnimationFrame(seguir); };
+    const cambiar = () => { if (caja.clientWidth) { medir(); pedir(); } };
 
-    medir();
-    leer();
-    avance = meta;
-    pintar();
+    if (caja.clientWidth) {
+      medir();
+      leer();
+      avance = meta;
+      pintar();
+    }
     const ro = new ResizeObserver(cambiar);
     ro.observe(caja);
     addEventListener("scroll", pedir, { passive: true });
@@ -161,6 +179,7 @@ function Recorrido() {
         <ol className={s.pasos} ref={pasos}>
           {RECORRIDO.map((p, i) => (
             <li key={p.id} className="paso" data-on={i === n || undefined}>
+              <Cuadro id={p.id} />
               <h3>{p.titulo}</h3>
               <p>{p.texto}</p>
               {p.vertex && <p className={s.vertex}>{p.vertex}</p>}
