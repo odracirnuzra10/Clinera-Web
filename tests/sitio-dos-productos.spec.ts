@@ -25,24 +25,6 @@ test.describe("sitio de dos productos", () => {
     await expect(page.locator("header")).not.toContainText("Clinera O.S.");
   });
 
-  test("el home del software: hero, logos, prueba gratis, funciones, demo, planes, testimonios, blog, preguntas y cierre", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    const body = page.locator("body");
-    // Ricardo, 19-nov-2026: el home es «La nueva forma de atender tu clínica», con la caja de logos reales.
-    await expect(page.locator('[data-home2="marcas"]')).toHaveCount(1);
-    await expect(body).not.toContainText("+52 clínicas activas");
-    await expect(body).not.toContainText("+500 profesionales");
-    await expect(body).not.toContainText("Coordina todo tu equipo");
-    // Ricardo, 7-nov-2026: dos acciones en todo el sitio, «Regístrate gratis» y «Solicita asistencia».
-    await expect(body).toContainText("Regístrate gratis");
-    await expect(body).toContainText("Solicita asistencia");
-    await expect(body).not.toContainText(/Contratar Hex|Hablar con ventas|Agendar reunión|Agendar videollamada|Agendar demo|Ver demo 3 min/);
-    await expect(page.locator("#faq")).toContainText("¿Cómo funciona la prueba gratis?");
-    // Ricardo, 7-nov-2026: sin PMFC ni casos de campañas (escondidos con HOME2_MOSTRAR).
-    await expect(page.locator('[data-home2="pmfc"], [data-home2="casos"]')).toHaveCount(0);
-    await expect(page.locator('[data-home2="relato"] .paso')).toHaveCount(7);
-  });
-
   test("Vortex incluye Clinera Intelligence, el agente interno", () => {
     const vortex = PLANES.find((p) => p.id === "vortex")!;
     expect(vortex.features.join(" ")).toContain("Clinera Intelligence");

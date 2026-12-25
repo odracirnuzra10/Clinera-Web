@@ -127,7 +127,7 @@ function readSignals(): MetaSignals {
 // Núcleo: dispara Pixel + (opcional) CAPI con el MISMO event_id.
 // ---------------------------------------------------------------------------
 export async function sendMetaEvent(opts: {
-  eventName: "MQL" | "Lead" | "VisitaWeb" | "NavegacionProfunda" | "Contact";
+  eventName: "MQL" | "Lead" | "VisitaWeb" | "NavegacionProfunda" | "Contact" | "RegistroIniciado";
   eventId: string;
   customData: Record<string, unknown>;
   userData?: { em?: string; ph?: string }; // hasheado; omitir si no hay PII
@@ -139,7 +139,7 @@ export async function sendMetaEvent(opts: {
   // 1) Pixel (navegador) — con eventID para que deduplique con el server.
   // Eventos estándar con track; los propios (VisitaWeb, NavegacionProfunda) con trackCustom.
   if (typeof window !== "undefined" && typeof window.fbq === "function") {
-    const modo = eventName === "VisitaWeb" || eventName === "NavegacionProfunda" ? "trackCustom" : "track";
+    const modo = eventName === "VisitaWeb" || eventName === "NavegacionProfunda" || eventName === "RegistroIniciado" ? "trackCustom" : "track";
     window.fbq(modo, eventName, customData, { eventID: eventId });
   }
 

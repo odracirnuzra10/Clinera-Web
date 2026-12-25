@@ -1,9 +1,8 @@
 "use client";
 
 // Los dos únicos CTA del sitio (Ricardo, 7-nov-2026; reemplaza «Contratar Hex» + «Hablar con ventas» del 4-nov):
-// · Principal «Regístrate gratis», en degradado. Al hacer clic abre el modal de registro en la misma página
-//   (src/components/registro/RegistroModal.tsx, Ricardo 7-nov-2026); el href a /prueba-gratis queda solo de respaldo sin JS.
-//   La landing /prueba-gratis es para los anuncios.
+// · Principal «Regístrate gratis», en degradado. Lleva a /crear-cuenta, el registro paso a paso (Ricardo, 24-dic-2026).
+//   RegistroModal.tsx le suma la campaña y el plan que miraba. /prueba-gratis sigue viva para los anuncios que ya circulan.
 // · Secundario «Solicita asistencia» → WhatsApp de ventas con «necesito asistencia», blanco con borde.
 // El principal conserva la query de la visita (utm, gclid, fbclid) para que el Lead de la landing
 // quede atribuido. Saca `plan`, `pago` y `carrito`: con esas claves /contrata abre el carrito de Flux.
@@ -14,7 +13,7 @@ import { GRAD } from "@/components/brand-v3/Brand";
 
 export const CTA_REGISTRO_LABEL = "Regístrate gratis";
 export const CTA_ASISTENCIA_LABEL = "Solicita asistencia";
-export const REGISTRO_PATH = "/prueba-gratis";
+export const REGISTRO_PATH = "/crear-cuenta";
 export const ASISTENCIA_URL = "https://wa.me/56985581524?text=necesito%20asistencia";
 
 const noop = () => () => {};

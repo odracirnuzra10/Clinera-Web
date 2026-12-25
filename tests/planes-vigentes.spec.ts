@@ -33,7 +33,7 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
       const card = page.locator(`[data-plan-card="${id}"]`);
       await expect(card.locator("a[data-cta-registro]")).toHaveText("Empieza gratis");
       await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("data-plan-elegido", id);
-      await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("href", "/prueba-gratis?utm_source=google");
+      await expect(card.locator("a[data-cta-registro]")).toHaveAttribute("href", "/crear-cuenta?utm_source=google");
     }
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Recomendado");
     await expect(page.locator('[data-plan-card="vertex"]')).toContainText("Onboarding con un ejecutivo");
@@ -80,20 +80,6 @@ test.describe("planes: soporte dedicado", () => {
     const faq = page.locator("dd").filter({ hasText: "sesiones de soporte" });
     await expect(faq).toHaveCount(1);
     await expect(faq).toContainText("US$ 98 al mes por 4 sesiones de soporte");
-  });
-});
-
-test.describe("home: logos reales", () => {
-  test("el home trae los logos reales y no los nombres inventados", async ({ page }) => {
-    await page.goto("/", { waitUntil: "domcontentloaded" });
-    // Ricardo, 7-nov-2026: la caja de logos es la misma de /prueba-gratis (MARCAS_FILAS).
-    const logos = page.locator('[data-home2="marcas"]');
-    await expect(logos).toHaveCount(1);
-    await expect(logos.locator('img[alt="Método Hebe"]').first()).toBeAttached();
-    const texto = await page.locator("main").innerText();
-    for (const falso of ["Hospital del Valle", "Centro Estético Aurora", "Vitaderma", "Nuevo Ser"]) {
-      expect(texto).not.toContain(falso);
-    }
   });
 });
 

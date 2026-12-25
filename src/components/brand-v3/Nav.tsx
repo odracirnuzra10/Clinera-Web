@@ -18,14 +18,15 @@ type NavV3Props = {
    * principal. Apagado por defecto.
    */
   salesLink?: boolean;
+  /** Portada (Ricardo, 24-dic-2026): una sola línea, menú junto al logo, «Iniciar sesión» y un solo botón. */
+  simple?: boolean;
 };
 
 // Ricardo, 4-nov-2026: el menú lleva los dos CTA del sitio, «Contratar Hex · US$ 35/mes» (Payment
 // Link de Stripe, degradado) y «Hablar con ventas» (/hablar-con-ventas, secundario). Se fue el atajo a la demo.
 // Las props viejas (ctaHref, ctaLabel, salesLink) se aceptan y se ignoran: todas las páginas llevan el
 // mismo par.
-export default function NavV3(_props: NavV3Props) {
-  void _props;
+export default function NavV3({ simple = false }: NavV3Props) {
   const burger = useRef<HTMLButtonElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -83,7 +84,7 @@ export default function NavV3(_props: NavV3Props) {
       }}
     >
       {/* Top bar */}
-      <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA", padding: "0 40px" }} className="nav-v3-top-wrap">
+      {!simple && <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA", padding: "0 40px" }} className="nav-v3-top-wrap">
         <div
           className="nav-v3-top"
           style={{
@@ -113,7 +114,7 @@ export default function NavV3(_props: NavV3Props) {
             </a>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Main nav. Ricardo, 19-dic-2026: el contenido del menú mide lo mismo que el de las páginas y el pie
           (1200 px); antes eran 1040 px y en /planes el logo y los botones quedaban más adentro que las tarjetas. */}
@@ -141,6 +142,7 @@ export default function NavV3(_props: NavV3Props) {
             fontSize: 15,
             fontWeight: 500,
             color: "#0A0A0A",
+            ...(simple ? { marginLeft: 36, marginRight: "auto" } : {}),
           }}
         >
           {/* Ricardo, 7-nov-2026: el menú es Software · Planes · Blog. PMFC (artículo del blog) queda
@@ -166,13 +168,17 @@ export default function NavV3(_props: NavV3Props) {
         </nav>
 
         <div className="nav-v3-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          <CtaAsistencia tam="sm" />
-          <CtaRegistro tam="sm" />
+          {simple ? (
+            <a href="https://app.clinera.io/" className="nav-v3-link" style={{ fontFamily: "Inter", fontSize: 15, fontWeight: 500, padding: "10px 12px" }}>Iniciar sesión</a>
+          ) : (
+            <CtaAsistencia tam="sm" />
+          )}
+          <CtaRegistro tam="sm" texto={simple ? "Empieza gratis" : undefined} />
         </div>
 
         {/* Celular: sólo el principal, corto, junto al menú; los dos van dentro del menú. */}
         <div className="nav-v3-hex-movil">
-          <CtaRegistro tam="sm" corto style={{ padding: "8px 14px", minHeight: 40, fontSize: 13.5 }} />
+          <CtaRegistro tam="sm" corto texto={simple ? "Empieza gratis" : undefined} style={{ padding: "8px 14px", minHeight: 40, fontSize: 13.5 }} />
         </div>
 
         <button

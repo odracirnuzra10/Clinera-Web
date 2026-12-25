@@ -1,0 +1,313 @@
+"use client";
+
+// /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso para quien se implementa solo. Tres pasos en la web y termina
+// abriendo la cuenta Gratis en app.clinera.io. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
+// cómo se ve Clinera con lo que ya sabemos de su clínica. El primer paso es la página de llegada de los anuncios.
+
+import Link from "next/link";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Wordmark } from "@/components/brand-v3/Brand";
+import { ASISTENCIA_URL, useSearch } from "@/components/cta/CtaPar";
+import { urlAlta } from "@/components/registro/RegistroModal";
+import type { MotivoSinFicha, RespuestaLectura } from "@/app/api/leer-sitio/route";
+import { IconoCanal } from "@/components/portada/Escenas";
+import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, PASOS_WEB, TEN_A_MANO, VERTEX } from "@/content/crear-cuenta";
+import { dispararEventoValor } from "@/lib/eventosValor";
+import type { FichaClinica } from "@/lib/ficha-clinica";
+import { shouldInitMetaPixel } from "@/lib/metaEvents";
+import s from "./CrearCuenta.module.css";
+
+type Paso = "sitio" | "hallazgo" | "activar";
+const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, activar: 3 };
+
+const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
+  formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
+  red_social: "Eso es una red social. Escribe tu sitio web, o sigue sin sitio.",
+  no_existe: "No pudimos abrir ese sitio. Revisa que esté bien escrito, o sigue sin sitio.",
+  sin_leer: "Ese sitio no se dejó leer. No importa, seguimos igual.",
+  tope: "Por hoy no podemos leer más sitios. No importa, seguimos igual.",
+};
+/** Espera máxima de la lectura antes de seguir sin ella. */
+const ESPERA_MS = 35_000;
+const ESPERA_MEDICION_MS = 900;
+
+function medir(nombre: string, datos: Record<string, unknown> = {}) {
+  try {
+    const w = window as unknown as { dataLayer?: unknown[] };
+    (w.dataLayer = w.dataLayer || []).push({ event: nombre, ...datos });
+  } catch {
+    /* El registro sigue aunque falle la medición. */
+  }
+}
+
+const HORAS = ["10:00", "11:30", "15:00", "16:30"];
+const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
+/** Celda → color. Cinco días por cuatro horas, la mitad ocupada. */
+const CITAS: [dia: number, hora: number][] = [[0, 0], [2, 0], [1, 1], [4, 1], [3, 1], [0, 2], [2, 3], [3, 3], [4, 2]];
+
+/** La agenda de ejemplo del panel. Con la lectura del sitio, usa los tratamientos y el equipo de esa clínica. */
+function Agenda({ nombre, tratamientos, equipo, leyendo }: { nombre: string; tratamientos: string[]; equipo: string[]; leyendo: boolean }) {
+  return (
+    <div className={s.agenda} data-leyendo={leyendo || undefined} data-registro-agenda>
+      <p className={s.agendaTit}><b>{nombre}</b><span>{leyendo ? "Leyendo…" : "Ejemplo"}</span></p>
+      <div className={s.rejilla}>
+        {DIAS.map((d, i) => <b key={d} style={{ gridArea: `1/${i + 2}` }}>{d}</b>)}
+        {HORAS.map((h, i) => <time key={h} style={{ gridArea: `${i + 2}/1` }}>{h}</time>)}
+        {CITAS.map(([d, h], i) => (
+          <i key={`${d}-${h}`} data-c={i % 3} style={{ gridArea: `${h + 2}/${d + 2}` }}>{tratamientos[i % tratamientos.length]}<small>{equipo[i % equipo.length]}</small></i>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Globo({ children }: { children: React.ReactNode }) {
+  return <p className={s.globo}><i aria-hidden="true">c</i><span>{children}</span></p>;
+}
+
+/** Ayuda a la vista en cada paso. */
+function Ayuda() {
+  return (
+    <a className={s.enlace} href={ASISTENCIA_URL} target="_blank" rel="noopener noreferrer" data-registro-ayuda>
+      ¿Te trabaste? Escríbenos por WhatsApp
+    </a>
+  );
+}
+
+export default function CrearCuenta() {
+  const search = useSearch();
+  const [paso, setPaso] = useState<Paso>("sitio");
+  const [sitio, setSitio] = useState("");
+  const [leyendo, setLeyendo] = useState(false);
+  const [aviso, setAviso] = useState("");
+  const [ficha, setFicha] = useState<FichaClinica | null>(null);
+  const [nombre, setNombre] = useState("");
+  const [yendo, setYendo] = useState(false);
+  const lectura = useRef<AbortController | null>(null);
+  const partio = useRef(false);
+  const raiz = useRef<HTMLDivElement>(null);
+
+  // El botón Atrás del teléfono vuelve un paso, no se sale del registro. Volver desde la app también deja el botón vivo.
+  useEffect(() => {
+    const volver = (e: PopStateEvent) => {
+      lectura.current?.abort();
+      setLeyendo(false);
+      setPaso((e.state as { registro?: Paso } | null)?.registro ?? "sitio");
+    };
+    const revivir = () => setYendo(false);
+    window.addEventListener("popstate", volver);
+    window.addEventListener("pageshow", revivir);
+    return () => {
+      window.removeEventListener("popstate", volver);
+      window.removeEventListener("pageshow", revivir);
+      lectura.current?.abort();
+    };
+  }, []);
+
+  function ir(p: Paso) {
+    history.pushState({ ...(history.state as object | null), registro: p }, "");
+    setPaso(p);
+    window.scrollTo({ top: 0 });
+    raiz.current?.focus({ preventScroll: true });
+    medir("registro_paso", { paso: NUMERO[p] });
+  }
+
+  function enviar(e: FormEvent) {
+    e.preventDefault();
+    void leer(sitio);
+  }
+
+  async function leer(valor: string) {
+    if (leyendo) return;
+    setAviso("");
+    setLeyendo(true);
+    const control = new AbortController();
+    lectura.current = control;
+    const reloj = setTimeout(() => control.abort("lento"), ESPERA_MS);
+    let r: RespuestaLectura;
+    try {
+      const res = await fetch("/api/leer-sitio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sitio: valor }),
+        signal: control.signal,
+      });
+      r = (await res.json()) as RespuestaLectura;
+    } catch {
+      if (control.signal.aborted && control.signal.reason !== "lento") return;
+      r = { ok: false, motivo: "sin_leer" };
+    } finally {
+      clearTimeout(reloj);
+    }
+    setLeyendo(false);
+    medir("registro_sitio", { resultado: r.ok ? "leido" : r.motivo });
+    if (r.ok) {
+      setFicha(r.ficha);
+      setNombre(r.ficha.nombre?.valor ?? "");
+      ir("hallazgo");
+      return;
+    }
+    setAviso(AVISO_LECTURA[r.motivo] ?? AVISO_LECTURA.sin_leer);
+    if (r.motivo === "sin_leer" || r.motivo === "tope") {
+      setFicha(null);
+      ir("activar");
+    }
+  }
+
+  // La portada manda el sitio que la persona ya escribió: se lee sin pedírselo otra vez.
+  useEffect(() => {
+    const deLaPortada = new URLSearchParams(search).get("sitio")?.trim().slice(0, 300);
+    if (!deLaPortada || partio.current) return;
+    partio.current = true;
+     
+    setSitio(deLaPortada);
+    void leer(deLaPortada);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search]);
+
+  function seguirSinSitio() {
+    lectura.current?.abort();
+    setLeyendo(false);
+    setAviso("");
+    setFicha(null);
+    medir("registro_sitio", { resultado: "sin_sitio" });
+    ir("activar");
+  }
+
+  /** Último paso: abre la cuenta Gratis en la app. */
+  async function activar() {
+    if (yendo) return;
+    setYendo(true);
+    const q = new URLSearchParams(search);
+    const con_sitio = ficha ? "si" : "no";
+    medir("registro_ir_app", {
+      plan: "gratis",
+      plan_interes: q.get("plan_interes") || "gratis",
+      source_path: q.get("desde") || "/crear-cuenta",
+      con_sitio,
+    });
+    // Se espera al evento, pero poco: el registro sigue aunque falle la medición.
+    if (shouldInitMetaPixel(location.hostname)) {
+      await Promise.race([dispararEventoValor("RegistroIniciado", { con_sitio }), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]);
+    }
+    location.assign(urlAlta(null, "gratis", "", (nombre.trim() || q.get("clinica") || "").slice(0, 120)));
+  }
+
+  const n = ficha?.tratamientos.length ?? 0;
+  const equipo = ficha?.equipo.length ?? 0;
+  const clinica = nombre.trim() || "Tu clínica";
+
+  return (
+    <div className={s.page} data-registro={paso}>
+      <div className={s.partida}>
+        <main className={s.lado}>
+          <header className={s.cab}>
+            <Link href="/" aria-label="Clinera, inicio"><Wordmark size={22} /></Link>
+            <a className={s.enlace} href="https://app.clinera.io/auth/login">Ya tengo cuenta</a>
+          </header>
+          <div ref={raiz} tabIndex={-1} className={s.paso} key={paso}>
+            {paso === "sitio" && (
+              <>
+                <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica.</span></h1>
+                <p className={s.bajada}>Dinos tu sitio web y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
+                {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
+                <form className={s.formulario} onSubmit={enviar}>
+                  <label className={s.campo}>El sitio de tu clínica
+                    <input value={sitio} onChange={(e) => setSitio(e.target.value)} placeholder="www.tuclinica.cl" inputMode="url" autoCapitalize="none"
+                      autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={300} readOnly={leyendo} />
+                  </label>
+                  <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>
+                </form>
+                <button type="button" className={s.enlace} data-registro-sin-sitio onClick={seguirSinSitio}>{leyendo ? "No esperar" : "No tengo sitio web"}</button>
+              </>
+            )}
+
+            {paso === "hallazgo" && ficha && (
+              <>
+                <h1 className={s.titulo}>Esto encontramos <span className={s.grad}>en tu sitio.</span></h1>
+                <div className={s.hallado}>
+                  <label className={s.campo}>Nombre de la clínica
+                    <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={120} autoComplete="organization" />
+                  </label>
+                  {n > 0 && (
+                    <div className={s.leido}><b>{n === 1 ? "1 tratamiento" : `${n} tratamientos`}</b>
+                      <ul className={s.fichas}>{ficha.tratamientos.map(({ valor }) => <li key={valor}>{valor}</li>)}</ul>
+                    </div>
+                  )}
+                  {ficha.sedes.length > 0 && <p className={s.leido}><b>{ficha.sedes.length === 1 ? "Sede" : "Sedes"}</b>{ficha.sedes.map((x) => x.valor).join(" · ")}</p>}
+                  {equipo > 0 && <p className={s.leido}><b>Atienden</b>{ficha.equipo.map((x) => x.valor).join(", ")}</p>}
+                </div>
+                <button type="button" className={s.boton} onClick={() => ir("activar")} data-registro-seguir>Siguiente</button>
+              </>
+            )}
+
+            {paso === "activar" && (
+              <>
+                {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
+                <h1 className={s.titulo}>Activa tu <span className={s.grad}>cuenta gratis.</span></h1>
+                <p className={s.bajada}>Se abre la app y la configuras tú. Son cuatro cosas.</p>
+                <ol className={s.pasosApp} data-registro-pasos>
+                  {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
+                </ol>
+                <button type="button" className={s.boton} onClick={() => void activar()} disabled={yendo} data-registro-activar>
+                  {yendo ? "Abriendo tu cuenta…" : "Activar mi cuenta gratis"}
+                </button>
+                <p className={s.nota}>Sin tarjeta. No vence.</p>
+              </>
+            )}
+            <Ayuda />
+          </div>
+          <div className={s.avance}>
+            <p>Paso {NUMERO[paso]} de {PASOS_WEB}</p>
+            <span role="presentation">{[1, 2, 3].map((x) => <i key={x} data-on={x <= NUMERO[paso] || undefined} />)}</span>
+            {paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
+          </div>
+        </main>
+
+        <aside className={s.panel} aria-label="Cómo se ve Clinera">
+          {paso === "sitio" && (
+            <>
+              <Globo>{leyendo ? "Estoy leyendo tu sitio. Busco tus tratamientos, tus sedes y quién atiende." : "Hola. Con tu sitio te muestro tu agenda, con tus tratamientos."}</Globo>
+              <Agenda nombre="Tu clínica" tratamientos={["Evaluación", "Control", "Limpieza"]} equipo={["Dra. Paz", "Dr. Ruiz"]} leyendo={leyendo} />
+              <ul className={s.trae}>
+                <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg></i>Agenda, fichas clínicas y recetas</li>
+                <li><i className={s.canales}><IconoCanal c="wa" /><IconoCanal c="ig" /><IconoCanal c="fb" /></i>Todos tus mensajes en una bandeja</li>
+                <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 21h4" /></svg></i>Recordatorios de cita por WhatsApp</li>
+              </ul>
+            </>
+          )}
+          {paso === "hallazgo" && ficha && (
+            <>
+              <Globo>Así se vería {clinica} en Clinera.</Globo>
+              <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha.tratamientos.map((x) => x.valor) : ["Evaluación", "Control"]} equipo={equipo ? ficha.equipo.map((x) => x.valor) : ["Tu equipo"]} />
+              <ul className={s.ayudas}>
+                {ficha.whatsapp && <li>Tu sitio enlaza a WhatsApp. <b>Esos mensajes llegan a una bandeja, junto con Instagram y Facebook.</b></li>}
+                {n > 0 && <li>Publicas {n === 1 ? "1 tratamiento" : `${n} tratamientos`}. <b>Cada cita sale con su recordatorio por WhatsApp.</b></li>}
+                {equipo > 1 && <li>Aparecen {equipo} personas que atienden. <b>Partes gratis con una agenda. Las demás se suman con {LUX.nombre} o {VERTEX.nombre}.</b></li>}
+              </ul>
+              <p className={s.nota}>Es una vista de ejemplo. Tus datos los cargas tú en la app.</p>
+            </>
+          )}
+          {paso === "activar" && (
+            <>
+              <Globo>Ten esto a mano y la dejas andando de una vez.</Globo>
+              <ul className={s.mano}>{TEN_A_MANO.map((x) => <li key={x}>{x}</li>)}</ul>
+              <div className={s.plan}>
+                <p><b>Tu plan {GRATIS.nombre}</b><span>US$ 0</span></p>
+                <ul>{GRATIS.suma.map((x) => <li key={x}>{x}</li>)}</ul>
+              </div>
+            </>
+          )}
+        </aside>
+      </div>
+
+      {paso === "sitio" && (
+        <section className={s.preguntas} aria-labelledby="cc-faq">
+          <h2 id="cc-faq">Antes de empezar</h2>
+          <dl>{FAQ_CREAR_CUENTA.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
+          <p><Link href="/planes">Ver los planes</Link><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link></p>
+        </section>
+      )}
+    </div>
+  );
+}

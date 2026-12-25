@@ -1,0 +1,62 @@
+// Portada (Ricardo, 24-dic-2026): hero con un solo botón, el día de la clínica sobre su plano, preguntas, video,
+// planes por profesional y cierre con el sitio web de la persona, que abre /crear-cuenta.
+import { expect, test } from "@playwright/test";
+import { RECORRIDO } from "../src/content/portada";
+
+test("conserva lo que posiciona: título, canonical, datos estructurados, encabezado y enlaces", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await expect(page).toHaveTitle("Clinera O.S. | Software para clínicas estéticas");
+  await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/www\.clinera\.io\/?$/);
+  await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("De WhatsApp a tu agenda.");
+  await expect(page.locator("#faq")).toHaveCount(1);
+  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(page.locator('main a[href="/planes"]').first()).toBeAttached();
+  const logos = page.locator('[data-home2="marcas"]');
+  await expect(logos.locator('img[alt="Método Hebe"]')).toBeAttached();
+  await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux|Vortex|AgendaPro|Reservo|Medilink/);
+});
+
+test("el hero tiene un solo botón y se ve sin bajar", async ({ page }) => {
+  for (const [width, height] of [[360, 640], [390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "load" });
+    await expect(page.locator('[data-home2="hero"] a')).toHaveCount(1);
+    await expect(page.locator("[data-home2-registro]")).toBeInViewport({ ratio: 1 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
+for (const width of [390, 1440]) {
+  test(`el recorrido muestra la pantalla de cada paso a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const pasos = page.locator("#como .paso");
+    await expect(pasos).toHaveCount(RECORRIDO.length);
+    for (const [i, p] of RECORRIDO.entries()) {
+      await pasos.nth(i).locator("h3").evaluate((el, alto) => scrollBy(0, el.getBoundingClientRect().top - innerHeight * alto), width > 900 ? 0.45 : 0.65);
+      await expect(page.locator("#como [data-escena][data-on]")).toHaveAttribute("data-escena", p.id);
+    }
+  });
+}
+
+test("los planes cambian entre anual y mensual", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const vertex = page.locator('#planes [data-plan-card="vertex"]');
+  await expect(vertex).toContainText("US$ 23");
+  await page.locator("#planes").getByRole("button", { name: "Mensual" }).click();
+  await expect(vertex).toContainText("US$ 29");
+});
+
+test("el sitio escrito en el cierre llega al registro y se lee solo", async ({ page }) => {
+  await page.route("**/api/leer-sitio", (r) => r.fulfill({ json: { ok: true, ficha: {
+    nombre: { valor: "Clínica Aurora", pagina: "" }, categorias: [], tratamientos: [], sedes: [], equipo: [], whatsapp: true, paginas: [],
+  } } }));
+  await page.goto("/?utm_source=prueba", { waitUntil: "networkidle" });
+  await page.locator("input[name=sitio]").fill("www.clinicaaurora.cl");
+  await page.locator("input[name=sitio]").press("Enter");
+  await page.waitForURL(/\/crear-cuenta\?/);
+  expect(new URL(page.url()).searchParams.get("utm_source")).toBe("prueba");
+  await expect(page.getByLabel("Nombre de la clínica")).toHaveValue("Clínica Aurora");
+});

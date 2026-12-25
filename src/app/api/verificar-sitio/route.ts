@@ -11,34 +11,30 @@
 //
 // Seguridad: el servidor visita una URL que escribió un desconocido. Solo http/https,
 // sin puertos ni credenciales, y cada salto de redirección se resuelve por DNS y se
-// rechaza si apunta a una IP privada. Se leen como máximo 400 KB.
+// rechaza si apunta a una IP privada. Se leen como máximo 400 KB. Eso vive en `src/lib/leer-pagina.ts`, que
+// también usa /api/leer-sitio.
 //
 // Config: ANTHROPIC_API_KEY (sin ella no hay IA: decide la heurística de palabras
 // y nunca bloquea por «no es clínica»).
 // ============================================================================
 
-import { lookup } from "node:dns/promises";
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import {
   esEstacionado,
-  esIpPrivada,
   extraerTexto,
   normalizarSitio,
   pareceClinica,
   type ResultadoSitio,
 } from "@/lib/verificar-sitio";
+import { traer } from "@/lib/leer-pagina";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-const FETCH_TIMEOUT_MS = 8_000;
-const MAX_BYTES = 400_000;
-const MAX_SALTOS = 4;
 const MIN_TEXTO = 120;
-const UA = "Mozilla/5.0 (compatible; ClineraVerificador/1.0; +https://www.clinera.io)";
 
 // ── Rate limit y caché en memoria (por instancia) ───────────────────────────
 const golpes = new Map<string, number[]>();
@@ -51,70 +47,6 @@ function superaRateLimit(ip: string): boolean {
   return previos.length > 12;
 }
 const cache = new Map<string, { r: ResultadoSitio; t: number }>();
-
-type Pagina = { tipo: "ok"; status: number; html: string } | { tipo: "no_existe" } | { tipo: "sin_leer" };
-
-async function hostSeguro(host: string): Promise<boolean | "no_resuelve"> {
-  try {
-    const ips = await lookup(host, { all: true });
-    if (!ips.length) return "no_resuelve";
-    return ips.every((a) => !esIpPrivada(a.address));
-  } catch {
-    return "no_resuelve";
-  }
-}
-
-async function leerCuerpo(res: Response): Promise<string> {
-  if (!res.body) return "";
-  const reader = res.body.getReader();
-  const partes: Uint8Array[] = [];
-  let total = 0;
-  while (total < MAX_BYTES) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    partes.push(value);
-    total += value.byteLength;
-  }
-  void reader.cancel().catch(() => {});
-  return new TextDecoder("utf-8", { fatal: false }).decode(Buffer.concat(partes).subarray(0, MAX_BYTES));
-}
-
-async function traer(urlInicial: string): Promise<Pagina> {
-  let url = urlInicial;
-  for (let salto = 0; salto <= MAX_SALTOS; salto++) {
-    const u = new URL(url);
-    if (u.protocol !== "https:" && u.protocol !== "http:") return { tipo: "sin_leer" };
-    const seguro = await hostSeguro(u.hostname);
-    if (seguro === "no_resuelve") return { tipo: "no_existe" };
-    if (!seguro) return { tipo: "no_existe" };
-    let res: Response;
-    try {
-      res = await fetch(url, {
-        redirect: "manual",
-        headers: { "User-Agent": UA, Accept: "text/html,*/*;q=0.5", "Accept-Language": "es,en;q=0.5" },
-        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
-      });
-    } catch {
-      // TLS roto o sin https: se prueba una vez por http antes de darlo por muerto.
-      if (salto === 0 && u.protocol === "https:") {
-        url = url.replace(/^https:/, "http:");
-        continue;
-      }
-      return { tipo: "no_existe" };
-    }
-    if (res.status >= 300 && res.status < 400) {
-      const destino = res.headers.get("location");
-      void res.body?.cancel().catch(() => {});
-      if (!destino) return { tipo: "sin_leer" };
-      url = new URL(destino, url).toString();
-      continue;
-    }
-    if (res.status === 404 || res.status === 410) return { tipo: "no_existe" };
-    if (res.status >= 400) return { tipo: "sin_leer" }; // 403/429/5xx: protección anti-robots
-    return { tipo: "ok", status: res.status, html: await leerCuerpo(res) };
-  }
-  return { tipo: "sin_leer" };
-}
 
 const ESQUEMA = {
   type: "object",
