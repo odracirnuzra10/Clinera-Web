@@ -37,6 +37,7 @@ function e(b,a){
   for(var d in a)a.hasOwnProperty(d)&&(b+="&ep."+encodeURIComponent(d)+"="+encodeURIComponent(a[d]));
   try{navigator.sendBeacon(b)}catch(t){(new Image).src=b}
 }
+window.clineraGa4=e;
 function f(){
   var b=Math.max(document.body.scrollHeight,document.documentElement.scrollHeight);
   var a=window.innerHeight,c=window.scrollY||document.documentElement.scrollTop;

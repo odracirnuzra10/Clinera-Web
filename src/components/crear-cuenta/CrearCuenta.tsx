@@ -22,9 +22,9 @@ import { useAlto } from "./useAlto";
 import { EscenaVista } from "./VistaPrevia";
 import s from "./CrearCuenta.module.css";
 
-type Paso = "demo" | "sitio" | "hallazgo" | "vista" | "activar" | "datos" | "asistencia";
+type Paso = "sitio" | "hallazgo" | "datos" | "demo" | "vista" | "activar" | "asistencia";
 /** Ni la demo ni la vista previa cuentan como paso: no piden nada. */
-const NUMERO: Record<Paso, number> = { demo: 1, sitio: 1, hallazgo: 2, vista: 2, activar: 3, datos: 3, asistencia: 3 };
+const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, datos: 3, demo: 3, vista: 3, activar: 3, asistencia: 3 };
 
 const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
@@ -42,8 +42,8 @@ const ESPERA_CODIGO_MS = 2_500;
 const ENTRE_PASOS_MS = 450;
 const ULTIMO = VISTA_PREVIA.length - 1;
 /** En el celular, cuánto del recorrido lleva: una pantalla por paso, contando las de la vista previa. */
-const PANTALLA: Record<Paso, number> = { demo: 1, sitio: 2, hallazgo: 3, vista: 4, activar: 5 + ULTIMO, datos: 6 + ULTIMO, asistencia: 6 + ULTIMO };
-const PANTALLAS = PANTALLA.datos;
+const PANTALLA: Record<Paso, number> = { sitio: 1, hallazgo: 2, datos: 3, demo: 4, vista: 5, activar: 6 + ULTIMO, asistencia: 6 + ULTIMO };
+const PANTALLAS = PANTALLA.activar;
 /** Los tratamientos que caben en el celular sin bajar. El resto se cuenta. */
 const CABEN = 5;
 
@@ -55,6 +55,9 @@ const MOTIVO_MAX = 2_000;
 
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Quién crea la cuenta. */
+type Quien = { nombre: string; email: string; prefijo: string; celular: string };
+
 /** El correo y el celular van a Meta solo como huella. */
 async function huellas({ email, prefijo, celular }: { email: string; prefijo: string; celular: string }) {
   const [em, ph] = await Promise.all([sha256(email.toLowerCase()), sha256((prefijo + celular).replace(/\D/g, ""))]);
@@ -63,8 +66,10 @@ async function huellas({ email, prefijo, celular }: { email: string; prefijo: st
 
 function medir(nombre: string, datos: Record<string, unknown> = {}) {
   try {
-    const w = window as unknown as { dataLayer?: unknown[] };
+    const w = window as unknown as { dataLayer?: unknown[]; clineraGa4?: (evento: string, datos: Record<string, unknown>) => void };
     (w.dataLayer = w.dataLayer || []).push({ event: nombre, ...datos });
+    // Directo a Google Analytics, sin depender de una etiqueta por evento. Nunca lleva datos de la persona.
+    if (shouldInitMetaPixel(location.hostname)) w.clineraGa4?.(nombre, { ...datos, page_path: location.pathname });
   } catch {
     /* El registro sigue aunque falle la medición. */
   }
@@ -106,7 +111,7 @@ function Ayuda({ pedir }: { pedir: () => void }) {
 
 export default function CrearCuenta() {
   const search = useSearch();
-  const [pedido, setPaso] = useState<Paso>("demo");
+  const [pedido, setPaso] = useState<Paso>("sitio");
   /** Lo que va después de «www.». */
   const [sitio, setSitio] = useState("");
   const [leyendo, setLeyendo] = useState(false);
@@ -130,12 +135,13 @@ export default function CrearCuenta() {
   const campoSitio = useRef<HTMLInputElement>(null);
   /** El paso de la vista previa en pantalla, hasta dónde llegó y si ya los pasó todos. */
   const [vista, setVista] = useState(0);
-  const visto = useRef({ hasta: 0, completa: false, desde: 0 });
+  const visto = useRef({ hasta: 0, demo: false, completa: false, desde: 0 });
   /** La demo ya pasó: al volver a ella no se espera de nuevo. */
   const [demoVista, setDemoVista] = useState(false);
-  /** Lo que se leyó del sitio mientras corría la demo. */
-  const trasDemo = useRef<Paso | null>(null);
-  const enDemo = useRef(true);
+  /** Lo que dejó para crear su cuenta. Se guarda al enviarlo, antes de la demo: si se va, igual queda. */
+  const inicio = useRef<{ clave: string; eventId: string; codigo: Promise<string>; medicion: Promise<unknown> | null } | null>(null);
+  /** Se pregunta el nombre de la clínica solo si no salió de su sitio. */
+  const [pideClinica, setPideClinica] = useState(true);
   /** En el celular la solicitud va en dos pantallas: qué necesita y quién es. */
   const [parte, setParte] = useState<1 | 2>(1);
   const pagina = useRef<HTMLDivElement>(null);
@@ -149,12 +155,13 @@ export default function CrearCuenta() {
       lectura.current?.abort();
       setLeyendo(false);
       const estado = e.state as { registro?: Paso; vista?: number; parte?: 1 | 2 } | null;
-      const destino = estado?.registro ?? "demo";
-      enDemo.current = destino === "demo";
+      const pedida = estado?.registro ?? "sitio";
+      // Al recargar se pierde lo que dejó: sin eso no se adelanta. Con eso, la demo y los pasos se ven en orden.
+      const destino = !["demo", "vista", "activar"].includes(pedida) ? pedida
+        : !inicio.current ? "sitio" : pedida !== "demo" && !visto.current.demo ? "demo" : pedida === "activar" && !visto.current.completa ? "vista" : pedida;
       setParte(estado?.parte ?? 1);
-      const falta = !visto.current.completa && (destino === "activar" || destino === "datos");
       setVista(Math.min(estado?.vista ?? 0, visto.current.hasta));
-      setPaso(falta ? "vista" : destino);
+      setPaso(destino);
     };
     const revivir = () => {
       saliendo.current = false;
@@ -170,11 +177,6 @@ export default function CrearCuenta() {
   }, []);
 
   function ir(p: Paso) {
-    // La lectura terminó antes que la demo: se muestra al tocar «Siguiente».
-    if (enDemo.current && (p === "hallazgo" || p === "vista")) {
-      trasDemo.current = p;
-      return;
-    }
     history.pushState({ ...(history.state as object | null), registro: p, vista: 0, parte: 1 }, "");
     setVista(0);
     setParte(1);
@@ -186,13 +188,19 @@ export default function CrearCuenta() {
     else medir("registro_paso", { paso: NUMERO[p] });
   }
 
-  /** Pasada la demo, sigue el sitio; o lo que ya se leyó, si la portada lo mandó escrito. */
+  /** Pasada la demo, los cuatro pasos de a uno. */
   function seguirDemo({ como, segundos }: FinDemo) {
     medir("registro_demo_fin", { como, segundos });
     setDemoVista(true);
-    enDemo.current = false;
-    ir(trasDemo.current ?? "sitio");
-    trasDemo.current = null;
+    visto.current.demo = true;
+    ir("vista");
+  }
+
+  /** Clínica, nombre, correo y celular, antes de mostrar la demo (Ricardo, 25-dic-2026). */
+  function pedirDatos() {
+    setError("");
+    setPideClinica(!nombre.trim());
+    ir("datos");
   }
 
   function enviar(e: FormEvent) {
@@ -242,7 +250,7 @@ export default function CrearCuenta() {
     setAviso(AVISO_LECTURA[r.motivo] ?? AVISO_LECTURA.sin_leer);
     if (r.motivo === "sin_leer" || r.motivo === "tope") {
       setFicha(null);
-      ir("vista");
+      pedirDatos();
     }
   }
 
@@ -262,7 +270,6 @@ export default function CrearCuenta() {
     const q = new URLSearchParams(search);
     if (!q.has("asistencia") || partio.current) return;
     partio.current = true;
-    enDemo.current = false;
     setNombre((q.get("clinica") || "").slice(0, 120));
     history.replaceState({ ...(history.state as object | null), registro: "asistencia" }, "");
     setPaso("asistencia");
@@ -277,7 +284,7 @@ export default function CrearCuenta() {
     setFicha(null);
     setSitioReal("");
     medir("registro_sitio", { resultado: "sin_sitio" });
-    ir("vista");
+    pedirDatos();
   }
 
   /** «Siguiente» pasa de a un paso; recién en el último se sigue a crear la cuenta. */
@@ -298,59 +305,72 @@ export default function CrearCuenta() {
     ir("activar");
   }
 
-  /** «Crear cuenta gratis»: antes de pasar a la app se piden el correo y el celular (Ricardo, 25-dic-2026). */
-  function pedirDatos() {
-    setError("");
-    medir("registro_elige", { opcion: "cuenta" });
-    ir("datos");
-  }
-
   function enviarDatos(e: FormEvent) {
     e.preventDefault();
-    const email = persona.email.trim(), celular = fonoOk(persona.prefijo, persona.celular);
+    const quien = persona.nombre.trim(), email = persona.email.trim(), celular = fonoOk(persona.prefijo, persona.celular);
+    if (!nombre.trim() || !quien) return setError(nombre.trim() ? "Escribe tu nombre." : "Escribe el nombre de tu clínica.");
     if (!CORREO.test(email)) return setError("Escribe tu correo completo, por ejemplo hola@tuclinica.cl.");
     if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[persona.prefijo] ?? ""}`);
     setError("");
-    void activar({ email, prefijo: persona.prefijo, celular });
+    guardar({ nombre: quien, email, prefijo: persona.prefijo, celular });
+    ir("demo");
+  }
+
+  /** Queda guardado una vez por cada dato distinto, aunque la persona vuelva atrás. No espera respuesta: sigue la demo. */
+  function guardar(de: Quien) {
+    const clinica = nombre.trim().slice(0, 120);
+    const clave = JSON.stringify([de, clinica]);
+    if (inicio.current?.clave === clave) return;
+    const con_sitio = ficha ? "si" : "no";
+    const eventId = inicio.current?.eventId ?? solicitud?.eventId ?? `registro_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+    medir("registro_datos", { con_sitio });
+    medir("registro_elige", { opcion: "cuenta" });
+    // Quien pidió asistencia ya se midió como tal.
+    const medicion = !solicitud && !inicio.current && shouldInitMetaPixel(location.hostname)
+      ? huellas(de).then((userData) => dispararEventoValor("RegistroIniciado", { con_sitio }, { eventId, userData })) : (inicio.current?.medicion ?? null);
+    inicio.current = { clave, eventId, codigo: guardarInicio(de, eventId, clinica), medicion };
   }
 
   /** Avisa que empezó su registro y devuelve el código con que la app precarga el correo y el celular ("" si no llega a tiempo). */
-  async function guardarInicio(de: { email: string; prefijo: string; celular: string }, eventId: string, clinica: string): Promise<string> {
+  async function guardarInicio(de: Quien, eventId: string, clinica: string): Promise<string> {
     const q = new URLSearchParams(search);
-    const pedido = fetch("/api/registro-iniciado", {
+    return fetch("/api/registro-iniciado", {
       method: "POST",
       keepalive: true,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...Object.fromEntries(campaign()),
-        correo: de.email, prefijo: de.prefijo, celular: de.celular, clinica, sitio_web: sitioReal, event_id: eventId,
+        nombre: de.nombre, correo: de.email, prefijo: de.prefijo, celular: de.celular, clinica, sitio_web: sitioReal, event_id: eventId,
         desde: q.get("desde") || "/crear-cuenta", plan_interes: q.get("plan_interes") || "gratis",
       }),
     }).then(async (r) => (r.ok ? String((await r.json()).codigo || "") : "")).catch(() => "");
-    return Promise.race([pedido, new Promise<string>((f) => setTimeout(f, ESPERA_CODIGO_MS, ""))]);
   }
 
-  /** Abre la cuenta Gratis en la app con lo que la persona ya escribió. */
-  async function activar(de: { email: string; prefijo: string; celular: string }) {
-    if (saliendo.current) return;
+  /** Abre la cuenta Gratis en la app con lo que la persona ya dejó. */
+  async function activar() {
+    const de = inicio.current;
+    if (!de || saliendo.current) return;
     saliendo.current = true;
     setYendo(true);
     const q = new URLSearchParams(search);
-    const con_sitio = ficha ? "si" : "no";
-    const clinica = (nombre.trim() || q.get("clinica") || "").slice(0, 120);
-    const eventId = solicitud?.eventId ?? `registro_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     medir("registro_ir_app", {
       plan: "gratis",
       plan_interes: q.get("plan_interes") || "gratis",
       source_path: q.get("desde") || "/crear-cuenta",
-      con_sitio,
+      con_sitio: ficha ? "si" : "no",
     });
-    // Se espera a la medición, pero poco: el registro sigue aunque falle. Quien pidió asistencia ya se midió como tal.
-    const medicion = !solicitud && shouldInitMetaPixel(location.hostname)
-      ? Promise.race([huellas(de).then((userData) => dispararEventoValor("RegistroIniciado", { con_sitio }, { eventId, userData })), new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))])
-      : null;
-    const [codigo] = await Promise.all([guardarInicio(de, eventId, clinica), medicion]);
-    location.assign(urlAlta("gratis", eventId, clinica, codigo));
+    // Casi siempre ya están, porque salieron antes de la demo. Si no, se espera poco: el registro sigue igual.
+    const [codigo] = await Promise.all([
+      Promise.race([de.codigo, new Promise<string>((f) => setTimeout(f, ESPERA_CODIGO_MS, ""))]),
+      de.medicion && Promise.race([de.medicion, new Promise((f) => setTimeout(f, ESPERA_MEDICION_MS))]),
+    ]);
+    location.assign(urlAlta("gratis", de.eventId, nombre.trim().slice(0, 120), codigo));
+  }
+
+  /** Pidió asistencia y además quiere su cuenta: ya dejó los cuatro datos, así que sigue la demo. */
+  function trasSolicitud() {
+    guardar({ nombre: solicitud!.datos.nombre, email: solicitud!.datos.email, prefijo: solicitud!.datos.prefijo, celular: solicitud!.datos.celular });
+    ir("demo");
   }
 
   function pedirAsistencia() {
@@ -363,21 +383,22 @@ export default function CrearCuenta() {
   /** Desde el formulario se puede volver a lo principal, sin perder lo escrito. */
   function mejorCuenta() {
     setError("");
-    if (!demoVista) enDemo.current = true;
-    ir(visto.current.completa ? "activar" : ficha ? "hallazgo" : demoVista ? "sitio" : "demo");
+    ir(visto.current.completa ? "activar" : ficha ? "hallazgo" : "sitio");
   }
 
   /** Solo en el celular: del motivo a los datos de contacto. */
   function seguirMotivo() {
     if (persona.motivo.trim().length < MOTIVO_MIN) return setError(FALTA_MOTIVO);
     setError("");
+    // Ya dejó sus datos para crear la cuenta: no se le piden otra vez.
+    if (inicio.current) return void enviarAsistencia();
     history.pushState({ ...(history.state as object | null), registro: "asistencia", parte: 2 }, "");
     setParte(2);
   }
 
   /** La otra salida: guarda la solicitud como lead, con lo que ya respondió y su campaña. */
-  async function enviarAsistencia(e: FormEvent) {
-    e.preventDefault();
+  async function enviarAsistencia(e?: FormEvent) {
+    e?.preventDefault();
     if (mandando.current) return;
     const { prefijo } = persona;
     const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim(), motivo = persona.motivo.trim();
@@ -447,6 +468,16 @@ export default function CrearCuenta() {
       </span>
     </div>
   );
+  const campoNombre = (
+    <label className={`${s.campo} ${s.medioAncho}`}>Tu nombre
+      <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
+    </label>
+  );
+  const campoClinica = (
+    <label className={`${s.campo} ${s.medioAncho}`}>Nombre de la clínica
+      <input name="clinica" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="organization" required maxLength={120} />
+    </label>
+  );
   const campoCorreo = (
     <label className={s.campo}>Tu correo
       <input name="email" type="email" inputMode="email" value={persona.email} onChange={(e) => setPersona({ ...persona, email: e.target.value })} autoComplete="email" autoCapitalize="none" required maxLength={120} />
@@ -460,7 +491,14 @@ export default function CrearCuenta() {
       <p className={s.mano}><b>Ten a mano:</b> {TEN_A_MANO}</p>
     </>
   );
-  const escena = <EscenaVista id={VISTA_PREVIA[vista].id} texto={VISTA_PREVIA[vista].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />;
+  const escena = (
+    <>
+      <EscenaVista id={VISTA_PREVIA[vista].id} texto={VISTA_PREVIA[vista].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />
+      {VISTA_PREVIA[vista].app && (
+        <p className={s.app} data-registro-app><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.8" /><path d="M10.5 18.5h3" /></svg><span>{VISTA_PREVIA[vista].app}</span></p>
+      )}
+    </>
+  );
 
   return (
     <div ref={pagina} className={s.page} data-registro={paso}>
@@ -469,12 +507,10 @@ export default function CrearCuenta() {
           <header className={s.cab}>
             <Link href="/" aria-label="Clinera, inicio"><Wordmark size={22} /></Link>
             <a className={s.enlace} href="https://app.clinera.io/auth/login">Ya tengo cuenta</a>
-            {paso !== "demo" && paso !== "sitio" && <button type="button" className={`${s.enlace} ${s.atrasCel}`} onClick={() => history.back()}>Atrás</button>}
+            {paso !== "sitio" && <button type="button" className={`${s.enlace} ${s.atrasCel}`} onClick={() => history.back()}>Atrás</button>}
           </header>
           <i className={s.hilo} aria-hidden="true"><i style={{ width: `${Math.round(((PANTALLA[paso] + (paso === "vista" ? vista : 0)) / PANTALLAS) * 100)}%` }} /></i>
           <div ref={raiz} tabIndex={-1} className={s.paso} key={paso}>
-            {paso === "demo" && <DemoInicio vista={demoVista} alSeguir={seguirDemo} />}
-
             {paso === "sitio" && (
               <>
                 <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica.</span></h1>
@@ -511,9 +547,11 @@ export default function CrearCuenta() {
                   {ficha.sedes.length > 0 && <p className={s.leido}><b>{ficha.sedes.length === 1 ? "Sede" : "Sedes"}</b>{ficha.sedes.map((x) => x.valor).join(" · ")}</p>}
                   {equipo > 0 && <p className={s.leido}><b>Atienden</b>{ficha.equipo.map((x) => x.valor).join(", ")}</p>}
                 </div>
-                <button type="button" className={s.boton} onClick={() => ir("vista")} data-registro-seguir>Siguiente</button>
+                <button type="button" className={s.boton} onClick={pedirDatos} data-registro-seguir>Siguiente</button>
               </>
             )}
+
+            {paso === "demo" && <DemoInicio vista={demoVista} alPartir={() => medir("registro_demo_inicio", { repetida: demoVista ? "si" : "no" })} alSeguir={seguirDemo} />}
 
             {paso === "vista" && (
               <>
@@ -540,21 +578,23 @@ export default function CrearCuenta() {
                 <h1 className={s.titulo}>Tu cuenta está <span className={s.grad}>a un paso.</span></h1>
                 <p className={s.bajada}>{OPCIONES.cuenta.texto}</p>
                 <div className={`${s.soloCel} ${s.medio}`}>{enLaApp}</div>
-                <button type="button" className={`${s.boton} ${s.botonSolo}`} onClick={pedirDatos} data-registro-activar>{OPCIONES.cuenta.boton}</button>
+                <button type="button" className={`${s.boton} ${s.botonSolo}`} onClick={() => void activar()} disabled={yendo} data-registro-activar>{yendo ? "Abriendo tu cuenta…" : OPCIONES.cuenta.boton}</button>
               </>
             )}
 
             {paso === "datos" && (
               <>
-                <h1 className={s.titulo}>¿Con qué correo <span className={s.grad}>creas tu cuenta?</span></h1>
-                <form className={s.formulario} onSubmit={enviarDatos} noValidate data-registro-form-datos>
+                <h1 className={s.titulo}>¿A nombre de quién <span className={s.grad}>va la cuenta?</span></h1>
+                <form className={s.formulario} onSubmit={enviarDatos} noValidate data-registro-form-datos data-dos={pideClinica || undefined}>
                   <div className={`${s.campos} ${s.medio}`}>
+                    {pideClinica && campoClinica}
+                    {campoNombre}
                     {campoCorreo}
                     {campoCelular}
                     {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
                   </div>
-                  <button type="submit" className={s.boton} disabled={yendo} data-registro-ir>{yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta"}</button>
-                  <p className={s.privacidad} data-registro-privacidad>Guardamos tu correo y tu celular para crear tu cuenta y ayudarte si no alcanzas a terminarla. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></p>
+                  <button type="submit" className={s.boton} data-registro-ir>Siguiente</button>
+                  <p className={s.privacidad} data-registro-privacidad>Guardamos estos datos para crear tu cuenta y ayudarte si no alcanzas a terminarla. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></p>
                 </form>
               </>
             )}
@@ -573,17 +613,13 @@ export default function CrearCuenta() {
                     <textarea name="motivo" rows={5} value={persona.motivo} onChange={(e) => setPersona({ ...persona, motivo: e.target.value })} required maxLength={MOTIVO_MAX}
                       placeholder="Cuéntanos de tu clínica, qué quieres resolver y en qué necesitas ayuda." />
                   </label>
-                  <label className={`${s.campo} ${s.medioAncho}`}>Tu nombre
-                    <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
-                  </label>
+                  {campoNombre}
                   {campoCelular}
                   {campoCorreo}
-                  <label className={`${s.campo} ${s.medioAncho}`}>Nombre de la clínica
-                    <input name="clinica" value={nombre} onChange={(e) => setNombre(e.target.value)} autoComplete="organization" required maxLength={120} />
-                  </label>
+                  {campoClinica}
                   {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
                   </div>
-                  <button type="button" className={`${s.boton} ${s.sigueCel}`} onClick={seguirMotivo} data-registro-motivo-seguir>Siguiente</button>
+                  <button type="button" className={`${s.boton} ${s.sigueCel}`} onClick={seguirMotivo} disabled={enviando} data-registro-motivo-seguir>{enviando ? "Enviando…" : "Siguiente"}</button>
                   <button type="submit" className={s.boton} disabled={enviando}>{enviando ? "Enviando…" : OPCIONES.asistencia.boton}</button>
                 </form>
                 <button type="button" className={s.enlace} onClick={mejorCuenta} data-registro-mejor-cuenta>Mejor creo mi cuenta gratis</button>
@@ -594,8 +630,8 @@ export default function CrearCuenta() {
               <div role="status" data-registro-recibida>
                 <h1 className={s.titulo}>Recibimos <span className={s.grad}>tu solicitud.</span></h1>
                 <p className={s.bajada}>Vamos a leer lo que nos contaste y te respondemos a <span className={s.junto}>{solicitud.datos.email}</span>.</p>
-                <button type="button" className={s.botonClaro} onClick={() => void activar(solicitud.datos)} disabled={yendo} data-registro-activar>
-                  {yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta mientras tanto"}
+                <button type="button" className={s.botonClaro} onClick={trasSolicitud} data-registro-activar>
+                  Crear mi cuenta mientras tanto
                 </button>
                 <p className={s.nota}>Sin tarjeta. Usa el mismo correo, así no repites tus datos.</p>
               </div>
@@ -603,9 +639,9 @@ export default function CrearCuenta() {
             {(paso === "sitio" || paso === "hallazgo" || paso === "activar") && <Ayuda pedir={pedirAsistencia} />}
           </div>
           <div className={s.avance}>
-            <p>{paso === "demo" ? "Demo de 20 segundos" : paso === "vista" ? "Vista previa" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
+            <p>{paso === "demo" ? "Demo de 20 segundos" : paso === "vista" ? "Vista previa" : paso === "activar" ? "Último paso" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
             <span role="presentation">{[1, 2, 3].map((x) => <i key={x} data-on={x <= NUMERO[paso] || undefined} />)}</span>
-            {paso !== "demo" && paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
+            {paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
           </div>
         </main>
 
@@ -636,7 +672,7 @@ export default function CrearCuenta() {
           {paso === "vista" && <><Globo>{VISTA_PREVIA[vista].texto}</Globo>{escena}</>}
           {(paso === "activar" || paso === "datos") && (
             <>
-              <Globo>{paso === "datos" ? "Usa este mismo correo en la app: ahí te llega el código para entrar." : "Si la creas tú, al entrar la app te pide dos cosas. Después vienen los cuatro pasos que viste."}</Globo>
+              <Globo>{paso === "datos" ? "Después te mostramos en 20 segundos cómo funciona. Usa este mismo correo en la app: ahí te llega el código para entrar." : "Usa el mismo correo que dejaste. Al entrar, la app te pide dos cosas; después vienen los cuatro pasos que viste."}</Globo>
               {enLaApp}
             </>
           )}

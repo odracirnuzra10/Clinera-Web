@@ -81,6 +81,9 @@
 .vistaCel{display:none}
 .escena{height:306px;box-sizing:border-box;padding:20px 22px 22px;font-size:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(40,20,90,.06),0 30px 60px -40px rgba(60,20,120,.55);animation:entra .35s cubic-bezier(.2,.8,.2,1)}
 .escena .agendaTit{margin-bottom:14px}
+/* La app del celular: un dato, no un botón. */
+.app{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.4;color:var(--ink2);text-align:left}
+.app svg{flex:none;width:26px;height:26px;fill:none;stroke:#7C3AED;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .filas{display:grid;gap:10px}
 .filas li{display:flex;align-items:center;gap:14px;min-height:66px;padding:0 16px;border-radius:16px;background:#F8F8FC;box-sizing:border-box;animation:entra .4s both}
 .filas li>svg{flex:none;width:28px;height:28px}
@@ -169,7 +172,7 @@
   .panel,.preguntas,.avance{display:none}
   .cab{flex:none;min-height:48px}
   .cab .enlace{font-size:14.5px}
-  .page:not([data-registro="demo"],[data-registro="sitio"]) .cab a.enlace{display:none}
+  .page:not([data-registro="sitio"]) .cab a.enlace{display:none}
   .cab .atrasCel{display:inline-flex;margin-left:auto}
   .hilo{flex:none;display:block;height:4px;border-radius:9px;background:#E9E9F1;overflow:hidden}
   .hilo i{display:block;height:100%;border-radius:9px;background:var(--g);transition:width .3s}
@@ -181,6 +184,8 @@
   .titulo .grad{display:inline-block;white-space:nowrap}
   .bajada{margin-top:8px!important;font-size:16.5px;line-height:1.4}
   .boton,.botonClaro{min-height:52px;padding:8px 16px;font-size:17.5px}
+  .error{font-size:14.5px;line-height:1.35}
+  .campos:has(.error){gap:8px 10px!important}
   .paso>.enlace{margin:0 auto;font-size:clamp(13.5px,3.9vw,15px);padding:0;white-space:nowrap}
   .aviso{margin:10px 0 0!important;padding:9px 13px}
 
@@ -217,7 +222,9 @@
   .tituloCel{display:block;margin-top:4px!important}
   .bajadaCel{display:block}
   .vistaCel{display:grid;align-content:center;margin:10px 0 12px;text-align:left}
-  .vistaCel>*{padding:16px 14px;border-radius:20px;background:#F3F0FE;box-shadow:none}
+  .vistaCel{gap:12px}
+  .vistaCel>.escena{padding:16px 14px;border-radius:20px;background:#F3F0FE;box-shadow:none}
+  .app{gap:10px;padding:0 4px;font-size:15px;line-height:1.35}
   .escena{height:auto}
   .escena .agendaTit{margin-bottom:10px;font-size:16px}
   .filas{gap:7px}
@@ -238,6 +245,11 @@
   .botonSolo{margin:0}
 
   /* La solicitud, en dos pantallas. */
+  /* Clínica y nombre comparten fila: así caben los cuatro datos, también con el teclado abierto. */
+  .formulario[data-dos]>.campos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+  .formulario[data-dos] :is(.campo,.error){grid-column:1/-1}
+  .formulario[data-dos] .campo.medioAncho{grid-column:auto}
+  .formulario[data-dos] .campo.medioAncho input{padding:0 12px}
   .formulario[data-parte]>.campos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
   .formulario[data-parte] .campo{grid-column:1/-1;order:3}
   .formulario[data-parte] .campo.medioAncho{grid-column:auto;order:2}
@@ -261,6 +273,10 @@
   .page[data-teclado] .fono{margin-top:3px}
   .page[data-teclado] .fono :is(input,select){margin-top:0}
   .page[data-teclado] .boton{min-height:46px}
+  .page[data-teclado] .campos:has(.error) .campo{font-size:13px;line-height:1.2}
+  .page[data-teclado] .campos:has(.error) .campo :is(input,select){height:38px;margin-top:2px}
+  .page[data-teclado] .campos:has(.error) .fono{margin-top:2px}
+  .page[data-teclado] .error{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 /* Pantallas bajas: 360 × 640 con las barras del navegador, por ejemplo. */
 @media (max-width:900px) and (max-height:600px){
@@ -268,7 +284,7 @@
   .titulo{font-size:clamp(23px,6.8vw,30px)}
   .bajada{margin-top:6px!important;font-size:15.5px}
   .vistaCel{margin:8px 0 10px}
-  .vistaCel>*{padding:12px}
+  .vistaCel>.escena{padding:12px}
   .soloCel{gap:10px;margin:8px 0}
   .soloCel .pasosApp{gap:8px}
   .hallado{gap:11px;margin-block:12px 10px}

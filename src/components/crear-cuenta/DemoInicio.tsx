@@ -1,6 +1,6 @@
 "use client";
 
-// Lo primero al crear la cuenta: cómo funciona, en 20 segundos (Ricardo, 25-dic-2026). Sin audio. «Siguiente» está siempre a la vista
+// Después de dejar sus datos y antes de crear la cuenta: cómo funciona, en 20 segundos (Ricardo, 25-dic-2026). Sin audio. «Siguiente» está siempre a la vista
 // y se activa cuando termina. Si el video no parte o se queda pegado, se activa igual: nadie se queda sin poder seguir.
 
 import { useEffect, useRef, useState } from "react";
@@ -13,10 +13,11 @@ const CELULAR = "(max-width: 900px)";
 
 export type FinDemo = { como: "completa" | "sin_video" | "antes"; segundos: number };
 
-export default function DemoInicio({ vista, alSeguir }: { vista: boolean; alSeguir: (f: FinDemo) => void }) {
+export default function DemoInicio({ vista, alPartir, alSeguir }: { vista: boolean; alPartir: () => void; alSeguir: (f: FinDemo) => void }) {
   const video = useRef<HTMLVideoElement>(null);
   const pausado = useRef(false);
   const completa = useRef(false);
+  const partio = useRef(false);
   const [resta, setResta] = useState<number>(DEMO_INICIO.segundos);
   const [libre, setLibre] = useState(vista || !DEMO_INICIO.obligatoria);
   const [anda, setAnda] = useState(false);
@@ -73,7 +74,7 @@ export default function DemoInicio({ vista, alSeguir }: { vista: boolean; alSegu
       <div className={`${s.medio} ${s.demo}`}>
         <video ref={video} muted playsInline preload="none" disablePictureInPicture aria-label={DEMO_INICIO.descripcion} data-registro-demo
           onTimeUpdate={(e) => setResta(Math.max(0, Math.ceil((e.currentTarget.duration || DEMO_INICIO.segundos) - e.currentTarget.currentTime)))}
-          onPlaying={() => setAnda(true)} onPause={() => setAnda(false)} onError={() => setLibre(true)}
+          onPlaying={() => { setAnda(true); if (!partio.current) { partio.current = true; alPartir(); } }} onPause={() => setAnda(false)} onError={() => setLibre(true)}
           onEnded={() => { completa.current = true; setAnda(false); setLibre(true); }} />
         <button type="button" onClick={alternar} aria-label={anda ? "Pausar la demo" : "Reproducir la demo"}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d={anda ? "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" : "M8 5l11 7-11 7z"} /></svg>
