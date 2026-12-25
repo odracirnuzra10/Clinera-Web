@@ -28,30 +28,35 @@ test("el hero tiene un solo botón y se ve sin bajar", async ({ page }) => {
   }
 });
 
-for (const width of [390, 1440]) {
-  test(`el recorrido muestra la pantalla de cada paso a ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 844 });
+test("en computador, el recorrido muestra la pantalla de cada paso", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const pasos = page.locator("#como .paso");
+  await expect(pasos).toHaveCount(RECORRIDO.length);
+  for (const [i, p] of RECORRIDO.entries()) {
+    await pasos.nth(i).locator("h3").evaluate((el) => scrollBy(0, el.getBoundingClientRect().top - innerHeight * 0.45));
+    await expect(page.locator("#como [data-escena][data-on]")).toHaveAttribute("data-escena", p.id);
+  }
+});
+
+for (const width of [375, 390, 430, 440, 768]) {
+  test(`a ${width}px ningún texto del recorrido pasa bajo el dibujo, en ningún punto ni con la barra del navegador abierta o escondida`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 760 });
     await page.goto("/", { waitUntil: "networkidle" });
-    const pasos = page.locator("#como .paso");
-    await expect(pasos).toHaveCount(RECORRIDO.length);
-    for (const [i, p] of RECORRIDO.entries()) {
-      await pasos.nth(i).locator("h3").evaluate((el, alto) => scrollBy(0, el.getBoundingClientRect().top - innerHeight * alto), width > 900 ? 0.45 : 0.65);
-      await expect(page.locator("#como [data-escena][data-on]")).toHaveAttribute("data-escena", p.id);
+    await expect(page.locator("#como [data-cuadro]")).toHaveCount(RECORRIDO.length);
+    const { desde, hasta } = await page.locator("#como").evaluate((el) => ({ desde: el.getBoundingClientRect().top + scrollY - innerHeight, hasta: el.getBoundingClientRect().bottom + scrollY }));
+    for (let y = desde, n = 0; y < hasta; y += 90, n += 1) {
+      if (n % 6 === 0) await page.setViewportSize({ width, height: n % 12 ? 640 : 760 });
+      const cruces = await page.evaluate((alto) => {
+        scrollTo({ top: alto, behavior: "instant" });
+        const cajas = (q: string) => [...document.querySelectorAll(`#como ${q}`)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+        const dibujos = [...cajas("[data-cuadro]"), ...cajas("[class*=escena]")];
+        return cajas(".paso > :is(h3, p, a)").filter((t) => dibujos.some((d) => t.left < d.right && d.left < t.right && t.top < d.bottom && d.top < t.bottom)).length;
+      }, y);
+      expect(cruces, `a ${y}px`).toBe(0);
     }
   });
 }
-
-test("al deslizar rápido en el celular, la pieza que se ve es la del texto y no queda atrasada", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 664 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  const pasos = page.locator("#como .paso");
-  for (const i of [0, 3, 6, 2]) {
-    await pasos.nth(i).locator("h3").evaluate((el) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * 0.62, behavior: "instant" }));
-    await page.waitForTimeout(500);
-    const opacidades = await page.locator("#como [data-escena]").evaluateAll((x) => x.map((e) => Number((e as HTMLElement).style.opacity)));
-    expect(opacidades.map((o) => Math.round(o))).toEqual(RECORRIDO.map((_, k) => (k === i ? 1 : 0)));
-  }
-});
 
 test("los planes cambian entre anual y mensual", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
