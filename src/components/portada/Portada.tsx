@@ -50,44 +50,108 @@ function useVisto<T extends Element>(): [React.RefObject<T | null>, boolean] {
   return [ref, visto];
 }
 
+/** Suaviza la llegada y la salida de cada pieza. */
+const suave = (t: number) => t * t * (3 - 2 * t);
+const entre = (x: number) => Math.min(1, Math.max(0, x));
+
+/**
+ * El recorrido va pegado al desplazamiento, sin animaciones por tiempo: así la pieza que se ve es siempre la del texto,
+ * aunque en el celular se deslice rápido (Ricardo, 24-dic-2026: «en móvil se rompe la animación»).
+ * `avance` es continuo: −1 es el plano completo, 2 es la tercera pieza y 2,5 va a medio camino de la cuarta.
+ */
 function Recorrido() {
   const escena = useRef<HTMLDivElement>(null);
+  const mundo = useRef<HTMLDivElement>(null);
   const pasos = useRef<HTMLOListElement>(null);
   const [n, setN] = useState(-1);
-  const [caja, setCaja] = useState({ w: 700, h: 600 });
+  const [camino, setCamino] = useState(-1);
 
   useEffect(() => {
-    let cuadro = 0;
-    const medir = () => {
-      cuadro = 0;
-      const el = escena.current, lista = pasos.current;
-      if (!el || !lista) return;
-      const { width, height } = el.getBoundingClientRect();
-      if (width) setCaja((c) => (Math.abs(c.w - width) + Math.abs(c.h - height) < 1 ? c : { w: width, h: height }));
-      // En el celular el plano queda arriba, así que el paso que manda es el que está bajo él.
-      const linea = innerHeight * (innerWidth <= 900 ? 0.8 : 0.62);
-      let k = -1;
-      [...lista.children].forEach((li, i) => { if (li.getBoundingClientRect().top < linea) k = i; });
-      setN(k);
-    };
-    const pedir = () => { if (!cuadro) cuadro = requestAnimationFrame(medir); };
-    medir();
-    addEventListener("scroll", pedir, { passive: true });
-    addEventListener("resize", pedir);
-    return () => { removeEventListener("scroll", pedir); removeEventListener("resize", pedir); cancelAnimationFrame(cuadro); };
-  }, []);
+    const caja = escena.current, m = mundo.current, lista = pasos.current;
+    if (!caja || !m || !lista) return;
+    const sinMovimiento = quieto();
+    const pantallas = RECORRIDO.map((p) => m.querySelector<HTMLElement>(`[data-escena="${p.id}"]`));
+    const conZoom = CSS.supports("zoom", "1");
+    let cuadro = 0, antes = 0, ancho = 0, alto = 0, avance = -1, meta = -1;
+    let cerca = 1, lejos = 1, capa = 1;
 
-  const foco = n < 0 ? { x: MUNDO.ancho / 2, y: MUNDO.alto / 2 } : PIEZAS[RECORRIDO[n].id];
-  const zoom = n < 0 ? Math.min(caja.w / (MUNDO.ancho - 40), caja.h / (MUNDO.alto - 40)) : Math.min(caja.w / 470, caja.h / 452);
-  const camara = { transform: `translate(${caja.w / 2 - foco.x * zoom}px, ${caja.h / 2 - foco.y * zoom}px) scale(${zoom})` };
+    const medir = () => {
+      const chico = innerWidth <= 900;
+      // La barra del navegador del celular cambia el alto al deslizar: ahí solo cuenta si cambió el ancho.
+      if (!chico || ancho !== innerWidth) alto = innerHeight;
+      ancho = innerWidth;
+      const w = caja.clientWidth, h = caja.clientHeight;
+      cerca = Math.min(w / 470, h / (chico ? 372 : 452));
+      lejos = Math.min(w / (MUNDO.ancho - 40), h / (MUNDO.alto - 40));
+      // El plano se dibuja al tamaño en que se mira: nítido, y una capa chica en el celular.
+      capa = conZoom ? Math.min(1.25, cerca) : 1;
+      m.style.setProperty("zoom", String(capa));
+    };
+
+    const leer = () => {
+      const chico = ancho <= 900;
+      const piso = chico ? caja.offsetHeight + 68 : 0;
+      const entra = chico ? alto : alto * 0.88;
+      const llega = chico ? piso + (alto - piso) * 0.5 : alto * 0.58;
+      let k = -1;
+      for (const li of lista.children) {
+        const t = entre((entra - li.getBoundingClientRect().top) / (entra - llega));
+        if (!t) break;
+        k += sinMovimiento ? Math.round(t) : suave(t);
+      }
+      meta = k;
+    };
+
+    const pintar = () => {
+      const i = Math.min(RECORRIDO.length - 1, Math.floor(avance)), t = avance - i;
+      const punto = (j: number) => (j < 0 ? { x: MUNDO.ancho / 2, y: MUNDO.alto / 2, z: lejos } : { ...PIEZAS[RECORRIDO[j].id], z: cerca });
+      const a = punto(i), b = punto(Math.min(RECORRIDO.length - 1, i + 1));
+      const x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t - (i < 0 ? 18 * t : 18);
+      const z = a.z * (b.z / a.z) ** t * (i < 0 ? 1 : 1 - 0.1 * Math.sin(Math.PI * t));
+      m.style.transform = `scale(${z / capa}) translate(${(-100 * x) / MUNDO.ancho}%, ${(-100 * y) / MUNDO.alto}%)`;
+      pantallas.forEach((el, j) => {
+        if (!el) return;
+        const o = entre(1.5 - 2.6 * Math.abs(avance - j));
+        el.style.opacity = String(o);
+        el.style.visibility = o ? "visible" : "hidden";
+        el.style.transform = `translate(-50%, -50%) scale(${0.94 + 0.06 * o})`;
+      });
+      setN(Math.round(avance));
+      // El camino se adelanta a la cámara: cuando ella parte, el trazo ya llega a la pieza que viene.
+      setCamino(Math.ceil(avance - 0.02));
+    };
+
+    const seguir = (ahora: number) => {
+      leer();
+      const dt = antes ? Math.min(64, ahora - antes) : 16;
+      const d = meta - avance;
+      avance = sinMovimiento || Math.abs(d) < 0.002 ? meta : avance + d * (1 - Math.exp(-dt / 55));
+      pintar();
+      antes = ahora;
+      cuadro = avance === meta ? 0 : requestAnimationFrame(seguir);
+      if (!cuadro) antes = 0;
+    };
+    const pedir = () => { if (!cuadro) cuadro = requestAnimationFrame(seguir); };
+    const cambiar = () => { medir(); pedir(); };
+
+    medir();
+    leer();
+    avance = meta;
+    pintar();
+    const ro = new ResizeObserver(cambiar);
+    ro.observe(caja);
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", cambiar);
+    return () => { ro.disconnect(); removeEventListener("scroll", pedir); removeEventListener("resize", cambiar); cancelAnimationFrame(cuadro); };
+  }, []);
 
   return (
     <section className={s.recorrido} id="como" data-home2="relato" aria-labelledby="po-como">
       <h2 id="po-como" className={s.h2}>Este es el día de <span className={s.grad}>tu clínica.</span></h2>
       <div className={s.dos}>
         <div className={s.escena} ref={escena} aria-hidden="true">
-          <div className={s.mundo} style={camara}>
-            <Plano avance={n}>
+          <div className={s.mundo} ref={mundo}>
+            <Plano avance={camino}>
               {RECORRIDO.map((p, i) => (
                 <div key={p.id} className={s.pantalla} data-escena={p.id} data-on={i === n || undefined} style={{ left: PIEZAS[p.id].x, top: PIEZAS[p.id].y - 12 }}>{ESCENAS[p.id]}</div>
               ))}
