@@ -54,7 +54,7 @@ function Agenda({ nombre, tratamientos, equipo, leyendo }: { nombre: string; tra
         {DIAS.map((d, i) => <b key={d} style={{ gridArea: `1/${i + 2}` }}>{d}</b>)}
         {HORAS.map((h, i) => <time key={h} style={{ gridArea: `${i + 2}/1` }}>{h}</time>)}
         {CITAS.map(([d, h], i) => (
-          <i key={`${d}-${h}`} data-c={i % 3} style={{ gridArea: `${h + 2}/${d + 2}` }}>{tratamientos[i % tratamientos.length]}<small>{equipo[i % equipo.length]}</small></i>
+          <i key={`${d}-${h}`} data-c={i % 3} style={{ gridArea: `${h + 2}/${d + 2}` }}><span>{tratamientos[i % tratamientos.length]}</span><small>{equipo[i % equipo.length]}</small></i>
         ))}
       </div>
     </div>
@@ -200,7 +200,7 @@ export default function CrearCuenta() {
   return (
     <div className={s.page} data-registro={paso}>
       <div className={s.partida}>
-        <main className={s.lado}>
+        <main id="contenido" className={s.lado}>
           <header className={s.cab}>
             <Link href="/" aria-label="Clinera, inicio"><Wordmark size={22} /></Link>
             <a className={s.enlace} href="https://app.clinera.io/auth/login">Ya tengo cuenta</a>

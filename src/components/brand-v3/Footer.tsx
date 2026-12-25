@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import CtaPar from "@/components/cta/CtaPar";
 import { Wordmark } from "./Brand";
+import "./Footer.css";
 
 type Col = { t: string; l: Array<[string, string, boolean?]> };
 
@@ -69,207 +71,75 @@ const cols: Col[] = [
   },
 ];
 
+const externo = (href: string) => href.startsWith("http") || href.endsWith(".txt");
+
+/** Pie del sitio. En el celular cada grupo se abre con un toque; los enlaces van siempre en el HTML. */
 export default function FooterV3() {
-  const linkEl = (label: string, href: string, highlight = false) => {
-    const style = {
-      fontFamily: "Inter",
-      fontSize: 14,
-      color: highlight ? "#2563EB" : "#0A0A0A",
-      textDecoration: "none",
-    } as const;
-    const external =
-      href.startsWith("http") || href.startsWith("mailto:") || href.endsWith(".txt");
-    if (external) {
-      return (
-        <a key={label} href={href} style={style} className="footer-v3-link">
-          {label}
-        </a>
-      );
-    }
-    return (
-      <Link key={label} href={href} style={style} className="footer-v3-link">
-        {label}
-      </Link>
-    );
-  };
+  const [abierto, setAbierto] = useState<number | null>(null);
 
   return (
-    <footer
-      style={{
-        background: "#FAFAFA",
-        // Mismo margen lateral que el menú (Ricardo, 19-dic-2026): el pie y el menú miden 1200 px de contenido.
-        padding: "72px 40px 32px",
-        borderTop: "1px solid #F0F0F0",
-      }}
-    >
+    <footer className="footer-v3">
       {/* Ricardo, 4-nov-2026: sin el flotante «Ver demo»; el sitio invita a dos acciones, las del par. */}
-      <div
-        className="footer-v3-grid"
-        style={{
-          maxWidth: 1200,
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "1.6fr repeat(5, 1fr)",
-          gap: 32,
-        }}
-      >
-        <div>
+      <div className="footer-v3-grid">
+        <div className="footer-v3-marca">
           <Wordmark size={22} />
-          <div
-            style={{
-              fontFamily: "Inter",
-              fontSize: 14,
-              color: "#4B5563",
-              lineHeight: 1.55,
-              maxWidth: 300,
-              marginTop: 14,
-            }}
-          >
+          <p className="footer-v3-frase">
             Metodología PMFC: propuesta de valor, marketing, framework comercial y Clinera, el software con IA. Para clínicas que quieren más rentabilidad, no solo más pacientes.
+          </p>
+          <div className="footer-v3-cta">
+            <CtaPar tam="sm" apilado />
           </div>
-          <CtaPar tam="sm" apilado style={{ marginTop: 18, maxWidth: 260 }} />
-          <div
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              marginTop: 18,
-              background: "#ECFDF5",
-              border: "1px solid #A7F3D0",
-              padding: "6px 12px",
-              borderRadius: 999,
-            }}
-          >
-            <span
-              className="live-dot"
-              style={{
-                display: "inline-block",
-                width: 8,
-                height: 8,
-                borderRadius: 999,
-                background: "#10B981",
-              }}
-            />
-            <span
-              style={{
-                fontFamily: "Inter",
-                fontSize: 13,
-                color: "#065F46",
-                fontWeight: 500,
-              }}
-            >
-              +1.500 clínicas en 10 años
-            </span>
-          </div>
+          <p className="footer-v3-dato">
+            <span className="live-dot" aria-hidden="true" />
+            +1.500 clínicas en 10 años
+          </p>
         </div>
 
-        {cols.map((c) => (
-          <div key={c.t}>
-            <div
-              style={{
-                fontFamily: "'JetBrains Mono', ui-monospace, monospace",
-                fontSize: 11,
-                letterSpacing: "0.12em",
-                textTransform: "uppercase",
-                color: "#6B7280",
-                fontWeight: 500,
-                marginBottom: 16,
-              }}
+        {cols.map((c, i) => (
+          <div key={c.t} className="footer-v3-col" data-abierto={abierto === i || undefined}>
+            <p className="footer-v3-tit">{c.t}</p>
+            <button
+              type="button"
+              className="footer-v3-abre"
+              aria-expanded={abierto === i}
+              aria-controls={`pie-${i}`}
+              onClick={() => setAbierto(abierto === i ? null : i)}
             >
               {c.t}
-              {c.t === "Recursos LLM" && (
-                <span style={{ marginLeft: 6, color: "#7C3AED" }}>✦</span>
-              )}
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-              {c.l.map(([label, href, highlight]) => linkEl(label, href, !!highlight))}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <div className="footer-v3-pliegue" id={`pie-${i}`}>
+              <ul>
+                {c.l.map(([label, href, destacado]) => (
+                  <li key={label}>
+                    {externo(href) ? (
+                      <a href={href} className="footer-v3-link">{label}</a>
+                    ) : (
+                      <Link href={href} className="footer-v3-link" data-destacado={destacado || undefined}>{label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         ))}
       </div>
 
-      <div
-        className="footer-v3-legal"
-        style={{
-          maxWidth: 1200,
-          margin: "56px auto 0",
-          paddingTop: 24,
-          borderTop: "1px solid #E5E7EB",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 12,
-          fontFamily: "Inter",
-          fontSize: 13,
-          color: "#6B7280",
-        }}
-      >
-        <div>
+      <div className="footer-v3-legal">
+        <p>
           © 2026 Clinera SpA ·{" "}
-          <a href="https://oacg.cl" style={{ color: "inherit" }}>
-            OACG Group
-          </a>{" "}
-          · Santiago, Chile · CDMX, México ·{" "}
-          <Link href="/terminos" style={{ color: "inherit" }}>
-            Términos
-          </Link>{" "}
-          ·{" "}
-          <Link href="/privacidad" style={{ color: "inherit" }}>
-            Privacidad
-          </Link>{" "}
-          ·{" "}
-          <Link href="/cookies" style={{ color: "inherit" }}>
-            Cookies
-          </Link>
-        </div>
-        <div
-          style={{
-            fontFamily: "'JetBrains Mono', ui-monospace, monospace",
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            fontSize: 11,
-          }}
-        >
-          USD · WhatsApp Business API · LATAM
-        </div>
+          <a href="https://oacg.cl">OACG Group</a>{" "}
+          · Santiago, Chile · CDMX, México
+        </p>
+        <p className="footer-v3-leyes">
+          <Link href="/terminos">Términos</Link>
+          <Link href="/privacidad">Privacidad</Link>
+          <Link href="/cookies">Cookies</Link>
+        </p>
+        <p className="footer-v3-nota">USD · WhatsApp Business API · LATAM</p>
       </div>
-
-      <style jsx>{`
-        @media (max-width: 900px) {
-          :global(.footer-v3-grid) {
-            grid-template-columns: 1fr 1fr !important;
-            gap: 32px !important;
-          }
-          :global(.footer-v3-grid > div:first-child) {
-            grid-column: 1 / -1;
-          }
-        }
-        :global(.footer-v3-link:hover) { text-decoration: underline !important; text-underline-offset: 3px; }
-        @media (max-width: 720px) {
-          :global(footer) { padding-left: 20px !important; padding-right: 20px !important; }
-          /* En el celular cada link del pie mide al menos 32 px de alto: con 14 px de letra eran blancos de ~19 px. */
-          :global(.footer-v3-link) { display: inline-block; padding: 6px 0; }
-        }
-        @media (max-width: 520px) {
-          :global(.footer-v3-grid) {
-            grid-template-columns: minmax(0, 1fr) !important;
-            text-align: center;
-          }
-          :global(.footer-v3-grid > div:first-child) {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-          }
-          :global(.footer-v3-grid [data-cta-par]) {
-            width: 100%;
-          }
-          .footer-v3-legal {
-            text-align: center;
-            justify-content: center !important;
-          }
-        }
-      `}</style>
     </footer>
   );
 }

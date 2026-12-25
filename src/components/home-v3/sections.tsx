@@ -3928,6 +3928,7 @@ export function Faq() {
             return (
               <div key={i} style={{ borderBottom: "1px solid #F0F0F0" }}>
                 <button
+                  aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? -1 : i)}
                   style={{
                     width: "100%",

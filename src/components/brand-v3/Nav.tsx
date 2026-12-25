@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { GRAD, Wordmark } from "./Brand";
 import { CtaRegistro, CtaAsistencia } from "@/components/cta/CtaPar";
+import "./Nav.css";
 
 // Ricardo, 7-nov-2026: PMFC salió del menú (el sitio vende solo el software). Se deja para volver a usarlo.
 const MENU_PMFC = false;
@@ -28,8 +29,12 @@ type NavV3Props = {
 // mismo par.
 export default function NavV3({ simple = false }: NavV3Props) {
   const burger = useRef<HTMLButtonElement>(null);
+  const barra = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  // El panel sigue en la página mientras se despide.
+  const [panel, setPanel] = useState(false);
+  if (mobileOpen && !panel) setPanel(true);
   // Página actual: el menú la marca (aria-current y subrayado en degradado). Un artículo del blog cuenta como «Blog».
   const ruta = usePathname() ?? "";
   const actual = (href: string) =>
@@ -61,28 +66,28 @@ export default function NavV3({ simple = false }: NavV3Props) {
         burger.current?.focus();
       }
     }
+    function onTap(event: PointerEvent) {
+      if (!barra.current?.contains(event.target as Node)) close();
+    }
     desktop.addEventListener("change", close);
     document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onTap);
     return () => {
       document.body.style.overflow = previous;
       desktop.removeEventListener("change", close);
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onTap);
     };
   }, [mobileOpen]);
 
+  useEffect(() => {
+    if (mobileOpen || !panel) return;
+    const t = setTimeout(() => setPanel(false), 180);
+    return () => clearTimeout(t);
+  }, [mobileOpen, panel]);
+
   return (
-    <header
-      style={{
-        position: "sticky",
-        top: 0,
-        zIndex: 50,
-        background: "rgba(255,255,255,0.86)",
-        backdropFilter: "blur(12px)",
-        WebkitBackdropFilter: "blur(12px)",
-        borderBottom: "1px solid " + (scrolled ? "#EEECEA" : "transparent"),
-        transition: "border-color .2s",
-      }}
-    >
+    <header ref={barra} className="nav-v3" data-simple={simple || undefined} data-bajo={scrolled || mobileOpen || undefined}>
       {/* Top bar */}
       {!simple && <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA", padding: "0 40px" }} className="nav-v3-top-wrap">
         <div
@@ -178,7 +183,7 @@ export default function NavV3({ simple = false }: NavV3Props) {
 
         {/* Celular: sólo el principal, corto, junto al menú; los dos van dentro del menú. */}
         <div className="nav-v3-hex-movil">
-          <CtaRegistro tam="sm" corto texto={simple ? "Empieza gratis" : undefined} style={{ padding: "8px 14px", minHeight: 40, fontSize: 13.5 }} />
+          <CtaRegistro tam="sm" corto texto={simple ? "Empieza gratis" : undefined} style={{ padding: "8px 16px", minHeight: 44, fontSize: 14 }} />
         </div>
 
         <button
@@ -190,27 +195,18 @@ export default function NavV3({ simple = false }: NavV3Props) {
           aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
           onClick={() => setMobileOpen((v) => !v)}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            {mobileOpen ? (
-              <>
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </>
-            ) : (
-              <>
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </>
-            )}
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
         </button>
       </div>
 
       {/* Mobile drawer */}
-      {mobileOpen && (
-        <div className="nav-v3-mobile" id="menu-clinera" onClick={(e) => { if ((e.target as Element).closest("a")) setMobileOpen(false); }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+      {panel && (
+        <div className="nav-v3-mobile" id="menu-clinera" data-cierra={!mobileOpen || undefined} inert={!mobileOpen} onClick={(e) => { if ((e.target as Element).closest("a")) setMobileOpen(false); }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
             <Link href="/funciones" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" aria-current={actual("/funciones") ? "page" : undefined}>Software</Link>
             {MENU_PMFC ? <Link href="/blog/metodologia-pmfc-rentabilidad-clinicas-esteticas" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" style={{ color: "#7C3AED" }}>PMFC</Link> : null}
             <Link href="/planes" onClick={() => setMobileOpen(false)} className="nav-v3-mobile-link" aria-current={actual("/planes") ? "page" : undefined}>Planes</Link>
@@ -230,85 +226,6 @@ export default function NavV3({ simple = false }: NavV3Props) {
           </div>
         </div>
       )}
-
-      <style jsx>{`
-        :global(.nav-v3-link) {
-          position: relative;
-          color: #374151;
-          text-decoration: none;
-          padding: 6px 0;
-          transition: color 0.15s;
-        }
-        :global(.nav-v3-link:hover),
-        :global(.nav-v3-link[aria-current="page"]) {
-          color: #0a0a0a;
-        }
-        :global(.nav-v3-link[aria-current="page"])::after {
-          content: "";
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: -2px;
-          height: 2px;
-          border-radius: 2px;
-          background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
-        }
-        :global(.nav-v3-mobile-link[aria-current="page"]) {
-          background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
-          -webkit-background-clip: text;
-          background-clip: text;
-          color: transparent;
-        }
-        .nav-v3-hex-movil {
-          display: none;
-        }
-        .nav-v3-burger {
-          display: none;
-          background: none;
-          border: 0;
-          padding: 6px;
-          cursor: pointer;
-        }
-        .nav-v3-mobile {
-          max-height: calc(100dvh - 72px);
-          overflow-y: auto;
-          box-sizing: border-box;
-          padding: 20px 24px 28px;
-          background: #fff;
-          border-top: 1px solid #f0f0f0;
-        }
-        :global(.nav-v3-mobile-link) {
-          padding: 13px 0;
-          font-family: Inter, sans-serif;
-          font-size: 18px;
-          font-weight: 600;
-          color: #0a0a0a;
-          text-decoration: none;
-          border-bottom: 1px solid #f3f2f0;
-        }
-        :global(.nav-v3-mobile-link-sub) {
-          padding: 11px 0;
-          font-family: Inter, sans-serif;
-          font-size: 15px;
-          font-weight: 500;
-          color: #6b7280;
-          text-decoration: none;
-          border-bottom: 1px solid #f3f2f0;
-        }
-        @media (max-width: 980px) {
-          :global(.nav-v3-top), :global(.nav-v3-top-wrap) { display: none !important; }
-          :global(.nav-v3-links) { display: none !important; }
-          :global(.nav-v3-actions) { display: none !important; }
-          .nav-v3-burger { display: inline-flex; }
-          .nav-v3-hex-movil { display: inline-flex; margin-left: auto; margin-right: 6px; }
-          /* Con «Contratar Hex» en la barra, los 80 px de margen no dejaban espacio para el menú. */
-          .nav-v3-main { padding-left: 16px !important; padding-right: 12px !important; }
-        }
-        @media (max-width: 370px) {
-          .nav-v3-main { padding-inline: 8px !important; }
-          .nav-v3-hex-movil :global(a) { font-size: 12px !important; padding-inline: 8px !important; }
-        }
-      `}</style>
     </header>
   );
 }

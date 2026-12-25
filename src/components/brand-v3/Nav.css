@@ -1,0 +1,163 @@
+/* Encabezado del sitio. Hoja normal, no styled-jsx: con styled-jsx estas reglas llegaban con el JavaScript, el celular pintaba
+   primero el menú de computador y la portada entera saltaba. */
+.nav-v3 {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  box-shadow: 0 1px 0 transparent;
+  transition: box-shadow 0.25s;
+}
+.nav-v3[data-bajo] {
+  box-shadow: 0 1px 0 #eeecea, 0 10px 24px -22px rgba(20, 12, 60, 0.45);
+}
+.nav-v3[data-simple],
+.nav-v3[data-simple] a,
+.nav-v3[data-simple] nav {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
+}
+.nav-v3 [data-cta-registro] {
+  transition: filter 0.2s, transform 0.15s;
+}
+.nav-v3 [data-cta-registro]:hover {
+  filter: brightness(1.07);
+}
+.nav-v3 [data-cta-registro]:active {
+  transform: scale(0.98);
+}
+.nav-v3-link {
+  position: relative;
+  white-space: nowrap;
+  color: #374151;
+  text-decoration: none;
+  padding: 6px 0;
+  transition: color 0.15s;
+}
+.nav-v3-link:hover,
+.nav-v3-link[aria-current="page"] {
+  color: #0a0a0a;
+}
+.nav-v3-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
+}
+.nav-v3-mobile-link[aria-current="page"] {
+  background: linear-gradient(135deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nav-v3-hex-movil {
+  display: none;
+}
+.nav-v3-burger {
+  display: none;
+  background: none;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-v3-burger line {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.16s;
+}
+.nav-v3-burger[aria-expanded="true"] line:nth-child(1) {
+  transform: rotate(45deg) translateY(5px);
+}
+.nav-v3-burger[aria-expanded="true"] line:nth-child(2) {
+  opacity: 0;
+}
+.nav-v3-burger[aria-expanded="true"] line:nth-child(3) {
+  transform: rotate(-45deg) translateY(-5px);
+}
+/* El menú baja sobre la página, sin empujarla. La sombra grande oscurece el resto. */
+.nav-v3-mobile {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-sizing: border-box;
+  padding: 8px 24px calc(24px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 0 0 100vmax rgba(11, 11, 18, 0.32);
+  clip-path: inset(0 -100vmax -100vmax -100vmax);
+  animation: nav-v3-baja 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nav-v3-mobile[data-cierra] {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.16s, transform 0.16s;
+}
+@keyframes nav-v3-baja {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-v3,
+  .nav-v3-burger line,
+  .nav-v3-mobile,
+  .nav-v3 [data-cta-registro] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.nav-v3-mobile-link {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  font-family: Inter, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0a0a0a;
+  text-decoration: none;
+  border-bottom: 1px solid #f3f2f0;
+}
+.nav-v3-mobile-link-sub {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-family: Inter, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #4b5563;
+  text-decoration: none;
+  border-bottom: 1px solid #f3f2f0;
+}
+@media (max-width: 980px) {
+  .nav-v3-top, .nav-v3-top-wrap { display: none !important; }
+  .nav-v3-links { display: none !important; }
+  .nav-v3-actions { display: none !important; }
+  .nav-v3-burger { display: inline-flex; }
+  .nav-v3-hex-movil { display: inline-flex; margin-left: auto; margin-right: 4px; }
+  /* Blanco liso: el desenfoque se recalcula en cada cuadro y traba el desplazamiento en el celular. */
+  .nav-v3 { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* Con «Contratar Hex» en la barra, los 80 px de margen no dejaban espacio para el menú. */
+  .nav-v3-main { padding: 10px 8px 10px 16px !important; }
+}
+@media (max-width: 370px) {
+  .nav-v3-main { padding-inline: 8px !important; }
+  .nav-v3-hex-movil a { font-size: 12px !important; padding-inline: 8px !important; }
+}
