@@ -85,6 +85,7 @@ const STAR_DISALLOW = [
   "/voz",
   "/nace",
   "/home2",
+  "/conectar-whatsapp",
   "/home-nuevo",
   "/home-mix",
   "/go$",
