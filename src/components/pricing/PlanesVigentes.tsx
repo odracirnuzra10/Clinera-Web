@@ -8,39 +8,34 @@
 // Clinera») y /planes. Sin cupón ni extras. Solo /planes (`conPago`) suma, bajo el
 // CTA, el Payment Link de Stripe de cada plan (Ricardo, 20-oct-2026): enlace pelado
 // con data-plan*, el InitiateCheckout y el client_reference_id los pone Analytics.tsx.
-// - CTA único «Agendar videollamada» → /hablar-con-ventas?servicio=… con la query de la visita;
+// - CTA «Crear cuenta gratis» y, como enlace, «Solicita asistencia» (Ricardo, 25-dic-2026);
 // - línea de onboarding dedicado (sin valor de implementación) bajo las tarjetas;
 // - el agente de IA y los tres bloques de marketing van destacados (ícono + negrita).
 // Temas (`planThemes.tsx`): Vortex = violeta claro; Ecosistema = magenta claro
 // (destacada, «Recomendado»).
 // ============================================================================
 
-import { useSyncExternalStore, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { Eyebrow, GRAD } from "@/components/brand-v3/Brand";
 import { ICONO_ECOSISTEMA, ICONO_VORTEX, TEMA_ECOSISTEMA, TEMA_VORTEX } from "@/components/pricing/planThemes";
 import { PlanChannelLogos } from "@/components/pricing/PlanChannelLogos";
 import { IconoDestacado } from "@/components/pricing/IconoDestacado";
+import { CtaAsistencia, CtaRegistro } from "@/components/cta/CtaPar";
 import AhorroEcosistema from "@/components/pricing/AhorroEcosistema";
 import { VERTEX_IA_MODELS } from "@/content/ia-stack";
 import {
-  CTA_VENTAS_LABEL,
   IMPLEMENTACION_LINEA,
   NECESIDADES_LINEA,
   PLANES,
   PLANES_BAJADA,
   PLANES_TITULO,
   PLANES_TITULO_ACENTO,
-  agendaHref,
   destacadoDe,
   type PlanId,
 } from "@/content/planes";
 
 const temaDe = (id: PlanId) => (id === "ecosistema" ? TEMA_ECOSISTEMA : TEMA_VORTEX);
 const iconoDe = (id: PlanId) => (id === "ecosistema" ? ICONO_ECOSISTEMA : ICONO_VORTEX);
-
-const noop = () => () => {};
-const readSearch = () => window.location.search;
-const readSearchServer = () => "";
 
 const MONO = "'JetBrains Mono', ui-monospace, monospace";
 const JAKARTA = "'Plus Jakarta Sans', sans-serif";
@@ -76,10 +71,6 @@ export default function PlanesVigentes({
   /** /planes muestra el link de pago de Stripe de cada plan bajo el CTA. */
   conPago?: boolean;
 }) {
-  // La query de la visita (utm, gclid, fbclid) viaja a /hablar-con-ventas: sin ella el lead
-  // del anuncio llega sin origen.
-  const search = useSyncExternalStore(noop, readSearch, readSearchServer);
-
   return (
     <section
       id={id}
@@ -252,28 +243,14 @@ export default function PlanesVigentes({
                 </div>
 
                 <div style={{ display: "grid", gap: 10, marginBottom: 24, alignContent: "start" }}>
-                  <a
+                  {/* Ricardo, 25-dic-2026: lo principal es crear la cuenta; «Solicita asistencia» es el enlace de abajo. */}
+                  <CtaRegistro
                     className="pv-cta"
-                    href={agendaHref(p.servicio, search)}
-                    data-cta-asistencia={p.id}
-                    style={{
-                      textDecoration: "none",
-                      textAlign: "center",
-                      // Ricardo, 4-nov-2026: «Hablar con ventas» es el CTA secundario del sitio (blanco con
-                      // borde); el único con degradado es «Contratar Hex».
-                      background: "#fff",
-                      color: "#0A0A0A",
-                      border: "1.5px solid #D1D5DB",
-                      padding: "14px 20px",
-                      borderRadius: 12,
-                      fontWeight: 700,
-                      fontSize: 15,
-                      fontFamily: JAKARTA,
-                      boxSizing: "border-box",
-                    }}
-                  >
-                    {CTA_VENTAS_LABEL}
-                  </a>
+                    texto="Crear cuenta gratis"
+                    datos={{ "data-plan-elegido": p.id }}
+                    style={{ width: "100%", borderRadius: 12, fontFamily: JAKARTA }}
+                  />
+                  <CtaAsistencia datos={{ "data-cta-asistencia": p.id }} />
                   {conPago && p.pagoUrl && (
                     <a
                       className="pv-pago"

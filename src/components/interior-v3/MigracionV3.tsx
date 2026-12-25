@@ -1,6 +1,6 @@
 "use client";
 
-import CtaPar from "@/components/cta/CtaPar";
+import CtaPar, { CtaAsistencia } from "@/components/cta/CtaPar";
 
 import Link from "next/link";
 import { ReactNode, useEffect } from "react";
@@ -1197,8 +1197,8 @@ function NewFeatureSection() {
             <CtaPrimary as={Link} href="/blog/importacion-masiva-tratamientos">
               Leer el artículo completo →
             </CtaPrimary>
-            <CtaSecondary as="a" href="/crear-cuenta?asistencia=1" data-cta-asistencia>
-              Solicita asistencia
+            <CtaSecondary as="a" href="/crear-cuenta" data-cta-registro>
+              Crear cuenta gratis
             </CtaSecondary>
           </div>
         </div>
@@ -1721,29 +1721,7 @@ function FinalCTA() {
             >
               Regístrate gratis <span>→</span>
             </Link>
-            <Link
-              href="/crear-cuenta?asistencia=1"
-              style={{
-                background: "rgba(255,255,255,.08)",
-                color: "#fff",
-                border: "1px solid rgba(255,255,255,.18)",
-                padding: "15px 26px",
-                borderRadius: 10,
-                fontWeight: 600,
-                fontSize: 16,
-                fontFamily: "Inter",
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-              }}
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M16 3v4M8 3v4M3 10h18" />
-              </svg>
-              Agendar diagnóstico
-            </Link>
+            <CtaAsistencia oscuro />
           </div>
         </div>
       </div>

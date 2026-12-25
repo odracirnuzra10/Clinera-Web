@@ -12,7 +12,8 @@ import AuraConfirmCard from "@/components/empleado-digital/AuraConfirmCard";
 import EsteticaSection from "@/components/estetica/EsteticaSection";
 import { Logos, Testimonios, useReveal } from "@/components/home-v3/sections";
 import { IntelligencePlataformaSection } from "@/components/IntelligenceSection";
-import { CTA_VENTAS_LABEL, MARKETING_BLOQUES, PLANES } from "@/content/planes";
+import { CtaAsistencia, CtaRegistro } from "@/components/cta/CtaPar";
+import { MARKETING_BLOQUES, PLANES } from "@/content/planes";
 import { OFERTA_ESTETICA, OFERTA_WHATSAPP, OFERTA_WHATSAPP_URL } from "@/content/oferta-estetica";
 import styles from "./OfertaEsteticaLanding.module.css";
 
@@ -106,11 +107,12 @@ export default function OfertaEsteticaLanding() {
               </div>
             </div>
             <div className={styles.heroForm} data-oferta-wizard>
-              <h2>Cuéntanos qué necesitas</h2>
-              <p>Deja tus datos y te escribimos por correo. Nos respondes ahí mismo con lo que necesita tu clínica.</p>
-              <CtaPrimary as="a" href="/crear-cuenta?asistencia=1&desde=/oferta-clinicas-esteticas" data-cta-asistencia="oferta-formulario" style={{ padding: "16px 28px", fontSize: 16 }}>
-                {CTA_VENTAS_LABEL} <span>→</span>
-              </CtaPrimary>
+              <h2>Empieza con tu cuenta gratis</h2>
+              <p>Sin tarjeta y sin reunión. Conectas tu WhatsApp y armas la agenda de tu clínica.</p>
+              <CtaRegistro texto="Crear cuenta gratis" datos={{ "data-oferta-registro": "inicio" }} style={{ width: "100%" }} />
+              <p className={styles.heroAyuda}>
+                ¿Quieres la oferta con marketing? <CtaAsistencia datos={{ "data-cta-asistencia": "oferta-formulario" }} />
+              </p>
             </div>
           </div>
         </section>
@@ -147,7 +149,7 @@ export default function OfertaEsteticaLanding() {
           bg="linear-gradient(180deg, #F1ECFB 0%, #F7F4FD 60%, #FAFBFC 100%)"
         />
 
-        <IntelligencePlataformaSection ctaHref={AL_FORMULARIO} ctaLabel={CTA_VENTAS_LABEL} />
+        <IntelligencePlataformaSection ctaHref={AL_FORMULARIO} ctaLabel="Crear cuenta gratis" />
 
         <Testimonios />
 
@@ -179,8 +181,8 @@ export default function OfertaEsteticaLanding() {
                 Precio regular <s>US$ {OFERTA_ESTETICA.precioRegularUsd}/mes</s>
               </p>
               <div className={styles.ctas}>
-                <CtaPrimary as="a" href={AL_FORMULARIO} data-cta-asistencia="oferta-cierre" style={{ padding: "16px 28px", fontSize: 16 }}>
-                  {CTA_VENTAS_LABEL} <span>→</span>
+                <CtaPrimary as="a" href={AL_FORMULARIO} data-oferta-cierre style={{ padding: "16px 28px", fontSize: 16 }}>
+                  Crear cuenta gratis <span>→</span>
                 </CtaPrimary>
                 <BotonWhatsApp donde="cierre" />
               </div>

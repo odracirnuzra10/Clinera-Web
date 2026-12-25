@@ -812,11 +812,12 @@ h1,h2,h3{font-weight:800;letter-spacing:-.035em}
 .medico-lista p{color:var(--muted);font-size:.97rem;max-width:34em}
 @media (max-width:860px){.medico-grid{grid-template-columns:1fr;gap:28px}.medico-intro{position:static}.medico-lista li{grid-template-columns:1fr;gap:8px}}
 /* Botón de WhatsApp secundario: borde, ícono verde. Un solo color fuerte por bloque. */
-.btn.wa.wa-sec{background:#fff;color:var(--text);border-color:#D1D5DB}
-.btn.wa.wa-sec:hover{background:#F3F4F6;border-color:#9CA3AF}
+/* «Solicita asistencia» va como enlace: lo principal es crear la cuenta (Ricardo, 25-dic-2026: 80 % y 20 %). */
+.btn.wa.wa-sec{background:none;color:#3F4351;border-color:transparent;font-weight:500;font-size:15px;text-decoration:underline;text-decoration-color:#C9CBD6;text-underline-offset:4px;box-shadow:none}
+.btn.wa.wa-sec:hover{background:none;border-color:transparent;color:var(--text)}
 .btn.wa.wa-sec .wa-ico{color:#25D366}
-.btn.wa.wa-sec.claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-.btn.wa.wa-sec.claro:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn.wa.wa-sec.claro{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.btn.wa.wa-sec.claro:hover{color:#fff}
 /* Cierre como tarjeta (Nexor) en escritorio */
 @media (min-width:900px){#comenzar{margin:0 24px 24px;border-radius:24px}}
 /* En el celular, al llegar al cierre la barra fija se va: el cierre ya trae los dos botones. */

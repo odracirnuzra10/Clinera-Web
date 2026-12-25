@@ -233,8 +233,8 @@ export default function AcreditacionPage() {
                     se encuentran en curso.
                   </p>
                   <div className={s.ctaRow}>
-                    <Link href="/crear-cuenta?asistencia=1" data-cta-asistencia className={s.ctaLink}>
-                      Solicita asistencia
+                    <Link href="/crear-cuenta" data-cta-registro className={s.ctaLink}>
+                      Crear cuenta gratis
                       <span className={s.arrow} aria-hidden="true">
                         →
                       </span>

@@ -3,8 +3,9 @@
 // Los dos únicos CTA del sitio (Ricardo, 7-nov-2026; reemplaza «Contratar Hex» + «Hablar con ventas» del 4-nov):
 // · Principal «Regístrate gratis», en degradado. Lleva a /crear-cuenta, el registro paso a paso (Ricardo, 24-dic-2026).
 //   RegistroModal.tsx le suma la campaña y el plan que miraba. /prueba-gratis sigue viva para los anuncios que ya circulan.
-// · Secundario «Solicita asistencia» → el formulario de asistencia de /crear-cuenta, blanco con borde (Ricardo, 25-dic-2026:
-//   «que envien una solicitud por correo y que llegue a mi»). Antes abría WhatsApp.
+// · Secundario «Solicita asistencia» → el formulario de asistencia de /crear-cuenta (Ricardo, 25-dic-2026: «que envien una
+//   solicitud por correo y que llegue a mi»). Antes abría WhatsApp. Es un enlace de texto, no un botón: «que el 80% vaya a
+//   crear su cuenta y el 20% formulario» (Ricardo, 25-dic-2026).
 // El principal conserva la query de la visita (utm, gclid, fbclid) para que el Lead de la landing
 // quede atribuido. Saca `plan`, `pago` y `carrito`: con esas claves /contrata abre el carrito de Flux.
 
@@ -76,6 +77,28 @@ export function estiloSecundario(tam: Tam = "md", oscuro = false): CSSProperties
   };
 }
 
+/** «Solicita asistencia» como enlace: se encuentra, pero no compite con crear la cuenta. */
+export function estiloEnlace(tam: Tam = "md", oscuro = false): CSSProperties {
+  return {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 44,
+    padding: "0 8px",
+    border: 0,
+    background: "transparent",
+    color: oscuro ? "#fff" : "#3F4351",
+    fontFamily: "Inter, system-ui, sans-serif",
+    fontWeight: 500,
+    fontSize: tam === "sm" ? 14 : 15,
+    textDecoration: "underline",
+    textDecorationColor: oscuro ? "rgba(255,255,255,.5)" : "#C9CBD6",
+    textUnderlineOffset: 4,
+    whiteSpace: "nowrap",
+    boxSizing: "border-box",
+  };
+}
+
 /** Botón principal: «Regístrate gratis» → /contrata. */
 export function CtaRegistro({
   tam = "md",
@@ -112,16 +135,19 @@ export function CtaRegistro({
   );
 }
 
-/** Botón secundario: «Solicita asistencia» → el formulario. RegistroModal.tsx le suma la campaña y la página de origen. */
+/** «Solicita asistencia» → el formulario, como enlace. RegistroModal.tsx le suma la campaña y la página de origen.
+ *  `boton` lo dibuja como botón: solo donde es la única salida (el plan para clínicas grandes, que no parte gratis). */
 export function CtaAsistencia({
   tam = "md",
   oscuro = false,
   style,
   className,
   datos,
+  boton = false,
 }: {
   tam?: Tam;
   oscuro?: boolean;
+  boton?: boolean;
   /** Se ignora: venía de cuando el secundario iba a /hablar-con-ventas con lead_source. */
   extra?: Record<string, string>;
   style?: CSSProperties;
@@ -135,7 +161,7 @@ export function CtaAsistencia({
       data-cta-asistencia
       data-tono={oscuro ? "oscuro" : "claro"}
       className={className}
-      style={{ ...estiloSecundario(tam, oscuro), ...style }}
+      style={{ ...(boton ? estiloSecundario(tam, oscuro) : estiloEnlace(tam, oscuro)), ...style }}
     >
       {CTA_ASISTENCIA_LABEL}
     </a>

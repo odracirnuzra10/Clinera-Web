@@ -1,7 +1,7 @@
 "use client";
 
 // /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso para quien se implementa solo. Tres pasos en la web, una
-// vista previa de cómo se empieza y dos salidas en el último (25-dic-2026): crear la cuenta Gratis en app.clinera.io, o solicitar asistencia, que queda como lead. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
+// vista previa de cómo se empieza y dos salidas en el último (25-dic-2026): crear la cuenta Gratis en app.clinera.io, que es lo principal, o solicitar asistencia, un enlace que lleva al formulario y queda como lead. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
 // cómo se ve Clinera con lo que ya sabemos de su clínica. El primer paso es la página de llegada de los anuncios.
 
 import Link from "next/link";
@@ -39,6 +39,11 @@ const ESPERA_CODIGO_MS = 2_500;
 /** Un doble clic, o dejar Enter apretado, no se salta un paso de la vista previa. */
 const ENTRE_PASOS_MS = 450;
 const ULTIMO = VISTA_PREVIA.length - 1;
+
+/** Lo que la persona cuenta en «Solicita asistencia». Ricardo, 25-dic-2026: «un campo extenso del porque quiere contactarse». */
+const MOTIVO_MIN = 15;
+/** El CRM guarda los primeros 2.000 caracteres: así llega completo a work y al correo. */
+const MOTIVO_MAX = 2_000;
 
 const CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -82,11 +87,11 @@ function Globo({ children }: { children: React.ReactNode }) {
   return <p className={s.globo}><i aria-hidden="true">c</i><span>{children}</span></p>;
 }
 
-/** Ayuda a la vista en cada paso. */
+/** Ayuda a la vista, como enlace: lo principal es crear la cuenta (Ricardo, 25-dic-2026: «80%… 20% formulario»). */
 function Ayuda({ pedir }: { pedir: () => void }) {
   return (
-    <button type="button" className={s.enlace} onClick={pedir} data-registro-ayuda>
-      ¿Te trabaste? Solicita asistencia
+    <button type="button" className={s.enlace} onClick={pedir} data-registro-asistencia>
+      ¿Prefieres que te ayudemos? {OPCIONES.asistencia.boton}
     </button>
   );
 }
@@ -103,7 +108,7 @@ export default function CrearCuenta() {
   const [yendo, setYendo] = useState(false);
   /** El sitio que existe, aunque no se haya dejado leer. Uno mal escrito o una red social no se guarda. */
   const [sitioReal, setSitioReal] = useState("");
-  const [persona, setPersona] = useState({ nombre: "", email: "", prefijo: "+56", celular: "" });
+  const [persona, setPersona] = useState({ nombre: "", email: "", prefijo: "+56", celular: "", motivo: "" });
   const [error, setError] = useState("");
   const [enviando, setEnviando] = useState(false);
   /** La solicitud ya guardada. Si después crea su cuenta, va con los mismos datos y no queda dos veces. */
@@ -226,6 +231,7 @@ export default function CrearCuenta() {
     setNombre((q.get("clinica") || "").slice(0, 120));
     history.replaceState({ ...(history.state as object | null), registro: "asistencia" }, "");
     setPaso("asistencia");
+    medir("registro_elige", { opcion: "asistencia" });
     medir("registro_paso", { paso: NUMERO.asistencia });
   }, [search]);
 
@@ -260,6 +266,7 @@ export default function CrearCuenta() {
   /** «Crear cuenta gratis»: antes de pasar a la app se piden el correo y el celular (Ricardo, 25-dic-2026). */
   function pedirDatos() {
     setError("");
+    medir("registro_elige", { opcion: "cuenta" });
     ir("datos");
   }
 
@@ -314,7 +321,14 @@ export default function CrearCuenta() {
   function pedirAsistencia() {
     if (!nombre.trim()) setNombre((new URLSearchParams(search).get("clinica") || "").slice(0, 120));
     setError("");
+    medir("registro_elige", { opcion: "asistencia" });
     ir("asistencia");
+  }
+
+  /** Desde el formulario se puede volver a lo principal, sin perder lo escrito. */
+  function mejorCuenta() {
+    setError("");
+    ir(visto.current.completa ? "activar" : ficha ? "hallazgo" : "sitio");
   }
 
   /** La otra salida: guarda la solicitud como lead, con lo que ya respondió y su campaña. */
@@ -322,8 +336,9 @@ export default function CrearCuenta() {
     e.preventDefault();
     if (mandando.current) return;
     const { prefijo } = persona;
-    const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim();
+    const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim(), motivo = persona.motivo.trim();
     const celular = fonoOk(prefijo, persona.celular);
+    if (motivo.length < MOTIVO_MIN) return setError("Cuéntanos por qué quieres contactarnos. Con una o dos frases basta.");
     if (!quien || !clinica || !CORREO.test(email)) return setError("Completa tu nombre, tu correo y el nombre de la clínica.");
     if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
     setError("");
@@ -351,7 +366,9 @@ export default function CrearCuenta() {
           fbp: cookie("_fbp"),
           fbc: cookie("_fbc"),
           sitio_web: sitioReal && (/^https?:\/\//i.test(sitioReal) ? sitioReal : `https://${sitioReal}`),
-          necesidad: `Solicita asistencia para empezar.${leido ? ` En su sitio leímos: ${leido}.` : ""}`,
+          motivo,
+          // `motivo` es para el correo; `necesidad`, lo que se ve en Leads.
+          necesidad: `${motivo}${leido ? `\n\nEn su sitio leímos: ${leido}.` : ""}`,
         }),
       });
       guardada = res.ok;
@@ -458,19 +475,9 @@ export default function CrearCuenta() {
 
             {paso === "activar" && (
               <>
-                <h1 className={s.titulo}>¿Cómo quieres <span className={s.grad}>empezar?</span></h1>
-                <div className={s.opciones} data-registro-opciones>
-                  <section>
-                    <h2>{OPCIONES.cuenta.titulo}</h2>
-                    <p>{OPCIONES.cuenta.texto}</p>
-                    <button type="button" className={s.boton} onClick={pedirDatos} data-registro-activar>{OPCIONES.cuenta.boton}</button>
-                  </section>
-                  <section>
-                    <h2>{OPCIONES.asistencia.titulo}</h2>
-                    <p>{OPCIONES.asistencia.texto}</p>
-                    <button type="button" className={s.botonClaro} onClick={pedirAsistencia} data-registro-asistencia>{OPCIONES.asistencia.boton}</button>
-                  </section>
-                </div>
+                <h1 className={s.titulo}>Tu cuenta está <span className={s.grad}>a un paso.</span></h1>
+                <p className={s.bajada}>{OPCIONES.cuenta.texto}</p>
+                <button type="button" className={`${s.boton} ${s.botonSolo}`} onClick={pedirDatos} data-registro-activar>{OPCIONES.cuenta.boton}</button>
               </>
             )}
 
@@ -490,8 +497,12 @@ export default function CrearCuenta() {
             {paso === "asistencia" && !solicitud && (
               <>
                 <h1 className={s.titulo}>Cuéntanos <span className={s.grad}>qué necesitas.</span></h1>
-                <p className={s.bajada}>Deja tus datos y te escribimos por correo. Nos respondes ahí mismo con lo que necesitas.</p>
+                <p className={s.bajada}>Leemos lo que nos escribas y te respondemos por correo.</p>
                 <form className={s.formulario} onSubmit={(e) => void enviarAsistencia(e)} noValidate data-registro-form-asistencia>
+                  <label className={s.campo}>¿Por qué quieres contactarnos?
+                    <textarea name="motivo" rows={5} value={persona.motivo} onChange={(e) => setPersona({ ...persona, motivo: e.target.value })} required maxLength={MOTIVO_MAX}
+                      placeholder="Cuéntanos de tu clínica, qué quieres resolver y en qué necesitas ayuda." />
+                  </label>
                   <label className={s.campo}>Tu nombre
                     <input name="nombre" value={persona.nombre} onChange={(e) => setPersona({ ...persona, nombre: e.target.value })} autoComplete="name" required maxLength={80} />
                   </label>
@@ -503,20 +514,21 @@ export default function CrearCuenta() {
                   {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
                   <button type="submit" className={s.boton} disabled={enviando}>{enviando ? "Enviando…" : OPCIONES.asistencia.boton}</button>
                 </form>
+                <button type="button" className={s.enlace} onClick={mejorCuenta} data-registro-mejor-cuenta>Mejor creo mi cuenta gratis</button>
               </>
             )}
 
             {paso === "asistencia" && solicitud && (
               <div role="status" data-registro-recibida>
                 <h1 className={s.titulo}>Recibimos <span className={s.grad}>tu solicitud.</span></h1>
-                <p className={s.bajada}>Te escribimos a <span className={s.junto}>{solicitud.datos.email}</span>. Responde ese correo y cuéntanos qué necesitas.</p>
+                <p className={s.bajada}>Vamos a leer lo que nos contaste y te respondemos a <span className={s.junto}>{solicitud.datos.email}</span>.</p>
                 <button type="button" className={s.botonClaro} onClick={() => void activar(solicitud.datos)} disabled={yendo} data-registro-activar>
                   {yendo ? "Abriendo tu cuenta…" : "Crear mi cuenta mientras tanto"}
                 </button>
                 <p className={s.nota}>Sin tarjeta. Usa el mismo correo, así no repites tus datos.</p>
               </div>
             )}
-            {(paso === "sitio" || paso === "hallazgo") && <Ayuda pedir={pedirAsistencia} />}
+            {(paso === "sitio" || paso === "hallazgo" || paso === "activar") && <Ayuda pedir={pedirAsistencia} />}
           </div>
           <div className={s.avance}>
             <p>{paso === "vista" ? "Vista previa" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
