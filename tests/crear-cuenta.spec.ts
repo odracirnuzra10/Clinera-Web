@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, OPCIONES, VERTEX } from "../src/content/crear-cuenta";
+import { expect, test, type Page } from "@playwright/test";
+import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, OPCIONES, VERTEX, VISTA_PREVIA } from "../src/content/crear-cuenta";
 import { PLANES_USUARIO } from "../src/content/planes-usuario";
 
 // /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso que termina en la cuenta Gratis de app.clinera.io.
@@ -9,12 +9,20 @@ const ficha = {
   sedes: [], equipo: ["Dra. Uno", "Dr. Dos", "Dra. Tres"].map((valor) => ({ valor, pagina: "https://c.cl/equipo" })), whatsapp: true, paginas: ["https://c.cl"],
 };
 
+const saltar = (page: Page) => page.locator("[data-registro-vista-seguir]").click();
+
 test("los planes y precios son los del catálogo, y las preguntas no los contradicen", () => {
   for (const p of [GRATIS, LUX, VERTEX]) expect(PLANES_USUARIO).toContain(p);
   const texto = JSON.stringify(FAQ_CREAR_CUENTA);
   expect(texto).toContain(`US$ ${LUX.mensualUsd} y`);
   expect(texto).toContain(`US$ ${VERTEX.mensualUsd} por profesional`);
-  expect(EN_LA_APP).toHaveLength(4);
+});
+
+test("la vista previa son cuatro pasos y el del agente dice con qué plan viene", () => {
+  expect(VISTA_PREVIA.map((p) => p.titulo)).toEqual(["Conecta tus canales", "Configura tus tratamientos", "Configura las instrucciones de tu agente", "Comienza"]);
+  expect(VISTA_PREVIA.filter((p) => p.plan).map((p) => [p.id, p.plan])).toEqual([["agente", `Con el plan ${VERTEX.nombre}`]]);
+  // Si el agente IA pasa a otro plan, esta etiqueta y la del video de 20 segundos cambian.
+  expect(PLANES_USUARIO.filter((p) => p.suma.some((x) => x.startsWith("Agente IA"))).map((p) => p.id)).toEqual(["vertex"]);
 });
 
 test("del sitio web a la cuenta Gratis, sin video ni datos personales en la dirección", async ({ page }) => {
@@ -27,10 +35,15 @@ test("del sitio web a la cuenta Gratis, sin video ni datos personales en la dire
   await expect(page.getByLabel("Nombre de la clínica")).toHaveValue("Clínica Aurora");
   await expect(page.locator("[data-registro]")).toContainText("Aparecen 3 personas que atienden");
   await page.locator("[data-registro-seguir]").click();
+  await expect(page.locator("[data-registro-vista] li")).toHaveCount(VISTA_PREVIA.length);
+  await saltar(page);
   await expect(page.locator("[data-registro-pasos] li")).toHaveCount(EN_LA_APP.length);
+  await page.goBack();
+  await expect(page.locator("[data-registro-vista]")).toBeVisible();
   await page.goBack();
   await expect(page.getByLabel("Nombre de la clínica")).toHaveValue("Clínica Aurora");
   await page.locator("[data-registro-seguir]").click();
+  await saltar(page);
   await page.locator("[data-registro-activar]").click();
   await expect.poll(() => destino).toContain("/auth/register");
   const q = Object.fromEntries(new URL(destino).searchParams);
@@ -42,11 +55,14 @@ test("sin sitio, o si no se deja leer, la persona llega igual a su cuenta", asyn
   await page.route("**/api/leer-sitio", (r) => r.fulfill({ json: { ok: false, motivo: "sin_leer" } }));
   await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
   await page.locator("[data-registro-sin-sitio]").click();
+  await saltar(page);
   await expect(page.locator("[data-registro-activar]")).toBeEnabled();
+  await page.goBack();
   await page.goBack();
   await page.getByLabel("El sitio de tu clínica").fill("www.clinica.cl");
   await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
   await expect(page.locator("[data-registro-aviso]")).toBeVisible();
+  await saltar(page);
   await expect(page.locator("[data-registro-activar]")).toBeEnabled();
 });
 
@@ -65,6 +81,7 @@ test("en el último paso se puede solicitar asistencia: queda como lead, con lo 
   await page.getByLabel("El sitio de tu clínica").fill("www.clinicaaurora.cl");
   await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
   await page.locator("[data-registro-seguir]").click();
+  await saltar(page);
   await expect(page.locator("[data-registro-opciones] button")).toHaveText([OPCIONES.cuenta.boton, OPCIONES.asistencia.boton]);
   await page.locator("[data-registro-asistencia]").click();
   await expect(page.locator("input[name=clinica]")).toHaveValue("Clínica Aurora");
@@ -90,6 +107,20 @@ test("en el último paso se puede solicitar asistencia: queda como lead, con lo 
   await page.locator("[data-registro-activar]").click();
   await expect.poll(() => destino).toContain("/auth/register");
   expect(Object.fromEntries(new URL(destino).searchParams)).toMatchObject({ plan: "gratis", email: "ana@prueba.cl", lead_event_id: leads[0].event_id, fbclid: "abc" });
+});
+
+test("la vista previa avanza sola con los tratamientos de la clínica, y se puede saltar o tocar", async ({ page }) => {
+  await page.route("**/api/leer-sitio", (r) => r.fulfill({ json: { ok: true, ficha } }));
+  await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+  await page.getByLabel("El sitio de tu clínica").fill("www.clinicaaurora.cl");
+  await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
+  await page.locator("[data-registro-seguir]").click();
+  const seguir = page.locator("[data-registro-vista-seguir]");
+  await expect(seguir).toHaveText("Saltar");
+  await expect(page.locator('[data-registro-escena="tratamientos"]:visible')).toContainText("Depilación láser");
+  await expect(seguir).toHaveText("Comenzar", { timeout: 15_000 });
+  await page.locator("[data-registro-vista] button").nth(2).click();
+  await expect(page.locator('[data-registro-escena="agente"]:visible')).toBeVisible();
 });
 
 test("un sitio mal escrito se corrige ahí mismo", async ({ page }) => {

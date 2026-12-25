@@ -1,5 +1,5 @@
 // /crear-cuenta: el registro paso a paso y la página de llegada de sus anuncios (Ricardo, 24-dic-2026).
-// «Crear mi cuenta» → sitio web → lo que encontramos → activar la cuenta Gratis en app.clinera.io.
+// «Crear mi cuenta» → sitio web → lo que encontramos → vista previa de los pasos → activar la cuenta Gratis en app.clinera.io.
 // Planes y precios salen de planes-usuario.ts. Los pasos describen lo que la app pide hoy: si cambia allá, cambia acá.
 
 import { PLANES_USUARIO, precioPorProfesional } from "@/content/planes-usuario";
@@ -17,12 +17,19 @@ export const OPCIONES = {
   asistencia: { titulo: "Con una persona", texto: "Dejas tus datos y te contacta alguien del equipo.", boton: "Solicitar asistencia" },
 } as const;
 
-/** Lo que la persona hace en la app después de activar. */
+/** Los cuatro pasos que se muestran antes de crear la cuenta (Ricardo, 25-dic-2026). Es una vista previa: no pide datos.
+ *  Las instrucciones del agente (paso 3) vienen con el plan que trae el agente IA, no con la cuenta gratis: se dice ahí mismo. */
+export const VISTA_PREVIA: { id: "canales" | "tratamientos" | "agente" | "comienza"; titulo: string; texto: string; plan?: string }[] = [
+  { id: "canales", titulo: "Conecta tus canales", texto: "WhatsApp, Instagram y Facebook llegan a una sola bandeja." },
+  { id: "tratamientos", titulo: "Configura tus tratamientos", texto: "Con su duración y tu horario, ya puedes agendar." },
+  { id: "agente", titulo: "Configura las instrucciones de tu agente", texto: "Le dices cómo saludar y cómo ofrecer una cita.", plan: `Con el plan ${VERTEX.nombre}` },
+  { id: "comienza", titulo: "Comienza", texto: "Llega un mensaje y la cita queda en tu agenda." },
+];
+
+/** Lo que la app pide al entrar, antes de esos cuatro pasos. */
 export const EN_LA_APP = [
   { titulo: "Crea tu clave y confirma tu correo", texto: "Te llega un código para comprobar que eres tú." },
   { titulo: "Ponle nombre a tu clínica", texto: "Y elige a qué se dedica." },
-  { titulo: "Conecta un canal", texto: "WhatsApp, Instagram o Facebook. Todo llega a una bandeja." },
-  { titulo: "Carga tus tratamientos y tu horario", texto: "Con eso ya puedes agendar." },
 ] as const;
 
 export const TEN_A_MANO = "el celular con el WhatsApp de tu clínica, tus tratamientos con su precio y tu horario.";

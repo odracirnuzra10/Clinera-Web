@@ -1,7 +1,7 @@
 "use client";
 
-// /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso para quien se implementa solo. Tres pasos en la web y dos
-// salidas en el último (25-dic-2026): crear la cuenta Gratis en app.clinera.io, o solicitar asistencia, que queda como lead. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
+// /crear-cuenta (Ricardo, 24-dic-2026): registro paso a paso para quien se implementa solo. Tres pasos en la web, una
+// vista previa de cómo se empieza y dos salidas en el último (25-dic-2026): crear la cuenta Gratis en app.clinera.io, o solicitar asistencia, que queda como lead. Pantalla partida en dos: a la izquierda lo que la persona hace, a la derecha
 // cómo se ve Clinera con lo que ya sabemos de su clínica. El primer paso es la página de llegada de los anuncios.
 
 import Link from "next/link";
@@ -11,16 +11,18 @@ import { ASISTENCIA_URL, useSearch } from "@/components/cta/CtaPar";
 import { campaign, cookie, cuerpoLead, PREFIJOS, sha256, urlAlta, type Datos } from "@/components/registro/RegistroModal";
 import type { MotivoSinFicha, RespuestaLectura } from "@/app/api/leer-sitio/route";
 import { IconoCanal } from "@/components/portada/Escenas";
-import { EN_LA_APP, FAQ_CREAR_CUENTA, LUX, OPCIONES, PASOS_WEB, TEN_A_MANO, VERTEX } from "@/content/crear-cuenta";
+import { EN_LA_APP, FAQ_CREAR_CUENTA, LUX, OPCIONES, PASOS_WEB, TEN_A_MANO, VERTEX, VISTA_PREVIA } from "@/content/crear-cuenta";
 import { dispararEventoValor } from "@/lib/eventosValor";
 import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 import { limpiarSitio, PREFIJO_SITIO, sinWww, sitioVacio } from "@/lib/verificar-sitio";
+import { EscenaVista, useVista } from "./VistaPrevia";
 import s from "./CrearCuenta.module.css";
 
-type Paso = "sitio" | "hallazgo" | "activar" | "asistencia";
-const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, activar: 3, asistencia: 3 };
+type Paso = "sitio" | "hallazgo" | "vista" | "activar" | "asistencia";
+/** La vista previa no cuenta como paso: no pide nada. */
+const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, vista: 2, activar: 3, asistencia: 3 };
 
 const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
@@ -103,6 +105,7 @@ export default function CrearCuenta() {
   const partio = useRef(false);
   const raiz = useRef<HTMLDivElement>(null);
   const campoSitio = useRef<HTMLInputElement>(null);
+  const vista = useVista(paso === "vista", VISTA_PREVIA.length);
 
   // El botón Atrás del teléfono vuelve un paso, no se sale del registro. Volver desde la app también deja el botón vivo.
   useEffect(() => {
@@ -126,7 +129,8 @@ export default function CrearCuenta() {
     setPaso(p);
     window.scrollTo({ top: 0 });
     raiz.current?.focus({ preventScroll: true });
-    medir("registro_paso", { paso: NUMERO[p] });
+    if (p === "vista") medir("registro_vista_previa");
+    else medir("registro_paso", { paso: NUMERO[p] });
   }
 
   function enviar(e: FormEvent) {
@@ -176,7 +180,7 @@ export default function CrearCuenta() {
     setAviso(AVISO_LECTURA[r.motivo] ?? AVISO_LECTURA.sin_leer);
     if (r.motivo === "sin_leer" || r.motivo === "tope") {
       setFicha(null);
-      ir("activar");
+      ir("vista");
     }
   }
 
@@ -198,6 +202,13 @@ export default function CrearCuenta() {
     setFicha(null);
     setSitioReal("");
     medir("registro_sitio", { resultado: "sin_sitio" });
+    ir("vista");
+  }
+
+  function salirDeLaVista() {
+    medir("registro_vista_fin", { como: vista.lista ? "completa" : "saltada" });
+    vista.terminar();
+    setAviso("");
     ir("activar");
   }
 
@@ -277,6 +288,7 @@ export default function CrearCuenta() {
   const n = ficha?.tratamientos.length ?? 0;
   const equipo = ficha?.equipo.length ?? 0;
   const clinica = nombre.trim() || "Tu clínica";
+  const escena = <EscenaVista id={VISTA_PREVIA[vista.actual].id} texto={VISTA_PREVIA[vista.actual].texto} clinica={clinica} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : []} />;
 
   return (
     <div className={s.page} data-registro={paso}>
@@ -318,13 +330,30 @@ export default function CrearCuenta() {
                   {ficha.sedes.length > 0 && <p className={s.leido}><b>{ficha.sedes.length === 1 ? "Sede" : "Sedes"}</b>{ficha.sedes.map((x) => x.valor).join(" · ")}</p>}
                   {equipo > 0 && <p className={s.leido}><b>Atienden</b>{ficha.equipo.map((x) => x.valor).join(", ")}</p>}
                 </div>
-                <button type="button" className={s.boton} onClick={() => ir("activar")} data-registro-seguir>Siguiente</button>
+                <button type="button" className={s.boton} onClick={() => ir("vista")} data-registro-seguir>Siguiente</button>
+              </>
+            )}
+
+            {paso === "vista" && (
+              <>
+                {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
+                <h1 className={`${s.titulo} ${s.tituloVista}`}>Así de fácil <span className={`${s.grad} ${s.junto}`}>es empezar.</span></h1>
+                <ol className={s.vista} data-registro-vista>
+                  {VISTA_PREVIA.map((p, i) => (
+                    <li key={p.id}>
+                      <button type="button" aria-current={i === vista.actual ? "step" : undefined} data-hecho={i < vista.actual || undefined} onClick={() => vista.ver(i)}>
+                        <i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.plan && <small>{p.plan}</small>}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+                <div className={s.vistaCel}>{escena}</div>
+                <button type="button" className={vista.lista ? s.boton : s.botonClaro} onClick={salirDeLaVista} data-registro-vista-seguir>{vista.lista ? "Comenzar" : "Saltar"}</button>
               </>
             )}
 
             {paso === "activar" && (
               <>
-                {aviso && <p className={s.aviso} role="status" data-registro-aviso>{aviso}</p>}
                 <h1 className={s.titulo}>¿Cómo quieres <span className={s.grad}>empezar?</span></h1>
                 <div className={s.opciones} data-registro-opciones>
                   <section>
@@ -382,16 +411,16 @@ export default function CrearCuenta() {
                 <p className={s.nota}>Sin tarjeta. Usa el mismo correo, así no repites tus datos.</p>
               </div>
             )}
-            {paso !== "activar" && <Ayuda />}
+            {paso !== "activar" && paso !== "vista" && <Ayuda />}
           </div>
           <div className={s.avance}>
-            <p>Paso {NUMERO[paso]} de {PASOS_WEB}</p>
+            <p>{paso === "vista" ? "Vista previa" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
             <span role="presentation">{[1, 2, 3].map((x) => <i key={x} data-on={x <= NUMERO[paso] || undefined} />)}</span>
             {paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
           </div>
         </main>
 
-        <aside className={s.panel} aria-label="Cómo se ve Clinera">
+        <aside className={s.panel} data-vista={paso === "vista" || undefined} aria-label="Cómo se ve Clinera">
           {paso === "sitio" && (
             <>
               <Globo>{leyendo ? "Estoy leyendo tu sitio. Busco tus tratamientos, tus sedes y quién atiende." : "Hola. Con tu sitio te muestro tu agenda, con tus tratamientos."}</Globo>
@@ -415,9 +444,10 @@ export default function CrearCuenta() {
               <p className={s.nota}>Es una vista de ejemplo. Tus datos los cargas tú en la app.</p>
             </>
           )}
+          {paso === "vista" && <><Globo>{VISTA_PREVIA[vista.actual].texto}</Globo>{escena}</>}
           {paso === "activar" && (
             <>
-              <Globo>Si la creas tú, en la app son cuatro pasos.</Globo>
+              <Globo>Si la creas tú, al entrar la app te pide dos cosas. Después vienen los cuatro pasos que viste.</Globo>
               <ol className={s.pasosApp} data-registro-pasos>
                 {EN_LA_APP.map((p, i) => <li key={p.titulo}><i aria-hidden="true">{i + 1}</i><span><b>{p.titulo}</b>{p.texto}</span></li>)}
               </ol>
