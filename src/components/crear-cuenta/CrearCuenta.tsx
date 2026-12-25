@@ -103,6 +103,7 @@ export default function CrearCuenta() {
   const [solicitud, setSolicitud] = useState<{ datos: Datos; eventId: string } | null>(null);
   const lectura = useRef<AbortController | null>(null);
   const partio = useRef(false);
+  const mandando = useRef(false); // un doble toque no manda dos solicitudes: cada una dispara un correo
   const raiz = useRef<HTMLDivElement>(null);
   const campoSitio = useRef<HTMLInputElement>(null);
   const vista = useVista(paso === "vista", VISTA_PREVIA.length);
@@ -251,13 +252,14 @@ export default function CrearCuenta() {
   /** La otra salida: guarda la solicitud como lead, con lo que ya respondió y su campaña. */
   async function enviarAsistencia(e: FormEvent) {
     e.preventDefault();
-    if (enviando) return;
+    if (mandando.current) return;
     const { prefijo } = persona;
     const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim();
     const celular = fonoOk(prefijo, persona.celular);
     if (!quien || !clinica || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setErrorAsistencia("Completa tu nombre, tu correo y el nombre de la clínica.");
     if (!celular) return setErrorAsistencia(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
     setErrorAsistencia("");
+    mandando.current = true;
     setEnviando(true);
     const datos: Datos = { nombre: quien, email, clinica, prefijo, celular, telefono: prefijo + celular };
     const eventId = `asistencia_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -288,6 +290,7 @@ export default function CrearCuenta() {
     } catch {
       /* Sin conexión: se muestra el error y lo escrito queda en el formulario. */
     }
+    mandando.current = false;
     setEnviando(false);
     if (!guardada) return setErrorAsistencia("No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo de nuevo.");
     setSolicitud({ datos, eventId });
