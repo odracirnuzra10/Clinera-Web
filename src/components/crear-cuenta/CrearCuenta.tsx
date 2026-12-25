@@ -5,7 +5,7 @@
 // cómo se ve Clinera con lo que ya sabemos de su clínica. El primer paso es la página de llegada de los anuncios.
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type FormEvent } from "react";
 import { Wordmark } from "@/components/brand-v3/Brand";
 import { ASISTENCIA_URL, useSearch } from "@/components/cta/CtaPar";
 import { campaign, cookie, cuerpoLead, PREFIJOS, sha256, urlAlta, type Datos } from "@/components/registro/RegistroModal";
@@ -16,6 +16,7 @@ import { dispararEventoValor } from "@/lib/eventosValor";
 import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
+import { limpiarSitio, PREFIJO_SITIO, sinWww, sitioVacio } from "@/lib/verificar-sitio";
 import s from "./CrearCuenta.module.css";
 
 type Paso = "sitio" | "hallazgo" | "activar" | "asistencia";
@@ -39,6 +40,13 @@ function medir(nombre: string, datos: Record<string, unknown> = {}) {
   } catch {
     /* El registro sigue aunque falle la medición. */
   }
+}
+
+/** Con solo «www.» escrito, el cursor queda después del punto: se toca el campo y se escribe el resto. */
+function cursorAlFinal(e: FocusEvent<HTMLInputElement>) {
+  const campo = e.currentTarget;
+  if (campo.value !== PREFIJO_SITIO) return;
+  requestAnimationFrame(() => campo.setSelectionRange(campo.value.length, campo.value.length));
 }
 
 const HORAS = ["10:00", "11:30", "15:00", "16:30"];
@@ -78,7 +86,7 @@ function Ayuda() {
 export default function CrearCuenta() {
   const search = useSearch();
   const [paso, setPaso] = useState<Paso>("sitio");
-  const [sitio, setSitio] = useState("");
+  const [sitio, setSitio] = useState(PREFIJO_SITIO);
   const [leyendo, setLeyendo] = useState(false);
   const [aviso, setAviso] = useState("");
   const [ficha, setFicha] = useState<FichaClinica | null>(null);
@@ -94,6 +102,7 @@ export default function CrearCuenta() {
   const lectura = useRef<AbortController | null>(null);
   const partio = useRef(false);
   const raiz = useRef<HTMLDivElement>(null);
+  const campoSitio = useRef<HTMLInputElement>(null);
 
   // El botón Atrás del teléfono vuelve un paso, no se sale del registro. Volver desde la app también deja el botón vivo.
   useEffect(() => {
@@ -122,6 +131,11 @@ export default function CrearCuenta() {
 
   function enviar(e: FormEvent) {
     e.preventDefault();
+    if (sitioVacio(sitio)) {
+      setAviso(AVISO_LECTURA.formato);
+      campoSitio.current?.focus();
+      return;
+    }
     void leer(sitio);
   }
 
@@ -149,7 +163,10 @@ export default function CrearCuenta() {
     }
     setLeyendo(false);
     medir("registro_sitio", { resultado: r.ok ? "leido" : r.motivo });
-    setSitioReal(r.ok || r.motivo === "sin_leer" || r.motivo === "tope" ? valor.trim() : "");
+    // Si el sitio solo abrió sin «www.», se guarda sin él.
+    const abierto = r.ok && r.ficha.paginas[0];
+    const corto = abierto && !/^https?:\/\/www\./i.test(abierto) && sinWww(`https://${valor.trim().replace(/^https?:\/\//i, "")}`);
+    setSitioReal(corto || (r.ok || r.motivo === "sin_leer" || r.motivo === "tope" ? valor.trim() : ""));
     if (r.ok) {
       setFicha(r.ficha);
       setNombre(r.ficha.nombre?.valor ?? "");
@@ -166,7 +183,7 @@ export default function CrearCuenta() {
   // La portada manda el sitio que la persona ya escribió: se lee sin pedírselo otra vez.
   useEffect(() => {
     const deLaPortada = new URLSearchParams(search).get("sitio")?.trim().slice(0, 300);
-    if (!deLaPortada || partio.current) return;
+    if (!deLaPortada || sitioVacio(deLaPortada) || partio.current) return;
     partio.current = true;
      
     setSitio(deLaPortada);
@@ -277,7 +294,7 @@ export default function CrearCuenta() {
                 {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
                 <form className={s.formulario} onSubmit={enviar}>
                   <label className={s.campo}>El sitio de tu clínica
-                    <input value={sitio} onChange={(e) => setSitio(e.target.value)} placeholder="www.tuclinica.cl" inputMode="url" autoCapitalize="none"
+                    <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(limpiarSitio(e.target.value))} onFocus={cursorAlFinal} placeholder="www.tuclinica.cl" inputMode="url" autoCapitalize="none"
                       autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={300} readOnly={leyendo} />
                   </label>
                   <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>

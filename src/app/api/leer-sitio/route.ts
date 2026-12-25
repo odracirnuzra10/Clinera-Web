@@ -19,7 +19,7 @@ import { NextResponse } from "next/server";
 import { headers } from "next/headers";
 import { CATEGORIAS, comprobar, enlazaWhatsapp, paginasParaLeer, proponerSinIa, sirve, type FichaClinica, type PaginaLeida, type Propuesta } from "@/lib/ficha-clinica";
 import { traer } from "@/lib/leer-pagina";
-import { esEstacionado, extraerTexto, normalizarSitio } from "@/lib/verificar-sitio";
+import { esEstacionado, extraerTexto, normalizarSitio, sinWww } from "@/lib/verificar-sitio";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -97,7 +97,10 @@ async function proponer(paginas: PaginaLeida[]): Promise<Propuesta | null> {
 }
 
 async function leer(url: string): Promise<RespuestaLectura> {
-  const portada = await traer(url);
+  let portada = await traer(url);
+  // El campo parte con «www.» escrito: hay sitios, y casi todos los subdominios, que solo abren sin él.
+  const corta = portada.tipo === "no_existe" && sinWww(url);
+  if (corta) portada = await traer(corta);
   if (portada.tipo !== "ok") return { ok: false, motivo: portada.tipo };
   const texto = extraerTexto(portada.html, LETRAS_POR_PAGINA);
   if (esEstacionado(texto)) return { ok: false, motivo: "no_existe" };
