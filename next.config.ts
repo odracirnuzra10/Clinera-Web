@@ -586,6 +586,21 @@ const nextConfig: NextConfig = {
         destination: '/prueba-gratis',
         permanent: false,
       },
+      // Ricardo, 24-dic-2026: quien llega desde un anuncio de Google a /prueba-gratis abre la portada.
+      // Solo Google: un enlace directo o el QR (/agenda) siguen viendo la landing. Temporal y con la
+      // query completa, para no perder el clic (gclid, gbraid, wbraid) ni los utm.
+      ...[
+        { type: 'query' as const, key: 'gclid' },
+        { type: 'query' as const, key: 'gbraid' },
+        { type: 'query' as const, key: 'wbraid' },
+        { type: 'query' as const, key: 'gad_source' },
+        { type: 'query' as const, key: 'utm_source', value: 'google' },
+      ].map((marca) => ({
+        source: '/prueba-gratis',
+        has: [marca],
+        destination: '/',
+        permanent: false,
+      })),
       // /organigrama es el nombre por el que la gente busca la presentacion de
       // estructura operativa. Redirige en vez de servir el mismo HTML en dos
       // rutas, asi la pagina indexable sigue siendo una sola.
