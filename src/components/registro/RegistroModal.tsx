@@ -4,6 +4,7 @@
 // video de 30 s). Desde el 25-dic-2026 «Solicita asistencia» también llega ahí, directo al formulario, y ya no abre WhatsApp.
 import { useEffect } from "react";
 import { REGISTRO_PATH } from "@/components/cta/CtaPar";
+import { llegar } from "@/lib/recorrido";
 
 export const PREFIJOS = ["+56", "+52", "+57", "+51", "+54", "+593", "+598", "+1"];
 const PLAN_NOMBRE: Record<string, string> = { gratis: "Gratis", flux: "Flux", hex: "Hex", xcale: "Xcale" };
@@ -99,6 +100,7 @@ export function urlAlta(plan: string, eventId: string, clinica = "", codigo = ""
 export default function RegistroModal() {
   useEffect(() => {
     campaign();
+    llegar();
     function alClic(e: MouseEvent) {
       if (e.defaultPrevented || e.button !== 0) return;
       const a = (e.target as Element | null)?.closest?.(`a[data-cta-registro], a[data-cta-asistencia][href^="${REGISTRO_PATH}?"]`);

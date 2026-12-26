@@ -16,6 +16,7 @@ import { dispararEventoValor } from "@/lib/eventosValor";
 import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
+import { anotar, despedir, recorrer, tropiezo, visitaActual, type CampoError, type PasoRecorrido } from "@/lib/recorrido";
 import { conPrefijo, PREFIJO_SITIO, restoSitio, sinWww, sitioVacio } from "@/lib/verificar-sitio";
 import DemoInicio, { type FinDemo } from "./DemoInicio";
 import { useAlto } from "./useAlto";
@@ -177,6 +178,15 @@ export default function CrearCuenta() {
     };
   }, []);
 
+  // Hasta dónde llega cada visita, sin datos de la persona (Ricardo, 25-dic-2026). Los cuatro pasos de la vista previa cuentan por separado.
+  useEffect(() => { recorrer((paso === "vista" ? `vista${vista + 1}` : paso) as PasoRecorrido); }, [paso, vista]);
+
+  /** Muestra el error y anota qué campo fue, nunca lo escrito. */
+  function fallo(campo: CampoError, texto: string) {
+    tropiezo(campo);
+    setError(texto);
+  }
+
   function ir(p: Paso) {
     history.pushState({ ...(history.state as object | null), registro: p, vista: 0, parte: 1 }, "");
     setVista(0);
@@ -208,6 +218,7 @@ export default function CrearCuenta() {
     e.preventDefault();
     if (sitioVacio(conPrefijo(sitio))) {
       setAviso(AVISO_LECTURA.formato);
+      tropiezo("sitio");
       campoSitio.current?.focus();
       return;
     }
@@ -238,6 +249,7 @@ export default function CrearCuenta() {
     }
     setLeyendo(false);
     medir("registro_sitio", { resultado: r.ok ? "leido" : r.motivo });
+    anotar({ sitio: r.ok ? "leido" : r.motivo });
     // Si el sitio solo abrió sin «www.», se guarda sin él.
     const abierto = r.ok && r.ficha.paginas[0];
     const corto = abierto && !/^https?:\/\/www\./i.test(abierto) && sinWww(`https://${valor.trim().replace(/^https?:\/\//i, "")}`);
@@ -285,6 +297,7 @@ export default function CrearCuenta() {
     setFicha(null);
     setSitioReal("");
     medir("registro_sitio", { resultado: "sin_sitio" });
+    anotar({ sitio: "sin_sitio" });
     pedirDatos();
   }
 
@@ -309,9 +322,9 @@ export default function CrearCuenta() {
   function enviarDatos(e: FormEvent) {
     e.preventDefault();
     const quien = persona.nombre.trim(), email = persona.email.trim(), celular = fonoOk(persona.prefijo, persona.celular);
-    if (!nombre.trim() || !quien) return setError(nombre.trim() ? "Escribe tu nombre." : "Escribe el nombre de tu clínica.");
-    if (!CORREO.test(email)) return setError("Escribe tu correo completo, por ejemplo hola@tuclinica.cl.");
-    if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[persona.prefijo] ?? ""}`);
+    if (!nombre.trim() || !quien) return fallo(nombre.trim() ? "nombre" : "clinica", nombre.trim() ? "Escribe tu nombre." : "Escribe el nombre de tu clínica.");
+    if (!CORREO.test(email)) return fallo("correo", "Escribe tu correo completo, por ejemplo hola@tuclinica.cl.");
+    if (!celular) return fallo("celular", `Revisa el celular. ${FONO_AYUDA[persona.prefijo] ?? ""}`);
     setError("");
     setAviso("");
     guardar({ nombre: quien, email, prefijo: persona.prefijo, celular });
@@ -327,6 +340,7 @@ export default function CrearCuenta() {
     const eventId = inicio.current?.eventId ?? solicitud?.eventId ?? `registro_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
     medir("registro_datos", { con_sitio });
     medir("registro_elige", { opcion: "cuenta" });
+    anotar({ registro: eventId });
     // Meta no se entera todavía: solo de quien termina los pasos y sigue a crear su cuenta (avisarMeta).
     inicio.current = { clave, eventId, codigo: guardarInicio(de, eventId, clinica), huella: huellas(de).catch(() => ({})) };
   }
@@ -340,7 +354,7 @@ export default function CrearCuenta() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...Object.fromEntries(campaign()),
-        nombre: de.nombre, correo: de.email, prefijo: de.prefijo, celular: de.celular, clinica, sitio_web: sitioReal, event_id: eventId,
+        nombre: de.nombre, correo: de.email, prefijo: de.prefijo, celular: de.celular, clinica, sitio_web: sitioReal, event_id: eventId, visita: visitaActual(),
         desde: q.get("desde") || "/crear-cuenta", plan_interes: q.get("plan_interes") || "gratis",
       }),
     }).then(async (r) => (r.ok ? String((await r.json()).codigo || "") : "")).catch(() => "");
@@ -373,6 +387,8 @@ export default function CrearCuenta() {
       source_path: q.get("desde") || "/crear-cuenta",
       con_sitio: ficha ? "si" : "no",
     });
+    recorrer("app");
+    despedir();
     // El código casi siempre ya está, porque se pidió antes de la demo. Se espera poco: el registro sigue igual.
     const [codigo] = await Promise.all([
       Promise.race([de.codigo, new Promise<string>((f) => setTimeout(f, ESPERA_CODIGO_MS, ""))]),
@@ -402,7 +418,7 @@ export default function CrearCuenta() {
 
   /** Solo en el celular: del motivo a los datos de contacto. */
   function seguirMotivo() {
-    if (persona.motivo.trim().length < MOTIVO_MIN) return setError(FALTA_MOTIVO);
+    if (persona.motivo.trim().length < MOTIVO_MIN) return fallo("motivo", FALTA_MOTIVO);
     setError("");
     // Ya dejó sus datos para crear la cuenta: no se le piden otra vez.
     if (inicio.current) return void enviarAsistencia();
@@ -417,9 +433,9 @@ export default function CrearCuenta() {
     const { prefijo } = persona;
     const quien = persona.nombre.trim(), email = persona.email.trim(), clinica = nombre.trim(), motivo = persona.motivo.trim();
     const celular = fonoOk(prefijo, persona.celular);
-    if (motivo.length < MOTIVO_MIN) return setError(FALTA_MOTIVO);
+    if (motivo.length < MOTIVO_MIN) return fallo("motivo", FALTA_MOTIVO);
     if (!quien || !clinica || !CORREO.test(email)) return setError("Completa tu nombre, tu correo y el nombre de la clínica.");
-    if (!celular) return setError(`Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
+    if (!celular) return fallo("celular", `Revisa el celular. ${FONO_AYUDA[prefijo] ?? ""}`);
     setError("");
     mandando.current = true;
     setEnviando(true);

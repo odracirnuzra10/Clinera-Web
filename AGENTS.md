@@ -1910,7 +1910,11 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
 - **No prometer que lo leído queda cargado:** hoy la app solo recibe la campaña (y el código de precarga, cuando lo lea). La persona escribe los datos de su clínica allá.
 - **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al terminar los 4 pasos y seguir a crear la cuenta, una vez por visita, con la huella de correo y celular; quien solo deja sus datos queda guardado y no sale a Meta, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` /
   `registro_datos` / `registro_demo_inicio` / `registro_demo_fin` / `registro_ir_app` en dataLayer y directo en GA4 (`window.clineraGa4`), sin datos de la persona. La cuenta creada es `StartTrial`: sale de n8n cuando la app avisa `account_created`, después de crear la clínica.
-- Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`.
+- **Recorrido (26-dic-2026):** `src/lib/recorrido.ts` cuenta hasta qué pantalla llega cada visita, los segundos en cada una y qué campo dio error, y lo manda a
+  `POST /api/recorrido` → n8n `clinera-recorrido`. Id al azar por pestaña, sin cookie; **nunca** nombre, correo, celular ni sitio web. En la portada solo cuenta a quien llega
+  por un anuncio. Solo escribe en producción (`VERCEL_ENV`). Una pantalla nueva se agrega en `PASOS` aquí y en `n8n/recorrido-registro/logica.js` del repo de los paneles, en el
+  mismo orden. `/api/recorrido/comprobar` es para que n8n confirme la firma antes de crear una fila. Probar con `?utm_source=prueba`.
+- Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`, `tests/recorrido.spec.ts`.
 
 # La portada (`/`) desde el 24-dic-2026
 
