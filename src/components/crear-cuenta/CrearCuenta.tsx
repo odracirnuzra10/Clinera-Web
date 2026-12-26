@@ -78,6 +78,7 @@ function medir(nombre: string, datos: Record<string, unknown> = {}) {
 }
 
 const HORAS = ["10:00", "11:30", "15:00", "16:30"];
+const TRAS_LOS_DATOS = "Después te mostramos en 20 segundos cómo funciona. Usa este mismo correo en la app: ahí te llega el código para entrar.";
 const DIAS = ["Lun", "Mar", "Mié", "Jue", "Vie"];
 /** Celda → color. Cinco días por cuatro horas, la mitad ocupada. */
 const CITAS: [dia: number, hora: number][] = [[0, 0], [2, 0], [1, 1], [4, 1], [3, 1], [0, 2], [2, 3], [3, 3], [4, 2]];
@@ -88,14 +89,20 @@ function Agenda({ nombre, tratamientos, equipo, leyendo }: { nombre: string; tra
     <div className={s.agenda} data-leyendo={leyendo || undefined} data-registro-agenda>
       <p className={s.agendaTit}><b>{nombre}</b><span>{leyendo ? "Leyendo…" : "Ejemplo"}</span></p>
       <div className={s.rejilla}>
-        {DIAS.map((d, i) => <b key={d} style={{ gridArea: `1/${i + 2}` }}>{d}</b>)}
-        {HORAS.map((h, i) => <time key={h} style={{ gridArea: `${i + 2}/1` }}>{h}</time>)}
+        {DIAS.map((d, i) => <b key={d} data-dia={i} style={{ gridArea: `1/${i + 2}` }}>{d}</b>)}
+        {HORAS.map((h, i) => <time key={h} data-hora={i} style={{ gridArea: `${i + 2}/1` }}>{h}</time>)}
         {CITAS.map(([d, h], i) => (
-          <i key={`${d}-${h}`} data-c={i % 3} style={{ gridArea: `${h + 2}/${d + 2}` }}><span>{tratamientos[i % tratamientos.length]}</span><small>{equipo[i % equipo.length]}</small></i>
+          <i key={`${d}-${h}`} data-c={i % 3} data-dia={d} data-hora={h} style={{ gridArea: `${h + 2}/${d + 2}` }}><span>{tratamientos[i % tratamientos.length]}</span><small>{equipo[i % equipo.length]}</small></i>
         ))}
       </div>
     </div>
   );
+}
+
+/** Solo en el celular: lo que en el computador va en el panel ocupa el espacio entre el contenido y el botón, para no dejar
+ *  un hueco (Ricardo, 26-dic-2026). Repite el panel, que es lo que oye quien usa lector de pantalla. */
+function Muestra({ children }: { children: React.ReactNode }) {
+  return <div className={s.muestra} aria-hidden="true" data-registro-muestra>{children}</div>;
 }
 
 function Globo({ children }: { children: React.ReactNode }) {
@@ -513,6 +520,7 @@ export default function CrearCuenta() {
       <input name="email" type="email" inputMode="email" value={persona.email} onChange={(e) => setPersona({ ...persona, email: e.target.value })} autoComplete="email" autoCapitalize="none" required maxLength={120} />
     </label>
   );
+  const agendaLeida = <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : ["Evaluación", "Control"]} equipo={equipo ? ficha!.equipo.map((x) => x.valor) : ["Tu equipo"]} />;
   const enLaApp = (
     <>
       <ol className={s.pasosApp} data-registro-pasos>
@@ -554,6 +562,7 @@ export default function CrearCuenta() {
                         autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={290} readOnly={leyendo} />
                     </span>
                   </label>
+                  <Muestra><Agenda nombre="Tu clínica" tratamientos={["Evaluación", "Control", "Limpieza"]} equipo={["Dra. Paz", "Dr. Ruiz"]} leyendo={leyendo} /></Muestra>
                   </div>
                   <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>
                 </form>
@@ -576,6 +585,7 @@ export default function CrearCuenta() {
                   )}
                   {ficha.sedes.length > 0 && <p className={s.leido}><b>{ficha.sedes.length === 1 ? "Sede" : "Sedes"}</b>{ficha.sedes.map((x) => x.valor).join(" · ")}</p>}
                   {equipo > 0 && <p className={s.leido}><b>Atienden</b>{ficha.equipo.map((x) => x.valor).join(", ")}</p>}
+                  <Muestra>{agendaLeida}</Muestra>
                 </div>
                 <button type="button" className={s.boton} onClick={pedirDatos} data-registro-seguir>Siguiente</button>
               </>
@@ -623,6 +633,7 @@ export default function CrearCuenta() {
                     {campoCelular}
                     {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
                   </div>
+                  <Muestra><Globo>{TRAS_LOS_DATOS}</Globo></Muestra>
                   <button type="submit" className={s.boton} data-registro-ir>Siguiente</button>
                   <p className={s.privacidad} data-registro-privacidad>Guardamos estos datos para crear tu cuenta y ayudarte si no alcanzas a terminarla. <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a></p>
                 </form>
@@ -692,7 +703,7 @@ export default function CrearCuenta() {
           {paso === "hallazgo" && ficha && (
             <>
               <Globo>Así se vería {clinica} en Clinera.</Globo>
-              <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha.tratamientos.map((x) => x.valor) : ["Evaluación", "Control"]} equipo={equipo ? ficha.equipo.map((x) => x.valor) : ["Tu equipo"]} />
+              {agendaLeida}
               <ul className={s.ayudas}>
                 {ficha.whatsapp && <li>Tu sitio enlaza a WhatsApp. <b>Esos mensajes llegan a una bandeja, junto con Instagram y Facebook.</b></li>}
                 {n > 0 && <li>Publicas {n === 1 ? "1 tratamiento" : `${n} tratamientos`}. <b>Cada cita sale con su recordatorio por WhatsApp.</b></li>}
@@ -704,7 +715,7 @@ export default function CrearCuenta() {
           {paso === "vista" && <><Globo>{VISTA_PREVIA[vista].texto}</Globo>{escena}</>}
           {(paso === "activar" || paso === "datos") && (
             <>
-              <Globo>{paso === "datos" ? "Después te mostramos en 20 segundos cómo funciona. Usa este mismo correo en la app: ahí te llega el código para entrar." : "Usa el mismo correo que dejaste. Al entrar, la app te pide dos cosas; después vienen los cuatro pasos que viste."}</Globo>
+              <Globo>{paso === "datos" ? TRAS_LOS_DATOS : "Usa el mismo correo que dejaste. Al entrar, la app te pide dos cosas; después vienen los cuatro pasos que viste."}</Globo>
               {enLaApp}
             </>
           )}

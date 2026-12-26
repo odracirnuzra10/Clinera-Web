@@ -152,6 +152,8 @@
   .nav-v3-actions { display: none !important; }
   .nav-v3-burger { display: inline-flex; }
   .nav-v3-hex-movil { display: inline-flex; margin-left: auto; margin-right: 4px; }
+  /* En la portada el titular ya trae su botón: el de la barra aparece cuando ese quedó atrás, para no ver dos iguales juntos. */
+  .nav-v3[data-simple]:not([data-lejos]) .nav-v3-hex-movil { visibility: hidden; }
   /* Blanco liso: el desenfoque se recalcula en cada cuadro y traba el desplazamiento en el celular. */
   .nav-v3 { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   /* Con «Contratar Hex» en la barra, los 80 px de margen no dejaban espacio para el menú. */
