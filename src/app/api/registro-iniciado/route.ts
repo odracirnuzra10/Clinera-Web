@@ -11,6 +11,7 @@
 import { after, NextResponse } from "next/server";
 import { limitePorIp } from "@/lib/limite-ip";
 import { cerrarPrecarga } from "@/lib/precarga-registro";
+import { firmar, urlRecorrido, VISITA } from "../recorrido/datos";
 import { leerInicio, urlInicio } from "./datos";
 
 export const runtime = "nodejs";
@@ -45,6 +46,15 @@ export async function POST(request: Request) {
     } catch {
       console.error("[registro-iniciado] n8n no respondió");
     }
+    // De qué negocio es esta visita: el correo solo sirve para encontrarlo en el CRM, no se guarda con el recorrido.
+    const visita = (crudo as { visita?: unknown }).visita;
+    if (process.env.VERCEL_ENV !== "production" || typeof visita !== "string" || !VISITA.test(visita)) return;
+    await fetch(urlRecorrido(process.env.WIZARD_N8N_URL || ""), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ tipo: "negocio", visita, firma: firmar(visita, SECRETO), correo: inicio.correo }),
+      signal: AbortSignal.timeout(10_000),
+    }).catch(() => console.error("[registro-iniciado] no se anotó el recorrido"));
   });
   return NextResponse.json({ ok: true, codigo }, { headers: { "Cache-Control": "no-store" } });
 }
