@@ -62,6 +62,14 @@ export default function DemoInicio({ vista, alPartir, alSeguir }: { vista: boole
     return () => { clearInterval(reloj); document.removeEventListener("visibilitychange", volver); };
   }, []);
 
+  // La pantalla va en negro: también lo que se asoma detrás de la barra del navegador.
+  useEffect(() => {
+    const partes = [document.documentElement, document.body];
+    const antes = partes.map((e) => e.style.background);
+    for (const e of partes) e.style.background = "#000";
+    return () => partes.forEach((e, i) => { e.style.background = antes[i]; });
+  }, []);
+
   // Con la imagen no hay eventos de avance: se cuentan los segundos a la vista.
   useEffect(() => {
     if (!corre) return;

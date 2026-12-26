@@ -1899,6 +1899,7 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
   o repetir «www.» queda bien (`restoSitio` / `conPrefijo`), y si el sitio solo abre sin «www.» se guarda sin él.
 - **Los cuatro pasos no se saltan (Ricardo, 25-dic-2026):** cada uno pasa con «Siguiente» y «Comenzar» sale recién en el cuarto. No avanzan solos,
   tocar un paso no lleva ahí, un doble clic avanza uno, «Atrás» vuelve de a uno y recargar parte de nuevo. No reponer «Saltar» ni el avance automático.
+- **La pantalla de la demo va en negro** (Ricardo, 26-dic-2026), como otra pantalla: se nota que ahí toca mirar un video. Solo esa; las demás siguen en blanco.
 - **La demo de 20 s es obligatoria** (`DemoInicio.tsx`, `DEMO_INICIO.obligatoria`): «Siguiente» se activa al terminar. Si el video no parte, se pega, o la
   persona pidió menos movimiento o ahorro de datos, deja seguir. Muestra los cuatro pasos: si cambian, hay que rehacer `public/videos/demo-inicio*`.
 - **En el celular cada paso es una pantalla fija (Ricardo, 25-dic-2026):** nada queda más abajo y el botón siempre se ve, también con el teclado abierto

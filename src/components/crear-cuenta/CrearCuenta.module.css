@@ -123,6 +123,14 @@
 .demo[data-imagen] :is(video,button){display:none}
 .demo[data-imagen] img{display:block;width:auto;max-width:100%;height:min(56svh,520px);margin-inline:auto;aspect-ratio:4/5;border-radius:24px;box-shadow:0 0 0 1px rgba(40,20,90,.08)}
 .demo svg{width:22px;height:22px;fill:currentColor}
+/* La pantalla del video va en negro, como otra pantalla: se nota que ahí toca mirar (Ricardo, 26-dic-2026). Solo esa: el resto sigue en blanco. */
+.page[data-registro="demo"]{--ink:#fff;--ink2:#D5D7E0;--ink3:#A9ADBC;--g:linear-gradient(100deg,#4F8FF8 0%,#8B5CF6 50%,#E05BF3 100%);background:#000;color:#fff}
+.page[data-registro="demo"] .cab a:first-child>div>div:last-child{color:#fff!important}
+.page[data-registro="demo"] .enlace{text-decoration-color:#6B7080}
+.page[data-registro="demo"] .boton{background:linear-gradient(100deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%)}
+.page[data-registro="demo"] .boton:disabled{background:#2B2B36;color:#E9E9F1;opacity:1}
+.page[data-registro="demo"] :is(.enlace,.boton,.demo button):focus-visible{outline:2.5px solid #fff;outline-offset:2px}
+.page[data-registro="demo"] .demo :is(video,img){box-shadow:none}
 
 /* Solo en el celular. */
 .muestra,.legal,.hilo,.atrasCel,.pasoCel,.tituloCel,.bajadaCel,.soloCel,.sigueCel,.mas{display:none}
@@ -183,6 +191,7 @@
   .page:not([data-registro="sitio"]) .cab a.enlace{display:none}
   .cab .atrasCel{display:inline-flex;margin-left:auto}
   .hilo{flex:none;display:block;height:4px;border-radius:9px;background:#E9E9F1;overflow:hidden}
+  .page[data-registro="demo"] .hilo{background:#2B2B36}
   .hilo i{display:block;height:100%;border-radius:9px;background:var(--g);transition:width .3s}
 
   .paso{flex:1 1 0;min-height:0;display:flex;flex-direction:column;max-width:460px;margin:0 auto;padding:16px 0 0;box-sizing:border-box}
