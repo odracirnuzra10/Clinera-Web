@@ -288,6 +288,21 @@ test("el «www.» va fijo delante del campo y no se puede borrar", async ({ page
   await expect.poll(() => pedidos).toEqual(["www.clinicaaurora.cl"]);
 });
 
+test("la pantalla de la demo va en negro y las demás en blanco", async ({ page }) => {
+  await page.route("**/api/registro-iniciado", (r) => r.fulfill({ json: { ok: true, codigo: "abc_123" } }));
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+  const fondo = () => page.evaluate(() => [document.querySelector("[data-registro]")!, document.body].map((e) => getComputedStyle(e).backgroundColor));
+  await page.locator("[data-registro-sin-sitio]").click();
+  expect((await fondo())[0]).toBe("rgb(255, 255, 255)");
+  await dejarDatos(page);
+  await expect(page.locator("[data-registro-demo-seguir]")).toBeVisible();
+  expect(await fondo()).toEqual(["rgb(0, 0, 0)", "rgb(0, 0, 0)"]);
+  await expect(page.locator("header a").first()).toBeInViewport();
+  await verDemo(page);
+  expect(await fondo()).not.toContain("rgb(0, 0, 0)");
+});
+
 test("en el celular cada pantalla cabe sin bajar, con lo legal a la vista en la primera", async ({ page }) => {
   await page.route("**/api/registro-iniciado", (r) => r.fulfill({ json: { ok: true, codigo: "abc_123" } }));
   for (const [width, height] of [[360, 560], [375, 553], [390, 664], [440, 757]]) {
