@@ -1902,6 +1902,9 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
 - **La pantalla de la demo va en negro** (Ricardo, 26-dic-2026), como otra pantalla: se nota que ahí toca mirar un video. Solo esa; las demás siguen en blanco.
 - **La demo de 20 s es obligatoria** (`DemoInicio.tsx`, `DEMO_INICIO.obligatoria`): «Siguiente» se activa al terminar. Si el video no parte, se pega, o la
   persona pidió menos movimiento o ahorro de datos, deja seguir. Muestra los cuatro pasos: si cambian, hay que rehacer `public/videos/demo-inicio*`.
+- **La demo parte en silencio y «Activar sonido» le pone voz (Ricardo, 26-dic-2026):** el toque la muestra desde el principio, y lo ya visto cuenta: «Siguiente» no se
+  reinicia (`visto`, no `currentTime`). Después el botón queda como ícono para silenciar. Al terminar, cambiar de paso o salir de la pantalla, el sonido se corta. Los videos
+  (celular y computador), sus portadas y la imagen animada llevan el mismo ritmo: se reemplazan juntos y duran 20 segundos exactos.
 - **En el celular cada paso es una pantalla fija (Ricardo, 25-dic-2026):** nada queda más abajo y el botón siempre se ve, también con el teclado abierto
   (`useAlto.ts`). Lo que va en `.medio` cede el espacio. Lo que en el computador va en el panel (la agenda, el
   aviso de los datos) ocupa en el celular el espacio hasta el botón (`Muestra`): no dejar huecos. Al sumar o alargar un texto, volver a medir desde 360×560. Privacidad y Términos van en la primera.

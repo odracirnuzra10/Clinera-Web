@@ -121,6 +121,9 @@
 .demo img{display:none}
 /* El celular no dejó partir el video (iPhone con batería baja): sigue la misma demo como imagen animada. */
 .demo[data-imagen] :is(video,button){display:none}
+.demo .sonido{left:50%;right:auto;transform:translateX(-50%);display:flex;align-items:center;gap:8px;width:max-content;height:48px;padding:0 18px 0 14px;border-radius:999px;background:#fff;color:#0B0B12;font:inherit;font-size:16px;font-weight:700;box-shadow:0 0 0 1px rgba(11,11,18,.12),0 6px 20px rgba(11,11,18,.22)}
+.demo .sonido[data-suena]{justify-content:center;width:48px;padding:0}
+.demo[data-imagen] .sonido{display:flex}
 .demo[data-imagen] img{display:block;width:auto;max-width:100%;height:min(56svh,520px);margin-inline:auto;aspect-ratio:4/5;border-radius:24px;box-shadow:0 0 0 1px rgba(40,20,90,.08)}
 .demo svg{width:22px;height:22px;fill:currentColor}
 /* La pantalla del video va en negro, como otra pantalla: se nota que ahí toca mirar (Ricardo, 26-dic-2026). Solo esa: el resto sigue en blanco. */
@@ -213,6 +216,7 @@
   .demo video{width:auto;height:100%;max-height:calc((min(100vw,496px) - 36px)*1.25);aspect-ratio:4/5;border-radius:18px;background-image:url(/videos/demo-inicio-movil.webp)}
   .demo[data-imagen] img{height:100%;max-height:calc((min(100vw,496px) - 36px)*1.25);border-radius:18px}
   .demo button{right:8px;bottom:8px}
+  .demo .sonido{left:50%;right:auto}
 
   .formulario{flex:1 1 0!important;min-height:0;display:flex;flex-direction:column;gap:12px;margin:16px 0 0}
   .formulario>*{flex:none}
