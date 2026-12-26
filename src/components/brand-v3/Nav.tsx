@@ -31,6 +31,8 @@ export default function NavV3({ simple = false }: NavV3Props) {
   const burger = useRef<HTMLButtonElement>(null);
   const barra = useRef<HTMLElement>(null);
   const [scrolled, setScrolled] = useState(false);
+  /** Ya pasó el botón del titular. */
+  const [lejos, setLejos] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   // El panel sigue en la página mientras se despide.
   const [panel, setPanel] = useState(false);
@@ -48,7 +50,7 @@ export default function NavV3({ simple = false }: NavV3Props) {
   });
 
   useEffect(() => {
-    const h = () => setScrolled(window.scrollY > 8);
+    const h = () => { setScrolled(window.scrollY > 8); setLejos(window.scrollY > 440); };
     h();
     window.addEventListener("scroll", h, { passive: true });
     return () => window.removeEventListener("scroll", h);
@@ -89,7 +91,7 @@ export default function NavV3({ simple = false }: NavV3Props) {
   }, [mobileOpen, panel]);
 
   return (
-    <header ref={barra} className="nav-v3" data-simple={simple || undefined} data-bajo={scrolled || mobileOpen || undefined}>
+    <header ref={barra} className="nav-v3" data-simple={simple || undefined} data-lejos={lejos || undefined} data-bajo={scrolled || mobileOpen || undefined}>
       {/* Top bar */}
       {!simple && <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA", padding: "0 40px" }} className="nav-v3-top-wrap">
         <div

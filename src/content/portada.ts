@@ -23,9 +23,3 @@ export const PREGUNTAS_CLINICA = [
 ] as const;
 
 export const SITIOS_EJEMPLO = ["www.tuclinica.cl", "www.dentalnorte.cl", "www.clinicaaurora.mx"] as const;
-
-/** La demo de 20 s del registro. Los pasos calzan con los de /crear-cuenta; el agente dice «con Vertex» también en el video. */
-export const DEMO_REGISTRO = {
-  pie: "Así de fácil es empezar: los 4 pasos en 20 segundos.",
-  descripcion: "Demo sin sonido. Escribes el sitio de tu clínica, ves cómo se vería tu agenda, conectas tus canales, configuras tus tratamientos y, con el plan Vertex, las instrucciones de tu agente. Al final llega un mensaje y la cita queda agendada.",
-} as const;

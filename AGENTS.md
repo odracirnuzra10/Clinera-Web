@@ -1902,7 +1902,8 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
 - **La demo de 20 s es obligatoria** (`DemoInicio.tsx`, `DEMO_INICIO.obligatoria`): «Siguiente» se activa al terminar. Si el video no parte, se pega, o la
   persona pidió menos movimiento o ahorro de datos, deja seguir. Muestra los cuatro pasos: si cambian, hay que rehacer `public/videos/demo-inicio*`.
 - **En el celular cada paso es una pantalla fija (Ricardo, 25-dic-2026):** nada queda más abajo y el botón siempre se ve, también con el teclado abierto
-  (`useAlto.ts`). Lo que va en `.medio` cede el espacio. Al sumar o alargar un texto, volver a medir desde 360×560. Privacidad y Términos van en la primera.
+  (`useAlto.ts`). Lo que va en `.medio` cede el espacio. Lo que en el computador va en el panel (la agenda, el
+  aviso de los datos) ocupa en el celular el espacio hasta el botón (`Muestra`): no dejar huecos. Al sumar o alargar un texto, volver a medir desde 360×560. Privacidad y Términos van en la primera.
 - Textos en `src/content/crear-cuenta.ts`; planes y precios salen de `planes-usuario.ts`. Los pasos describen lo que la app pide hoy.
 - **Lectura del sitio:** `POST /api/leer-sitio`, portada más cuatro páginas. `comprobar` (`src/lib/ficha-clinica.ts`) bota todo lo que
   la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
@@ -1918,12 +1919,10 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
 
 # La portada (`/`) desde el 24-dic-2026
 
-`src/components/portada/`: hero con **un solo botón** («Empieza gratis») y la demo del registro, «El día de tu clínica», preguntas a la
+`src/components/portada/`: hero con **un solo botón** («Empieza gratis»), «El día de tu clínica», preguntas a la
 clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y cierre con el sitio web de la persona. Reemplaza a `HomeNuevo.tsx`.
-- **Demo de 20 s del registro** (`DemoRegistro.tsx`, Ricardo, 25-dic-2026), **dentro del hero para que se vea sin bajar**: al lado del titular en
-  computador y debajo del botón en el celular. No agrandar el titular ni sumar textos arriba sin volver a medir a 360×640, 390×844 y 1440×900.
-  Va sin audio y el archivo se pide recién cuando la página terminó de cargar. Muestra los mismos pasos que `/crear-cuenta`: si cambian allá, hay que
-  rehacer los videos (`public/videos/demo-registro*`). El video de 30 s sigue más abajo: ese muestra la app por dentro.
+- **La demo de 20 s va solo en `/crear-cuenta`** (Ricardo, 26-dic-2026): en la portada se veía dos veces el mismo video. El de 30 s sigue más abajo: ese muestra la app por dentro.
+- En el celular el botón de la barra aparece cuando el del titular quedó atrás (`data-lejos` en `Nav.tsx`), para no ver dos iguales juntos.
 - **El plano ilustrado** (`Plano.tsx`) es dibujo propio en SVG. Con el scroll, la cámara va a la pieza de cada paso y se dibuja el camino.
   Las pantallas de cada pieza están en `Escenas.tsx`; son de ejemplo. Un paso nuevo pide su texto en `RECORRIDO`, su pieza en `PIEZAS` y su escena.
 - **La IA se nombra solo «con Vertex»**: la cuenta Gratis no la trae.

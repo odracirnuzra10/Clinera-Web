@@ -18,14 +18,15 @@ test("conserva lo que posiciona: título, canonical, datos estructurados, encabe
   await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux|Vortex|AgendaPro|Reservo|Medilink/);
 });
 
-test("el hero tiene un solo botón, y el botón y la demo se ven sin bajar", async ({ page }) => {
+test("el hero tiene un solo botón, se ve sin bajar y no lleva la demo, que va en el registro", async ({ page }) => {
   for (const [width, height] of [[360, 640], [390, 844], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "load" });
     await expect(page.locator('[data-home2="hero"] a')).toHaveCount(1);
     await expect(page.locator("[data-home2-registro]")).toBeInViewport({ ratio: 1 });
-    // La demo del registro también se ve al llegar (Ricardo, 25-dic-2026).
-    await expect(page.locator('[data-home2="demo-registro"] video')).toBeInViewport({ ratio: width === 360 ? 0.7 : 1 });
+    await expect(page.locator('[data-home2="hero"] video, [data-home2="demo-registro"]')).toHaveCount(0);
+    // En el celular no hay hueco: se asoma lo que sigue.
+    if (width === 390) await expect(page.locator("#po-como")).toBeInViewport();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
@@ -124,20 +125,11 @@ test("en el celular el pie trae los grupos plegados, con sus enlaces en el HTML,
   expect((await page.locator("#faq button").first().boundingBox())!.width).toBeGreaterThanOrEqual(340);
 });
 
-for (const [width, archivo] of [[390, "demo-registro-movil.mp4"], [1440, "demo-registro.mp4"]] as const) {
-  test(`a ${width}px la demo del registro parte sola al llegar, después de cargar la página, usa ${archivo} y se puede pausar`, async ({ page }) => {
-    const pedidos: string[] = [];
-    let cargo = false;
-    page.on("load", () => { cargo = true; });
-    page.on("request", (r) => { if (r.url().includes("/videos/demo-registro") && r.url().includes(".mp4")) pedidos.push(`${cargo} ${r.url()}`); });
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto("/", { waitUntil: "networkidle" });
-    const demo = page.locator('[data-home2="demo-registro"]');
-    await expect.poll(() => pedidos.some((u) => u.endsWith(archivo))).toBe(true);
-    expect(pedidos.every((u) => u.startsWith("true"))).toBe(true);
-    await expect(demo.locator("video")).toHaveJSProperty("muted", true);
-    await demo.getByRole("button", { name: "Pausar la demo" }).click();
-    await expect(demo.locator("video")).toHaveJSProperty("paused", true);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  });
-}
+test("en el celular el botón de la barra aparece cuando el del titular quedó atrás", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const deLaBarra = page.locator(".nav-v3-hex-movil a");
+  await expect(deLaBarra).toBeHidden();
+  await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
+  await expect(deLaBarra).toBeVisible();
+});
