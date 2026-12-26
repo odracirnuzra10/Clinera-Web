@@ -1,6 +1,6 @@
 "use client";
 
-// Portada (Ricardo, 24-dic-2026): titular grande y un solo botón → demo de 20 s del registro → recorrido de una cita por el plano de la clínica →
+// Portada (Ricardo, 24-dic-2026): titular, un solo botón y la demo de 20 s del registro, todo sin bajar → recorrido de una cita por el plano de la clínica →
 // pregúntale a tu clínica → video → planes → cierre con el sitio de la persona. Reemplaza a HomeNuevo.
 // Todo el texto va en el HTML; el movimiento es solo mejora y respeta prefers-reduced-motion.
 
@@ -271,6 +271,7 @@ export default function Portada() {
   return (
     <div className={s.page} data-portada>
       <section className={s.hero} data-home2="hero">
+        <div className={s.dice}>
         <h1 className={s.h1}>De WhatsApp a <span className={s.subrayado}><span className={s.grad}>tu agenda médica.</span>
           <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="po-t"><stop offset="0" stopColor="#3B82F6" /><stop offset=".5" stopColor="#7C3AED" /><stop offset="1" stopColor="#D946EF" /></linearGradient></defs><path pathLength={100} d="M4 15C60 7 150 3 296 8" stroke="url(#po-t)" /></svg></span>
         </h1>
@@ -281,9 +282,9 @@ export default function Portada() {
         </p>
         <p className={s.sub}>Citas, fichas y mensajes en un solo lugar. Lo lleva tu equipo o, con Vertex, la IA responde y agenda.</p>
         <CtaRegistro texto={CTA_PORTADA} datos={{ "data-plan-elegido": "gratis", "data-home2-registro": "hero" }} className={s.boton} style={{ minHeight: 58, padding: "0 34px", fontSize: 18 }} />
+        </div>
+        <DemoRegistro />
       </section>
-
-      <DemoRegistro />
 
       <Recorrido />
 
