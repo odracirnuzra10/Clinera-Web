@@ -18,12 +18,14 @@ test("conserva lo que posiciona: título, canonical, datos estructurados, encabe
   await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux|Vortex|AgendaPro|Reservo|Medilink/);
 });
 
-test("el hero tiene un solo botón y se ve sin bajar", async ({ page }) => {
+test("el hero tiene un solo botón, y el botón y la demo se ven sin bajar", async ({ page }) => {
   for (const [width, height] of [[360, 640], [390, 844], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "load" });
     await expect(page.locator('[data-home2="hero"] a')).toHaveCount(1);
     await expect(page.locator("[data-home2-registro]")).toBeInViewport({ ratio: 1 });
+    // La demo del registro también se ve al llegar (Ricardo, 25-dic-2026).
+    await expect(page.locator('[data-home2="demo-registro"] video')).toBeInViewport({ ratio: width === 360 ? 0.7 : 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
@@ -123,15 +125,16 @@ test("en el celular el pie trae los grupos plegados, con sus enlaces en el HTML,
 });
 
 for (const [width, archivo] of [[390, "demo-registro-movil.mp4"], [1440, "demo-registro.mp4"]] as const) {
-  test(`a ${width}px la demo del registro no se descarga hasta verse, usa ${archivo} y se puede pausar`, async ({ page }) => {
+  test(`a ${width}px la demo del registro parte sola al llegar, después de cargar la página, usa ${archivo} y se puede pausar`, async ({ page }) => {
     const pedidos: string[] = [];
-    page.on("request", (r) => { if (r.url().includes("/videos/demo-registro") && r.url().includes(".mp4")) pedidos.push(r.url()); });
+    let cargo = false;
+    page.on("load", () => { cargo = true; });
+    page.on("request", (r) => { if (r.url().includes("/videos/demo-registro") && r.url().includes(".mp4")) pedidos.push(`${cargo} ${r.url()}`); });
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/", { waitUntil: "networkidle" });
-    expect(pedidos).toEqual([]);
     const demo = page.locator('[data-home2="demo-registro"]');
-    await demo.locator("video").scrollIntoViewIfNeeded();
     await expect.poll(() => pedidos.some((u) => u.endsWith(archivo))).toBe(true);
+    expect(pedidos.every((u) => u.startsWith("true"))).toBe(true);
     await expect(demo.locator("video")).toHaveJSProperty("muted", true);
     await demo.getByRole("button", { name: "Pausar la demo" }).click();
     await expect(demo.locator("video")).toHaveJSProperty("paused", true);
