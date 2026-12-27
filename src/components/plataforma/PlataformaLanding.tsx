@@ -12,10 +12,6 @@ import PlanesSection from "./PlanesSection";
 import styles from "./PlataformaLanding.module.css";
 
 const CLIENTS = [
-  { src: "/presentacion/clientes/andes.png", alt: "Andes Salud" },
-  { src: "/presentacion/clientes/everest.png", alt: "Everest Clínicas Dentales" },
-  { src: "/presentacion/clientes/sanatorio.png", alt: "Sanatorio Alemán" },
-  { src: "/presentacion/clientes/sonrie.png", alt: "Sonríe" },
   { src: "/presentacion/clientes/lumina.png", alt: "Lumina Clínica Facial" },
   { src: "/presentacion/clientes/hebe.png", alt: "Método Hebe" },
 ];
@@ -74,10 +70,9 @@ function Hero() {
     <section className={styles.hero}>
       <div className={styles.heroGrid}>
         <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>Para clínicas con equipo, alto volumen o varias sedes</span>
+          <span className={styles.eyebrow}>Para clínicas estéticas con equipo, alto volumen o varias sedes</span>
           <h1>
-            Todas las operaciones de tu clínica, bajo un mismo sistema operativo con IA.
-            <span>Vortex</span>
+            Toda tu clínica estética, en un mismo sistema con IA.
           </h1>
           <strong className={styles.enterpriseThesis}>
             Mucho más que un chatbot: el sistema por el que opera tu clínica, con la potencia
@@ -99,7 +94,7 @@ function Hero() {
         </div>
         <div className={styles.heroProduct}>
           <span className={styles.productLabel}>Una sola plataforma · multi-sede por diseño</span>
-          <HeroCarousel />
+          <HeroCarousel only={["aura", "intelligence", "creditos", "red", "ficha", "corporal"]} />
         </div>
       </div>
     </section>
@@ -110,7 +105,7 @@ function ClientProof() {
   return (
     <section className={styles.clientProof} aria-label="Clínicas que operan con Clinera">
       <div className={styles.clientProofInner}>
-        <span>Clínicas que ya operan con Clinera</span>
+        <span>Clínicas estéticas que ya operan con Clinera</span>
         <div className={styles.clientLogos}>
           {CLIENTS.map((client) => (
             <div key={client.src} className={styles.clientLogo}>

@@ -20,7 +20,7 @@ const VIEWS = [
   { id: "red", label: "Consolidado", url: "app.clinera.io / consolidado-red", hold: 6000 },
   { id: "ficha", label: "Ficha clínica", url: "app.clinera.io / pacientes / ficha", hold: 6400 },
   { id: "odonto", label: "Odontograma", url: "app.clinera.io / pacientes / odontograma", hold: 6000 },
-  { id: "corporal", label: "Ficha corporal", url: "app.clinera.io / pacientes / evaluacion", hold: 6200 },
+  { id: "corporal", label: "Evolución corporal", url: "app.clinera.io / pacientes / evaluacion", hold: 6200 },
 ] as const;
 
 export type HeroViewId = (typeof VIEWS)[number]["id"];

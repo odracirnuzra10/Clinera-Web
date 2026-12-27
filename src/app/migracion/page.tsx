@@ -4,9 +4,9 @@ import FooterV3 from "@/components/brand-v3/Footer";
 import MigracionV3 from "@/components/interior-v3/MigracionV3";
 
 export const metadata: Metadata = {
-  title: "Migración a Clinera | Cambia AgendaPro / Reservo / Medilink + Vambe por una sola plataforma",
+  title: "Migra tu clínica estética a Clinera desde AgendaPro, Reservo o Medilink",
   description:
-    "Migra desde AgendaPro, Reservo o Medilink + Vambe.ai a Clinera. Importación masiva de pacientes y tratamientos, agenda con agente IA, ficha clínica y atribución de campañas. Ahorra USD 600+/mes y conecta el ciclo completo del paciente.",
+    "Migra desde AgendaPro, Reservo o Medilink + Vambe.ai a Clinera. Importación masiva de pacientes y tratamientos, agenda con agente IA, ficha clínica y atribución de campañas. Para clínicas estéticas de todos los tamaños.",
   keywords: [
     "migrar a clinera",
     "alternativa AgendaPro",
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     "alternativa Vambe.ai",
     "importación masiva tratamientos",
     "importar pacientes clínica",
-    "agenda médica con IA",
+    "agenda para clínicas estéticas con IA",
     "agente IA WhatsApp clínicas",
-    "migración software clínica",
+    "migración software clínica estética",
   ],
   alternates: { canonical: "https://www.clinera.io/migracion" },
   openGraph: {
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     siteName: "Clinera.io",
     title: "Migración a Clinera — una sola plataforma para todo el ciclo del paciente",
     description:
-      "Cambia AgendaPro / Reservo / Medilink + Vambe.ai por Clinera. USD 800+ por 2 herramientas separadas vs USD 279 con todo conectado.",
+      "Cambia AgendaPro / Reservo / Medilink + Vambe.ai por Clinera. Una sola herramienta para tu clínica estética, con el agente IA en Vertex por US$ 29 por profesional al mes.",
     locale: "es_LA",
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Migración a Clinera — una sola plataforma para todo el ciclo",
     description:
-      "Cambia AgendaPro / Reservo / Medilink + Vambe por Clinera. USD 279 con agente IA incluido.",
+      "Cambia AgendaPro / Reservo / Medilink + Vambe por Clinera. El agente IA viene en Vertex, US$ 29 por profesional al mes.",
     images: ["/images/og-banner.png"],
   },
   robots: {

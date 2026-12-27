@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PLANES_TRIAL } from "@/content/planes-trial";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 
 /**
  * Banner "ANTES VS DESPUÉS" para comparativas directas.
@@ -17,8 +17,8 @@ const GRAD = "linear-gradient(135deg, #7C3AED 0%, #D946EF 100%)";
 
 const VAMBE_PRICE_USD = 574;
 const VAMBE_URL = "https://www.vambe.ai/pricing";
-// Xcale es el ex Vortex y el plan con agente IA (planes-trial.ts). Antes decía 279 (Vortex).
-const CLINERA_PRICE_USD = PLANES_TRIAL.find((p) => p.id === "xcale")?.monthlyUsd ?? 149;
+// Vertex es el plan con agente IA. Se cobra por profesional.
+const CLINERA_PRICE_USD = PLANES_USUARIO.find((p) => p.id === "vertex")!.mensualUsd!;
 
 export type CompetitorApiPricing = {
   /** Nombre largo del competidor para mostrar (ej "AgendaPro", "Medifolios") */

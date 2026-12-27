@@ -9,7 +9,7 @@ import { allClinics, type Clinic } from "@/content/clinics";
 export const metadata: Metadata = {
   title: "Clínicas con Clinera — Agenda por WhatsApp 24/7",
   description:
-    "Directorio público de clínicas que usan Clinera para agendar pacientes por WhatsApp con IA. Estética, medicina regenerativa, salud metabólica en LATAM.",
+    "Directorio público de clínicas que usan Clinera para agendar pacientes por WhatsApp con IA. Estética facial, corporal y medicina estética en LATAM.",
   alternates: { canonical: "https://www.clinera.io/clinicas" },
   openGraph: {
     type: "website",

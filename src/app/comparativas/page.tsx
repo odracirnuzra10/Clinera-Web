@@ -3,19 +3,19 @@ import Link from "next/link";
 import NavV3 from "@/components/brand-v3/Nav";
 import FooterV3 from "@/components/brand-v3/Footer";
 import { allCruzadas } from "@/content/comparativas-cross";
-import { PLANES_TRIAL } from "@/content/planes-trial";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 import FichaClineraBloque from "@/components/ficha/FichaClineraBloque";
 
-/** Precio público más bajo de /planes (fuente: planes-trial.ts). */
-const DESDE_USD = Math.min(...PLANES_TRIAL.map((p) => p.monthlyUsd));
+/** Precio público más bajo de /planes (fuente: planes-usuario.ts). */
+const DESDE_USD = PLANES_USUARIO.find((p) => p.id === "lux")!.mensualUsd!;
 
 // SEO (Ricardo, 3-dic-2026): esta es la landing «Clinera vs la competencia». Apunta a
 // «agenda médica» y «sistema de agendamiento» (210 búsquedas/mes c/u en Chile) y a las
 // marcas: reservo, agendapro, medilink, dentalink.
 export const metadata: Metadata = {
-  title: "Agenda médica: Clinera vs Reservo, AgendaPro, Medilink y Dentalink",
+  title: "Agenda médica estética: Clinera vs Reservo, AgendaPro y Medilink",
   description:
-    "Compara sistemas de agendamiento y agenda médica para clínicas en Chile: Clinera vs Reservo, AgendaPro, Medilink y Dentalink. IA en WhatsApp, ficha clínica, precios y migración.",
+    "Compara sistemas de agendamiento y agenda para clínicas estéticas en Chile: Clinera vs Reservo, AgendaPro, Medilink y Dentalink. IA en WhatsApp, ficha clínica, precios y migración.",
   alternates: { canonical: "https://www.clinera.io/comparativas" },
 };
 
@@ -30,7 +30,7 @@ const RESUMEN_FILAS: { fila: string; valores: readonly string[] }[] = [
   { fila: "Agenda multi-profesional y reserva online", valores: ["Sí", "Sí", "Sí", "Sí", "Sí"] },
   { fila: "Ficha clínica digital", valores: ["Sí, 100% personalizable", "Sí", "Sí", "Sí", "Sí (foco dental)"] },
   { fila: "Precios publicados en la web", valores: ["Sí", "No", "Parcial", "No", "No"] },
-  { fila: "Plan desde", valores: [`USD ${DESDE_USD}/mes`, "Cotización", "USD 19/usuario", "Cotización", "Cotización"] },
+  { fila: "Plan desde", valores: [`Gratis; pagado, US$ ${DESDE_USD} por profesional`, "Cotización", "USD 19/usuario", "Cotización", "Cotización"] },
 ];
 
 const FAQ_HUB = [
@@ -85,7 +85,7 @@ const items = [
     bullets: [
       "AgendaPro: la más grande en LATAM (20.000+ negocios), horizontal (salud + spa + gym).",
       "Clinera: 100% clínica, IA con LangChain + MCP, memoria contextual real.",
-      `Planes públicos desde USD ${DESDE_USD}/mes vs USD 19/usuario de AgendaPro.`,
+      `Plan Gratis y planes desde US$ ${DESDE_USD} por profesional al mes vs USD 19/usuario de AgendaPro.`,
     ],
   },
   {
@@ -105,7 +105,7 @@ const items = [
     bullets: [
       "Manual: 2-4h diarias de recepción, 30% no-shows y 40-60% de mensajes fuera de horario sin responder.",
       "Clinera: AURA contesta 24/7 y reduce no-shows a 5-10%.",
-      `Payback en semanas: recuperas ~USD 2.000/mes en no-shows evitados, con planes desde USD ${DESDE_USD}/mes.`,
+      `Payback en semanas: recuperas ~USD 2.000/mes en no-shows evitados, con planes desde US$ ${DESDE_USD} por profesional al mes.`,
     ],
   },
   {
@@ -151,12 +151,12 @@ export default function ComparativasHub() {
                 COMPARATIVAS · 2026
               </span>
               <h1 className="hero-v2__title" style={{ fontSize: "clamp(2rem, 5vw, 3rem)" }}>
-                Agenda médica y sistema de agendamiento:{" "}
-                <span className="gt">Clinera vs Reservo, AgendaPro, Medilink y Dentalink</span>
+                Agenda y ficha para clínicas estéticas:{" "}
+                <span className="gt">Clinera vs Reservo, AgendaPro y Medilink</span>
               </h1>
               <p className="hero-v2__sub" style={{ margin: "0 auto" }}>
-                Clinera es un sistema de agendamiento para clínicas con agenda
-                médica, ficha clínica personalizable y un agente de IA que
+                Clinera es un sistema para clínicas estéticas con agenda,
+                ficha clínica personalizable y un agente de IA que
                 responde y agenda por WhatsApp 24/7. Aquí lo comparamos con
                 Reservo, AgendaPro, Medilink y Dentalink: qué hace cada uno,
                 cuánto cuesta y cuándo conviene cada uno.
@@ -251,7 +251,7 @@ export default function ComparativasHub() {
           <div className="container">
             <div style={{ maxWidth: 1100, margin: "0 auto" }}>
               <h2 style={{ fontSize: "1.7rem", margin: "0 0 8px", color: "var(--ink-primary)" }}>
-                Resumen: qué trae cada agenda médica
+                Resumen: qué trae cada agenda
               </h2>
               <p style={{ fontSize: "0.95rem", color: "var(--ink-secondary)", margin: "0 0 20px", maxWidth: 760 }}>
                 Según los materiales públicos de cada empresa, revisados para cada comparativa (abril 2026).

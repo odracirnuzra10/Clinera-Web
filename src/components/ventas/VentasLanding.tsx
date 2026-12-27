@@ -172,7 +172,6 @@ const FEATURE_OPTIONS: { id: FeatureId; label: string }[] = [
   { id: "rrss", label: "WhatsApp / FB / IG" },
   { id: "fichas", label: "Fichas clínicas" },
   { id: "consentimientos", label: "Consentimientos" },
-  { id: "odontograma", label: "Odontograma" },
 ];
 
 const FEATURE_LABELS: Record<FeatureId, string> = FEATURE_OPTIONS.reduce(
@@ -1027,7 +1026,7 @@ function ReunionHero({
             >
               <div style={{ display: "flex", whiteSpace: "nowrap", animation: "marqueeScroll 22s linear infinite", width: "max-content", paddingLeft: 12 }}>
                 {Array(2)
-                  .fill(["Médica", "Kinesiológica", "Estética", "Salud mental"])
+                  .fill(["Estética facial", "Estética corporal", "Medicina estética", "Enfermería y kinesiología estética"])
                   .flat()
                   .map((n, i, arr) => (
                     <span key={i} style={{ display: "inline-flex", alignItems: "center" }}>
@@ -1067,7 +1066,7 @@ const AGENDA_DOCTORS = [
     img: "/images/home/flavio.jpeg",
     name: "Dr. Flavio Rojas",
     clinic: "infiltracion.cl · Los Ángeles",
-    uses: "Ficha corporal · agente IA de texto · agente IA de voz",
+    uses: "Fichas clínicas · agente IA de texto · agente IA de voz",
     quote:
       "Clinera Intelligence me permite saber cuánto he vendido y compararlo con el mes anterior para saber cuál es el tratamiento que más se vende.",
     feature: "Clinera Intelligence",
@@ -1076,7 +1075,7 @@ const AGENDA_DOCTORS = [
     img: "/images/home/yasna.jpg",
     name: "Dra. Yasna Vásquez",
     clinic: "Estética Facial · Talca",
-    uses: "Odontograma · agente IA de texto",
+    uses: "Fichas clínicas · agente IA de texto",
     quote:
       "Con el agente IA de Clinera puedo crecer en mis campañas de marketing en Facebook, Instagram y WhatsApp sin tener que contratar más secretarias.",
     feature: "WhatsApp · Facebook · Instagram",
@@ -1085,10 +1084,10 @@ const AGENDA_DOCTORS = [
     img: "/images/home/katherine.png",
     name: "Katherine Meza",
     clinic: "Clínica Estética · Santiago",
-    uses: "Ficha facial · agente IA de texto · Clinera Intelligence",
+    uses: "Fichas clínicas · agente IA de texto · Clinera Intelligence",
     quote:
-      "En mi clínica le damos mucho uso a las distintas fichas clínicas que ofrece Clinera, como la ficha de estética facial, la de estética corporal y odontogramas. Es muy útil.",
-    feature: "Fichas clínicas · Odontograma",
+      "En mi clínica le damos mucho uso a las distintas fichas clínicas que ofrece Clinera […]. Es muy útil.",
+    feature: "Fichas clínicas",
   },
 ] as const;
 
@@ -1999,7 +1998,7 @@ function StepSoftware({
             </>
           )
         }
-        sub="Reunión exclusiva para dueños, gerentes y directores médicos de clínicas."
+        sub="Reunión exclusiva para dueños, gerentes y directores de clínicas estéticas."
       />
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {opciones.map((opt) => {
@@ -2243,7 +2242,7 @@ function StepInteres({
         </button>
       </div>
 
-      <FormNote>Reunión exclusiva para dueños, gerentes y directores médicos.</FormNote>
+      <FormNote>Reunión exclusiva para dueños, gerentes y directores de clínicas estéticas.</FormNote>
     </div>
   );
 }

@@ -35,13 +35,13 @@ const clineraBase: SoftwareRanked = {
   esClinera: true,
   url: "https://www.clinera.io",
   resumen:
-    "Clinera es software clínico con IA y marketing de performance: AURA responde por WhatsApp, agenda y confirma sobre agenda y ficha propias, y las campañas traen los pacientes. Precios públicos desde USD 279/mes.",
+    "Clinera es software clínico con IA y marketing de performance: AURA responde por WhatsApp, agenda y confirma sobre agenda y ficha propias, y las campañas traen los pacientes. Precios públicos: plan Gratis y planes pagados desde US$ 15 por profesional al mes.",
   fortalezas: [
     "AURA contesta WhatsApp 24/7 con memoria contextual y cierra agendamientos.",
     "WhatsApp, Instagram y Facebook en una sola bandeja, conectada a la agenda.",
     "Prueba gratis de 7 días, sin tarjeta de crédito ni costo de implementación.",
     "Atribución de ventas: trazabilidad desde campaña Meta/Google hasta la cita.",
-    "Precios públicos (Flux USD 79 / Hex USD 129 / Xcale USD 149).",
+    "Precios públicos (Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes).",
     "Datos clínicos en Google Cloud región Santiago de Chile (southamerica-west1).",
   ],
   debilidades: [
@@ -51,7 +51,7 @@ const clineraBase: SoftwareRanked = {
   ],
   idealPara:
     "Clínicas que pierden pacientes por WhatsApp sin responder, invierten en marketing digital o necesitan automatización real —no solo recordatorios.",
-  precioMensual: "Desde USD 279/mes (Vortex) · onboarding dedicado con un ejecutivo humano.",
+  precioMensual: "Plan Gratis; pagados desde US$ 15 por profesional al mes · onboarding dedicado con un ejecutivo humano.",
   comparativaUrl: "/empleado-digital",
 };
 
@@ -207,7 +207,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta el software para clínicas en LATAM?",
-        a: "Los rangos van desde USD 19/usuario/mes (AgendaPro) hasta USD 149/mes (Clinera Xcale, con IA incluida). Clinera publica precios desde USD 79/mes con onboarding dedicado con un ejecutivo humano. Reservo y Medilink no publican precios.",
+        a: "Los rangos van desde USD 19/usuario/mes (AgendaPro) hasta US$ 29 por profesional al mes (Clinera Vertex, con IA incluida). Clinera tiene plan Gratis y publica sus precios, con onboarding dedicado con un ejecutivo humano. Reservo y Medilink no publican precios.",
       },
       {
         q: "¿Doctoralia es un software de clínica?",
@@ -407,7 +407,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta el software para clínicas en Chile?",
-        a: "Rangos: Sacmed ~USD 27/mes, AgendaPro desde USD 19/usuario, Clinera desde USD 279/mes (precios públicos). Reservo, Medilink y Dentalink no publican precios — cotización privada.",
+        a: "Rangos: Sacmed ~USD 27/mes, AgendaPro desde USD 19/usuario, Clinera tiene plan Gratis y planes pagados desde US$ 15 por profesional al mes. Reservo, Medilink y Dentalink no publican precios — cotización privada.",
       },
     ],
     checklist: [
@@ -455,12 +455,12 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       {
         ...clineraBase,
         resumen:
-          "Clinera opera en México con AURA, el agente de IA que agenda y confirma, sobre agenda y ficha propias. Partner local Clustourmed. Precios públicos desde USD 279/mes.",
+          "Clinera opera en México con AURA, el agente de IA que agenda y confirma, sobre agenda y ficha propias. Partner local Clustourmed. Precios públicos: plan Gratis y planes pagados desde US$ 15 por profesional al mes.",
         fortalezas: [
           "AURA contesta WhatsApp 24/7 con memoria contextual.",
           "CAMILA con acento mexicano para confirmaciones telefónicas.",
           "Atribución de ventas Meta/Google end-to-end.",
-          "Precios públicos (Flux USD 79 / Hex USD 129 / Xcale USD 149).",
+          "Precios públicos (Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes).",
           "Partner local Clustourmed para implementación en México.",
         ],
       },
@@ -576,7 +576,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta Clinera en México?",
-        a: "Precios públicos en USD: Flux USD 79/mes, Hex USD 129/mes y Xcale USD 149/mes. Onboarding dedicado con un ejecutivo humano incluido. Sin precio mayor a USD 149/mes publicado.",
+        a: "Precios públicos en USD: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Onboarding dedicado con un ejecutivo humano incluido.",
       },
     ],
     checklist: [
@@ -705,7 +705,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta el software para clínicas en Colombia?",
-        a: "Doctocliq desde USD 19/mes (plan gratis disponible). Medifolios Consultorio ~USD 35/mes año 1. Clinera desde USD 279/mes con precios públicos.",
+        a: "Doctocliq desde USD 19/mes (plan gratis disponible). Medifolios Consultorio ~USD 35/mes año 1. Clinera tiene plan Gratis y planes pagados desde US$ 15 por profesional al mes.",
       },
       {
         q: "¿Cómo elijo entre Huli y Medifolios?",
@@ -822,7 +822,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta el software para clínicas en Perú?",
-        a: "Doctocliq desde USD 19/mes (plan gratis disponible). AgendaPro desde USD 19/usuario/mes. Clinera desde USD 279/mes con precios públicos. El catálogo de Clinera está en USD.",
+        a: "Doctocliq desde USD 19/mes (plan gratis disponible). AgendaPro desde USD 19/usuario/mes. Clinera tiene plan Gratis y planes pagados desde US$ 15 por profesional al mes. El catálogo de Clinera está en USD.",
       },
     ],
     checklist: [

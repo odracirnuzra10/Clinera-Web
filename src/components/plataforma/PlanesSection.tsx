@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useReveal } from "@/components/home-v3/sections";
-import PlanesVigentes from "@/components/pricing/PlanesVigentes";
+import PlanesUsuario from "@/components/planes-usuario/PlanesUsuario";
 import { track } from "@/lib/tracking";
 import styles from "./PlataformaLanding.module.css";
 
 /* En esta página el comprador tiene varias sedes y compra con migración
-   gestionada: necesita un carril de ventas. Las dos opciones vigentes (Vortex y
-   Ecosistema) llevan a /hablar-con-ventas, porque el objetivo de /plataforma es la reunión. */
+   gestionada: necesita un carril de ventas. Los planes son los mismos de /planes (planes-usuario.ts). */
 export default function PlanesSection() {
   useReveal();
   return (
@@ -23,7 +22,7 @@ export default function PlanesSection() {
         `,
         }}
       />
-      <PlanesVigentes id="precios" titulo="Elige cómo" tituloAcento="quieres partir." />
+      <div id="precios"><PlanesUsuario /></div>
       <div className={styles.salesLane}>
         <p>
           ¿Varias sedes, migración desde otro sistema o facturación a empresa? Lo vemos antes de

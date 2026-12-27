@@ -186,6 +186,7 @@ export const MEDICO: SoftwareVerticalContent = {
       "software médico",
       "software clínico",
       "software para clínicas",
+      "software para clínicas estéticas",
       "sistema para consultorio médico",
       "CRM médico",
       "ficha clínica digital",
@@ -330,8 +331,8 @@ export const ESTETICA: SoftwareVerticalContent = {
       body: "La armas para facial o corporal: antecedentes, tratamientos, evolución y la galería de fotos de cada paciente.",
     },
     {
-      title: "Presupuesto por zonas",
-      body: "Marcas la zona del rostro o del cuerpo y armas el presupuesto en la misma consulta.",
+      title: "Evolución facial y corporal",
+      body: "Registras cada sesión en la ficha, con notas y fotos, sin perder lo anterior.",
     },
     {
       title: "Agente IA (AURA)",
@@ -348,10 +349,10 @@ export const ESTETICA: SoftwareVerticalContent = {
   ],
   deepDive: {
     eyebrow: "Ficha y presupuesto",
-    h2: "De la evaluación al presupuesto, en la misma consulta",
-    body: "Una clínica estética trabaja en ciclos: evaluación, sesiones, control. La ficha concentra el historial, el consentimiento y las fotos del paciente, para que el profesional los vea antes de entrar a sala. El presupuesto se arma marcando la zona.",
+    h2: "La ficha sigue cada sesión, facial o corporal",
+    body: "Una clínica estética trabaja en ciclos: evaluación, sesiones, control. La ficha concentra el historial, el consentimiento y las fotos del paciente, para que el profesional los vea antes de entrar a sala.",
     bullets: [
-      "Presupuesto facial o corporal, marcando la zona",
+      "Evolución facial o corporal de cada sesión, en orden",
       "Consentimiento informado de cada procedimiento en la ficha",
       "Galería de fotos en la ficha del paciente",
     ],
@@ -424,9 +425,9 @@ export const WHATSAPP_IA: SoftwareVerticalContent = {
   eyebrow: "Agendamiento por WhatsApp con IA · AURA",
   h1Lead: "",
   h1Accent: "Agendamiento por WhatsApp con IA",
-  h1Rest: " para clínicas: AURA agenda, reagenda y confirma por ti",
+  h1Rest: " para clínicas estéticas: AURA agenda, reagenda y confirma por ti",
   thesis:
-    "AURA es el agente de IA de Clinera que atiende el WhatsApp de tu clínica 24/7: consulta la disponibilidad real, agenda, reagenda y cancela dentro de la conversación, sin links. Trabaja sobre la agenda y la ficha de Clinera, con tu número conectado vía Meta.",
+    "AURA es el agente de IA de Clinera que atiende el WhatsApp de tu clínica estética 24/7: consulta la disponibilidad real, agenda, reagenda y cancela dentro de la conversación, sin links. Trabaja sobre la agenda y la ficha de Clinera, con tu número conectado vía Meta.",
   sub: `Prueba gratis sin tarjeta. El agente IA que agenda viene incluido en Vertex (US$ ${vertex.mensualUsd} por profesional al mes con pago mensual).`,
   heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué hace el agendamiento por WhatsApp con IA de Clinera",
@@ -505,8 +506,8 @@ export const WHATSAPP_IA: SoftwareVerticalContent = {
     },
   ],
   meta: {
-    title: "Agendamiento por WhatsApp con IA para clínicas",
-    description: `Agendamiento automático por WhatsApp con IA para clínicas: AURA agenda, reagenda y confirma 24/7 sobre la agenda y la ficha de Clinera. Prueba gratis sin tarjeta.`,
+    title: "Agendamiento por WhatsApp con IA para clínicas estéticas",
+    description: `Agendamiento automático por WhatsApp con IA para clínicas estéticas: AURA agenda, reagenda y confirma 24/7 sobre la agenda y la ficha de Clinera. Prueba gratis sin tarjeta.`,
     keywords: [
       "agendamiento por whatsapp con IA",
       "agendamiento automático clínicas",
@@ -521,15 +522,15 @@ export const CLINICAS: SoftwareVerticalContent = {
   slug: "software-para-clinicas",
   leadSource: "software_para_clinicas_landing",
   contentCategory: "landing_software_para_clinicas",
-  breadcrumbName: "Software para clínicas",
-  applicationName: "Clinera — software y sistema de gestión para clínicas",
+  breadcrumbName: "Software para clínicas estéticas",
+  applicationName: "Clinera — software y sistema de gestión para clínicas estéticas",
   applicationSubCategory: "Clinic Management",
-  eyebrow: "Software para clínicas · agenda, ficha y agente IA",
+  eyebrow: "Para clínicas estéticas · agenda, ficha y agente IA",
   h1Lead: "El ",
   h1Accent: "software para clínicas",
-  h1Rest: " que agenda, ficha y atiende tu WhatsApp con IA",
+  h1Rest: " estéticas que agenda, ficha y atiende tu WhatsApp con IA",
   thesis:
-    "Clinera es el software, o programa de gestión, con el que opera una clínica médica o estética: agenda por profesional, ficha clínica electrónica, módulo de pagos, CRM y un agente de IA (AURA) que atiende y agenda por WhatsApp 24/7. Migramos tus datos en el onboarding.",
+    "Clinera es el software, o programa de gestión, con el que opera una clínica estética de cualquier tamaño: agenda por profesional, ficha clínica electrónica, módulo de pagos, CRM y un agente de IA (AURA) que atiende y agenda por WhatsApp 24/7. Migramos tus datos en el onboarding.",
   sub: `Prueba gratis sin tarjeta. Un solo sistema de gestión, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
   heroViews: ["ficha", "aura", "intelligence"],
   includesH2: "Qué incluye un programa de gestión para clínicas",
@@ -588,7 +589,7 @@ export const CLINICAS: SoftwareVerticalContent = {
     },
     {
       q: "¿Para qué tipo de clínica sirve Clinera?",
-      a: "Para clínicas médicas y estéticas. Hay páginas con el detalle de cada una: https://www.clinera.io/software-medico, https://www.clinera.io/software-dental y https://www.clinera.io/software-estetica.",
+      a: "Para clínicas estéticas de todos los tamaños, y para enfermeras, médicos y kinesiólogos que se dedican a la estética. El detalle está en https://www.clinera.io/software-estetica.",
     },
     {
       q: "¿Sirve para una clínica de una sola sucursal?",
@@ -612,10 +613,11 @@ export const CLINICAS: SoftwareVerticalContent = {
     },
   ],
   meta: {
-    title: "Software para clínicas: agenda, ficha y agente IA",
-    description: `Software y programa de gestión para clínicas: agenda, ficha clínica electrónica, pagos, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos.`,
+    title: "Software para clínicas estéticas: agenda, ficha y agente IA",
+    description: `Software y programa de gestión para clínicas estéticas: agenda, ficha clínica electrónica, pagos, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos.`,
     keywords: [
       "software para clínicas",
+      "software para clínicas estéticas",
       "programa para clínicas",
       "sistema de gestión para clínicas",
       "software de gestión clínica",
@@ -635,7 +637,7 @@ export const RECORDATORIOS: SoftwareVerticalContent = {
   eyebrow: "Recordatorios de citas por WhatsApp · confirmación automática",
   h1Lead: "",
   h1Accent: "Recordatorios de citas por WhatsApp",
-  h1Rest: " para clínicas: confirma y reagenda sin llamar uno por uno",
+  h1Rest: " para clínicas estéticas: confirma y reagenda sin llamar uno por uno",
   thesis:
     "Clinera envía recordatorios de citas por WhatsApp y pide la confirmación del paciente de forma automática. Si el paciente no puede asistir, AURA, el agente de IA, reagenda en la misma conversación sobre la agenda real de la clínica, para que el horario libre se vuelva a llenar.",
   sub: `Prueba gratis sin tarjeta. Sin llamar paciente por paciente. Con Vertex, la IA agenda por ti.`,
@@ -720,8 +722,8 @@ export const RECORDATORIOS: SoftwareVerticalContent = {
     },
   ],
   meta: {
-    title: "Recordatorios de citas por WhatsApp para clínicas",
-    description: `Recordatorios y confirmación automática de citas por WhatsApp para clínicas. AURA confirma y reagenda en la conversación, sobre tu agenda real. Prueba gratis sin tarjeta.`,
+    title: "Recordatorios de citas por WhatsApp para clínicas estéticas",
+    description: `Recordatorios y confirmación automática de citas por WhatsApp para clínicas estéticas. AURA confirma y reagenda en la conversación, sobre tu agenda real. Prueba gratis sin tarjeta.`,
     keywords: [
       "recordatorios de citas por whatsapp",
       "confirmación automática de citas",
@@ -741,10 +743,10 @@ export const CRM: SoftwareVerticalContent = {
   applicationSubCategory: "Clinic CRM",
   eyebrow: "CRM para clínicas · leads, pacientes y atribución de campañas",
   h1Lead: "El ",
-  h1Accent: "CRM para clínicas",
+  h1Accent: "CRM para clínicas estéticas",
   h1Rest: " que vive dentro de tu agenda, tu ficha y tu WhatsApp",
   thesis:
-    "Clinera incluye un CRM para clínicas dentro del mismo software de la agenda y la ficha clínica: sigue a cada lead desde el primer mensaje de WhatsApp hasta la cita, conserva el historial del paciente y atribuye las campañas de Meta y Google. No conectas dos sistemas: es un solo programa.",
+    "Clinera incluye un CRM para clínicas estéticas dentro del mismo software de la agenda y la ficha clínica: sigue a cada lead desde el primer mensaje de WhatsApp hasta la cita, conserva el historial del paciente y atribuye las campañas de Meta y Google. No conectas dos sistemas: es un solo programa.",
   sub: `Prueba gratis sin tarjeta. CRM incluido en todos los planes, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
   heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué incluye el CRM para clínicas de Clinera",
@@ -807,7 +809,7 @@ export const CRM: SoftwareVerticalContent = {
     },
     {
       q: "¿Sirve para una clínica estética?",
-      a: "Sí. Funciona igual para clínicas médicas y estéticas. El detalle de la ficha estética está en https://www.clinera.io/software-estetica.",
+      a: "Sí, está pensado para ellas. El detalle de la ficha estética está en https://www.clinera.io/software-estetica.",
     },
     {
       q: "¿Se integra con la agenda que usamos hoy?",
@@ -827,8 +829,8 @@ export const CRM: SoftwareVerticalContent = {
     },
   ],
   meta: {
-    title: "CRM para clínicas: leads, pacientes y campañas",
-    description: `CRM para clínicas incluido en el software de agenda y ficha: seguimiento de leads por WhatsApp, pacientes y atribución de campañas Meta y Google. Prueba gratis sin tarjeta.`,
+    title: "CRM para clínicas estéticas: leads, pacientes y campañas",
+    description: `CRM para clínicas estéticas incluido en el software de agenda y ficha: seguimiento de leads por WhatsApp, pacientes y atribución de campañas Meta y Google. Prueba gratis sin tarjeta.`,
     keywords: [
       "CRM para clínicas",
       "CRM para clínicas estéticas",
@@ -956,10 +958,10 @@ export const KINESIOLOGIA = especialidad({
   profesional: "kinesiólogos",
   centro: "centro de kinesiología",
   accent: "software para kinesiólogos",
-  tratamiento: "sesiones de rehabilitación",
+  tratamiento: "sesiones de kinesiología y estética corporal",
   thesis:
-    "Clinera es un software para kinesiólogos con agenda por profesional, ficha clínica para seguir cada sesión de rehabilitación, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding, sin integrar agendas de terceros.",
-  keywords: ["software para kinesiólogos", "software kinesiología", "agenda para kinesiólogos", "ficha clínica kinesiología", "programa para centro de kinesiología"],
+    "Clinera es un software para kinesiólogos, también los que se dedican a la estética corporal, con agenda por profesional, ficha clínica para seguir cada sesión, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding, sin integrar agendas de terceros.",
+  keywords: ["software para kinesiólogos", "software kinesiología estética", "software kinesiología", "agenda para kinesiólogos", "ficha clínica kinesiología", "programa para centro de kinesiología"],
 });
 
 export const PSICOLOGIA = especialidad({

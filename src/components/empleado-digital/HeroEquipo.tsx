@@ -3,9 +3,11 @@
 import CtaPar from "@/components/cta/CtaPar";
 
 import Link from "next/link";
-import { CTA_VENTAS_LABEL, CTA_VENTAS_PATH, IMPLEMENTACION_LINEA, PLANES } from "@/content/planes";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 import WhatsAppMockup from "./WhatsAppMockup";
 import styles from "@/app/empleado-digital/empleado-digital.module.css";
+
+const VERTEX = PLANES_USUARIO.find((p) => p.id === "vertex")!;
 
 export default function HeroEquipo() {
   return (
@@ -13,7 +15,7 @@ export default function HeroEquipo() {
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <h1 id="empleado-digital-hero" className={styles.heroH1}>
-            Suma agentes de IA a <span style={{ color: "#7C3AED" }}>todo tu equipo</span>.
+            Suma agentes de IA a tu <span style={{ color: "#7C3AED" }}>clínica estética</span>.
           </h1>
 
           <p className={styles.heroSub}>
@@ -37,7 +39,7 @@ export default function HeroEquipo() {
             </div>
 
             <p className={styles.trustLine}>
-              Vortex US$ {PLANES[0].monthlyUsd}/mes · {PLANES[1].name} US$ {PLANES[1].monthlyUsd}/mes · {IMPLEMENTACION_LINEA}
+              AURA viene en Vertex, US$ {VERTEX.mensualUsd} por profesional al mes · Empieza con el plan Gratis
             </p>
           </div>
         </div>

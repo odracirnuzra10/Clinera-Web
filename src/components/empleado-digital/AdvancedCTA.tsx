@@ -5,12 +5,12 @@ import CtaPar from "@/components/cta/CtaPar";
 import Link from "next/link";
 import styles from "@/app/empleado-digital/empleado-digital.module.css";
 import { VERTEX_IA_MODELS_PROSE } from "@/content/ia-stack";
-import { CTA_VENTAS_LABEL, CTA_VENTAS_PATH, IMPLEMENTACION_LINEA, PLANES, PLAN_IA_DESDE } from "@/content/planes";
+import { CREDITOS_VERTEX, PLANES_USUARIO } from "@/content/planes-usuario";
 
-// Cierre de /empleado-digital con el modelo vigente (Ricardo, 18-oct-2026): dos
-// opciones, Vortex y Ecosistema, y un solo CTA a /hablar-con-ventas.
+// Cierre de /empleado-digital con los
+// planes por profesional (planes-usuario.ts).
 const BULLETS = [
-  `Hasta ${PLAN_IA_DESDE.professionals} profesionales · ${PLAN_IA_DESDE.iaCredits.toLocaleString("es-CL")} créditos de IA al mes`,
+  `${CREDITOS_VERTEX.porProfesional.toLocaleString("es-CL")} créditos de IA al mes por profesional`,
   "Agente AURA: responde por WhatsApp, Instagram y Facebook y agenda sola dentro del chat",
   `Modelos orquestadores de tools: ${VERTEX_IA_MODELS_PROSE} (Vertex AI)`,
   "Módulo clínico completo (agenda + fichas + Vault)",
@@ -18,23 +18,24 @@ const BULLETS = [
   "Onboarding asistido por una persona",
 ];
 
+const VERTEX = PLANES_USUARIO.find((p) => p.id === "vertex")!;
+
 export default function AdvancedCTA() {
-  const [vortex, ecosistema] = PLANES;
   return (
     <section className={styles.ctaSection} aria-labelledby="cta-h2">
       <div className={styles.ctaCard}>
-        <span className={styles.ctaBadge}>Recomendado · {ecosistema.name}</span>
+        <span className={styles.ctaBadge}>Recomendado · {VERTEX.nombre}</span>
 
         <h2 id="cta-h2" className={styles.ctaH2}>
-          Pon a tu clínica a trabajar con IA
+          Pon a tu clínica estética a trabajar con IA
         </h2>
 
         <div className={styles.ctaPriceRow}>
-          <span className={styles.ctaPrice}>US$ {vortex.monthlyUsd}</span>
-          <span className={styles.ctaPriceUnit}>/ mes · {vortex.name}</span>
+          <span className={styles.ctaPrice}>US$ {VERTEX.mensualUsd}</span>
+          <span className={styles.ctaPriceUnit}>por profesional al mes · {VERTEX.nombre}</span>
         </div>
         <p className={styles.ctaTrust}>
-          o US$ {ecosistema.monthlyUsd}/mes con {ecosistema.name}, que suma marketing de performance para traerte pacientes
+          Recepción y administración no pagan. También puedes empezar con el plan Gratis, sin tarjeta.
         </p>
 
         <ul className={styles.ctaBullets}>
@@ -48,12 +49,11 @@ export default function AdvancedCTA() {
         {/* Ricardo, 4-nov-2026: los dos CTA del sitio. */}
         <CtaPar centrado />
 
-        <p className={styles.ctaTrust}>{IMPLEMENTACION_LINEA}</p>
 
 
         <div className={styles.ctaSecondaryLinks}>
           <Link href="/planes" className={styles.ctaSecondaryLink}>
-            Ver las dos opciones →
+            Ver los planes →
           </Link>
         </div>
       </div>

@@ -17,9 +17,9 @@ import { EMPLEADO_DIGITAL_DEFINICION } from "@/content/empleado-digital-definici
 import { ENTITY_PHRASE } from "@/content/entidad";
 import styles from "./empleado-digital.module.css";
 
-const TITLE = "Empleado digital para clínicas";
+const TITLE = "Empleado digital para clínicas estéticas";
 const DESCRIPTION =
-  "Empleados digitales CAMILA (voz), AURA (WhatsApp) y LIA (orquestación) que ejecutan sobre la agenda de tu clínica 24/7: agendan, confirman, cobran y recuperan pacientes. Vortex USD 279/mes o Ecosistema USD 529/mes.";
+  "Empleados digitales CAMILA (voz), AURA (WhatsApp) y LIA (orquestación) que ejecutan sobre la agenda de tu clínica estética 24/7: agendan, confirman, cobran y recuperan pacientes. AURA viene en Vertex, US$ 29 por profesional al mes.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     url: "https://www.clinera.io/empleado-digital",
     title: TITLE,
     description:
-      "CAMILA llama, AURA atiende WhatsApp y LIA orquesta la operación. Tres empleados digitales con una sola memoria del paciente. Desde USD 279/mes.",
+      "CAMILA llama, AURA atiende WhatsApp y LIA orquesta la operación. Tres empleados digitales con una sola memoria del paciente. AURA, desde US$ 29 por profesional al mes.",
     type: "website",
     images: [
       {
         url: "/images/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Clinera — empleado digital de IA para clínicas",
+        alt: "Clinera — empleado digital de IA para clínicas estéticas",
       },
     ],
   },
