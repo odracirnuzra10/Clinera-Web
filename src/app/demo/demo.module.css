@@ -329,8 +329,8 @@
 /* ── WhatsApp Float ── */
 .waFloat {
   position: fixed;
-  bottom: calc(24px + var(--marco, 0px));
-  right: calc(24px + var(--marco, 0px));
+  bottom: 24px;
+  right: 24px;
   z-index: 99;
   height: 48px;
   padding: 0 20px 0 16px;

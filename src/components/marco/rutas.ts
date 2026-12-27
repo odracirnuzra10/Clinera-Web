@@ -1,4 +1,4 @@
-/** Rutas sin marco: herramientas internas, láminas a pantalla completa, documentos para firmar y pasos de pago. */
+/** Rutas con diseño propio: herramientas internas, láminas a pantalla completa, documentos para firmar y pasos de pago. */
 const SIN_MARCO = ["/26mayo", "/admin", "/agenda-google", "/bloqueos", "/conectar-whatsapp", "/contrata", "/firma", "/go", "/guia-whatsapp", "/p", "/partner", "/reserva-tu-hora", "/speech", "/super-promo", "/triage", "/vision-2027"];
 
 export function llevaMarco(ruta: string): boolean {

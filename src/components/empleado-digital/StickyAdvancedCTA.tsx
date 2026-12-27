@@ -48,9 +48,9 @@ export default function StickyAdvancedCTA() {
       <style jsx global>{`
         .equipo-sticky {
           position: fixed;
-          bottom: calc(12px + var(--marco, 0px) + env(safe-area-inset-bottom));
-          left: calc(12px + var(--marco, 0px));
-          right: calc(12px + var(--marco, 0px));
+          bottom: calc(12px + env(safe-area-inset-bottom));
+          left: 12px;
+          right: 12px;
           padding: 10px;
           background: rgba(14, 14, 18, 0.94);
           backdrop-filter: blur(16px) saturate(140%);

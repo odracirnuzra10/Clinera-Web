@@ -6,7 +6,7 @@
 .page :is(h1,h2,p,ul,ol,dl,dd){margin:0}
 .page :is(ul,ol){padding:0;list-style:none}
 .grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.partida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:calc(100svh - 2*var(--marco,0px));padding:12px;box-sizing:border-box}
+.partida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:100svh;padding:12px;box-sizing:border-box}
 .lado{display:flex;flex-direction:column;padding:8px clamp(16px,3vw,44px) 14px;min-width:0}
 .cab{display:flex;align-items:center;justify-content:space-between;min-height:52px}
 .cab a:first-child{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -113,7 +113,7 @@
 /* La demo de 20 segundos, sola en la pantalla. */
 .partida[data-demo]{grid-template-columns:minmax(0,1fr)}
 .partida[data-demo] .panel{display:none}
-.partida[data-demo] .paso{max-width:min(860px,calc((100svh - 330px - 2*var(--marco,0px))*1.78));padding:18px 0}
+.partida[data-demo] .paso{max-width:min(860px,calc((100svh - 330px)*1.78));padding:18px 0}
 .partida[data-demo] .boton{display:block;max-width:440px;margin-inline:auto}
 .demo{position:relative;margin:22px 0 20px}
 .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:#F6F4FE url(/videos/demo-inicio.webp) center/cover no-repeat;box-shadow:0 0 0 1px rgba(40,20,90,.08)}
@@ -183,14 +183,13 @@
 /* En el celular cada paso es una pantalla: título, contenido y botón a la vista, sin bajar (Ricardo, 25-dic-2026).
    `--alto` es lo que queda a la vista, también con el teclado abierto (useAlto). Lo que está en `.medio` cede el espacio que falte. */
 @media (max-width:900px){
-  /* El marco lo pone la propia pantalla (Marco.css apaga la capa fija aquí): así sigue parejo con el teclado abierto. */
-  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:min(var(--alto,100svh),100svh);overflow:hidden;padding:var(--marco,0px);box-sizing:border-box}
-  .page,.page[data-registro="demo"]{background:var(--marco-color,#fff)}
+  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:min(var(--alto,100svh),100svh);overflow:hidden;padding:0;box-sizing:border-box}
+  .page,.page[data-registro="demo"]{background:#fff}
   .legal{display:flex;justify-content:center;gap:26px;font-size:13.5px}
   .legal a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;color:var(--ink3);text-decoration:underline;text-decoration-color:#D5D7E0;text-underline-offset:3px}
-  .partida{display:block;height:100%;min-height:0;padding:0;border-radius:var(--marco-radio,0px);overflow:hidden;background:#fff}
+  .partida{display:block;height:100%;min-height:0;padding:0;border-radius:0;overflow:hidden;background:#fff}
   .partida[data-demo]{background:#000}
-  .lado{height:100%;box-sizing:border-box;padding:0 14px max(10px,env(safe-area-inset-bottom) - var(--marco,0px))}
+  .lado{height:100%;box-sizing:border-box;padding:0 14px max(10px,env(safe-area-inset-bottom))}
   .panel,.preguntas,.avance{display:none}
   .cab{flex:none;min-height:48px}
   .cab .enlace{font-size:14.5px}
@@ -216,8 +215,8 @@
   .partida[data-demo] .paso{max-width:460px;padding:16px 0 0}
   .demo{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin:12px 0;overflow:hidden}
   /* Crece con el alto que haya, sin pasar el ancho: así no se corta ni deja bandas. */
-  .demo video{width:auto;height:100%;max-height:calc((min(100vw - 2*var(--marco,0px),488px) - 28px)*1.25);aspect-ratio:4/5;border-radius:18px;background-image:url(/videos/demo-inicio-movil.webp)}
-  .demo[data-imagen] img{height:100%;max-height:calc((min(100vw - 2*var(--marco,0px),488px) - 28px)*1.25);border-radius:18px}
+  .demo video{width:auto;height:100%;max-height:calc((min(100vw,488px) - 28px)*1.25);aspect-ratio:4/5;border-radius:18px;background-image:url(/videos/demo-inicio-movil.webp)}
+  .demo[data-imagen] img{height:100%;max-height:calc((min(100vw,488px) - 28px)*1.25);border-radius:18px}
   .demo button{right:8px;bottom:8px}
   .demo .sonido{left:50%;right:auto}
 

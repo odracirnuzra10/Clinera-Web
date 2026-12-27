@@ -7,6 +7,7 @@ import {
   GRAD,
   Mono,
 } from "@/components/brand-v3/Brand";
+import FuncionesEstetica from "@/components/funciones-estetica/FuncionesEstetica";
 import ModosAgendamiento from "@/components/empleado-digital/ModosAgendamiento";
 
 /* ============================================================
@@ -64,6 +65,7 @@ export default function FuncionesV3() {
       `}</style>
 
       <Hero />
+      <FuncionesEstetica />
       <FeatureIndex />
       <FeaturesList />
       <ModosAgendamiento />

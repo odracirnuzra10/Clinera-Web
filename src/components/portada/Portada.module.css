@@ -19,7 +19,7 @@
 .boton:hover{filter:brightness(1.07)}
 
 /* 1. Titular */
-.hero{position:relative;isolation:isolate;min-height:calc(100svh - 72px - 2*var(--marco,0px));padding:24px 24px clamp(40px,6svh,88px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero{position:relative;isolation:isolate;min-height:calc(100svh - 72px);padding:24px 24px clamp(40px,6svh,88px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .hero::before{content:"";position:absolute;inset:-90px 0 0;z-index:-1;background:radial-gradient(38% 46% at 24% 30%,rgba(59,130,246,.13),transparent 70%),radial-gradient(38% 46% at 76% 26%,rgba(217,70,239,.12),transparent 70%),radial-gradient(34% 42% at 50% 74%,rgba(124,58,237,.08),transparent 70%)}
 /* También sigue al alto: en un notebook el titular, el botón y a quién le habla caben sin bajar. */
 .h1{font-size:clamp(46px,min(8.4vw,12.4svh),112px);line-height:1.1;letter-spacing:-.01em;word-spacing:.04em;font-weight:800;max-width:none}
@@ -40,7 +40,7 @@
 /* 2. Recorrido por el plano */
 .recorrido{padding-top:40px;scroll-margin-top:80px}
 .dos{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,72px);max-width:1280px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-.escena{grid-column:2;grid-row:1;position:sticky;top:calc(96px + var(--marco,0px));height:min(calc(100vh - 128px - 2*var(--marco,0px)),720px);margin-top:48px;overflow:hidden;
+.escena{grid-column:2;grid-row:1;position:sticky;top:96px;height:min(calc(100vh - 128px),720px);margin-top:48px;overflow:hidden;
   -webkit-mask-image:linear-gradient(#0000,#000 5%,#000 95%,#0000),linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);-webkit-mask-composite:source-in;mask-image:linear-gradient(#0000,#000 5%,#000 95%,#0000),linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);mask-composite:intersect}
 /* La cámara la mueve Portada.tsx con el desplazamiento: left/top al centro y translate en %. */
 .mundo{position:absolute;left:50%;top:50%;width:1880px;height:1100px;transform-origin:0 0;will-change:transform}
@@ -147,7 +147,9 @@
 .mas{display:block;width:max-content;max-width:100%;margin:26px auto 0;padding:10px;font-size:16px;text-align:center}
 
 /* 6. Cierre */
-.cierre{padding-top:clamp(40px,5vw,70px);padding-bottom:clamp(90px,12vw,170px)}
+.cierre{padding-block:clamp(8px,3vw,40px)}
+/* Banda lavanda pegada al pie: las preguntas frecuentes ya traen su aire. */
+.final{overflow:hidden}
 .partida{display:flex;gap:8px;max-width:640px;margin:38px auto 0;padding:7px;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px #CFD1DC,0 22px 50px -32px rgba(60,20,120,.6)}
 .partida:focus-within{box-shadow:0 0 0 2.5px #7C3AED,0 22px 50px -32px rgba(60,20,120,.6)}
 .partida input{font:inherit;font-size:18px;flex:1;min-width:0;height:52px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--ink);outline:0}
