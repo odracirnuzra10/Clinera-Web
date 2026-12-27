@@ -95,9 +95,9 @@ export const MEDICO: SoftwareVerticalContent = {
   h1Accent: "software médico",
   h1Rest: " que atiende, agenda y ordena toda tu clínica",
   thesis:
-    "No es un chatbot: es el sistema con el que opera tu consultorio. Agenda, ficha facial y corporal, agente IA por WhatsApp y Clinera Intelligence en un solo lugar.",
+    "No es un chatbot: es el sistema con el que opera tu consultorio. Agenda, ficha clínica editable, agente IA por WhatsApp y Clinera Intelligence en un solo lugar.",
   sub: `Prueba gratis sin tarjeta. Migramos tus datos en el onboarding. Con Vertex, la IA agenda por ti.`,
-  heroViews: ["ficha", "corporal", "aura", "intelligence"],
+  heroViews: ["ficha", "aura", "intelligence"],
   includesH2: "Qué incluye el software clínico",
   includes: [
     {
@@ -105,12 +105,12 @@ export const MEDICO: SoftwareVerticalContent = {
       body: "Disponibilidad real por profesional, sala y duración. AURA crea, reagenda y cancela dentro de WhatsApp, sin mandar links.",
     },
     {
-      title: "Ficha facial",
-      body: "Historial clínico con seguimiento visual del rostro: evaluaciones, tratamientos y consentimientos en la misma ficha.",
+      title: "Ficha clínica editable",
+      body: "Historial, evaluaciones, tratamientos y fotos del paciente en una ficha que armas a tu medida.",
     },
     {
-      title: "Ficha corporal",
-      body: "Evaluación por zonas, plan de tratamiento y evolución. La foto de la consulta queda atada al paciente, no a un Drive.",
+      title: "Recetas y consentimientos",
+      body: "Las recetas y los consentimientos informados quedan en la misma ficha del paciente.",
     },
     {
       title: "Agente IA (AURA)",
@@ -127,15 +127,15 @@ export const MEDICO: SoftwareVerticalContent = {
   ],
   deepDive: {
     eyebrow: "Ficha clínica",
-    h2: "Ficha facial y corporal, no una planilla con fotos",
-    body: "La ficha del paciente concentra historia, evaluaciones y el plan. Lo que ves en la consulta —rostro o cuerpo— queda en el software, listo para la siguiente sesión y para el presupuesto.",
+    h2: "Una ficha editable, no una planilla con fotos",
+    body: "La ficha del paciente concentra historia, evaluaciones y el plan. Lo que ves en la consulta queda en el software, listo para la siguiente sesión y para el presupuesto.",
     bullets: [
-      "Evaluación facial y corporal atada al paciente",
-      "Consentimientos y seguimiento visual en la misma ficha",
+      "Historial y evolución atados al paciente",
+      "Consentimientos y fotos en la misma ficha",
       "El profesional ve el historial antes de entrar a sala",
     ],
     imageSrc: "/presentacion/eval-corporal.jpg",
-    imageAlt: "Evaluación corporal en la ficha clínica de Clinera",
+    imageAlt: "Evaluación corporal en Clinera, con las zonas marcadas",
   },
   aura: {
     eyebrow: "Agente IA · en vivo",
@@ -152,7 +152,7 @@ export const MEDICO: SoftwareVerticalContent = {
   faqs: [
     {
       q: "¿Qué incluye el software médico de Clinera?",
-      a: "Agenda, ficha clínica (facial y corporal), agente IA por WhatsApp (AURA), Clinera Intelligence y un módulo de ventas/seguimiento. Además tienes Webhooks + API pública.",
+      a: "Agenda, ficha clínica editable, agente IA por WhatsApp (AURA), Clinera Intelligence y un módulo de ventas/seguimiento. Además tienes Webhooks + API pública.",
     },
     {
       q: "¿Sirve para un consultorio chico?",
@@ -167,8 +167,8 @@ export const MEDICO: SoftwareVerticalContent = {
       a: "Tiene el módulo de CRM dentro: seguimiento de leads, tratamientos y atribución de ads. No es un CRM suelto — es el software con el que opera la clínica, con la capa de ventas incluida.",
     },
     {
-      q: "¿La ficha cubre facial y corporal?",
-      a: "Sí. Ficha facial con seguimiento visual y ficha corporal por zonas, ambas atadas al paciente, con consentimientos e historial de tratamientos.",
+      q: "¿Puedo adaptar la ficha a mi especialidad?",
+      a: "Sí. La ficha es editable: eliges los campos y plantillas, con consentimientos, historial de tratamientos y fotos del paciente.",
     },
     {
       q: "¿Cuánto cuesta?",
@@ -181,7 +181,7 @@ export const MEDICO: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Software médico para clínicas: agenda, ficha clínica y agente IA",
-    description: `Software médico para clínicas: agenda, ficha facial y corporal, y agente IA por WhatsApp. Prueba gratis sin tarjeta. Sin integrar agendas de terceros: migramos tus datos.`,
+    description: `Software médico para clínicas: agenda, ficha clínica editable y agente IA por WhatsApp. Prueba gratis sin tarjeta. Sin integrar agendas de terceros: migramos tus datos.`,
     keywords: [
       "software médico",
       "software clínico",
@@ -316,9 +316,9 @@ export const ESTETICA: SoftwareVerticalContent = {
   h1Accent: "software para clínicas estéticas",
   h1Rest: " que agenda, ficha y confirma por WhatsApp",
   thesis:
-    "Clinera es un software para clínicas estéticas con agenda, ficha facial y corporal con consentimientos y fotos del paciente, y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding.",
+    "Clinera es un software para clínicas estéticas con agenda, ficha clínica editable con consentimientos y fotos del paciente, y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding.",
   sub: `Para clínicas de todos los tamaños, y para enfermeras, médicos y kinesiólogos dedicados a la estética. Prueba gratis sin tarjeta. Con Vertex, la IA agenda por ti.`,
-  heroViews: ["corporal", "ficha", "aura", "intelligence"],
+  heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué incluye el software para clínicas estéticas",
   includes: [
     {
@@ -326,12 +326,12 @@ export const ESTETICA: SoftwareVerticalContent = {
       body: "Disponibilidad real por profesional, sala y duración del tratamiento. AURA crea, reagenda y cancela dentro de WhatsApp, sin mandar links.",
     },
     {
-      title: "Ficha facial",
-      body: "Evaluación, tratamientos y consentimientos en la misma ficha, con seguimiento visual del rostro entre sesiones.",
+      title: "Ficha clínica editable",
+      body: "La armas para facial o corporal: antecedentes, tratamientos, evolución y la galería de fotos de cada paciente.",
     },
     {
-      title: "Ficha corporal",
-      body: "Evaluación por zonas, plan de tratamiento y evolución. Las fotos quedan atadas al paciente, no a un Drive ni al celular de la clínica.",
+      title: "Presupuesto por zonas",
+      body: "Marcas la zona del rostro o del cuerpo y armas el presupuesto en la misma consulta.",
     },
     {
       title: "Agente IA (AURA)",
@@ -347,16 +347,16 @@ export const ESTETICA: SoftwareVerticalContent = {
     },
   ],
   deepDive: {
-    eyebrow: "Ficha estética",
-    h2: "Ficha pensada para tratamientos por sesiones",
-    body: "Una clínica estética trabaja en ciclos: evaluación, sesiones, control. La ficha concentra el historial, el consentimiento de cada procedimiento y las fotos de cada etapa, para que el profesional vea todo antes de entrar a sala.",
+    eyebrow: "Ficha y presupuesto",
+    h2: "De la evaluación al presupuesto, en la misma consulta",
+    body: "Una clínica estética trabaja en ciclos: evaluación, sesiones, control. La ficha concentra el historial, el consentimiento y las fotos del paciente, para que el profesional los vea antes de entrar a sala. El presupuesto se arma marcando la zona.",
     bullets: [
-      "Evaluación facial y corporal atada al paciente",
+      "Presupuesto facial o corporal, marcando la zona",
       "Consentimiento informado de cada procedimiento en la ficha",
-      "Seguimiento visual entre sesiones",
+      "Galería de fotos en la ficha del paciente",
     ],
     imageSrc: "/presentacion/eval-corporal.jpg",
-    imageAlt: "Evaluación corporal en la ficha clínica de Clinera",
+    imageAlt: "Evaluación corporal en Clinera, con las zonas marcadas",
   },
   aura: {
     eyebrow: "Agente IA · en vivo",
@@ -373,7 +373,7 @@ export const ESTETICA: SoftwareVerticalContent = {
   faqs: [
     {
       q: "¿Qué es Clinera para una clínica estética?",
-      a: "Un software con agenda, ficha facial y corporal con consentimientos, CRM y un agente de IA por WhatsApp (AURA). Es el sistema con el que opera la clínica, no un bot al lado de otro programa.",
+      a: "Un software con agenda, ficha clínica editable con consentimientos, CRM y un agente de IA por WhatsApp (AURA). Es el sistema con el que opera la clínica, no un bot al lado de otro programa.",
     },
     {
       q: "¿Sirve si atiendo solo o tengo una sola sucursal?",
@@ -389,7 +389,7 @@ export const ESTETICA: SoftwareVerticalContent = {
     },
     {
       q: "¿La ficha incluye consentimientos y fotos?",
-      a: "Sí. Ficha facial y corporal con consentimientos informados e historial de tratamientos, y las fotos de cada etapa quedan atadas al paciente. Para entender las diferencias entre una ficha estética y una médica, lee https://www.clinera.io/blog/ficha-clinica-estetica-vs-medica.",
+      a: "Sí. La ficha es editable y lleva consentimientos informados, historial de tratamientos y una galería de fotos por paciente. Para entender las diferencias entre una ficha estética y una médica, lee https://www.clinera.io/blog/ficha-clinica-estetica-vs-medica.",
     },
     {
       q: "¿Cuánto cuesta el software para clínicas estéticas?",
@@ -402,7 +402,7 @@ export const ESTETICA: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Software para clínicas estéticas: agenda, ficha y agente IA",
-    description: `Software para clínicas estéticas: agenda, ficha facial y corporal, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos, sin integrar agendas de terceros.`,
+    description: `Software para clínicas estéticas: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos, sin integrar agendas de terceros.`,
     keywords: [
       "software para clínicas estéticas",
       "software clínica estética",

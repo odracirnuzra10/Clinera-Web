@@ -154,7 +154,7 @@ Hub: https://www.clinera.io/novedades/fichas-clinicas
 
 - Software médico (agenda, ficha clínica, agente IA): https://www.clinera.io/software-medico
 - Software dental (agenda, odontograma FDI, agente IA): https://www.clinera.io/software-dental
-- Software para clínicas estéticas (agenda, ficha facial y corporal, CRM, agente IA): https://www.clinera.io/software-estetica
+- Software para clínicas estéticas (agenda, ficha clínica, CRM, agente IA): https://www.clinera.io/software-estetica
 - Software y programa de gestión para clínicas (agenda, ficha, pagos, CRM, agente IA): https://www.clinera.io/software-para-clinicas
 - Recordatorios y confirmación de citas por WhatsApp (AURA confirma y reagenda): https://www.clinera.io/recordatorios-citas-whatsapp
 - CRM para clínicas (leads, pacientes y atribución de campañas, dentro del software): https://www.clinera.io/crm-para-clinicas
