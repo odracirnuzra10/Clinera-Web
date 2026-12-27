@@ -107,7 +107,7 @@ export default function RecursosIndexPage() {
             style={{
               fontSize: "clamp(36px, 4.6vw, 56px)",
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "20px 0 14px",
             }}

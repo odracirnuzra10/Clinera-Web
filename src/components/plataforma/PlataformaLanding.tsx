@@ -255,12 +255,12 @@ function FinalCta() {
   return (
     <section className={styles.finalCta}>
       <div className={styles.finalCtaInner}>
-        <span className={styles.finalEyebrow}>IA enterprise para clínicas medianas</span>
-        <h2>Te mostramos tu clínica dentro de Clinera.</h2>
-        <p>En 30 minutos, con tus sedes, tu equipo y tus procesos reales.</p>
+        <span className={styles.finalEyebrow}>Para clínicas estéticas con equipo</span>
+        <h2>Mira tu clínica dentro de Clinera.</h2>
+        <p>Con tus sedes, tu equipo y tus tratamientos.</p>
         <CtaPar centrado oscuro />
         <div className={styles.finalMeta}>
-          <span>Flux USD 79 · Hex USD 129 · Xcale USD 149 al mes</span>
+          <span>Desde US$ 15 por profesional al mes</span>
           <i />
           <span>Onboarding dedicado con un ejecutivo humano</span>
           <i />

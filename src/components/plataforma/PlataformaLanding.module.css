@@ -109,7 +109,7 @@
   font-family: "Inter", sans-serif;
   font-size: clamp(2.05rem, 3.35vw, 2.85rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1.06;
 }
 
@@ -117,7 +117,7 @@
   display: block;
   margin-top: 8px;
   font-size: clamp(2.7rem, 4.5vw, 3.7rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.02em;
   line-height: 1;
   background: var(--gradient);
   background-clip: text;
@@ -624,7 +624,7 @@
   font-family: "Inter", sans-serif;
   font-size: clamp(2.25rem, 3.8vw, 3rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -751,7 +751,7 @@
   font-family: "Inter", sans-serif;
   font-size: 27px;
   font-weight: 650;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.12;
 }
 
@@ -777,7 +777,7 @@
   font-family: "JetBrains Mono", monospace;
   font-size: 29px;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .outcomeMetric span {
@@ -829,7 +829,7 @@
   font-family: "JetBrains Mono", monospace;
   font-size: clamp(4.6rem, 9vw, 8rem);
   font-weight: 500;
-  letter-spacing: -0.08em;
+  letter-spacing: -0.02em;
   line-height: 0.9;
 }
 
@@ -850,7 +850,7 @@
   font-family: "Inter", sans-serif;
   font-size: clamp(2rem, 3.6vw, 3.3rem);
   font-weight: 550;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 1.12;
 }
 
@@ -928,7 +928,7 @@
   color: #fff;
   font-size: clamp(2.4rem, 4vw, 3.5rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 1.02;
 }
 
@@ -1062,7 +1062,7 @@
   font-family: "Inter", sans-serif;
   font-size: 25px;
   font-weight: 650;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .migrationSteps p {
@@ -1233,7 +1233,7 @@
   margin-top: 7px;
   font-size: 23px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
 }
 
 .semesterCopy small {
@@ -1357,7 +1357,7 @@
   font-family: "Inter", sans-serif;
   font-size: 34px;
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
 }
 
 .planPrice small {

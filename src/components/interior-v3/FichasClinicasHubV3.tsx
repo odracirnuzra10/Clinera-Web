@@ -122,7 +122,7 @@ export default function FichasClinicasHubV3() {
           font-family: Inter;
           font-size: 30px;
           font-weight: 700;
-          letter-spacing: -0.025em;
+          letter-spacing: -0.02em;
           line-height: 1.15;
           color: #0A0A0A;
           margin: 56px 0 18px;
@@ -345,7 +345,7 @@ function Hero() {
             fontFamily: "Inter",
             fontSize: 56,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             margin: "20px auto 0",
             color: "#0A0A0A",
@@ -821,7 +821,7 @@ function ClusterGrid() {
               fontFamily: "Inter",
               fontSize: 38,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "12px 0 0",
               color: "#0A0A0A",
@@ -962,7 +962,7 @@ function Faq() {
               fontFamily: "Inter",
               fontSize: 38,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "12px 0 0",
               color: "#0A0A0A",
@@ -1062,7 +1062,7 @@ function FinalCTA(): ReactNode {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.035em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.1,
               margin: 0,
               color: "#fff",

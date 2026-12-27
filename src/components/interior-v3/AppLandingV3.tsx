@@ -168,7 +168,7 @@ function Hero() {
               fontFamily: "Inter",
               fontSize: 54,
               fontWeight: 700,
-              letterSpacing: "-0.035em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.04,
               margin: "0 0 20px",
               color: "#0A0A0A",
@@ -364,7 +364,7 @@ function Novedades() {
           <div style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "#9CA3AF", marginBottom: 14 }}>
             Qué hay de nuevo
           </div>
-          <h2 style={{ fontFamily: "Inter", fontSize: 34, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, margin: 0, color: "#0A0A0A" }}>
+          <h2 style={{ fontFamily: "Inter", fontSize: 34, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, margin: 0, color: "#0A0A0A" }}>
             Una app rehecha de cero, pensada para el día a día de tu clínica.
           </h2>
         </div>
@@ -423,7 +423,7 @@ function DownloadBand() {
         />
         <div style={{ position: "relative", display: "flex", gap: 40, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
           <div style={{ maxWidth: 460 }}>
-            <h2 style={{ fontFamily: "Inter", fontSize: 32, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, margin: "0 0 12px" }}>
+            <h2 style={{ fontFamily: "Inter", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "0 0 12px" }}>
               Descarga Clinera 2.0
             </h2>
             <p style={{ fontFamily: "Inter", fontSize: 16.5, lineHeight: 1.6, color: "rgba(255,255,255,.72)", margin: "0 0 24px" }}>

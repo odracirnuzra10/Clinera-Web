@@ -30,7 +30,7 @@ export default function DemoVideo() {
             fontWeight: 800,
             fontSize: "clamp(28px, 4vw, 40px)",
             lineHeight: 1.1,
-            letterSpacing: "-.028em",
+            letterSpacing: "-0.02em",
             color: "#0A0A0A",
             margin: "0 0 28px",
             textAlign: "center",

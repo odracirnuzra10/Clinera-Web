@@ -140,7 +140,7 @@ export default async function RecursoPage({
             style={{
               fontSize: "clamp(34px, 4.6vw, 52px)",
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.04,
               margin: "0 0 18px",
             }}

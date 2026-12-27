@@ -13,7 +13,7 @@ const DESDE_USD = PLANES_USUARIO.find((p) => p.id === "lux")!.mensualUsd!;
 // «agenda médica» y «sistema de agendamiento» (210 búsquedas/mes c/u en Chile) y a las
 // marcas: reservo, agendapro, medilink, dentalink.
 export const metadata: Metadata = {
-  title: "Agenda médica estética: Clinera vs Reservo, AgendaPro y Medilink",
+  title: "Agenda médica y estética: Clinera vs Reservo, AgendaPro y Medilink",
   description:
     "Compara sistemas de agendamiento y agenda para clínicas estéticas en Chile: Clinera vs Reservo, AgendaPro, Medilink y Dentalink. IA en WhatsApp, ficha clínica, precios y migración.",
   alternates: { canonical: "https://www.clinera.io/comparativas" },
@@ -114,7 +114,7 @@ const items = [
     headline: "¿Dentalink o Clinera?",
     bullets: [
       "Dentalink: líder dental LATAM (15.000+ clientes), 100% odontología con odontograma + ortodoncia + IA dental.",
-      "Clinera: agnóstico de vertical, AURA WhatsApp 24/7 sobre su propia agenda y ficha; migramos tus datos.",
+      "Clinera: para clínicas estéticas, AURA WhatsApp 24/7 sobre su propia agenda y ficha; migramos tus datos.",
       "Si tu clínica también atiende otra vertical, Clinera la cubre sin pagar dos sistemas.",
     ],
   },

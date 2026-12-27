@@ -1,7 +1,7 @@
 .seccion{padding:88px 20px;background:#fff}
 .wrap{max-width:1120px;margin:0 auto}
 .eyebrow{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6D28D9;margin:0 0 12px}
-.titulo{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:0 0 12px;color:#0A0A0A;max-width:18em}
+.titulo{font-size:clamp(28px,4vw,44px);line-height:1.08;letter-spacing:-0.02em;font-weight:800;margin:0 0 12px;color:#0A0A0A;max-width:18em}
 .bajada{font-size:17px;color:#4B5563;margin:0 0 40px;max-width:40em}
 .planes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
 .card{position:relative;display:grid;grid-row:span 8;grid-template-rows:subgrid;row-gap:0;align-content:start;border:1px solid #E5E7EB;border-radius:20px;padding:24px;background:#fff}
@@ -11,7 +11,7 @@
 .badge{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#7C3AED,#C026D3);border-radius:999px;padding:4px 10px}
 .etiqueta{font-size:14px;color:#6B7280;margin:4px 0 14px}
 .precio{margin:0 0 16px;color:#0A0A0A}
-.precio b{font-size:40px;font-weight:800;letter-spacing:-.04em}
+.precio b{font-size:40px;font-weight:800;letter-spacing:-0.02em}
 .precio span{font-size:14px;color:#6B7280}
 .base{list-style:none;margin:0 0 18px;padding:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;border-top:1px solid #EEF2F7;border-bottom:1px solid #EEF2F7}
 .base::before{content:"Incluido";grid-column:1/-1;font-family:ui-monospace,"SFMono-Regular",Menlo,monospace;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#2563EB}

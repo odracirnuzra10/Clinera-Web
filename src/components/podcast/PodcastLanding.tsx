@@ -98,7 +98,7 @@ function Hero() {
             fontFamily: "Inter, system-ui, sans-serif",
             fontSize: "clamp(36px, 5vw, 56px)",
             fontWeight: 750,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.08,
             color: "#0A0A0A",
             margin: "16px 0 18px",
@@ -192,7 +192,7 @@ function FeaturedEpisode({ episode }: { episode: PodcastEpisode }) {
           style={{
             fontSize: "clamp(26px, 3.5vw, 36px)",
             fontWeight: 700,
-            letterSpacing: "-0.025em",
+            letterSpacing: "-0.02em",
             margin: "0 0 12px",
             color: "#0A0A0A",
           }}
@@ -493,7 +493,7 @@ function SeriesAbout() {
             </Link>{" "}
             y{" "}
             <Link href="/plataforma" style={{ color: "#7C3AED" }}>
-              Vortex
+              la plataforma
             </Link>
           </li>
           <li>
@@ -527,7 +527,7 @@ function FinalCta() {
           style={{
             fontSize: "clamp(24px, 3vw, 32px)",
             fontWeight: 700,
-            letterSpacing: "-0.025em",
+            letterSpacing: "-0.02em",
             margin: "0 0 12px",
           }}
         >

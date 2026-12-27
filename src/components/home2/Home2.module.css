@@ -32,7 +32,7 @@
   font-size: clamp(36px, 6vw, 68px);
   font-weight: 800;
   line-height: 1.04;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: #0b0d12;
   margin: 0;
   max-width: 980px;
@@ -42,7 +42,7 @@
   font-size: clamp(28px, 4vw, 44px);
   font-weight: 800;
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: #0b0d12;
   margin: 0;
   max-width: 860px;
@@ -326,7 +326,7 @@
 .casoCifra {
   font-size: clamp(40px, 5vw, 56px);
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1;
   margin: 0;
   background: linear-gradient(90deg, #2563eb 0%, #7c3aed 55%, #c026d3 100%);

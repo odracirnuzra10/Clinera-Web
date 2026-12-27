@@ -204,7 +204,7 @@
   color: #111318;
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .kpiGrid small {
@@ -464,7 +464,7 @@
   color: #111318;
   font-size: 26px;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .answer > small {
@@ -534,7 +534,7 @@
   color: #111318;
   font-size: 28px;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
 }
 
 .creditsRemain small {
@@ -611,7 +611,7 @@
   color: #111318;
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .creditTariffs small {

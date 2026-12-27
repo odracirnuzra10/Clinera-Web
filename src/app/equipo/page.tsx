@@ -84,7 +84,7 @@ export default function EquipoPage() {
             style={{
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               margin: "0 0 12px",
             }}
           >

@@ -9,7 +9,7 @@
 .cab a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .centro{width:100%;max-width:460px;margin:auto;padding:8px 0;animation:entra .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.titulo{font-size:clamp(28px,7.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.04em;text-wrap:balance;outline:0}
+.titulo{font-size:clamp(28px,7.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-0.02em;text-wrap:balance;outline:0}
 .grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bajada{margin-top:10px!important;font-size:16.5px;line-height:1.45;color:var(--ink2)}
 .opciones{display:grid;gap:8px;margin-top:18px!important}

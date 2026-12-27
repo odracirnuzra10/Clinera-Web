@@ -111,12 +111,12 @@ export default function ClinicasIndexPage() {
             style={{
               fontSize: "clamp(36px, 4.6vw, 56px)",
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "20px 0 14px",
             }}
           >
-            Clínicas que agendan por WhatsApp 24/7 con Clinera
+            Clínicas estéticas que agendan por WhatsApp 24/7 con Clinera
           </h1>
           <p
             style={{

@@ -14,7 +14,7 @@ formato de referencia para páginas, landings y piezas de redes de Clinera. Se u
   - Computador: grosor 2,2 % del ancho (entre 20 y 36 px; 33 px en un MacBook de 1512) y radio 24 px.
   - Celular (hasta 900 px): grosor 8 px y radio 22 px.
   - El menú y los botones fijos van dentro del panel: suman `var(--marco)` a su distancia del borde. Una sola barra de
-    desplazamiento. Código: `src/components/marco/`; las rutas que lo llevan están en `rutas.ts`.
+    desplazamiento. Código: `src/components/marco/`; las rutas internas que no lo llevan están en `rutas.ts`.
   - En posts, láminas y otras piezas: grosor 2,2 % del ancho de la pieza y radio 1,6 %.
 - Interletrado con tildes: más cerrado que −0,01 em, la l y la í de «clínica» se ven montadas. Vale para todos los títulos.
 - Botón principal en píldora con el degradado y chip «GRATIS». Secundario blanco con borde.

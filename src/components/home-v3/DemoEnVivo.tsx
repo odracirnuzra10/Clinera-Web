@@ -41,7 +41,7 @@ export default function DemoEnVivo() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.08,
               margin: 0,
               color: "#0A0A0A",

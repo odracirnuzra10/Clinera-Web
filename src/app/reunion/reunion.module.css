@@ -68,7 +68,7 @@
   font-family: var(--font-main, "Plus Jakarta Sans", sans-serif);
   font-size: clamp(30px, 4.2vw, 46px);
   font-weight: 800;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.02em;
   line-height: 1.08;
   margin-bottom: 16px;
   color: var(--ink, #111318);

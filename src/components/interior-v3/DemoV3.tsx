@@ -5,7 +5,7 @@ import CtaPar from "@/components/cta/CtaPar";
 import DemoVideoFrame from "@/components/demo/DemoVideoFrame";
 import { Eyebrow, GRAD } from "@/components/brand-v3/Brand";
 import { useReveal } from "@/components/home-v3/sections";
-import PlanesVigentes from "@/components/pricing/PlanesVigentes";
+import PlanesUsuario from "@/components/planes-usuario/PlanesUsuario";
 
 export default function DemoV3() {
   useReveal();
@@ -24,12 +24,7 @@ export default function DemoV3() {
       <DemoHero />
       <VideoSection />
       <CapabilitiesSection />
-      <PlanesVigentes
-        id="precios"
-        titulo="Elige cómo"
-        tituloAcento="quieres partir."
-        bajada="Software con IA, o software más marketing de performance. Si tienes dudas, te respondemos por correo."
-      />
+      <div id="precios"><PlanesUsuario portada /></div>
       <DemoFinalCTA />
     </>
   );
@@ -82,7 +77,7 @@ function DemoHero() {
             fontFamily: "Inter",
             fontSize: 64,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.02,
             margin: "0 0 16px",
             color: "#0A0A0A",
@@ -126,7 +121,7 @@ function VideoSection() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.08,
               margin: "0 0 12px",
               color: "#0A0A0A",
@@ -199,7 +194,7 @@ function CapabilitiesSection() {
               fontFamily: "Inter",
               fontSize: 28,
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.15,
               margin: "0 0 12px",
               color: "#0A0A0A",
@@ -233,7 +228,7 @@ function CapabilitiesSection() {
               fontFamily: "Inter",
               fontSize: 28,
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.15,
               margin: "0 0 12px",
               color: "#0A0A0A",
@@ -296,7 +291,7 @@ function DemoFinalCTA() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "14px 0 14px",
               color: "#fff",

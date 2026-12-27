@@ -72,7 +72,7 @@
   margin: 22px 0 0;
   font-family: Inter, system-ui, sans-serif;
   font-weight: 750;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1;
   color: #fff;
 }
@@ -89,7 +89,7 @@
   margin-top: 14px;
   font-size: 44px;
   line-height: 1.12;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: rgba(255, 255, 255, 0.82);
 }
 

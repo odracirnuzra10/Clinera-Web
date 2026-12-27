@@ -73,7 +73,7 @@ export default function PlanesNuevos({ publico = false }: { publico?: boolean })
       <section className="p2-section" style={{ paddingBottom: 24, background: "linear-gradient(180deg,#FFFFFF 0%,#FAFAFA 100%)" }}>
         <div className="reveal" style={{ maxWidth: 980, margin: "0 auto", textAlign: "center" }}>
           <Eyebrow>Planes y precios</Eyebrow>
-          <h1 className="p2-title" style={{ fontFamily: "Inter", fontSize: 64, fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.03, margin: "16px 0 14px", color: "#0A0A0A" }}>
+          <h1 className="p2-title" style={{ fontFamily: "Inter", fontSize: 64, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 1.03, margin: "16px 0 14px", color: "#0A0A0A" }}>
             {PLANES2_TITULO}{" "}
             <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{PLANES2_TITULO_ACENTO}</span>
           </h1>
@@ -150,7 +150,7 @@ function Titulo({ eyebrow, titulo }: { eyebrow: string; titulo: string }) {
   return (
     <div style={{ marginBottom: 24 }}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 style={{ fontFamily: "Inter", fontSize: 32, fontWeight: 700, letterSpacing: "-0.03em", margin: "12px 0 0", color: "#0A0A0A" }}>{titulo}</h2>
+      <h2 style={{ fontFamily: "Inter", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", margin: "12px 0 0", color: "#0A0A0A" }}>{titulo}</h2>
     </div>
   );
 }
@@ -202,7 +202,7 @@ function Tarjeta({ plan, search, oferta, publico }: { plan: PlanNuevo; search: s
     >
       <div style={{ fontFamily: MONO, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.09em", textTransform: "uppercase", color: "#7C3AED" }}>{plan.etiqueta}</div>
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <h3 style={{ fontFamily: "Inter", fontSize: 26, fontWeight: 800, letterSpacing: "-0.03em", margin: 0, color: "#0A0A0A" }}>{plan.name}</h3>
+        <h3 style={{ fontFamily: "Inter", fontSize: 26, fontWeight: 800, letterSpacing: "-0.02em", margin: 0, color: "#0A0A0A" }}>{plan.name}</h3>
         {plan.canales.length > 0 && (
           <span data-canales style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>
             {plan.canales.map((c) => (
@@ -241,7 +241,7 @@ function Tarjeta({ plan, search, oferta, publico }: { plan: PlanNuevo; search: s
         {conOferta ? (
           <>
             <div style={{ fontFamily: "Inter", fontSize: 15, color: "#9CA3AF", textDecoration: "line-through" }}>{fmt(plan.monthlyUsd)}</div>
-            <div style={{ fontFamily: "Inter", fontSize: 34, fontWeight: 800, letterSpacing: "-0.03em", color: "#0A0A0A" }}>
+            <div style={{ fontFamily: "Inter", fontSize: 34, fontWeight: 800, letterSpacing: "-0.02em", color: "#0A0A0A" }}>
               {fmt(precioOferta(plan.monthlyUsd))}
               <span style={{ fontSize: 14, fontWeight: 500, color: "#6B7280" }}>/mes</span>
             </div>
@@ -250,7 +250,7 @@ function Tarjeta({ plan, search, oferta, publico }: { plan: PlanNuevo; search: s
             </div>
           </>
         ) : (
-          <div style={{ fontFamily: "Inter", fontSize: 34, fontWeight: 800, letterSpacing: "-0.03em", color: "#0A0A0A" }}>
+          <div style={{ fontFamily: "Inter", fontSize: 34, fontWeight: 800, letterSpacing: "-0.02em", color: "#0A0A0A" }}>
             {fmt(plan.monthlyUsd)}
             <span style={{ fontSize: 14, fontWeight: 500, color: "#6B7280" }}>/mes</span>
           </div>
@@ -373,7 +373,7 @@ function AgendaDemo({ search, publico }: { search: string; publico: boolean }) {
     <section className="p2-section" id="demo" style={{ background: "#fff" }}>
       <div style={{ maxWidth: 1100, margin: "0 auto", borderRadius: 20, padding: "48px 32px", background: "#0E1014", color: "#fff", textAlign: "center" }}>
         <div style={{ fontFamily: MONO, fontSize: 11, letterSpacing: "0.09em", color: "#C4B5FD" }}>ESCRÍBENOS</div>
-        <h2 style={{ fontFamily: "Inter", fontSize: 36, fontWeight: 800, letterSpacing: "-0.03em", margin: "12px 0 10px" }}>
+        <h2 style={{ fontFamily: "Inter", fontSize: 36, fontWeight: 800, letterSpacing: "-0.02em", margin: "12px 0 10px" }}>
           {publico ? "¿Flux, Hex o Vortex? Cuéntanos qué necesitas." : "¿Hex, Vortex o Ecosistema? Cuéntanos qué necesitas."}
         </h2>
         <p style={{ fontFamily: "Inter", fontSize: 16, color: "#D1D5DB", margin: "0 auto 24px", maxWidth: 560 }}>

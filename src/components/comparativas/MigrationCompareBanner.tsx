@@ -78,7 +78,7 @@ export default function MigrationCompareBanner({ competitor }: Props) {
                 fontFamily: "Inter, system-ui, sans-serif",
                 fontSize: "clamp(24px, 3vw, 36px)",
                 fontWeight: 700,
-                letterSpacing: "-0.025em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.1,
                 margin: "10px 0 8px",
                 color: "#0A0A0A",
@@ -203,7 +203,7 @@ export default function MigrationCompareBanner({ competitor }: Props) {
                     fontFamily: "Inter, system-ui, sans-serif",
                     fontSize: 28,
                     fontWeight: 700,
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.02em",
                     color: "#B91C1C",
                   }}
                 >
@@ -384,7 +384,7 @@ export default function MigrationCompareBanner({ competitor }: Props) {
                       fontFamily: "Inter, system-ui, sans-serif",
                       fontSize: 28,
                       fontWeight: 700,
-                      letterSpacing: "-0.025em",
+                      letterSpacing: "-0.02em",
                       background: GRAD,
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",

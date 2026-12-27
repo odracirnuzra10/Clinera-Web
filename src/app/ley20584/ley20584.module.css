@@ -47,7 +47,7 @@
   font-family: var(--display);
   font-size: clamp(2.15rem, 6vw, 3.5rem);
   font-weight: 800;
-  letter-spacing: -0.042em;
+  letter-spacing: -0.02em;
   line-height: 1.03;
   color: var(--ink-primary);
   max-width: 17ch;
@@ -100,7 +100,7 @@
   font-family: var(--display);
   font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   color: var(--ink-primary);
   margin: 14px 0 8px;
@@ -123,7 +123,7 @@
   font-family: var(--display);
   font-size: clamp(1.32rem, 3.5vw, 2.05rem);
   font-weight: 500;
-  letter-spacing: -0.028em;
+  letter-spacing: -0.02em;
   line-height: 1.32;
   color: var(--ink-primary);
   max-width: 900px;
@@ -185,7 +185,7 @@
   font-family: var(--display);
   font-size: clamp(1.1rem, 2.6vw, 1.42rem);
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
   text-decoration: none;
   padding-bottom: 10px;
@@ -292,7 +292,7 @@
   font-family: var(--display);
   font-size: clamp(1.4rem, 3.4vw, 1.9rem);
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
   margin: 10px 0 24px;
 }

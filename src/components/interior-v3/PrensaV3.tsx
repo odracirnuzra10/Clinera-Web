@@ -145,7 +145,7 @@ function PrensaHero() {
             fontFamily: "Inter",
             fontSize: 54,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.04,
             margin: "0 0 20px",
             color: "#0A0A0A",
@@ -462,7 +462,7 @@ function PrensaCta() {
               fontFamily: "Inter",
               fontSize: 30,
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.12,
               margin: "0 0 14px",
             }}

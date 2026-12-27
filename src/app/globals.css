@@ -509,7 +509,7 @@ a.btn:hover,
   margin-bottom: 24px;
   line-height: 1.1;
   color: var(--ink);
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .hero-subtitle {
@@ -1656,7 +1656,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 4.5rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   margin-bottom: 12px;
 }
 .pain-card--cyan .pain-card__number {
@@ -1916,7 +1916,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 3rem;
   font-weight: 700;
   color: #fff;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .pricing-card-dark__period {
@@ -2019,7 +2019,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: #fff;
   margin-bottom: 20px;
 }
@@ -2167,7 +2167,7 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 3.75rem;
   font-weight: 700;
   line-height: 1.05;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
   margin-bottom: 24px;
 }

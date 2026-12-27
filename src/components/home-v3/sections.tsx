@@ -115,7 +115,7 @@ export function Hero() {
                 fontFamily: "Inter",
                 fontSize: 68,
                 fontWeight: 700,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.02,
                 margin: "22px 0 0",
                 color: "#0A0A0A",
@@ -543,7 +543,7 @@ export function Features() {
                 fontFamily: "Inter",
                 fontSize: 52,
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.04,
                 margin: "14px 0 0",
                 color: "#0A0A0A",
@@ -814,7 +814,7 @@ export function AgentSection({
                   fontSize: "clamp(120px, 16vw, 210px)",
                   color: "#fff",
                   opacity: 0.92,
-                  letterSpacing: "-0.06em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 1,
                   textShadow: "0 8px 40px rgba(0,0,0,0.18)",
                   zIndex: 0,
@@ -917,7 +917,7 @@ export function AgentSection({
                   fontFamily: "Inter",
                   fontWeight: 800,
                   fontSize: "clamp(48px, 5.5vw, 72px)",
-                  letterSpacing: "-0.04em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 0.95,
                   margin: 0,
                   color: "#0A0A0A",
@@ -1084,7 +1084,7 @@ export function AgentSection({
                     fontFamily: "Inter",
                     fontSize: 36,
                     fontWeight: 700,
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.02em",
                     lineHeight: 1.1,
                     margin: "16px 0 20px",
                     color: "#0A0A0A",
@@ -1304,7 +1304,7 @@ function CamilaPeek() {
                 fontSize: 56,
                 color: "#fff",
                 opacity: 0.92,
-                letterSpacing: "-0.06em",
+                letterSpacing: "-0.02em",
                 zIndex: 0,
               }}
             >
@@ -2123,7 +2123,7 @@ function FeatureRow({
             fontFamily: "Inter",
             fontSize: 38,
             fontWeight: 700,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.06,
             margin: "14px 0 16px",
             color: "#0A0A0A",
@@ -2573,7 +2573,7 @@ function RecoveryMockup() {
                 fontFamily: "Inter",
                 fontSize: 40,
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 color: "#0A0A0A",
               }}
             >
@@ -2728,7 +2728,7 @@ export function EcosistemaIA() {
       <div style={{ maxWidth: 1200, margin: "0 auto", position: "relative" }}>
         <div className="reveal" style={{ textAlign: "center", maxWidth: 760, margin: "0 auto 52px" }}>
           <Eyebrow>Clinera O.S. · El sistema operativo de tu clínica</Eyebrow>
-          <h2 className="home-h2-big" style={{ fontFamily: "Inter", fontSize: 44, fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.05, margin: "14px 0 16px", color: "#0A0A0A" }}>
+          <h2 className="home-h2-big" style={{ fontFamily: "Inter", fontSize: 44, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.05, margin: "14px 0 16px", color: "#0A0A0A" }}>
             Clinera O.S.:{" "}
             <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>el sistema con IA por el que opera toda tu clínica</span>.
           </h2>
@@ -2750,7 +2750,7 @@ export function EcosistemaIA() {
               <span style={{ color: "#fff", fontSize: 46, fontWeight: 700, lineHeight: 1 }}>✦</span>
             </div>
             <div style={{ textAlign: "center" }}>
-              <div style={{ fontFamily: "Inter", fontSize: 18, fontWeight: 750, color: "#0A0A0A", letterSpacing: "-0.025em" }}>Clinera O.S.</div>
+              <div style={{ fontFamily: "Inter", fontSize: 18, fontWeight: 750, color: "#0A0A0A", letterSpacing: "-0.02em" }}>Clinera O.S.</div>
               <div style={{ fontFamily: "'JetBrains Mono', ui-monospace, monospace", fontSize: 10.5, letterSpacing: "0.12em", textTransform: "uppercase", color: "#7C3AED", marginTop: 5 }}>Contexto · decisiones · acción</div>
             </div>
           </div>
@@ -2890,7 +2890,7 @@ export function Integraciones() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "14px 0 16px",
               color: "#0A0A0A",
@@ -2947,7 +2947,7 @@ export function Integraciones() {
                     fontFamily: "Inter",
                     fontSize: 24,
                     fontWeight: 700,
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.02em",
                     color: "#0A0A0A",
                     marginBottom: 10,
                   }}
@@ -3061,7 +3061,7 @@ export function Estudios() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "14px 0 16px",
               color: "#0A0A0A",
@@ -3136,7 +3136,7 @@ export function Estudios() {
                       fontFamily: "Inter",
                       fontSize: 52,
                       fontWeight: 800,
-                      letterSpacing: "-0.04em",
+                      letterSpacing: "-0.02em",
                       lineHeight: 1,
                       color: "#0A0A0A",
                     }}
@@ -3288,7 +3288,7 @@ export function DarkBreak() {
                   fontFamily: "Inter",
                   fontSize: 180,
                   fontWeight: 800,
-                  letterSpacing: "-0.06em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 0.9,
                   margin: 0,
                 }}
@@ -3512,7 +3512,7 @@ export function Testimonios() {
                 fontFamily: "Inter",
                 fontSize: 44,
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.05,
                 margin: "14px 0 0",
                 color: "#0A0A0A",
@@ -3783,7 +3783,7 @@ export function PrensaCNN() {
                 fontFamily: "Inter",
                 fontSize: 44,
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.05,
                 margin: "0 0 18px",
                 color: "#fff",
@@ -3913,7 +3913,7 @@ export function Faq() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "14px 0 0",
               color: "#0A0A0A",
@@ -4035,7 +4035,7 @@ export function FinalCTA() {
                 fontFamily: "Inter",
                 fontSize: 56,
                 fontWeight: 700,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.02,
                 margin: "16px 0 20px",
                 color: "#fff",
@@ -4054,7 +4054,7 @@ export function FinalCTA() {
                 lineHeight: 1.55,
               }}
             >
-              Deja tus datos y te respondemos por correo qué te conviene: Vortex, el software con IA, o el Ecosistema, que además trae pacientes con marketing.
+              Crea tu cuenta gratis y configúrala tú, paso a paso. Si prefieres ayuda, solicita asistencia y te respondemos por correo.
             </p>
             <CtaPar oscuro />
             <div
@@ -4067,7 +4067,7 @@ export function FinalCTA() {
                 color: "#A0A6B2",
               }}
             >
-              ● Onboarding asistido · Soporte en Chile y México · Factura en USD
+              ● Sin tarjeta · Recepción y administración no pagan
             </div>
           </div>
           <div
@@ -4097,13 +4097,13 @@ export function FinalCTA() {
                 ✦
               </div>
               <div style={{ fontFamily: "Inter", fontSize: 15, fontWeight: 600, color: "#fff" }}>
-                Así es la reunión
+                Así partes
               </div>
             </div>
             {[
-              { n: "01", t: "Nos cuentas de tu clínica", d: "Tus tratamientos, tu ticket y cómo te llegan los pacientes." },
-              { n: "02", t: "Revisamos tus números", d: "Dónde se te va el margen y qué se puede mejorar." },
-              { n: "03", t: "Te recomendamos Vortex o Ecosistema", d: "Con precio claro y sin costo de implementación." },
+              { n: "01", t: "Crea tu cuenta gratis", d: "Con el sitio de tu clínica estética, sin tarjeta." },
+              { n: "02", t: "Carga tus tratamientos", d: "Con su duración, su precio y quién los realiza." },
+              { n: "03", t: "Conecta tus mensajes", d: "WhatsApp, Instagram y Facebook en una bandeja. Con Vertex, la IA responde y agenda." },
             ].map((s, i) => (
               <div
                 key={i}

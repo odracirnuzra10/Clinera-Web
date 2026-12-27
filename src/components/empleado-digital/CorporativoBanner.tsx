@@ -74,7 +74,7 @@ export default function CorporativoBanner() {
               fontSize: 28,
               fontWeight: 800,
               color: "#fff",
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               margin: "0 0 12px",
               lineHeight: 1.08,
             }}
@@ -122,7 +122,7 @@ export default function CorporativoBanner() {
                 fontSize: 28,
                 fontWeight: 800,
                 color: "#fff",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.15,
               }}
             >

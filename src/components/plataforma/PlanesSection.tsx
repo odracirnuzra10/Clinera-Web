@@ -22,7 +22,7 @@ export default function PlanesSection() {
         `,
         }}
       />
-      <div id="precios"><PlanesUsuario /></div>
+      <div id="precios"><PlanesUsuario portada /></div>
       <div className={styles.salesLane}>
         <p>
           ¿Varias sedes, migración desde otro sistema o facturación a empresa? Lo vemos antes de

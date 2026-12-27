@@ -157,7 +157,7 @@ export default function StickyMobileCTA() {
           font-size: 24px;
           font-weight: 700;
           line-height: 1.08;
-          letter-spacing: -0.035em;
+          letter-spacing: -0.02em;
           color: #fff;
         }
         .flota-sub {

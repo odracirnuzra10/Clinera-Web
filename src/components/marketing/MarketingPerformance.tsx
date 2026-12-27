@@ -35,7 +35,7 @@ export default function MarketingPerformance() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.1,
               margin: "16px 0 14px",
               color: "#0A0A0A",

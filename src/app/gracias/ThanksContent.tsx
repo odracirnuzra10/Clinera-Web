@@ -120,7 +120,7 @@ export function ThanksContent({ pixelVerified }: { pixelVerified: boolean }) {
           style={{
             fontSize: "clamp(32px, 4vw, 48px)",
             fontWeight: 700,
-            letterSpacing: "-0.025em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             margin: "20px 0 14px",
           }}

@@ -78,7 +78,7 @@ export default function ActualizacionSeptiembreBanner() {
               fontFamily: "Inter, system-ui, sans-serif",
               fontSize: "clamp(22px, 2.4vw, 28px)",
               fontWeight: 800,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.12,
               color: "#fff",
               margin: "0 0 10px",
