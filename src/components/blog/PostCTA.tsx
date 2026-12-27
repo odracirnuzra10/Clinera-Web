@@ -1,5 +1,8 @@
 import CtaPar from "@/components/cta/CtaPar";
-import { PLAN_DESDE_USD } from "@/content/planes";
+import { PLANES_USUARIO, UNIDAD_PRECIO } from "@/content/planes-usuario";
+
+/** El plan de pago más barato de /planes. */
+const DESDE_USD = Math.min(...PLANES_USUARIO.flatMap((p) => (p.mensualUsd ? [p.mensualUsd] : [])));
 
 const COMPETITOR_LABELS: Record<string, string> = {
   agendapro: "AgendaPro",
@@ -26,7 +29,7 @@ export default function PostCTA({ relatedComparativa }: Props) {
 
   const subhead = compLabel
     ? `Tabla lado a lado, dimensiones técnicas, FAQ y cuándo elegir cada uno. O crea tu cuenta gratis y pruébalo con tu clínica.`
-    : `AURA atendiendo WhatsApp 24/7 con tu agenda y tu base de datos. Mira la demo grabada de 5 minutos o crea tu cuenta gratis. Planes desde US$ ${PLAN_DESDE_USD}/mes.`;
+    : `AURA atendiendo WhatsApp 24/7 con tu agenda y tu base de datos. Mira la demo grabada de 5 minutos o crea tu cuenta gratis. Gratis para un profesional; planes desde US$ ${DESDE_USD} ${UNIDAD_PRECIO}.`;
 
   return (
     <section
