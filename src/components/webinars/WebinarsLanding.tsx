@@ -204,13 +204,13 @@ function Hero() {
             fontFamily: "Inter",
             fontSize: "clamp(34px, 5vw, 56px)",
             fontWeight: 800,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             margin: "0 0 18px",
             color: "#0A0A0A",
           }}
         >
-          Tu clínica funcionando con{" "}
+          Tu clínica estética funcionando con{" "}
           <span
             style={{
               background: GRAD,
@@ -380,7 +380,7 @@ function WhatYoullLearn() {
               fontFamily: "Inter",
               fontSize: "clamp(26px, 3.3vw, 40px)",
               fontWeight: 800,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.1,
               margin: "12px 0 12px",
               color: "#0A0A0A",
@@ -501,7 +501,7 @@ function HowItWorks() {
               fontFamily: "Inter",
               fontSize: "clamp(26px, 3.3vw, 40px)",
               fontWeight: 800,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.1,
               margin: "12px 0 0",
               color: "#0A0A0A",
@@ -533,7 +533,7 @@ function HowItWorks() {
                   fontFamily: "Inter",
                   fontSize: 38,
                   fontWeight: 800,
-                  letterSpacing: "-0.035em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 1,
                   background: GRAD,
                   WebkitBackgroundClip: "text",
@@ -628,7 +628,7 @@ function FinalCTA() {
             fontFamily: "Inter",
             fontSize: "clamp(30px, 4.2vw, 48px)",
             fontWeight: 800,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.05,
             margin: "0 0 18px",
             color: "#fff",

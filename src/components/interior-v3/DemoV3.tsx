@@ -5,7 +5,7 @@ import CtaPar from "@/components/cta/CtaPar";
 import DemoVideoFrame from "@/components/demo/DemoVideoFrame";
 import { Eyebrow, GRAD } from "@/components/brand-v3/Brand";
 import { useReveal } from "@/components/home-v3/sections";
-import PlanesVigentes from "@/components/pricing/PlanesVigentes";
+import PlanesUsuario from "@/components/planes-usuario/PlanesUsuario";
 
 export default function DemoV3() {
   useReveal();
@@ -24,12 +24,7 @@ export default function DemoV3() {
       <DemoHero />
       <VideoSection />
       <CapabilitiesSection />
-      <PlanesVigentes
-        id="precios"
-        titulo="Elige cómo"
-        tituloAcento="quieres partir."
-        bajada="Software con IA, o software más marketing de performance. Si tienes dudas, te respondemos por correo."
-      />
+      <div id="precios"><PlanesUsuario portada /></div>
       <DemoFinalCTA />
     </>
   );
@@ -82,14 +77,14 @@ function DemoHero() {
             fontFamily: "Inter",
             fontSize: 64,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.02,
             margin: "0 0 16px",
             color: "#0A0A0A",
           }}
         >
-          Software médico con IA y agente IA para clínicas{" "}
-          <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+          La IA para clínicas estéticas{" "}
+          <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", whiteSpace: "nowrap" }}>
             en acción
           </span>
           .
@@ -126,7 +121,7 @@ function VideoSection() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.08,
               margin: "0 0 12px",
               color: "#0A0A0A",
@@ -144,7 +139,7 @@ function VideoSection() {
               maxWidth: 760,
             }}
           >
-            Revisa cómo Clinera.io funciona como software médico con IA para clínicas, automatizando el agendamiento por WhatsApp, la gestión clínica y la atención comercial desde una sola plataforma.
+            Revisa cómo Clinera.io funciona en una clínica estética: agenda por WhatsApp, fichas y seguimiento de cada persona, desde una sola plataforma.
           </p>
         </div>
         <div
@@ -171,7 +166,7 @@ function VideoSection() {
             textAlign: "center",
           }}
         >
-          Este agente IA para clínicas ayuda a centros médicos, dentales y estéticos en LATAM a responder más rápido, confirmar citas y operar con un sistema de agendamiento inteligente que puede ser alternativa a AgendaPro, Dentalink, Medilink y DentalSoft.
+          AURA ayuda a clínicas estéticas de todos los tamaños, y a enfermeras, médicos y kinesiólogos que se dedican a la estética, a responder más rápido y confirmar citas. Es una alternativa a AgendaPro, Reservo y Medilink.
         </p>
       </div>
     </section>
@@ -199,7 +194,7 @@ function CapabilitiesSection() {
               fontFamily: "Inter",
               fontSize: 28,
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.15,
               margin: "0 0 12px",
               color: "#0A0A0A",
@@ -233,7 +228,7 @@ function CapabilitiesSection() {
               fontFamily: "Inter",
               fontSize: 28,
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.15,
               margin: "0 0 12px",
               color: "#0A0A0A",
@@ -250,7 +245,7 @@ function CapabilitiesSection() {
               margin: 0,
             }}
           >
-            El agente responde por WhatsApp con contexto, deriva cuando hace falta y mantiene la trazabilidad comercial y clínica en un CRM médico pensado para LATAM.
+            El agente responde por WhatsApp con contexto, deriva cuando hace falta y mantiene la trazabilidad comercial y clínica en un CRM pensado para clínicas estéticas de LATAM.
           </p>
         </article>
       </div>
@@ -296,7 +291,7 @@ function DemoFinalCTA() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "14px 0 14px",
               color: "#fff",

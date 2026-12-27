@@ -47,7 +47,7 @@ const FAQ = [
   },
   {
     q: "¿Cuándo veo el ahorro real?",
-    a: "Setup en menos de 1 hora. AURA arranca a operar esa misma tarde. Los primeros recordatorios automatizados salen en 24h y la métrica de no-shows típicamente se mueve a partir de la segunda semana de operación. El payback típico de Clinera es menor a 1 mes.",
+    a: "Creas tu cuenta en minutos y AURA empieza a responder cuando conectas tu WhatsApp. Los primeros recordatorios automatizados salen en 24h y la métrica de no-shows típicamente se mueve a partir de la segunda semana de operación. El payback típico de Clinera es menor a 1 mes.",
   },
   {
     q: "¿Necesito cambiar mi número de WhatsApp Business?",

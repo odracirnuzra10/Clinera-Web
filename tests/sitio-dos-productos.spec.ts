@@ -25,6 +25,19 @@ test.describe("sitio de dos productos", () => {
     await expect(page.locator("header")).not.toContainText("Clinera O.S.");
   });
 
+  // 27-dic-2026: un solo encabezado, el de la portada, y «Solicita asistencia» en el pie.
+  test("todas las páginas llevan el encabezado de la portada", async ({ request }) => {
+    for (const ruta of ["/", "/funciones", "/planes", "/migracion", "/demo", "/comparativas"]) {
+      const html = await (await request.get(ruta)).text();
+      const [cabeza, pie] = [html.match(/<header[\s\S]*?<\/header>/)![0], html.match(/<footer[\s\S]*?<\/footer>/)![0]];
+      expect(cabeza, ruta).toContain("Empieza gratis");
+      expect(cabeza, ruta).toContain("Iniciar sesión");
+      expect(cabeza, ruta).not.toContain("Solicita asistencia");
+      expect(pie, ruta).toContain("Solicita asistencia");
+      expect(html, ruta).not.toContain("Regístrate gratis");
+    }
+  });
+
   test("Vortex incluye Clinera Intelligence, el agente interno", () => {
     const vortex = PLANES.find((p) => p.id === "vortex")!;
     expect(vortex.features.join(" ")).toContain("Clinera Intelligence");
@@ -38,9 +51,9 @@ test.describe("sitio de dos productos", () => {
     await expect(page.locator("body")).not.toContainText("PENDIENTE");
   });
 
-  test("/funciones es Vortex y no promete integraciones con agendas de terceros", async ({ page }) => {
+  test("/funciones le habla a clínicas estéticas y no promete integraciones con agendas de terceros", async ({ page }) => {
     await page.goto("/funciones", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Vortex");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("clínica estética");
     await expect(page.locator("main")).not.toContainText(/AgendaPro, Medilink|Sincroniza con Google Calendar|LangChain/);
     await expect(page.locator("main")).toContainText("Clinera Intelligence");
   });

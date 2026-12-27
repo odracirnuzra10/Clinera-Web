@@ -25,8 +25,8 @@ export default function PostCTA({ relatedComparativa }: Props) {
     : "¿Quieres ver Clinera en acción?";
 
   const subhead = compLabel
-    ? `Tabla lado a lado, dimensiones técnicas, FAQ y cuándo elegir cada uno. O agenda 45 min con ventas y resolvemos tu caso puntual.`
-    : `AURA atendiendo WhatsApp 24/7 con tu agenda y tu base de datos. Demo grabada de 5 minutos o reunión con ventas. Planes desde US$ ${PLAN_DESDE_USD}/mes.`;
+    ? `Tabla lado a lado, dimensiones técnicas, FAQ y cuándo elegir cada uno. O crea tu cuenta gratis y pruébalo con tu clínica.`
+    : `AURA atendiendo WhatsApp 24/7 con tu agenda y tu base de datos. Mira la demo grabada de 5 minutos o crea tu cuenta gratis. Planes desde US$ ${PLAN_DESDE_USD}/mes.`;
 
   return (
     <section
@@ -46,6 +46,7 @@ export default function PostCTA({ relatedComparativa }: Props) {
           fontWeight: 700,
           letterSpacing: "-0.02em",
           margin: "0 0 12px",
+          color: "#fff",
         }}
       >
         {heading}

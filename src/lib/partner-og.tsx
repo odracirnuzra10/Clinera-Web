@@ -61,7 +61,7 @@ export async function renderPartnerOpengraphImage(slug?: string) {
             left: 64,
             fontSize: 28,
             fontWeight: 600,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
           }}
         >
           <div
@@ -104,7 +104,7 @@ export async function renderPartnerOpengraphImage(slug?: string) {
               justifyContent: "center",
               fontSize: 52,
               fontWeight: 600,
-              letterSpacing: "-0.04em",
+              letterSpacing: "-0.02em",
             }}
           >
             {initials}
@@ -117,7 +117,7 @@ export async function renderPartnerOpengraphImage(slug?: string) {
             marginTop: 28,
             fontSize: 56,
             fontWeight: 700,
-            letterSpacing: "-0.04em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.1,
             textAlign: "center",
           }}

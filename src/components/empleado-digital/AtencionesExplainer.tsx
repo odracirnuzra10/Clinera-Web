@@ -64,7 +64,7 @@ export default function AtencionesExplainer() {
               fontFamily: "Inter",
               fontSize: "clamp(30px, 4vw, 44px)",
               fontWeight: 800,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "0 0 16px",
               color: "#0A0A0A",

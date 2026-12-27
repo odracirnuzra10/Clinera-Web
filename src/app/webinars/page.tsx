@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.clinera.io/webinars" },
   openGraph: {
     url: "https://www.clinera.io/webinars",
-    title: "Webinar semanal — Empleados digitales para clínicas",
+    title: "Webinar semanal — Empleados digitales para clínicas estéticas",
     description:
       "AURA atiende, agenda y cobra por WhatsApp 24/7. Únete al grupo y participa del próximo webinar gratis.",
     type: "website",

@@ -12,31 +12,30 @@ import {
 } from "@/components/seo/schemas";
 import { DEMO_VIDEO } from "@/content/demo-video";
 
-const TITLE = "Demo en vivo: agente IA para clínicas";
+const TITLE = "Demo en vivo: la IA para clínicas estéticas";
 const DESCRIPTION =
-  "Ve en acción el agente de IA para clínicas de Clinera. Software médico con IA para agendamiento, WhatsApp y gestión clínica. Alternativa a AgendaPro, Dentalink, Medilink y DentalSoft.";
+  "Ve en acción la IA de Clinera para clínicas estéticas: agenda, WhatsApp y fichas en un solo lugar. Alternativa a AgendaPro, Reservo y Medilink.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   keywords: [
     "agente IA para WhatsApp",
-    "software médico con IA",
+    "software para clínicas estéticas con IA",
     "software de agendamiento con IA",
     "Clinera",
     "alternativa AgendaPro",
-    "alternativa Dentalink",
-    "alternativa DentalSoft",
+    "alternativa Reservo",
     "alternativa Medilink",
-    "IA para clínicas",
+    "IA para clínicas estéticas",
     "sistema de agendamiento inteligente",
-    "CRM médico LATAM",
+    "CRM para clínicas estéticas",
   ],
   alternates: { canonical: "https://www.clinera.io/demo" },
   openGraph: {
     title: TITLE,
     description:
-      "Software médico con IA para agendamiento automático y atención por WhatsApp. Demo interactiva.",
+      "IA para clínicas estéticas: agendamiento automático y atención por WhatsApp. Demo interactiva.",
     url: "https://www.clinera.io/demo",
     siteName: "Clinera",
     type: "website",
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: "Agente IA para clínicas: WhatsApp, agendamiento y gestión con IA. Ve la demo.",
+    description: "IA para clínicas estéticas: WhatsApp, agendamiento y gestión con IA. Ve la demo.",
   },
   robots: {
     index: true,
@@ -69,7 +68,7 @@ export default function DemoPage() {
           videoObjectSchema({
             name: DEMO_VIDEO.title,
             description:
-              "Demostración en vivo del agente IA de Clinera para clínicas: agendamiento automático por WhatsApp, gestión de pacientes y automatización clínica.",
+              "Demostración en vivo del agente IA de Clinera para clínicas estéticas: agendamiento automático por WhatsApp, gestión de pacientes y fichas.",
             thumbnailUrl: "https://www.clinera.io/og-demo.png",
             uploadDate: "2026-05-01",
             embedUrl: DEMO_VIDEO.embedUrl,

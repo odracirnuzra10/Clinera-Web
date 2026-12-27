@@ -134,16 +134,16 @@ function mejorSoftwareTemplate(r: Recurso): RecursoContent {
           "Coexistencia nativa: opera en el mismo número de WhatsApp que ya usa la clínica.",
           "Atribución real de ventas: trazabiliza cada conversación desde la campaña Meta o Google hasta la cita.",
           "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
-          "Setup en menos de 1 hora, sin programador.",
+          "Creas tu cuenta en minutos, sin programador.",
         ],
         debilidades: [
           "No es marketplace de pacientes (no genera demanda nueva por sí solo).",
           "Odontograma dental básico — para clínicas 100% odontológicas con necesidades profundas conviene Dentalink.",
         ],
-        precioMensual: "Desde USD 79/mes (Flux), USD 129/mes (Hex) o USD 149/mes (Xcale, con IA). Prueba gratis de 7 días.",
+        precioMensual: "Gratis para un profesional. Lux US$ 15 y Vertex US$ 29 por profesional al mes; Vertex trae el agente IA.",
         idealPara: `Clínicas en ${ciudad} que reciben WhatsApps fuera de horario o pierden pacientes por no contestar a tiempo. Clínicas con inversión en publicidad digital que necesitan saber qué anuncio trae pacientes reales.`,
         ctaPrimaryHref: "/planes",
-        ctaPrimaryLabel: "Ver planes desde USD 279/mes",
+        ctaPrimaryLabel: "Ver planes",
       },
     },
     ...getCompetitorCards(countryCode, ciudad),
@@ -230,9 +230,9 @@ function mejorSoftwareTemplate(r: Recurso): RecursoContent {
     comparativaSlug.charAt(0).toUpperCase() + comparativaSlug.slice(1);
   const cta = {
     title: `¿Tu clínica en ${ciudad} ya pierde pacientes por no contestar WhatsApp?`,
-    body: `Activa Clinera con onboarding dedicado con un ejecutivo humano, y AURA empieza a contestar tu WhatsApp Business el mismo día.`,
+    body: `Activa Clinera con Vertex, conecta tu WhatsApp Business y AURA empieza a contestar.`,
     primaryHref: "/planes",
-    primaryLabel: "Ver planes desde USD 279/mes",
+    primaryLabel: "Ver planes",
     secondaryHref: `/comparativas/${comparativaSlug}`,
     secondaryLabel: `Ver comparativa Clinera vs ${competitorName}`,
   };
@@ -584,7 +584,7 @@ function getFaqs(
     return [
       {
         q: `¿Cuál es el software más barato para clínicas en ${ciudad}?`,
-        a: `Doctocliq tiene plan GRATIS real (sin tarjeta) y plan pago desde USD 19/mes — el más barato del listado. Para clínicas con 3+ profesionales que invierten en marketing digital, el plan Vortex de Clinera (USD 279/mes, hasta 10 profesionales) es más eficiente porque integra IA conversacional + atribución de ventas, no solo recordatorios.`,
+        a: `Doctocliq tiene plan GRATIS real (sin tarjeta) y plan pago desde USD 19/mes — el más barato del listado. Para clínicas con 3+ profesionales que invierten en marketing digital, el plan Vertex de Clinera (US$ 29 por profesional al mes) es más eficiente porque integra IA conversacional + atribución de ventas, no solo recordatorios.`,
       },
       {
         q: `¿Cuál es mejor para clínicas dentales en ${ciudad}?`,
@@ -600,7 +600,7 @@ function getFaqs(
       },
       {
         q: `¿Hay versión gratuita?`,
-        a: `Doctocliq tiene plan gratis permanente. Clinera no tiene plan gratis; el onboarding lo hace un ejecutivo humano dedicado y operas el mismo día. Tres planes: Flux USD 79/mes, Hex USD 129/mes y Xcale USD 149/mes, con prueba gratis de 7 días.`,
+        a: `Doctocliq tiene plan gratis permanente. Clinera también: el plan Gratis es para un profesional, sin tarjeta. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
       },
       {
         q: `¿Migrar de un software a otro pierde datos?`,
@@ -612,7 +612,7 @@ function getFaqs(
     return [
       {
         q: `¿Cuál es el software más barato para clínicas en ${ciudad}?`,
-        a: `Si miras precio nominal en COP: Medifolios Consultorio desde $1.670.000/año (~USD 35/mes año 1). En USD el plan Vortex de Clinera (USD 279/mes, hasta 10 profesionales) es más caro mes a mes pero incluye IA conversacional + atribución de ventas, lo que en clínicas con marketing activo cierra el ROI mucho más rápido que cualquier sistema de agenda básico.`,
+        a: `Si miras precio nominal en COP: Medifolios Consultorio desde $1.670.000/año (~USD 35/mes año 1). En USD el plan Vertex de Clinera (US$ 29 por profesional al mes) es más caro mes a mes pero incluye IA conversacional + atribución de ventas, lo que en clínicas con marketing activo cierra el ROI mucho más rápido que cualquier sistema de agenda básico.`,
       },
       {
         q: `¿Cuál es el mejor para IPS con RIPS y facturación electrónica DIAN?`,
@@ -628,7 +628,7 @@ function getFaqs(
       },
       {
         q: `¿Hay versión gratuita?`,
-        a: `Ninguno de los softwares colombianos del listado ofrece plan gratuito permanente. Clinera incluye onboarding dedicado con un ejecutivo humano y operas el mismo día. Tres planes: Flux USD 79/mes, Hex USD 129/mes y Xcale USD 149/mes, con prueba gratis de 7 días.`,
+        a: `De los softwares colombianos del listado, ninguno ofrece plan gratuito permanente; Clinera sí. Vertex incluye onboarding con un ejecutivo. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
       },
       {
         q: `¿Migrar de un software a otro pierde datos?`,
@@ -640,7 +640,7 @@ function getFaqs(
   return [
     {
       q: `¿Cuál es el software más barato para clínicas en ${ciudad}?`,
-      a: `Si miras solo precio nominal, los planes desde USD 19/usuario de AgendaPro o el Sacmed chileno con su plan Starter ($26.000 CLP/mes ≈ USD 27) son los más bajos. Para clínicas con 3+ profesionales que invierten en marketing digital, el plan Vortex de Clinera (USD 279/mes, hasta 10 profesionales) suele ser más eficiente porque integra IA + atribución de ventas.`,
+      a: `Si miras solo precio nominal, los planes desde USD 19/usuario de AgendaPro o el Sacmed chileno con su plan Starter ($26.000 CLP/mes ≈ USD 27) son los más bajos. Para clínicas con 3+ profesionales que invierten en marketing digital, el plan Vertex de Clinera (US$ 29 por profesional al mes) suele ser más eficiente porque integra IA + atribución de ventas.`,
     },
     {
       q: `¿Cuál es mejor para clínicas estéticas en ${ciudad}?`,
@@ -652,7 +652,7 @@ function getFaqs(
     },
     {
       q: `¿Hay versión gratuita?`,
-      a: `Ninguno de los softwares de esta lista ofrece plan gratuito permanente. Clinera incluye onboarding dedicado con un ejecutivo humano. Tres planes: Flux USD 79/mes, Hex USD 129/mes y Xcale USD 149/mes, con prueba gratis de 7 días.`,
+      a: `Clinera tiene un plan Gratis para un profesional. Vertex incluye onboarding con un ejecutivo. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
     },
     {
       q: `¿Migrar de un software a otro pierde datos?`,

@@ -508,7 +508,7 @@ export function CrossComparativa({ data }: { data: Cruzada }) {
               }}
             >
               <h2
-                style={{
+                style={{ color: "#fff",
                   fontSize: "1.7rem",
                   margin: "0 0 12px",
                   letterSpacing: "-0.02em",

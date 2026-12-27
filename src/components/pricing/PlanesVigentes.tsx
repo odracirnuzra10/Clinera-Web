@@ -105,7 +105,7 @@ export default function PlanesVigentes({
                 fontFamily: "Inter",
                 fontSize: 44,
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.05,
                 margin: "14px 0 14px",
                 color: "#0A0A0A",
@@ -167,7 +167,7 @@ export default function PlanesVigentes({
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, marginBottom: 18 }}>
                   <div>
                     <div style={{ fontFamily: "Inter", fontSize: 13.5, fontWeight: 500, color: th.label }}>Opción</div>
-                    <div style={{ fontFamily: JAKARTA, fontSize: 30, fontWeight: 800, color: th.name, letterSpacing: "-0.03em", marginTop: 2 }}>
+                    <div style={{ fontFamily: JAKARTA, fontSize: 30, fontWeight: 800, color: th.name, letterSpacing: "-0.02em", marginTop: 2 }}>
                       {p.name}
                     </div>
                   </div>
@@ -229,7 +229,7 @@ export default function PlanesVigentes({
                       </div>
                     </div>
                     <div role="cell" style={{ textAlign: "right" }}>
-                      <div style={{ fontFamily: JAKARTA, fontSize: 40, fontWeight: 800, color: th.ink, letterSpacing: "-0.05em", lineHeight: 1.05 }}>
+                      <div style={{ fontFamily: JAKARTA, fontSize: 40, fontWeight: 800, color: th.ink, letterSpacing: "-0.02em", lineHeight: 1.05 }}>
                         ${p.monthlyUsd}
                       </div>
                       <div style={{ fontFamily: "Inter", fontSize: 11.5, fontWeight: 600, color: th.sub, marginTop: 4 }}>USD/mes</div>

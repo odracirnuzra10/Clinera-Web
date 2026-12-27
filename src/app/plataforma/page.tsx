@@ -13,9 +13,9 @@ import {
 import { DEMO_VIDEO } from "@/content/demo-video";
 import { PRODUCT_NAME } from "@/content/entidad";
 
-const TITLE = `${PRODUCT_NAME} | Sistema operativo de tu clínica`;
+const TITLE = `${PRODUCT_NAME} | El sistema de tu clínica estética`;
 const DESCRIPTION =
-  "Todas las operaciones de tu clínica bajo un mismo sistema operativo con IA: agenda, tratamientos, pacientes, fichas clínicas, consentimientos, automatizaciones, ventas, marketing y comunicación por voz y texto — con implementación gestionada.";
+  "Todas las operaciones de tu clínica estética bajo un mismo sistema operativo con IA: agenda, tratamientos, pacientes, fichas clínicas, consentimientos, automatizaciones, ventas, marketing y comunicación por voz y texto — con implementación gestionada.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

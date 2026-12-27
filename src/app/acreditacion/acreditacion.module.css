@@ -50,7 +50,7 @@
   font-family: var(--display);
   font-size: clamp(1.95rem, 4.6vw, 2.95rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   line-height: 1.06;
   color: var(--ink-primary);
   max-width: 20ch;
@@ -86,8 +86,8 @@
 
 .toc {
   position: sticky;
-  top: 108px;
-  max-height: calc(100vh - 140px);
+  top: calc(108px + var(--marco, 0px));
+  max-height: calc(100vh - 140px - 2 * var(--marco, 0px));
   overflow-y: auto;
 }
 
@@ -213,7 +213,7 @@
   font-family: var(--display);
   font-size: clamp(1.35rem, 3vw, 1.72rem);
   font-weight: 700;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.02em;
   line-height: 1.15;
   color: var(--ink-primary);
   margin: 0 0 18px;

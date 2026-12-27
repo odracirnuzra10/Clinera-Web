@@ -299,7 +299,7 @@ function CalendarPreviewCard({ data }: { data: NextDate | null }) {
             fontFamily: "Inter, sans-serif",
             fontSize: 68,
             fontWeight: 800,
-            letterSpacing: "-0.06em",
+            letterSpacing: "-0.02em",
             lineHeight: 1,
             color: "#0A0A0A",
             minWidth: 92,

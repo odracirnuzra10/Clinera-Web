@@ -83,7 +83,7 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Pagos online integrados", A: "yes", B: "yes", clinera: "yes" },
       { feature: "App móvil nativa", A: "yes", B: "no", clinera: "yes" },
       { feature: "Precios públicos en web", A: "yes", B: "no", clinera: "yes" },
-      { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "consultar", clinera: "$279 (VORTEX)" },
+      { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "consultar", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
       {
@@ -109,7 +109,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio y transparencia",
         body:
-          "AgendaPro publica USD 19/usuario/mes (te puede subir rápido si tienes 5+ profesionales). Reservo no publica precios — atiende por formulario o teléfono. Clinera tiene Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+          "AgendaPro publica USD 19/usuario/mes (te puede subir rápido si tienes 5+ profesionales). Reservo no publica precios — atiende por formulario o teléfono. Clinera tiene Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
     ],
     faqs: [
@@ -173,8 +173,7 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Atribución de ventas a campañas", A: "partial", B: "no", clinera: "yes" },
       { feature: "Difusiones masivas WhatsApp", A: "partial", B: "partial", clinera: "yes" },
       { feature: "Precios públicos en web", A: "yes", B: "no", clinera: "yes" },
-      { feature: "Setup en menos de 1 hora", A: "yes", B: "no", clinera: "yes" },
-      { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "consultar", clinera: "$279 (VORTEX)" },
+      { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "consultar", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
       {
@@ -195,7 +194,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio y transparencia",
         body:
-          "AgendaPro publica USD 19/usuario/mes. Medilink no publica precios — atiende por demo/cotización. Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes; con onboarding dedicado con un ejecutivo humano — operando el mismo día.",
+          "AgendaPro publica USD 19/usuario/mes. Medilink no publica precios — atiende por demo/cotización. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; desde Vertex, con onboarding con un ejecutivo.",
       },
     ],
     faqs: [
@@ -209,7 +208,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Cuál es más caro?",
-        a: "Depende del tamaño. AgendaPro es USD 19/usuario, así que para 5 profesionales son USD 95/mes. Medilink suele cotizarse en USD 100-200/mes para clínicas pequeñas-medianas. Clinera VORTEX es USD 279/mes.",
+        a: "Depende del tamaño. AgendaPro es USD 19/usuario, así que para 5 profesionales son USD 95/mes. Medilink suele cotizarse en USD 100-200/mes para clínicas pequeñas-medianas. Clinera es Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
       {
         q: "¿Hay alternativas con IA conversacional WhatsApp 24/7?",
@@ -260,7 +259,7 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Difusiones masivas WhatsApp", A: "partial", B: "partial", clinera: "yes" },
       { feature: "App móvil nativa", A: "no", B: "partial", clinera: "yes" },
       { feature: "Precios públicos en web", A: "no", B: "no", clinera: "yes" },
-      { feature: "Plan inicial USD/mes", A: "consultar", B: "consultar", clinera: "$279 (VORTEX)" },
+      { feature: "Plan inicial USD/mes", A: "consultar", B: "consultar", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
       {
@@ -286,7 +285,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio",
         body:
-          "Ni Reservo ni Medilink publican precios — atienden por cotización. Clinera tiene Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+          "Ni Reservo ni Medilink publican precios — atienden por cotización. Clinera tiene Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
     ],
     faqs: [
@@ -304,7 +303,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Hay alternativa con WhatsApp IA en Chile?",
-        a: "Clinera. Es chilena (OACG SpA), opera con IA conversacional WhatsApp 24/7 (AURA, basada en LangChain + MCP), tiene atribución de ventas a campañas Meta/Google, y publica precios desde USD 279/mes.",
+        a: "Clinera. Es chilena (OACG SpA), opera con IA conversacional WhatsApp 24/7 (AURA, basada en LangChain + MCP), tiene atribución de ventas a campañas Meta/Google, y publica precios: un plan Gratis y planes pagados desde US$ 15 por profesional al mes.",
       },
       {
         q: "¿Puedo usar Clinera sin migrar de Reservo o Medilink?",
@@ -350,7 +349,7 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Difusiones masivas WhatsApp", A: "partial", B: "no", clinera: "yes" },
       { feature: "Precios públicos en web", A: "yes", B: "yes", clinera: "yes" },
       { feature: "Cobertura LATAM", A: "yes", B: "partial", clinera: "yes" },
-      { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "$25/profesional", clinera: "$279 (VORTEX)" },
+      { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "$25/profesional", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
       {
@@ -376,7 +375,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio",
         body:
-          "AgendaPro USD 19/usuario/mes (escala con el equipo). Doctocliq desde USD 25/profesional/mes. Clinera Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+          "AgendaPro USD 19/usuario/mes (escala con el equipo). Doctocliq desde USD 25/profesional/mes. Clinera Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
     ],
     faqs: [
@@ -390,7 +389,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Cuál es más caro?",
-        a: "Depende del tamaño del equipo. AgendaPro es USD 19/usuario, Doctocliq desde USD 25/profesional. Para una clínica de 4 personas: AgendaPro ~USD 76, Doctocliq ~USD 100. Clinera VORTEX USD 279/mes fijo, con IA conversacional incluida.",
+        a: "Depende del tamaño del equipo. AgendaPro es USD 19/usuario, Doctocliq desde USD 25/profesional. Para una clínica de 4 personas: AgendaPro ~USD 76, Doctocliq ~USD 100. Clinera Vertex, con IA conversacional incluida, US$ 29 por profesional al mes.",
       },
       {
         q: "¿Hay opción con IA conversacional WhatsApp?",
@@ -440,7 +439,7 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Difusiones masivas WhatsApp", A: "partial", B: "no", clinera: "yes" },
       { feature: "App móvil nativa", A: "no", B: "yes", clinera: "yes" },
       { feature: "Precios públicos en web", A: "no", B: "yes", clinera: "yes" },
-      { feature: "Plan inicial USD/mes", A: "consultar", B: "$25/profesional", clinera: "$279 (VORTEX)" },
+      { feature: "Plan inicial USD/mes", A: "consultar", B: "$25/profesional", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
       {
@@ -466,7 +465,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio y transparencia",
         body:
-          "Reservo no publica precios — atiende por cotización. Doctocliq publica desde USD 25/profesional. Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+          "Reservo no publica precios — atiende por cotización. Doctocliq publica desde USD 25/profesional. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
     ],
     faqs: [
@@ -530,7 +529,7 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Difusiones masivas WhatsApp", A: "partial", B: "no", clinera: "yes" },
       { feature: "App móvil nativa", A: "partial", B: "yes", clinera: "yes" },
       { feature: "Precios públicos en web", A: "no", B: "yes", clinera: "yes" },
-      { feature: "Plan inicial USD/mes", A: "consultar", B: "$25/profesional", clinera: "$279 (VORTEX)" },
+      { feature: "Plan inicial USD/mes", A: "consultar", B: "$25/profesional", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
       {
@@ -556,7 +555,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio y transparencia",
         body:
-          "Medilink no publica precios. Doctocliq desde USD 25/profesional. Clinera Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+          "Medilink no publica precios. Doctocliq desde USD 25/profesional. Clinera Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
     ],
     faqs: [
@@ -621,7 +620,7 @@ cruzadas["dentalink-vs-reservo"] = {
     { feature: "Facturación electrónica DTE Chile", A: "partial", B: "yes", clinera: "partial" },
     { feature: "Cobertura LATAM (no solo Chile)", A: "yes", B: "no", clinera: "yes" },
     { feature: "Precios públicos en web", A: "no", B: "no", clinera: "yes" },
-    { feature: "Plan inicial USD/mes", A: "consultar", B: "consultar", clinera: "$279 (VORTEX)" },
+    { feature: "Plan inicial USD/mes", A: "consultar", B: "consultar", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
   ],
   dimensions: [
     {
@@ -647,7 +646,7 @@ cruzadas["dentalink-vs-reservo"] = {
     {
       title: "Precio y transparencia",
       body:
-        "Ni Dentalink ni Reservo publican precios — atienden por demo o cotización. Clinera publica VORTEX USD 279/mes; con onboarding dedicado con un ejecutivo humano — operando el mismo día.",
+        "Ni Dentalink ni Reservo publican precios — atienden por demo o cotización. Clinera publica sus precios: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; desde Vertex, con onboarding con un ejecutivo.",
     },
   ],
   faqs: [
@@ -669,7 +668,7 @@ cruzadas["dentalink-vs-reservo"] = {
     },
     {
       q: "¿Cuál es más caro?",
-      a: "Ni Dentalink ni Reservo publican precios. Para clínicas pequeñas-medianas suelen estar en USD 80-200/mes según módulos. Clinera VORTEX es USD 279/mes fijo.",
+      a: "Ni Dentalink ni Reservo publican precios. Para clínicas pequeñas-medianas suelen estar en USD 80-200/mes según módulos. Clinera es Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
     },
   ],
   publishedAt: "2026-04-25",
@@ -712,7 +711,7 @@ cruzadas["sacmed-vs-medilink"] = {
     { feature: "Facturación electrónica DTE Chile", A: "yes", B: "yes", clinera: "partial" },
     { feature: "Cobertura LATAM (no solo Chile)", A: "no", B: "no", clinera: "yes" },
     { feature: "Precios públicos en web", A: "yes", B: "no", clinera: "yes" },
-    { feature: "Plan inicial mensual", A: "$26.000 CLP (~$27)", B: "consultar", clinera: "$279 (VORTEX)" },
+    { feature: "Plan inicial mensual", A: "$26.000 CLP (~$27)", B: "consultar", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
   ],
   dimensions: [
     {
@@ -738,7 +737,7 @@ cruzadas["sacmed-vs-medilink"] = {
     {
       title: "Precio",
       body:
-        "Sacmed publica desde $26.000 CLP/mes (~USD 27) en plan Starter — el más accesible de los chilenos. Medilink no publica precios. Clinera publica VORTEX desde USD 279/mes. Sacmed gana en precio nominal; Clinera gana en valor por dólar para clínicas con marketing digital.",
+        "Sacmed publica desde $26.000 CLP/mes (~USD 27) en plan Starter — el más accesible de los chilenos. Medilink no publica precios. Clinera publica Lux US$ 15 y Vertex US$ 29 por profesional al mes. Sacmed gana en precio nominal; Clinera gana en valor por dólar para clínicas con marketing digital.",
     },
   ],
   faqs: [
@@ -801,7 +800,7 @@ cruzadas["dentalink-vs-sacmed"] = {
     { feature: "Integración MCP / API para IA externa", A: "no", B: "no", clinera: "yes" },
     { feature: "Cobertura LATAM (no solo Chile)", A: "yes", B: "no", clinera: "yes" },
     { feature: "Precios públicos en web", A: "no", B: "yes", clinera: "yes" },
-    { feature: "Plan inicial mensual", A: "consultar", B: "$26.000 CLP (~$27)", clinera: "$279 (VORTEX)" },
+    { feature: "Plan inicial mensual", A: "consultar", B: "$26.000 CLP (~$27)", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
   ],
   dimensions: [
     {
@@ -841,7 +840,7 @@ cruzadas["dentalink-vs-sacmed"] = {
     },
     {
       q: "¿Cuál es más caro?",
-      a: "Sacmed publica desde $26.000 CLP/mes (~USD 27) en plan Starter — el más barato. Dentalink no publica precios. Clinera VORTEX es USD 279/mes.",
+      a: "Sacmed publica desde $26.000 CLP/mes (~USD 27) en plan Starter — el más barato. Dentalink no publica precios. Clinera es Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
     },
     {
       q: "¿Sirve fuera de Chile?",

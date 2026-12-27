@@ -26,7 +26,7 @@ export default function PmfcSection({ compacto = false }: { compacto?: boolean }
       <div style={{ maxWidth: 1040, margin: "0 auto" }}>
         <div style={{ textAlign: "center", maxWidth: 760, margin: "0 auto 48px" }}>
           <Eyebrow>Metodología PMFC</Eyebrow>
-          <h2 style={{ fontFamily: "Inter", fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 700, letterSpacing: "-0.03em", lineHeight: 1.1, margin: "16px 0 14px", color: "#0A0A0A" }}>
+          <h2 style={{ fontFamily: "Inter", fontSize: "clamp(30px, 5vw, 44px)", fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "16px 0 14px", color: "#0A0A0A" }}>
             Vender lo mismo no es{" "}
             <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
               ganar lo mismo.

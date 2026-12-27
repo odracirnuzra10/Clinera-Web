@@ -19,14 +19,13 @@ type NavV3Props = {
    * principal. Apagado por defecto.
    */
   salesLink?: boolean;
-  /** Portada (Ricardo, 24-dic-2026): una sola línea, menú junto al logo, «Iniciar sesión» y un solo botón. */
+  /** La portada: en el celular el botón de la barra espera a que el del titular quede atrás. */
   simple?: boolean;
 };
 
-// Ricardo, 4-nov-2026: el menú lleva los dos CTA del sitio, «Contratar Hex · US$ 35/mes» (Payment
-// Link de Stripe, degradado) y «Hablar con ventas» (/hablar-con-ventas, secundario). Se fue el atajo a la demo.
-// Las props viejas (ctaHref, ctaLabel, salesLink) se aceptan y se ignoran: todas las páginas llevan el
-// mismo par.
+// Un solo encabezado para todo el sitio, el de la portada (27-dic-2026): una línea, menú junto al logo, «Iniciar sesión» y un
+// botón. «Solicita asistencia» va en el menú del celular, en los titulares y en el pie.
+// Las props viejas (ctaHref, ctaLabel, salesLink) se aceptan y se ignoran.
 export default function NavV3({ simple = false }: NavV3Props) {
   const burger = useRef<HTMLButtonElement>(null);
   const barra = useRef<HTMLElement>(null);
@@ -92,39 +91,6 @@ export default function NavV3({ simple = false }: NavV3Props) {
 
   return (
     <header ref={barra} className="nav-v3" data-simple={simple || undefined} data-lejos={lejos || undefined} data-bajo={scrolled || mobileOpen || undefined}>
-      {/* Top bar */}
-      {!simple && <div style={{ borderBottom: "1px solid #F3F2F0", background: "#FAFAFA", padding: "0 40px" }} className="nav-v3-top-wrap">
-        <div
-          className="nav-v3-top"
-          style={{
-            maxWidth: 1200,
-            margin: "0 auto",
-            padding: "6px 0",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            fontFamily: "Inter",
-            fontSize: 13,
-            color: "#6B7280",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span>La IA para clínicas estéticas en Chile, México y toda LATAM</span>
-          </div>
-          <div style={{ display: "flex", gap: 22, alignItems: "center" }}>
-            <Link href="/ayuda" style={{ color: "#6B7280", textDecoration: "none" }}>
-              Ayuda y soporte
-            </Link>
-            <a
-              href="https://app.clinera.io/"
-              style={{ color: "#0A0A0A", textDecoration: "none", fontWeight: 500 }}
-            >
-              Iniciar sesión
-            </a>
-          </div>
-        </div>
-      </div>}
-
       {/* Main nav. Ricardo, 19-dic-2026: el contenido del menú mide lo mismo que el de las páginas y el pie
           (1200 px); antes eran 1040 px y en /planes el logo y los botones quedaban más adentro que las tarjetas. */}
       <div
@@ -151,7 +117,8 @@ export default function NavV3({ simple = false }: NavV3Props) {
             fontSize: 15,
             fontWeight: 500,
             color: "#0A0A0A",
-            ...(simple ? { marginLeft: 36, marginRight: "auto" } : {}),
+            marginLeft: 36,
+            marginRight: "auto",
           }}
         >
           {/* Ricardo, 7-nov-2026: el menú es Software · Planes · Blog. PMFC (artículo del blog) queda
@@ -177,17 +144,13 @@ export default function NavV3({ simple = false }: NavV3Props) {
         </nav>
 
         <div className="nav-v3-actions" style={{ display: "flex", gap: 10, alignItems: "center" }}>
-          {simple ? (
-            <a href="https://app.clinera.io/" className="nav-v3-link" style={{ fontFamily: "Inter", fontSize: 15, fontWeight: 500, padding: "10px 12px" }}>Iniciar sesión</a>
-          ) : (
-            <CtaAsistencia tam="sm" />
-          )}
-          <CtaRegistro tam="sm" texto={simple ? "Empieza gratis" : undefined} />
+          <a href="https://app.clinera.io/" className="nav-v3-link" style={{ fontFamily: "Inter", fontSize: 15, fontWeight: 500, padding: "10px 12px" }}>Iniciar sesión</a>
+          <CtaRegistro tam="sm" />
         </div>
 
         {/* Celular: sólo el principal, corto, junto al menú; los dos van dentro del menú. */}
         <div className="nav-v3-hex-movil">
-          <CtaRegistro tam="sm" corto texto={simple ? "Empieza gratis" : undefined} style={{ padding: "8px 16px", minHeight: 44, fontSize: 14 }} />
+          <CtaRegistro tam="sm" corto style={{ padding: "8px 16px", minHeight: 44, fontSize: 14 }} />
         </div>
 
         <button

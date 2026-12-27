@@ -1,6 +1,6 @@
 "use client";
 
-import CtaPar, { CtaAsistencia } from "@/components/cta/CtaPar";
+import CtaPar, { CtaAsistencia, CtaRegistro } from "@/components/cta/CtaPar";
 
 import Link from "next/link";
 import { ReactNode, useEffect } from "react";
@@ -136,7 +136,7 @@ function Hero() {
           >
             ⇄
           </span>
-          Migración asistida · operando el mismo día
+          Cámbiate a Clinera
         </span>
 
         <h1
@@ -145,25 +145,24 @@ function Hero() {
             fontFamily: "Inter",
             fontSize: 60,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.04,
             margin: "22px auto 0",
             color: "#0A0A0A",
             maxWidth: 920,
           }}
         >
-          Una sola plataforma.{" "}
           <span
             style={{
               background: GRAD,
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
-              color: "transparent",
+              color: "transparent", whiteSpace: "nowrap",
             }}
           >
             Todo el ciclo
           </span>{" "}
-          del paciente, conectado.
+          del paciente, en una sola plataforma.
         </h1>
         <p
           className="reveal"
@@ -211,7 +210,7 @@ function Hero() {
         >
           <span style={{ width: 8, height: 8, borderRadius: 999, background: "#10B981" }} />
           <span style={{ fontFamily: "Inter", fontSize: 13, color: "#065F46", fontWeight: 500 }}>
-            Migración guiada en menos de 1 hora · Importamos tu base
+            Importa tus pacientes y tratamientos desde una planilla
           </span>
         </div>
       </div>
@@ -243,7 +242,7 @@ function CompareSection() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "12px 0 10px",
               color: "#0A0A0A",
@@ -252,7 +251,7 @@ function CompareSection() {
             Pagas USD 800+ por <span style={{ color: "#B91C1C" }}>2 herramientas</span> que no se hablan.
           </h2>
           <p style={{ fontFamily: "Inter", fontSize: 17, color: "#4B5563", margin: 0, maxWidth: 760, marginLeft: "auto", marginRight: "auto", lineHeight: 1.55 }}>
-            La agenda médica con API por su lado y el agente IA por otro. Dos suscripciones, datos
+            La agenda de tu clínica estética por su lado y el agente IA por otro. Dos suscripciones, datos
             partidos y nada que conecte el anuncio con la cita.
           </p>
         </div>
@@ -352,7 +351,7 @@ function CompareSection() {
                   fontFamily: "Inter",
                   fontSize: 32,
                   fontWeight: 700,
-                  letterSpacing: "-0.025em",
+                  letterSpacing: "-0.02em",
                   color: "#B91C1C",
                 }}
               >
@@ -519,14 +518,14 @@ function CompareSection() {
                     fontFamily: "Inter",
                     fontSize: 32,
                     fontWeight: 700,
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.02em",
                     background: GRAD,
                     WebkitBackgroundClip: "text",
                     backgroundClip: "text",
                     color: "transparent",
                   }}
                 >
-                  USD 279
+                  US$ 29 por profesional
                 </span>
               </span>
             </div>
@@ -540,7 +539,7 @@ function CompareSection() {
                 textAlign: "right",
               }}
             >
-              + onboarding dedicado con un ejecutivo humano
+              incluye onboarding con un ejecutivo
             </p>
           </div>
         </div>
@@ -662,13 +661,13 @@ function ReasonsSection() {
     {
       num: "01 · Ahorro",
       title: "Pagas una sola herramienta, no dos.",
-      body: "Agenda médica con API USD 260 + Vambe.ai USD 550 = USD 800+/mes. Clinera Vortex incluye agente IA por USD 279. Un solo proveedor, un solo cobro.",
+      body: "Agenda con API USD 260 + Vambe.ai USD 550 = USD 800+/mes. Clinera Vertex incluye el agente IA por US$ 29 por profesional al mes. Un solo proveedor, un solo cobro.",
       bullets: [
         "Un solo cobro mensual",
         "Agente IA incluido",
-        "Ahorro mínimo USD 400 / mes",
+        "Recepción y administración no pagan",
       ],
-      kpi: "−USD 420 / mes",
+      kpi: "1 cobro, no 2",
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <line x1="12" y1="1" x2="12" y2="23" />
@@ -728,7 +727,7 @@ function ReasonsSection() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "12px 0 0",
               color: "#0A0A0A",
@@ -891,24 +890,24 @@ function ProcessSection() {
   const steps: { n: string; t: string; d: string; link?: { href: string; label: string } }[] = [
     {
       n: "01",
-      t: "Diagnóstico de 30 min",
-      d: "Revisamos tu agenda actual, tu base de pacientes y tu stack publicitario. Te decimos qué se importa, qué se reconfigura y qué se mejora.",
+      t: "Creas tu cuenta gratis",
+      d: "Dinos tu sitio web, revisa tus tratamientos y deja lista tu agenda. Si prefieres ayuda, solicita asistencia.",
     },
     {
       n: "02",
-      t: "Importamos tu base sin perder un paciente",
-      d: "Migramos pacientes, citas futuras, fichas y catálogo de tratamientos desde AgendaPro / Reservo / Medilink. La fase corre en paralelo para que no pares de atender.",
+      t: "Importas pacientes y tratamientos",
+      d: "Exportas tu planilla desde AgendaPro, Reservo o Medilink y la subes a Clinera. Mientras tanto, sigues atendiendo con tu sistema actual.",
       link: { href: "/blog/importacion-masiva-tratamientos", label: "Cómo importamos tu catálogo →" },
     },
     {
       n: "03",
-      t: "Conectamos AURA + Meta + Google",
-      d: "Activamos AURA con el tono de tu equipo, conectamos Conversion API por WhatsApp, Meta Business y Google Ads. La atribución empieza el día 1.",
+      t: "Conectas WhatsApp, Meta y Google",
+      d: "Con Vertex, AURA responde y agenda con el tono de tu equipo. Al conectar Meta y Google, cada cita queda unida a su campaña.",
     },
     {
       n: "04",
-      t: "Go-live en menos de 1 hora",
-      d: "Capacitamos a recepción, dejamos el sistema andando y monitoreamos la primera semana en vivo. Soporte humano en español LATAM.",
+      t: "Partes cuando estés listo",
+      d: "Vertex incluye onboarding con un ejecutivo. En clínicas grandes, nuestro equipo te asiste con la migración de datos.",
     },
   ];
   return (
@@ -921,24 +920,23 @@ function ProcessSection() {
     >
       <div style={{ maxWidth: 1200, margin: "0 auto" }}>
         <div className="reveal" style={{ textAlign: "center", marginBottom: 40 }}>
-          <Mono>Cómo migramos</Mono>
+          <Mono>Cómo te cambias</Mono>
           <h2
             className="mig-h2"
             style={{
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "12px 0 10px",
               color: "#0A0A0A",
             }}
           >
-            4 pasos. Sin parar de atender. Sin perder un paciente.
+            4 pasos, sin parar de atender.
           </h2>
           <p style={{ fontFamily: "Inter", fontSize: 17, color: "#4B5563", margin: 0, maxWidth: 720, marginLeft: "auto", marginRight: "auto", lineHeight: 1.55 }}>
-            La migración la corre nuestro equipo. Tú sigues atendiendo mientras el switch sucede en
-            paralelo.
+            Preparas Clinera en paralelo y te cambias cuando tu equipo esté listo.
           </p>
         </div>
 
@@ -1117,7 +1115,7 @@ function NewFeatureSection() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "0 0 14px",
               color: "#0A0A0A",
@@ -1147,7 +1145,7 @@ function NewFeatureSection() {
               maxWidth: 520,
             }}
           >
-            Lo que faltaba para cerrar la migración. Pacientes y tratamientos ahora se importan en el mismo flujo — y tu equipo empieza a atender desde Clinera el día 1.
+            Lo que faltaba para cerrar la migración. Pacientes y tratamientos se importan desde una planilla, y puedes editarlos después.
           </p>
           <ul
             style={{
@@ -1198,7 +1196,7 @@ function NewFeatureSection() {
               Leer el artículo completo →
             </CtaPrimary>
             <CtaSecondary as="a" href="/crear-cuenta" data-cta-registro>
-              Crear cuenta gratis
+              Empieza gratis
             </CtaSecondary>
           </div>
         </div>
@@ -1245,12 +1243,12 @@ function NewFeatureSection() {
 function Faq() {
   const items = [
     {
-      q: "¿Tengo que parar de atender mientras migramos?",
-      a: "No. Importamos tu base en paralelo y hacemos el switch fuera de horario clínico. Cero downtime para el paciente.",
+      q: "¿Tengo que parar de atender mientras me cambio?",
+      a: "No. Preparas Clinera en paralelo, sigues atendiendo con tu sistema actual y te cambias cuando estés listo.",
     },
     {
       q: "¿Qué pasa con las citas futuras ya agendadas en AgendaPro / Reservo / Medilink?",
-      a: "Se importan tal cual están en Clinera con el mismo profesional, hora y servicio. Tus pacientes no notan nada.",
+      a: "Puedes cargarlas en tu agenda de Clinera antes de cambiarte. Si son muchas, solicita asistencia y vemos cómo traerlas.",
     },
     {
       q: "¿Puedo seguir usando mi agenda actual y solo agregar Clinera?",
@@ -1258,11 +1256,11 @@ function Faq() {
     },
     {
       q: "¿Hay costo de configuración?",
-      a: "No. No hay costo de configuración ni de implementación: el primer cobro es el primer mes del plan, con onboarding dedicado con un ejecutivo humano que migra tus fichas clínicas, datos históricos, pacientes y tratamientos, configura tus agentes de IA, conecta tu WhatsApp Business, integra tu agenda y capacita a tu equipo. Quedas operando el mismo día.",
+      a: "No. Pagas solo la mensualidad de tu plan, y el plan Gratis no vence. Vertex incluye onboarding con un ejecutivo, y en clínicas grandes la migración de datos es asistida.",
     },
     {
       q: "¿Cuánto tiempo toma la migración completa?",
-      a: "Diagnóstico el día 1, importación durante la primera semana, go-live en menos de 1 hora. Para clínicas con +5.000 pacientes históricos puede tomar hasta 2 semanas.",
+      a: "Depende de cuántos pacientes e historial traigas. Crear la cuenta e importar tu catálogo toma minutos; con mucho historial puede tomar una o dos semanas.",
     },
   ];
   return (
@@ -1282,7 +1280,7 @@ function Faq() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "12px 0 0",
               color: "#0A0A0A",
@@ -1401,7 +1399,7 @@ function KeepYourSystemSection() {
               fontFamily: "Inter",
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.06,
               margin: "0 0 14px",
               color: "#0A0A0A",
@@ -1670,7 +1668,7 @@ function FinalCTA() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.035em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: 0,
               color: "#fff",
@@ -1689,8 +1687,7 @@ function FinalCTA() {
               maxWidth: 640,
             }}
           >
-            30 minutos de diagnóstico, te mostramos cómo queda tu clínica con AURA en lugar de
-            AgendaPro + Vambe. Sin compromiso.
+            Crea tu cuenta gratis y mira cómo queda tu clínica con agenda, ficha e IA en un solo lugar.
           </p>
           <div
             style={{
@@ -1701,26 +1698,7 @@ function FinalCTA() {
               justifyContent: "center",
             }}
           >
-            <Link
-              href="/prueba-gratis"
-              style={{
-                background: GRAD,
-                color: "#fff",
-                border: 0,
-                padding: "15px 26px",
-                borderRadius: 10,
-                fontWeight: 600,
-                fontSize: 16,
-                fontFamily: "Inter",
-                textDecoration: "none",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                boxShadow: "0 12px 32px -8px rgba(217,70,239,.5)",
-              }}
-            >
-              Regístrate gratis <span>→</span>
-            </Link>
+            <CtaRegistro />
             <CtaAsistencia oscuro />
           </div>
         </div>

@@ -132,32 +132,32 @@ function Hero() {
           >
             ✦
           </span>
-          Software para clínicas
+          Para clínicas estéticas
         </span>
 
         <h1
           className="reveal funciones-hero-title"
           style={{
             fontFamily: "Inter",
-            fontSize: 60,
+            fontSize: 56,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.04,
             margin: "22px auto 0",
             color: "#0A0A0A",
             maxWidth: 920,
           }}
         >
-          Todo lo que hace Clinera{" "}
+          Toda tu clínica estética,{" "}
           <span
             style={{
               background: GRAD,
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
-              color: "transparent",
+              color: "transparent", whiteSpace: "nowrap",
             }}
           >
-            por ti
+            en un solo lugar
           </span>
           .
         </h1>
@@ -330,9 +330,9 @@ function FeaturesList() {
           num="04"
           eyebrow="Ficha clínica digital"
           title="Historial completo, accesible en segundos."
-          body="Campos personalizables por especialidad, evolución clínica ordenada en timeline, firma digital y adjuntos sin límite. Cumple Ley 19.628 y Ley 21.719 con cifrado en Google Cloud Platform, región Santiago de Chile — los datos clínicos residen en Chile."
+          body="Campos que armas a tu medida, desde rinomodelación hasta HIFU, evolución clínica ordenada en timeline, firma digital y adjuntos sin límite. Cumple Ley 19.628 y Ley 21.719 con cifrado en Google Cloud Platform, región Santiago de Chile — los datos clínicos residen en Chile."
           bullets={[
-            "Plantillas por especialidad (dental, estética, médica)",
+            "Plantillas editables para tus tratamientos",
             "Evolución clínica con timeline",
             "Consentimientos informados y firma digital",
             "Adjuntos ilimitados · Cifrado en reposo y tránsito",
@@ -436,7 +436,7 @@ function FeatureRow({
             fontFamily: "Inter",
             fontSize: 38,
             fontWeight: 700,
-            letterSpacing: "-0.03em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.06,
             margin: "8px 0 16px",
             color: "#0A0A0A",
@@ -548,11 +548,11 @@ function MockCard({ children }: { children: ReactNode }) {
 
 function AgendaMock() {
   const rows = [
-    { t: "08:30", n: "Limpieza · Andrea V.", tag: "Confirmada" },
-    { t: "10:00", n: "Consulta nueva · Carla V.", tag: "AURA", aura: true },
-    { t: "11:30", n: "Control · Matías R.", tag: "Confirmada" },
+    { t: "08:30", n: "HIFU · Andrea V.", tag: "Confirmada" },
+    { t: "10:00", n: "Radiesse · Carla V.", tag: "AURA", aura: true },
+    { t: "11:30", n: "Endoláser · Matías R.", tag: "Confirmada" },
     { t: "13:00", n: "—", tag: "Bloqueo almuerzo", block: true },
-    { t: "15:00", n: "Primera vez · Ana M.", tag: "Pagado", paid: true, aura: true },
+    { t: "15:00", n: "Rinomodelación · Ana M.", tag: "Pagado", paid: true, aura: true },
   ];
   return (
     <MockCard>
@@ -888,7 +888,7 @@ function FichaMock() {
         }}
       >
         {[
-          { d: "14 Ago", t: "Limpieza facial", dr: "Dra. Meza", n: "Piel mixta, sin reacciones" },
+          { d: "14 Ago", t: "HIFU facial", dr: "Dra. Meza", n: "Buena tolerancia, sin reacciones" },
           { d: "02 Jul", t: "Consulta inicial", dr: "Dra. Meza", n: "Evaluación piel · plan 6 sesiones" },
           { d: "12 May", t: "Ácido hialurónico", dr: "Dr. Rojas", n: "Labio superior 0.5ml" },
         ].map((e, i) => (
@@ -932,7 +932,7 @@ function VentasMock() {
                 fontFamily: "Inter",
                 fontSize: 36,
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 color: "#0A0A0A",
               }}
             >
@@ -1136,7 +1136,7 @@ function Testimonials() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "14px 0 0",
               color: "#0A0A0A",
@@ -1264,7 +1264,7 @@ function FinalCTA() {
               fontFamily: "Inter",
               fontSize: 44,
               fontWeight: 700,
-              letterSpacing: "-0.035em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: 0,
               color: "#fff",

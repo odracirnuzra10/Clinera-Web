@@ -12,10 +12,6 @@ import PlanesSection from "./PlanesSection";
 import styles from "./PlataformaLanding.module.css";
 
 const CLIENTS = [
-  { src: "/presentacion/clientes/andes.png", alt: "Andes Salud" },
-  { src: "/presentacion/clientes/everest.png", alt: "Everest Clínicas Dentales" },
-  { src: "/presentacion/clientes/sanatorio.png", alt: "Sanatorio Alemán" },
-  { src: "/presentacion/clientes/sonrie.png", alt: "Sonríe" },
   { src: "/presentacion/clientes/lumina.png", alt: "Lumina Clínica Facial" },
   { src: "/presentacion/clientes/hebe.png", alt: "Método Hebe" },
 ];
@@ -37,7 +33,7 @@ const MIGRATION_STEPS = [
 export const FAQ = [
   {
     q: "¿Se integra con Reservo, AgendaPro o Medilink?",
-    a: "No. Clinera opera sobre su propia agenda, ficha clínica y módulo de pagos — por eso migramos tus datos en el onboarding en vez de sincronizar dos sistemas. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier): lo vemos contigo en la videollamada.",
+    a: "No. Clinera opera sobre su propia agenda, ficha clínica y módulo de pagos — por eso migramos tus datos en el onboarding en vez de sincronizar dos sistemas. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier).",
   },
   {
     q: "¿Qué pasa con el software que usamos hoy y cómo validan la migración?",
@@ -45,7 +41,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto demora la implementación y cuánto cuesta?",
-    a: "Depende del volumen de datos, las sedes y las integraciones; el alcance y el calendario quedan definidos antes de comenzar. El onboarding lo hace un ejecutivo humano dedicado, incluido en las dos opciones.",
+    a: "Depende del volumen de datos, las sedes y las integraciones; el alcance y el calendario quedan definidos antes de comenzar. Vertex incluye onboarding con un ejecutivo; para clínicas grandes, la migración de datos es asistida.",
   },
   {
     q: "¿Cómo protegen los datos de los pacientes?",
@@ -74,10 +70,10 @@ function Hero() {
     <section className={styles.hero}>
       <div className={styles.heroGrid}>
         <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>Para clínicas con equipo, alto volumen o varias sedes</span>
+          <span className={styles.eyebrow}>Con equipo, alto volumen o varias sedes</span>
           <h1>
-            Todas las operaciones de tu clínica, bajo un mismo sistema operativo con IA.
-            <span>Vortex</span>
+            Para clínicas estéticas:{" "}
+            <span>Toda tu clínica, en un mismo sistema con IA.</span>
           </h1>
           <strong className={styles.enterpriseThesis}>
             Mucho más que un chatbot: el sistema por el que opera tu clínica, con la potencia
@@ -99,7 +95,7 @@ function Hero() {
         </div>
         <div className={styles.heroProduct}>
           <span className={styles.productLabel}>Una sola plataforma · multi-sede por diseño</span>
-          <HeroCarousel />
+          <HeroCarousel only={["aura", "intelligence", "creditos", "red", "ficha", "corporal"]} />
         </div>
       </div>
     </section>
@@ -110,7 +106,7 @@ function ClientProof() {
   return (
     <section className={styles.clientProof} aria-label="Clínicas que operan con Clinera">
       <div className={styles.clientProofInner}>
-        <span>Clínicas que ya operan con Clinera</span>
+        <span>Clínicas estéticas que ya operan con Clinera</span>
         <div className={styles.clientLogos}>
           {CLIENTS.map((client) => (
             <div key={client.src} className={styles.clientLogo}>
@@ -260,16 +256,16 @@ function FinalCta() {
   return (
     <section className={styles.finalCta}>
       <div className={styles.finalCtaInner}>
-        <span className={styles.finalEyebrow}>IA enterprise para clínicas medianas</span>
-        <h2>Te mostramos tu clínica dentro de Clinera.</h2>
-        <p>En 30 minutos, con tus sedes, tu equipo y tus procesos reales.</p>
+        <span className={styles.finalEyebrow}>Para clínicas estéticas con equipo</span>
+        <h2>Mira tu clínica dentro de Clinera.</h2>
+        <p>Con tus sedes, tu equipo y tus tratamientos.</p>
         <CtaPar centrado oscuro />
         <div className={styles.finalMeta}>
-          <span>Flux USD 79 · Hex USD 129 · Xcale USD 149 al mes</span>
+          <span>Desde US$ 15 por profesional al mes</span>
           <i />
-          <span>Onboarding dedicado con un ejecutivo humano</span>
+          <span>Onboarding con un ejecutivo desde Vertex</span>
           <i />
-          <span>Migración gestionada</span>
+          <span>Migración asistida en clínicas grandes</span>
         </div>
       </div>
     </section>

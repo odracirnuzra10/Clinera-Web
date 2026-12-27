@@ -11,14 +11,14 @@ import MigrationCompareBanner, {
 import { JsonLd } from "@/components/seo/JsonLd";
 import { orgSchema, webPageSchema } from "@/components/seo/schemas";
 import { cruzadas, getCruzadasForCompetitor } from "@/content/comparativas-cross";
-import { PLANES_TRIAL } from "@/content/planes-trial";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 import FichaClineraBloque from "@/components/ficha/FichaClineraBloque";
 
-/** Precio público más bajo de /planes (fuente: planes-trial.ts). */
-const DESDE_USD = Math.min(...PLANES_TRIAL.map((p) => p.monthlyUsd));
-const PLANES_PROSA = PLANES_TRIAL.map((p) => `${p.name} USD ${p.monthlyUsd}`).join(", ");
-/** Xcale = ex Vortex: el plan con agente IA (planes-trial.ts). */
-const XCALE_USD = PLANES_TRIAL.find((p) => p.id === "xcale")?.monthlyUsd ?? 149;
+/** Precios por profesional (fuente: planes-usuario.ts). DESDE_USD es el plan pagado más barato; Vertex trae el agente IA. */
+const precio = (id: string) => PLANES_USUARIO.find((p) => p.id === id)!.mensualUsd!;
+const DESDE_USD = precio("lux");
+const VERTEX_USD = precio("vertex");
+const PLANES_PROSA = `Gratis para un profesional, Lux US$ ${DESDE_USD} y Vertex US$ ${VERTEX_USD} por profesional`;
 
 type Slug =
   | "reservo"
@@ -163,8 +163,8 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución de ventas a campañas (Meta/Google → conversación → cita → venta).",
       "Webhooks y API pública (n8n, Make, Zapier) para conectar tus otras herramientas.",
       "Derivación automática a humano cuando la conversación lo requiere.",
-      `Precios públicos desde USD ${DESDE_USD}/mes.`,
-      "Setup en menos de 1 hora, sin programador.",
+      `Precios públicos desde US$ ${DESDE_USD} por profesional al mes.`,
+      "Creas tu cuenta en minutos, sin programador.",
       "Reducción típica de no-shows del 30% al 5-10% en el primer mes.",
     ],
     themWins: [
@@ -194,7 +194,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "App móvil nativa", clinera: "yes", them: "no" },
       { feature: "Panel de ventas / trazabilidad", clinera: "yes", them: "partial" },
       { feature: "Precios públicos", clinera: "yes", them: "no" },
-      { feature: "Plan desde USD", clinera: `$${DESDE_USD}`, them: "consulta" },
+      { feature: "Plan desde USD", clinera: `Gratis; pagado, $${DESDE_USD} por profesional`, them: "consulta" },
     ],
     dimensions: [
       {
@@ -220,12 +220,12 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y planes",
         body:
-          "Clinera publica sus precios: Flux USD 79, Hex USD 129 y Xcale USD 149 al mes. Reservo no publica precios — atiende por formulario o teléfono con un plan único ajustado al tamaño del centro. Si valoras saber cuánto pagas antes de llamar, Clinera tiene la transparencia.",
+          "Clinera publica sus precios: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Reservo no publica precios — atiende por formulario o teléfono con un plan único ajustado al tamaño del centro. Si valoras saber cuánto pagas antes de llamar, Clinera tiene la transparencia.",
       },
       {
         title: "Soporte y onboarding",
         body:
-          "Clinera ofrece setup en menos de 1 hora, soporte en español y onboarding asistido por una persona. Reservo tiene equipo de soporte local en Chile con fama de responder bien, y es un estándar en varias redes de clínicas chilenas. Ambas empresas son sólidas en este aspecto.",
+          "En Clinera creas tu cuenta en minutos, con soporte en español y, desde Vertex, onboarding con un ejecutivo. Reservo tiene equipo de soporte local en Chile con fama de responder bien, y es un estándar en varias redes de clínicas chilenas. Ambas empresas son sólidas en este aspecto.",
       },
     ],
     faqs: [
@@ -243,7 +243,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuánto cuesta Reservo vs Clinera?",
-        a: "Reservo no publica precios (cotización por tamaño de clínica). Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+        a: "Reservo no publica precios (cotización por tamaño de clínica). Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
       {
         q: "¿Reservo cubre dental?",
@@ -258,12 +258,12 @@ const competitors: Record<Slug, Competitor> = {
     title: "Alternativa a AgendaPro: Clinera vs AgendaPro para clínicas (2026)",
     metaTitle: "Clinera vs AgendaPro 2026: alternativa, planes y precios",
     metaDescription:
-      `Clinera vs AgendaPro para clínicas: agente IA en WhatsApp 24/7, ficha clínica personalizable y planes públicos desde USD ${DESDE_USD}/mes. Cuándo conviene cada una.`,
+      `Clinera vs AgendaPro para clínicas: agente IA en WhatsApp 24/7, ficha clínica personalizable y planes públicos desde US$ ${DESDE_USD} por profesional al mes. Cuándo conviene cada una.`,
     intro:
-      `Clinera es una alternativa a AgendaPro pensada solo para clínicas: AURA agenda y responde por WhatsApp 24/7 sobre la agenda y la ficha clínica de Clinera, con planes públicos desde USD ${DESDE_USD}/mes. AgendaPro conviene si tu negocio mezcla estética, spa o peluquería y quieres apps nativas. Esta es la comparativa honesta.`,
+      `Clinera es una alternativa a AgendaPro pensada solo para clínicas: AURA agenda y responde por WhatsApp 24/7 sobre la agenda y la ficha clínica de Clinera, con planes públicos desde US$ ${DESDE_USD} por profesional al mes. AgendaPro conviene si tu negocio mezcla estética, spa o peluquería y quieres apps nativas. Esta es la comparativa honesta.`,
     tldr: {
       clinera:
-        `Clinera es mejor si necesitas profundidad clínica real (ficha médica, consentimientos, memoria contextual en WhatsApp) y precios transparentes desde USD ${DESDE_USD}/mes.`,
+        `Clinera es mejor si necesitas profundidad clínica real (ficha médica, consentimientos, memoria contextual en WhatsApp) y precios transparentes desde US$ ${DESDE_USD} por profesional al mes.`,
       them:
         "AgendaPro es mejor si tu negocio mezcla varios verticales (estética + spa + peluquería + gym) y necesitas escala comprobada con apps móviles nativas y pasarela de pagos pulida.",
     },
@@ -277,7 +277,7 @@ const competitors: Record<Slug, Competitor> = {
       "Foco 100% clínico: ficha por especialidad, consentimientos, telemedicina.",
       `Planes publicados en la web (${PLANES_PROSA} al mes), sin cotización.`,
       "Integración MCP con cualquier stack existente.",
-      "Setup en menos de 1 hora y onboarding asistido por una persona.",
+      "Creas tu cuenta en minutos y, desde Vertex, tienes onboarding con un ejecutivo.",
     ],
     themWins: [
       "Escala enorme: 20.000+ negocios, 135.000+ profesionales, 100M+ citas históricas.",
@@ -306,7 +306,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Recordatorios automáticos", clinera: "yes", them: "yes" },
       { feature: "Cobertura LATAM", clinera: "yes", them: "yes" },
       { feature: "Precio publicado", clinera: "yes", them: "partial" },
-      { feature: "Plan base (USD/mes)", clinera: `$${DESDE_USD}`, them: "$19/usuario" },
+      { feature: "Plan base (USD/mes)", clinera: `Gratis; pagado, $${DESDE_USD} por profesional`, them: "$19/usuario" },
     ],
     dimensions: [
       {
@@ -332,12 +332,12 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y planes",
         body:
-          "AgendaPro arranca en USD 19/usuario/mes (plus add-ons de pagos y recepcionista). Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes. AgendaPro cobra por usuario y escala con el tamaño del equipo; Clinera es precio plano con IA conversacional incluida — la comparación depende de cuántos profesionales tengas y de cuánto valoras tener la IA en el mismo panel.",
+          "AgendaPro arranca en USD 19/usuario/mes (plus add-ons de pagos y recepcionista). Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. AgendaPro cobra por usuario y escala con el tamaño del equipo; Clinera también cobra por profesional, con recepción y administración sin costo, y en Vertex incluye IA conversacional — la comparación depende de cuántos profesionales tengas y de cuánto valoras tener la IA en el mismo panel.",
       },
       {
         title: "Soporte y onboarding",
         body:
-          "AgendaPro tiene presencia corporativa enorme y equipo regional. Clinera apuesta por setup en menos de 1 hora y soporte en español con onboarding asistido por una persona.",
+          "AgendaPro tiene presencia corporativa enorme y equipo regional. En Clinera creas tu cuenta en minutos, con soporte en español y, desde Vertex, onboarding con un ejecutivo.",
       },
     ],
     faqs: [
@@ -374,12 +374,12 @@ const competitors: Record<Slug, Competitor> = {
     title: "Alternativa a Medilink: Clinera vs Medilink para clínicas (2026)",
     metaTitle: "Clinera vs Medilink 2026: alternativa a Medilink",
     metaDescription:
-      `Clinera vs Medilink: agente IA que agenda por WhatsApp 24/7, ficha clínica personalizable, precios públicos desde USD ${DESDE_USD}/mes y migración de tus datos.`,
+      `Clinera vs Medilink: agente IA que agenda por WhatsApp 24/7, ficha clínica personalizable, precios públicos desde US$ ${DESDE_USD} por profesional al mes y migración de tus datos.`,
     intro:
-      `Clinera es una alternativa a Medilink si quieres un agente de IA que ya agenda por WhatsApp 24/7, con precios públicos desde USD ${DESDE_USD}/mes y migración de tus datos en el onboarding. Medilink conviene si necesitas llamadas telefónicas con IA o integraciones con BSale, Nubox y Kame. Esta es la comparativa honesta.`,
+      `Clinera es una alternativa a Medilink si quieres un agente de IA que ya agenda por WhatsApp 24/7, con precios públicos desde US$ ${DESDE_USD} por profesional al mes y migración de tus datos en el onboarding. Medilink conviene si necesitas llamadas telefónicas con IA o integraciones con BSale, Nubox y Kame. Esta es la comparativa honesta.`,
     tldr: {
       clinera:
-        `Clinera es mejor si quieres IA conversacional que YA está operando en producción, con coexistencia con WhatsApp Business, difusiones masivas, landing pages de conversión y atribución de ventas — todo en un mismo panel. Precios desde USD ${DESDE_USD}/mes.`,
+        `Clinera es mejor si quieres IA conversacional que YA está operando en producción, con coexistencia con WhatsApp Business, difusiones masivas, landing pages de conversión y atribución de ventas — todo en un mismo panel. Precios desde US$ ${DESDE_USD} por profesional al mes.`,
       them:
         "Medilink es mejor si necesitas integraciones profundas en Chile (integraciones con BSale, Nubox, Kame, DTE completo) y llamadas telefónicas con IA, y no te importa esperar a que su agente WhatsApp entre en producción general.",
     },
@@ -391,9 +391,9 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución de ventas a campañas de marketing.",
       "Memoria contextual LangChain documentada y operativa.",
       "Webhooks y API pública (n8n, Make, Zapier) para conectar tus otras herramientas.",
-      "Precios públicos: Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+      "Precios públicos: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       "Contratación self-service sin cotización telefónica.",
-      "Setup en menos de 1 hora.",
+      "Creas tu cuenta en minutos.",
       "Derivación automática a humano con trazabilidad completa.",
     ],
     themWins: [
@@ -423,7 +423,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Multi-sede", clinera: "yes", them: "yes" },
       { feature: "Panel ventas y trazabilidad", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "no" },
-      { feature: "Plan base (USD/mes)", clinera: `$${DESDE_USD}`, them: "consulta" },
+      { feature: "Plan base (USD/mes)", clinera: `Gratis; pagado, $${DESDE_USD} por profesional`, them: "consulta" },
     ],
     dimensions: [
       {
@@ -449,12 +449,12 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y planes",
         body:
-          "Medilink no publica precios (cotización por clínica). Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes. Si valoras transparencia total y precio predecible, Clinera tiene ventaja clara.",
+          "Medilink no publica precios (cotización por clínica). Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Si valoras transparencia total y precio predecible, Clinera tiene ventaja clara.",
       },
       {
         title: "Soporte y onboarding",
         body:
-          "Medilink se pitchea como no-contrato, actualizaciones gratis y soporte local. Clinera ofrece setup en menos de 1 hora y onboarding asistido por una persona. Los dos son sólidos en este frente — la diferencia está en el modelo comercial (Medilink: contacto y cotización; Clinera: autoservicio con activación instantánea).",
+          "Medilink se pitchea como no-contrato, actualizaciones gratis y soporte local. En Clinera creas tu cuenta en minutos y, desde Vertex, tienes onboarding con un ejecutivo. Los dos son sólidos en este frente — la diferencia está en el modelo comercial (Medilink: contacto y cotización; Clinera: autoservicio con activación instantánea).",
       },
     ],
     faqs: [
@@ -476,7 +476,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuánto cuesta Medilink vs Clinera?",
-        a: "Medilink no publica precios — cotización telefónica. Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes.",
+        a: "Medilink no publica precios — cotización telefónica. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       },
       {
         q: "¿Clinera tiene telemedicina?",
@@ -493,7 +493,7 @@ const competitors: Record<Slug, Competitor> = {
       "La decisión más cara que muchas clínicas toman es no decidir nada — seguir con una recepción manual contestando mensajes y llamando pacientes. Aquí los números reales de lo que cuesta quedarse así.",
     tldr: {
       clinera:
-        `Clinera se paga sola en menos de un mes: recupera revenue perdido por no-shows, libera 2h diarias de recepción y responde a pacientes fuera de horario. Planes desde USD ${DESDE_USD}/mes.`,
+        `Clinera se paga sola en menos de un mes: recupera revenue perdido por no-shows, libera 2h diarias de recepción y responde a pacientes fuera de horario. Planes desde US$ ${DESDE_USD} por profesional al mes.`,
       them:
         "Seguir manual tiene sentido solo si atiendes menos de 30 citas al mes, no piensas crecer y tu recepción tiene capacidad sobrada. Para el resto, los números no dan.",
     },
@@ -508,7 +508,7 @@ const competitors: Record<Slug, Competitor> = {
       "Landing pages y difusiones masivas incluidas — marketing medible.",
       "Escalas sin aumentar costo operativo proporcional.",
       "Datos centralizados en la nube (sin Excel ni cuadernos).",
-      `ROI típico en menos de 30 días (USD ${XCALE_USD}/mes del plan Xcale vs USD 2.000+ recuperados).`,
+      `ROI típico en menos de 30 días (US$ ${VERTEX_USD} al mes por profesional en Vertex vs USD 2.000+ recuperados).`,
     ],
     themWins: [
       "Cero costo de software mensual (pero pagas con tiempo y revenue perdido).",
@@ -523,7 +523,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Landing pages de conversión con analítica medible", clinera: "yes", them: "no", clineraHighlight: true },
       { feature: "Atribución de ventas a campañas de marketing", clinera: "yes", them: "no", clineraHighlight: true },
       // Operational reality
-      { feature: "Costo mensual directo", clinera: `$${DESDE_USD}-${XCALE_USD} USD`, them: "$0 (aparente)" },
+      { feature: "Costo mensual directo", clinera: `Gratis, o US$ ${DESDE_USD}-${VERTEX_USD} por profesional`, them: "$0 (aparente)" },
       { feature: "Horas/día de recepción en mensajes", clinera: "< 30 min", them: "2-4 horas" },
       { feature: "Tasa de no-shows típica", clinera: "5-10%", them: "25-35%" },
       { feature: "Tiempo medio de primera respuesta", clinera: "< 1 min", them: "30 min – 2 h" },
@@ -541,7 +541,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "El costo real de no automatizar",
         body:
-          `El número más importante: la tasa de no-shows promedio en clínicas LATAM es ~30%. Si facturas USD 10.000/mes en citas agendadas, estás perdiendo ~USD 3.000/mes por citas que no llegan. Clinera baja eso típicamente a 5-10% — recuperas USD 2.000/mes solo en reducción de no-shows. El plan Xcale, con agente IA, cuesta USD ${XCALE_USD}/mes. El retorno es obvio.`,
+          `El número más importante: la tasa de no-shows promedio en clínicas LATAM es ~30%. Si facturas USD 10.000/mes en citas agendadas, estás perdiendo ~USD 3.000/mes por citas que no llegan. Clinera baja eso típicamente a 5-10% — recuperas USD 2.000/mes solo en reducción de no-shows. El plan Vertex, con agente IA, cuesta US$ ${VERTEX_USD} por profesional al mes. El retorno es obvio.`,
       },
       {
         title: "Tiempo de recepción",
@@ -566,13 +566,13 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Crecimiento",
         body:
-          "Manual no escala linealmente — cada 50% más de pacientes exige contratar más recepción. Clinera sí: el agente IA responde y agenda sin sumar recepción, y subir de plan (Flux, Hex o Xcale) no exige cambiar de sistema.",
+          "Manual no escala linealmente — cada 50% más de pacientes exige contratar más recepción. Clinera sí: el agente IA responde y agenda sin sumar recepción, y subir de plan (Gratis, Lux o Vertex) no exige cambiar de sistema.",
       },
     ],
     faqs: [
       {
         q: "¿Cuánto me ahorro pasando de manual a Clinera?",
-        a: `Depende del tamaño. Clínicas típicas de 1-3 profesionales recuperan USD 1.500-3.000/mes solo en reducción de no-shows + horas de recepción recuperadas. El plan Xcale, con agente IA, cuesta USD ${XCALE_USD}/mes. El payback suele ser de semanas, no meses.`,
+        a: `Depende del tamaño. Clínicas típicas de 1-3 profesionales recuperan USD 1.500-3.000/mes solo en reducción de no-shows + horas de recepción recuperadas. El plan Vertex, con agente IA, cuesta US$ ${VERTEX_USD} por profesional al mes. El payback suele ser de semanas, no meses.`,
       },
       {
         q: "¿Qué pasa si mis pacientes prefieren hablar con una persona?",
@@ -580,7 +580,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Es difícil pasar de manual a Clinera?",
-        a: "No. Setup en menos de 1 hora, sin programador. Conectas WhatsApp, cargas tus servicios y horarios, y AURA empieza a responder. Si tienes datos en Excel, los subimos nosotros.",
+        a: "No. Creas tu cuenta en minutos, sin programador. Conectas WhatsApp, cargas tus servicios y horarios, y AURA empieza a responder. Si tienes datos en Excel, los subimos nosotros.",
       },
       {
         q: "¿Y si mi volumen es muy bajo? ¿Me sirve igual?",
@@ -599,7 +599,7 @@ const competitors: Record<Slug, Competitor> = {
     title: "Clinera vs Dentalink: ¿cuál es mejor para tu clínica en 2026?",
     metaTitle: "Clinera vs Dentalink 2026: alternativa para clínicas",
     metaDescription:
-      `Clinera vs Dentalink: agenda, ficha clínica personalizable y agente IA en WhatsApp para clínicas que atienden más de una especialidad. Desde USD ${DESDE_USD}/mes.`,
+      `Clinera vs Dentalink: agenda, ficha clínica personalizable y agente IA en WhatsApp para clínicas que atienden más de una especialidad. Desde US$ ${DESDE_USD} por profesional al mes.`,
     intro:
       "Dentalink es el software dental más usado en LATAM (15.000+ clientes), 100% vertical en odontología, con odontograma maduro, agenda y asistente IA propio. Clinera es agnóstico de vertical, con AURA atendiendo WhatsApp 24/7 sobre su propia agenda y ficha. Comparativa honesta para una clínica que considera ambos.",
     tldr: {
@@ -615,8 +615,8 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución real de ventas a campañas Meta y Google Ads — Dentalink no tiene panel de marketing.",
       "Memoria contextual entre conversaciones (LangChain).",
       "Difusiones masivas de WhatsApp marketing desde el panel.",
-      `Precios públicos desde USD ${DESDE_USD}/mes.`,
-      "Setup en menos de 1 hora.",
+      `Precios públicos desde US$ ${DESDE_USD} por profesional al mes.`,
+      "Creas tu cuenta en minutos.",
     ],
     themWins: [
       "Líder absoluto en dental LATAM con 15.000+ clientes — la marca y la confianza están consolidadas.",
@@ -646,7 +646,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Financiamiento de pacientes", clinera: "partial", them: "yes" },
       { feature: "Telemedicina integrada", clinera: "partial", them: "yes" },
       { feature: "Precios públicos en web", clinera: "yes", them: "no" },
-      { feature: "Plan inicial USD/mes", clinera: `$${DESDE_USD}`, them: "consultar" },
+      { feature: "Plan inicial USD/mes", clinera: `Gratis; pagado, $${DESDE_USD} por profesional`, them: "consultar" },
     ],
     dimensions: [
       {
@@ -672,7 +672,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y transparencia",
         body:
-          "Dentalink no publica precios — atiende por demo o cotización. Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes; con onboarding dedicado con un ejecutivo humano — operando el mismo día.",
+          "Dentalink no publica precios — atiende por demo o cotización. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; desde Vertex, con onboarding con un ejecutivo.",
       },
     ],
     faqs: [
@@ -690,7 +690,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuál es más caro?",
-        a: `Dentalink no publica precios, así que es difícil comparar — la cotización depende del tamaño de la clínica y los módulos contratados. Clinera publica sus planes desde USD ${DESDE_USD}/mes. Para una clínica dental pequeña-mediana, Dentalink suele cotizarse en el rango USD 100-250/mes.`,
+        a: `Dentalink no publica precios, así que es difícil comparar — la cotización depende del tamaño de la clínica y los módulos contratados. Clinera publica sus planes desde US$ ${DESDE_USD} por profesional al mes. Para una clínica dental pequeña-mediana, Dentalink suele cotizarse en el rango USD 100-250/mes.`,
       },
       {
         q: "¿Migrar de Dentalink a Clinera tiene sentido?",
@@ -719,7 +719,7 @@ const competitors: Record<Slug, Competitor> = {
       "Difusiones masivas de WhatsApp marketing desde el panel.",
       "Derivación automática a humano cuando la conversación lo requiere.",
       "Cobertura LATAM: CL, PE, CO, MX, AR, EC, UY, CR, PA.",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
     ],
     themWins: [
       "Telemedicina certificada por Fonasa — diferenciador fuerte para clínicas médicas chilenas.",
@@ -747,7 +747,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Recordatorios automáticos", clinera: "yes", them: "yes" },
       { feature: "Cobertura LATAM (no solo Chile)", clinera: "yes", them: "no" },
       { feature: "Precios públicos en web", clinera: "yes", them: "yes" },
-      { feature: "Plan inicial mensual", clinera: `$${DESDE_USD}`, them: "$26.000 CLP (~$27)" },
+      { feature: "Plan inicial mensual", clinera: `Gratis; pagado, $${DESDE_USD} por profesional`, them: "$26.000 CLP (~$27)" },
     ],
     dimensions: [
       {
@@ -773,7 +773,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y transparencia",
         body:
-          "Sacmed publica desde $26.000 CLP/mes (~USD 27) en plan Starter. Clinera publica Flux USD 79, Hex USD 129 y Xcale USD 149 al mes. En precio bajo nominal, Sacmed gana; en valor por dólar para clínicas que invierten en marketing digital, Clinera tiene atribución que justifica el delta.",
+          "Sacmed publica desde $26.000 CLP/mes (~USD 27) en plan Starter. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. En precio bajo nominal, Sacmed gana; en valor por dólar para clínicas que invierten en marketing digital, Clinera tiene atribución que justifica el delta.",
       },
     ],
     faqs: [
@@ -787,7 +787,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Cuál es más caro?",
-        a: `En precio nominal, Sacmed es más barato (~USD 27/mes vs USD ${DESDE_USD} del plan de entrada de Clinera y USD ${XCALE_USD} de Xcale, con agente IA). Clinera incluye IA conversacional, atribución de marketing y difusiones WhatsApp. Para clínicas que invierten en marketing digital, el delta se paga solo con la atribución.`,
+        a: `En precio nominal, Sacmed es más barato (~USD 27/mes vs US$ ${DESDE_USD} por profesional de Lux y US$ ${VERTEX_USD} de Vertex, con agente IA). Clinera incluye IA conversacional, atribución de marketing y difusiones WhatsApp. Para clínicas que invierten en marketing digital, el delta se paga solo con la atribución.`,
       },
       {
         q: "¿Sacmed cubre clínicas fuera de Chile?",
@@ -815,7 +815,7 @@ const competitors: Record<Slug, Competitor> = {
       "AURA: agente IA conversacional autónomo que cierra agendamientos por WhatsApp 24/7 (Medifolios tiene chatbot de tareas específicas, no agente).",
       "Coexistencia con WhatsApp Business — opera en el mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
       "Precios públicos en USD; migración ágil asistida por ingeniero (PMA).",
       "Memoria contextual LangChain entre conversaciones.",
       "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
@@ -832,7 +832,6 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Coexistencia con WhatsApp Business (mismo número)", clinera: "yes", them: "no", clineraHighlight: true },
       { feature: "Atribución de ventas a campañas Meta/Google", clinera: "yes", them: "no", clineraHighlight: true },
       { feature: "Memoria contextual entre conversaciones (LangChain)", clinera: "yes", them: "no", clineraHighlight: true },
-      { feature: "Setup en menos de 1 hora", clinera: "yes", them: "no" },
       { feature: "RIPS automáticos", clinera: "no", them: "yes" },
       { feature: "Facturación electrónica DIAN", clinera: "no", them: "yes" },
       { feature: "Módulo IPS alta complejidad", clinera: "partial", them: "yes" },
@@ -842,7 +841,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Ficha clínica digital", clinera: "yes", them: "yes" },
       { feature: "Multi-sede", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "yes" },
-      { feature: "Plan desde", clinera: `USD ${DESDE_USD}/mes`, them: "COP $1.670.000/año (~USD 35/mes)" },
+      { feature: "Plan desde", clinera: `Gratis; pagado, US$ ${DESDE_USD} por profesional`, them: "COP $1.670.000/año (~USD 35/mes)" },
       { feature: "Permanencia", clinera: "no", them: "anual (precio año 1 vs año 2+)" },
     ],
     dimensions: [
@@ -854,7 +853,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y modelo comercial",
         body:
-          "Medifolios publica precios en COP con modelo anual decreciente: año 1 más caro (incluye onboarding), año 2+ baja considerablemente. Consultorio: $1.670.000 año 1 / $840.000 año 2+ (~USD 35/USD 17/mes). Clinera publica precios en USD con modelo mensual: Flux USD 79, Hex USD 129 y Xcale USD 149 al mes. Incluye onboarding dedicado con un ejecutivo humano — operando el mismo día. Para clínicas que recién arrancan en digital, Medifolios año 1 es más caro upfront pero año 2+ se vuelve más barato. Clinera es predecible mes a mes sin compromiso.",
+          "Medifolios publica precios en COP con modelo anual decreciente: año 1 más caro (incluye onboarding), año 2+ baja considerablemente. Consultorio: $1.670.000 año 1 / $840.000 año 2+ (~USD 35/USD 17/mes). Clinera publica precios en USD con modelo mensual: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Vertex incluye onboarding con un ejecutivo. Para clínicas que recién arrancan en digital, Medifolios año 1 es más caro upfront pero año 2+ se vuelve más barato. Clinera es predecible mes a mes sin compromiso.",
       },
       {
         title: "Cómo decidir entre Medifolios y Clinera",
@@ -894,12 +893,12 @@ const competitors: Record<Slug, Competitor> = {
     },
     clineraWins: [
       "AURA: agente IA conversacional autónomo (no solo asistente de triaje como el de Saludtools).",
-      `Planes públicos desde USD ${DESDE_USD}/mes; el agente IA viene en Xcale (USD ${XCALE_USD}/mes) (vs Premium-only en Saludtools).`,
+      `Plan Gratis y planes desde US$ ${DESDE_USD} por profesional al mes; el agente IA viene en Vertex (US$ ${VERTEX_USD}) (vs Premium-only en Saludtools).`,
       "Coexistencia con WhatsApp Business — mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
       "Precios públicos en USD; migración ágil asistida por ingeniero (PMA).",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
     ],
     themWins: [
       "Colombiano nativo, RIPS y DIAN nativos sin parches.",
@@ -923,7 +922,7 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Ficha clínica digital", clinera: "yes", them: "yes" },
       { feature: "Multi-especialidad", clinera: "yes", them: "yes" },
       { feature: "Precios públicos en home", clinera: "yes", them: "no", themNote: "ver /precios" },
-      { feature: "Plan desde", clinera: `USD ${DESDE_USD}/mes`, them: "consulta /precios" },
+      { feature: "Plan desde", clinera: `Gratis; pagado, US$ ${DESDE_USD} por profesional`, them: "consulta /precios" },
       { feature: "Permanencia", clinera: "no", them: "consulta" },
     ],
     dimensions: [
@@ -935,7 +934,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y modelo comercial",
         body:
-          "Saludtools tiene 3 planes (Estándar/Plus/Premium) sin precios visibles en home (hay que ir a /precios o contactar comercial). La IA está reservada al plan Premium, que es el más caro. Clinera tiene 2 opciones con precios públicos en USD: Flux USD 79, Hex USD 129 y Xcale USD 149 al mes. La IA conversacional viene en las dos, no escalonada por tier. Incluye onboarding dedicado con un ejecutivo humano en ambas; Saludtools no especifica setup en home.",
+          "Saludtools tiene 3 planes (Estándar/Plus/Premium) sin precios visibles en home (hay que ir a /precios o contactar comercial). La IA está reservada al plan Premium, que es el más caro. Clinera publica sus precios en dólares: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. El agente que conversa y agenda viene en Vertex; Clinera Intelligence, en todos.",
       },
       {
         title: "Cómo decidir entre Saludtools y Clinera",
@@ -958,7 +957,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿En qué planes de Clinera está la IA?",
-        a: "En todos los planes. AURA (agente IA WhatsApp 24/7) viene en Flux (USD 79/mes), Hex (USD 129/mes) y Xcale (USD 149/mes). No es feature de tier alto: es el core del producto.",
+        a: "AURA, el agente IA que atiende WhatsApp 24/7, viene en Vertex (US$ 29 por profesional al mes). Clinera Intelligence, que responde sobre tus datos, viene en todos los planes, también en Gratis.",
       },
     ],
   },
@@ -980,7 +979,7 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
       "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
       "Foco multi-vertical (dental, médico, estético, fisio, etc) sin sesgos.",
     ],
     themWins: [
@@ -1001,16 +1000,15 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Ficha clínica digital", clinera: "yes", them: "yes" },
       { feature: "Multi-vertical (dental, médico, estética)", clinera: "yes", them: "yes" },
       { feature: "Cobertura LATAM", clinera: "yes", them: "yes", themNote: "20+ países" },
-      { feature: "Setup en menos de 1 hora", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "yes" },
-      { feature: "Plan desde", clinera: `USD ${DESDE_USD}/mes`, them: "USD 0 (gratis) / USD 19/mes" },
+      { feature: "Plan desde", clinera: `Gratis; pagado, US$ ${DESDE_USD} por profesional`, them: "USD 0 (gratis) / USD 19/mes" },
       { feature: "Permanencia", clinera: "no", them: "no" },
     ],
     dimensions: [
       {
-        title: `Plan gratis + USD 19/mes vs USD ${XCALE_USD}/mes con IA conversacional autónoma`,
+        title: `Los dos tienen plan gratis: el agente IA de Clinera cuesta US$ ${VERTEX_USD} por profesional al mes`,
         body:
-          `La diferencia de precio es real: Doctocliq tiene plan gratis y plan pago desde USD 19/mes; Clinera arranca en USD ${DESDE_USD}/mes y el agente IA viene en Xcale (USD ${XCALE_USD}/mes). Pero lo que cambia entre los dos no es 'más features por más precio' — es **agente vs asistente**. Doctocliq tiene asistente IA que ayuda con recordatorios y tareas específicas. Clinera tiene AURA: agente IA conversacional autónomo que entiende lo que el paciente quiere, ofrece horarios reales de la agenda, cierra el agendamiento, confirma, deriva si es necesario. Para una clínica que paga publicidad en Meta/Google y pierde pacientes porque nadie contesta el WhatsApp a las 22:00, AURA cierra el ROI en menos de 1 mes. Para una clínica que recién empieza y solo necesita ordenar la agenda + recordatorios, Doctocliq gratis es el punto de entrada correcto.`,
+          `Los dos tienen plan gratis. Doctocliq cobra desde USD 19/mes; Clinera, desde US$ ${DESDE_USD} por profesional al mes, y el agente IA viene en Vertex (US$ ${VERTEX_USD}). Pero lo que cambia entre los dos no es 'más features por más precio' — es **agente vs asistente**. Doctocliq tiene asistente IA que ayuda con recordatorios y tareas específicas. Clinera tiene AURA: agente IA conversacional autónomo que entiende lo que el paciente quiere, ofrece horarios reales de la agenda, cierra el agendamiento, confirma, deriva si es necesario. Para una clínica que paga publicidad en Meta/Google y pierde pacientes porque nadie contesta el WhatsApp a las 22:00, AURA cierra el ROI en menos de 1 mes. Para una clínica que recién empieza y solo necesita ordenar la agenda + recordatorios, el plan gratis de cualquiera de los dos es un buen punto de entrada.`,
       },
       {
         title: "Foco dental fuerte vs multi-vertical sin sesgo",
@@ -1029,7 +1027,7 @@ const competitors: Record<Slug, Competitor> = {
         a: "Parcialmente. Compiten en agenda + recordatorios + asistente IA, pero resuelven cuellos de botella distintos: Doctocliq es la entrada económica para digitalización clínica básica; Clinera es el software completo con IA conversacional + atribución de marketing. No se sincronizan entre sí: la decisión es uno u otro.",
       },
       {
-        q: `¿Vale la pena pagar USD ${XCALE_USD}/mes en Clinera si tengo el plan gratis de Doctocliq?`,
+        q: `¿Vale la pena pagar US$ ${VERTEX_USD} por profesional al mes en Clinera si tengo el plan gratis de Doctocliq?`,
         a: "Solo si tu clínica paga publicidad y pierde pacientes por no contestar WhatsApp a tiempo. En ese caso Clinera se paga sola en menos de 1 mes (1-2 pacientes nuevos cubiertos = ROI positivo). Si la clínica recién arranca y no invierte en marketing aún, el plan gratis de Doctocliq es el punto correcto y volves a Clinera cuando empieces a pautar.",
       },
       {
@@ -1945,7 +1943,7 @@ export default async function ComparativaPage({
                       fontWeight: 500,
                     }}
                   >
-                    Ver planes desde USD {DESDE_USD}/mes →
+                    Ver planes →
                   </Link>
                 </li>
               </ul>
@@ -1963,7 +1961,7 @@ export default async function ComparativaPage({
                 <span className="gt-neon">hoy</span>
               </h2>
               <p className="cta-final-dark__sub">
-                Onboarding asistido. Operando el mismo día. Simple.
+                Crea tu cuenta gratis y parte con tu agenda.
               </p>
               <div className="cta-final-dark__actions">
                 <CtaRegistro className="cta-final-dark__primary" />

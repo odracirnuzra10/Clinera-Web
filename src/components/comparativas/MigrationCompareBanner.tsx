@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PLANES_TRIAL } from "@/content/planes-trial";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 
 /**
  * Banner "ANTES VS DESPUÉS" para comparativas directas.
@@ -17,8 +17,8 @@ const GRAD = "linear-gradient(135deg, #7C3AED 0%, #D946EF 100%)";
 
 const VAMBE_PRICE_USD = 574;
 const VAMBE_URL = "https://www.vambe.ai/pricing";
-// Xcale es el ex Vortex y el plan con agente IA (planes-trial.ts). Antes decía 279 (Vortex).
-const CLINERA_PRICE_USD = PLANES_TRIAL.find((p) => p.id === "xcale")?.monthlyUsd ?? 149;
+// Vertex es el plan con agente IA. Se cobra por profesional.
+const CLINERA_PRICE_USD = PLANES_USUARIO.find((p) => p.id === "vertex")!.mensualUsd!;
 
 export type CompetitorApiPricing = {
   /** Nombre largo del competidor para mostrar (ej "AgendaPro", "Medifolios") */
@@ -78,7 +78,7 @@ export default function MigrationCompareBanner({ competitor }: Props) {
                 fontFamily: "Inter, system-ui, sans-serif",
                 fontSize: "clamp(24px, 3vw, 36px)",
                 fontWeight: 700,
-                letterSpacing: "-0.025em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.1,
                 margin: "10px 0 8px",
                 color: "#0A0A0A",
@@ -203,7 +203,7 @@ export default function MigrationCompareBanner({ competitor }: Props) {
                     fontFamily: "Inter, system-ui, sans-serif",
                     fontSize: 28,
                     fontWeight: 700,
-                    letterSpacing: "-0.025em",
+                    letterSpacing: "-0.02em",
                     color: "#B91C1C",
                   }}
                 >
@@ -384,7 +384,7 @@ export default function MigrationCompareBanner({ competitor }: Props) {
                       fontFamily: "Inter, system-ui, sans-serif",
                       fontSize: 28,
                       fontWeight: 700,
-                      letterSpacing: "-0.025em",
+                      letterSpacing: "-0.02em",
                       background: GRAD,
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",

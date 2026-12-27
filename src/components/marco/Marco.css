@@ -41,3 +41,33 @@ body:has(> .marco) {
   :root:has(.marco) { --marco: 0px; background: none; }
   .marco { display: none; }
 }
+
+/* Titulares del sitio: la misma letra de la portada en todas las páginas con marco. Las hojas y estilos propios de cada
+   página definen tamaño y color; acá solo va la familia, el peso y el aire entre letras. */
+:root:has(.marco) :is(main, header, section, article) :is(h1, h2, h3) {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  letter-spacing: -0.01em !important;
+  word-spacing: 0.05em;
+  text-wrap: balance;
+}
+:root:has(.marco) :is(main, header, section, article) :is(h1, h2) {
+  font-weight: 800 !important;
+}
+/* Títulos y secciones con medidas fijas en el propio elemento: en el celular se ajustan acá, desde el primer pintado. */
+@media (max-width: 720px) {
+  :root:has(.marco) main h1[style*="font-size"] {
+    font-size: clamp(30px, 8.6vw, 42px) !important;
+    line-height: 1.1 !important;
+  }
+  :root:has(.marco) main > section[style*=" 80px"] {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+}
+/* Las palabras destacadas de un título van siempre en el degradado de la marca, nunca en violeta plano. */
+.titulo-grad {
+  background: linear-gradient(100deg, #3b82f6 0%, #7c3aed 50%, #d946ef 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

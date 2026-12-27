@@ -308,7 +308,7 @@ export function TeamSection() {
               fontFamily: "Outfit, sans-serif",
               fontSize: "clamp(28px, 3.2vw, 40px)",
               fontWeight: 600,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.12,
               color: TEXT,
             }}

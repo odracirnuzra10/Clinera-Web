@@ -9,7 +9,7 @@ import { allClinics, type Clinic } from "@/content/clinics";
 export const metadata: Metadata = {
   title: "Clínicas con Clinera — Agenda por WhatsApp 24/7",
   description:
-    "Directorio público de clínicas que usan Clinera para agendar pacientes por WhatsApp con IA. Estética, medicina regenerativa, salud metabólica en LATAM.",
+    "Directorio público de clínicas que usan Clinera para agendar pacientes por WhatsApp con IA. Estética facial, corporal y medicina estética en LATAM.",
   alternates: { canonical: "https://www.clinera.io/clinicas" },
   openGraph: {
     type: "website",
@@ -111,12 +111,12 @@ export default function ClinicasIndexPage() {
             style={{
               fontSize: "clamp(36px, 4.6vw, 56px)",
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "20px 0 14px",
             }}
           >
-            Clínicas que agendan por WhatsApp 24/7 con Clinera
+            Clínicas estéticas que agendan por WhatsApp 24/7 con Clinera
           </h1>
           <p
             style={{

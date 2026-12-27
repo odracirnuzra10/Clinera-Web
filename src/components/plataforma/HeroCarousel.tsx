@@ -20,7 +20,7 @@ const VIEWS = [
   { id: "red", label: "Consolidado", url: "app.clinera.io / consolidado-red", hold: 6000 },
   { id: "ficha", label: "Ficha clínica", url: "app.clinera.io / pacientes / ficha", hold: 6400 },
   { id: "odonto", label: "Odontograma", url: "app.clinera.io / pacientes / odontograma", hold: 6000 },
-  { id: "corporal", label: "Ficha corporal", url: "app.clinera.io / pacientes / evaluacion", hold: 6200 },
+  { id: "corporal", label: "Evolución corporal", url: "app.clinera.io / pacientes / evaluacion", hold: 6200 },
 ] as const;
 
 export type HeroViewId = (typeof VIEWS)[number]["id"];
@@ -270,7 +270,7 @@ function IntelligenceView({ run }: { run: number }) {
         <div className={styles.bars}>
           <div><span>Rejuvenecimiento</span><b><i style={{ width: "100%" }} /></b><small>$1.840.000</small></div>
           <div><span>Depilación láser</span><b><i style={{ width: "62%" }} /></b><small>$1.140.000</small></div>
-          <div><span>Limpieza facial</span><b><i style={{ width: "34%" }} /></b><small>$620.000</small></div>
+          <div><span>HIFU</span><b><i style={{ width: "34%" }} /></b><small>$620.000</small></div>
         </div>
       </div>
 

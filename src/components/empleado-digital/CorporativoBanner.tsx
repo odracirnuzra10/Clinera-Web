@@ -74,12 +74,12 @@ export default function CorporativoBanner() {
               fontSize: 28,
               fontWeight: 800,
               color: "#fff",
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               margin: "0 0 12px",
               lineHeight: 1.08,
             }}
           >
-            Cadenas, hospitales y redes médicas
+            Cadenas y franquicias de estética
           </h2>
           <p
             style={{
@@ -91,7 +91,7 @@ export default function CorporativoBanner() {
               maxWidth: 500,
             }}
           >
-            Todo de Xcale + onboarding white-glove + SLA personalizado + integraciones a
+            Todo lo de Vertex + onboarding white-glove + SLA personalizado + integraciones a
             medida + soporte dedicado + facturación adaptada. Capacidad a medida según tu volumen.
           </p>
         </div>
@@ -114,7 +114,7 @@ export default function CorporativoBanner() {
                 color: "rgba(255,255,255,.55)",
               }}
             >
-              Sobre Xcale
+              Sobre Vertex
             </span>
             <span
               style={{
@@ -122,7 +122,7 @@ export default function CorporativoBanner() {
                 fontSize: 28,
                 fontWeight: 800,
                 color: "#fff",
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1.15,
               }}
             >

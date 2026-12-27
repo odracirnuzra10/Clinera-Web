@@ -14,7 +14,7 @@ import {
 
 const TITLE = "Equipo Clinera";
 const DESCRIPTION =
-  "Quién está detrás de Clinera: Ricardo Oyarzún (fundador) y el equipo de producto y operaciones que implementa empleados digitales en clínicas LATAM.";
+  "Quién está detrás de Clinera: Ricardo Oyarzún (fundador) y el equipo de producto y operaciones que implementa Clinera en clínicas estéticas de LATAM.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -84,7 +84,7 @@ export default function EquipoPage() {
             style={{
               fontSize: 40,
               fontWeight: 700,
-              letterSpacing: "-0.03em",
+              letterSpacing: "-0.02em",
               margin: "0 0 12px",
             }}
           >

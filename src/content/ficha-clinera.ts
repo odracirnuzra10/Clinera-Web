@@ -38,7 +38,7 @@ export const FICHA_PILARES: readonly FichaPilar[] = [
   {
     titulo: "100% personalizable",
     cuerpo:
-      "Armas la ficha con los campos, plantillas y consentimientos de tu especialidad: estética, dental, medicina general o la que sea. No dependes de un formato único.",
+      "Armas la ficha con los campos, plantillas y consentimientos de tus tratamientos, faciales o corporales. No dependes de un formato único.",
     requiereAprobacion: true,
   },
   {

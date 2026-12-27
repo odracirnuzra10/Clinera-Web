@@ -44,7 +44,7 @@ export default function PrivacidadPage() {
               style={{
                 fontSize: "2.5rem",
                 fontWeight: 700,
-                letterSpacing: "-0.03em",
+                letterSpacing: "-0.02em",
                 color: "var(--ink-primary)",
                 marginBottom: 8,
               }}

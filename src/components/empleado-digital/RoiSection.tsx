@@ -1,8 +1,8 @@
 "use client";
 
 const ROWS: Array<{ label: string; human: string; aura: string }> = [
-  { label: "Costo mensual", human: "~$950 USD", aura: "$279 USD" },
-  { label: "Capacidad IA / mes", human: "500–1.500 conversaciones", aura: "28.000 créditos IA" },
+  { label: "Costo mensual", human: "~$950 USD", aura: "US$ 29 por profesional" },
+  { label: "Capacidad / mes", human: "500–1.500 conversaciones", aura: "2.000 créditos IA por profesional, ampliables" },
   { label: "Horario", human: "45 h / semana", aura: "24 / 7 / 365" },
   { label: "Vacaciones / licencias", human: "15–20 días al año sin servicio", aura: "Cero" },
   { label: "Conversaciones simultáneas", human: "1–2", aura: "Ilimitadas" },
@@ -11,7 +11,7 @@ const ROWS: Array<{ label: string; human: string; aura: string }> = [
 ];
 
 const MOBILE_METRICS: Array<{ label: string; aura: string; human: string }> = [
-  { label: "Costo mensual", aura: "$279", human: "~$950 USD por recepcionista" },
+  { label: "Costo mensual", aura: "US$ 29 por profesional", human: "~$950 USD por recepcionista" },
   { label: "Disponibilidad", aura: "24 / 7 / 365", human: "45 h / semana + licencias y vacaciones" },
   { label: "Conversaciones simultáneas", aura: "Ilimitadas", human: "1 a 2 conversaciones a la vez" },
 ];
@@ -58,13 +58,13 @@ export default function RoiSection() {
             fontFamily: "Inter",
             fontSize: "clamp(32px, 5vw, 56px)",
             fontWeight: 800,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.02em",
             lineHeight: 1.04,
             margin: "0 0 14px",
             color: "#0A0A0A",
           }}
         >
-          Crece sin <span style={{ color: "#7C3AED" }}>inflar tu planilla</span>.
+          Crece sin <span className="titulo-grad">inflar tu planilla</span>.
         </h2>
         <p
           style={{
@@ -115,7 +115,7 @@ export default function RoiSection() {
                   fontFamily: "Inter",
                   fontSize: "clamp(32px, 9vw, 42px)",
                   fontWeight: 800,
-                  letterSpacing: "-0.035em",
+                  letterSpacing: "-0.02em",
                   lineHeight: 1,
                   color: "#7C3AED",
                   marginBottom: 16,
@@ -171,7 +171,7 @@ export default function RoiSection() {
           >
             <div>Concepto</div>
             <div>Sumar recepción</div>
-            <div style={{ color: "#7C3AED" }}>AURA en Vortex</div>
+            <div style={{ color: "#7C3AED" }}>AURA en Vertex</div>
           </div>
           {ROWS.map((row, i) => (
             <div
@@ -217,7 +217,7 @@ export default function RoiSection() {
                   fontWeight: 500,
                 }}
               >
-                <span className="roi-cell-tag roi-cell-tag-aura" aria-hidden>AURA en Vortex</span>
+                <span className="roi-cell-tag roi-cell-tag-aura" aria-hidden>AURA en Vertex</span>
                 {row.aura}
               </div>
             </div>
@@ -258,7 +258,7 @@ export default function RoiSection() {
                 fontFamily: "Inter",
                 fontSize: 40,
                 fontWeight: 800,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1,
                 color: "#7C3AED",
                 marginBottom: 8,
@@ -297,7 +297,7 @@ export default function RoiSection() {
                 fontFamily: "Inter",
                 fontSize: 40,
                 fontWeight: 800,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1,
                 color: "#fff",
                 marginBottom: 8,
@@ -341,7 +341,7 @@ export default function RoiSection() {
                 fontFamily: "Inter",
                 fontSize: 40,
                 fontWeight: 800,
-                letterSpacing: "-0.035em",
+                letterSpacing: "-0.02em",
                 lineHeight: 1,
                 color: "#7C3AED",
                 marginBottom: 8,

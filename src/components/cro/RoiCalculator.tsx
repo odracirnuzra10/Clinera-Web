@@ -188,7 +188,7 @@ export default function RoiCalculator() {
               fontFamily: "Inter, system-ui, sans-serif",
               fontSize: "clamp(28px, 4vw, 40px)",
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.1,
               margin: "16px 0 12px",
               color: "#0A0A0A",
@@ -298,7 +298,7 @@ export default function RoiCalculator() {
           }}
         >
           <h2
-            style={{
+            style={{ color: "#fff",
               fontFamily: "Inter, system-ui, sans-serif",
               fontSize: 22,
               fontWeight: 700,

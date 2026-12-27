@@ -10,11 +10,11 @@ export const EMPLEADO_DIGITAL_FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "¿Qué plan incluye a AURA?",
-    a: "AURA viene en Xcale (USD 149 al mes), el plan con Clinera Intelligence y el agente IA. Flux (USD 79) y Hex (USD 129) traen la agenda, las fichas y WhatsApp. Para CAMILA y LIA, consulta la disponibilidad con el equipo.",
+    a: "AURA viene en Vertex (US$ 29 por profesional al mes). Gratis y Lux traen la agenda, las fichas, Clinera Intelligence y la bandeja de mensajes. Para CAMILA y LIA, consulta la disponibilidad con el equipo.",
   },
   {
     q: "¿Cómo se contrata?",
-    a: "Con «Solicita asistencia»: dejas tus datos y te respondemos por correo. Incluye onboarding dedicado con un ejecutivo humano.",
+    a: "Con «Solicita asistencia»: dejas tus datos y te respondemos por correo. También puedes crear tu cuenta gratis y configurarla tú.",
   },
   {
     q: "¿Qué pasa si la IA no sabe responder?",

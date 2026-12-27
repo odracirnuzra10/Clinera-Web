@@ -331,7 +331,7 @@ function ReunionHero({
               fontFamily: "Inter",
               fontSize: "clamp(28px, 4vw, 38px)",
               fontWeight: 800,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.08,
               margin: "8px 0 10px",
               color: "#0A0A0A",
@@ -1464,7 +1464,7 @@ function StepSuccess({
           <polyline points="20 6 9 17 4 12" />
         </svg>
       </div>
-      <h2 style={{ fontFamily: "Inter", fontSize: 30, fontWeight: 800, letterSpacing: "-.028em", color: "#0A0A0A", margin: "0 0 10px" }}>¡Reunión recibida!</h2>
+      <h2 style={{ fontFamily: "Inter", fontSize: 30, fontWeight: 800, letterSpacing: "-0.02em", color: "#0A0A0A", margin: "0 0 10px" }}>¡Reunión recibida!</h2>
       <p style={{ fontFamily: "Inter", fontSize: 15, color: "#4B5563", lineHeight: 1.5, margin: "0 auto 8px", maxWidth: 380 }}>
         Recibirás la confirmación con el link de la videollamada por email.
       </p>
@@ -1627,7 +1627,7 @@ function TerminalMessage({
           )}
         </svg>
       </div>
-      <h2 style={{ fontFamily: "Inter", fontSize: 30, fontWeight: 800, letterSpacing: "-.028em", color: "#0A0A0A", margin: "0 0 10px" }}>{title}</h2>
+      <h2 style={{ fontFamily: "Inter", fontSize: 30, fontWeight: 800, letterSpacing: "-0.02em", color: "#0A0A0A", margin: "0 0 10px" }}>{title}</h2>
       <p style={{ fontFamily: "Inter", fontSize: 15, color: "#4B5563", lineHeight: 1.55, margin: "0 auto", maxWidth: 430 }}>
         {body}
       </p>
@@ -1646,7 +1646,7 @@ function StepHeader({ label, title, sub }: { label: string; title: React.ReactNo
       >
         {label}
       </div>
-      <h2 className="ventas-step-title" style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 32, lineHeight: 1.08, margin: "0 0 10px", letterSpacing: "-.028em", color: "#0A0A0A" }}>
+      <h2 className="ventas-step-title" style={{ fontFamily: "Inter", fontWeight: 800, fontSize: 32, lineHeight: 1.08, margin: "0 0 10px", letterSpacing: "-0.02em", color: "#0A0A0A" }}>
         {title}
       </h2>
       <p className="ventas-step-sub" style={{ fontFamily: "Inter", fontSize: 14.5, color: "#6B7280", margin: 0, lineHeight: 1.5 }}>

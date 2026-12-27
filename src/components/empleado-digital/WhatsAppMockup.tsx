@@ -4,7 +4,7 @@ type Message =
   | { who: "system"; text: string };
 
 const MESSAGES: Message[] = [
-  { who: "patient", text: "Hola, quiero agendar limpieza facial", t: "14:32" },
+  { who: "patient", text: "Hola, quiero agendar una rinomodelación", t: "14:32" },
   { who: "aura", text: "¡Hola! Tengo cupo mañana 10:30 o jueves 16:00. ¿Cuál te acomoda?", t: "14:32" },
   { who: "patient", text: "Jueves 16:00", t: "14:33" },
   { who: "aura", text: "Listo. Confirmada jueves 16:00 con Dra. Pérez. Te envío recordatorio el miércoles.", t: "14:33" },

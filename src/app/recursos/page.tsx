@@ -11,16 +11,16 @@ import {
 } from "@/content/recursos";
 
 export const metadata: Metadata = {
-  title: "Recursos para clínicas — Software, agenda, WhatsApp y fichas",
+  title: "Recursos para clínicas estéticas — Software, agenda, WhatsApp y fichas",
   description:
-    "Comparativas y guías por ciudad para elegir el software clínico correcto. Mejor software, agenda online, WhatsApp e IA, y sistemas de ficha clínica para clínicas en LATAM.",
+    "Comparativas y guías por ciudad para elegir el software clínico correcto. Mejor software, agenda online, WhatsApp e IA, y sistemas de ficha para clínicas estéticas en LATAM.",
   alternates: { canonical: "https://www.clinera.io/recursos" },
   openGraph: {
     type: "website",
     locale: "es_CL",
     url: "https://www.clinera.io/recursos",
     siteName: "Clinera.io",
-    title: "Recursos para clínicas — Software, agenda, WhatsApp y fichas",
+    title: "Recursos para clínicas estéticas — Software, agenda, WhatsApp y fichas",
     description:
       "Comparativas y guías por ciudad para elegir el software clínico correcto.",
     images: ["/images/og-banner.png"],
@@ -107,12 +107,12 @@ export default function RecursosIndexPage() {
             style={{
               fontSize: "clamp(36px, 4.6vw, 56px)",
               fontWeight: 700,
-              letterSpacing: "-0.025em",
+              letterSpacing: "-0.02em",
               lineHeight: 1.05,
               margin: "20px 0 14px",
             }}
           >
-            Recursos para elegir el software clínico correcto
+            Recursos para elegir el software de tu clínica estética
           </h1>
           <p
             style={{
@@ -211,6 +211,7 @@ export default function RecursosIndexPage() {
                       letterSpacing: "-0.02em",
                       margin: "0 0 8px",
                       lineHeight: 1.2,
+                      color: "#fff",
                     }}
                   >
                     ¿Cuánto pierde tu clínica por no-shows?
