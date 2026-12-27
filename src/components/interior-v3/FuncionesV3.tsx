@@ -290,7 +290,7 @@ function FeaturesList() {
           bullets={[
             "Vista día/semana/mes con drag-and-drop",
             "Bloqueos, recursos y tiempos por tratamiento",
-            "Agenda propia: migramos tus datos en el onboarding",
+            "Importa tus pacientes y tratamientos desde una planilla",
             "Ficha auto-creada al agendar",
           ]}
           mockup={<AgendaMock />}
@@ -701,7 +701,7 @@ function AuraMock() {
             fontFamily: "Inter",
           }}
         >
-          Hola, quería saber si atienden con Fonasa
+          Hola, ¿hacen HIFU facial? ¿Tienen hora esta semana?
         </div>
         <div
           style={{
@@ -717,8 +717,8 @@ function AuraMock() {
             boxShadow: "0 4px 10px rgba(46,165,255,.25)",
           }}
         >
-          Hola 👋 Tenemos convenio Fonasa en <b>consulta general</b>. Con bono, la consulta sale
-          <b> $9.800</b>. ¿Te tomo una hora con la <b>Dra. Meza</b>?
+          Hola 👋 Sí, hacemos <b>HIFU facial</b>. La primera visita es una evaluación con la
+          <b> Dra. Meza</b>. Tiene hora el <b>jueves a las 16:00</b>. ¿Te la agendo?
         </div>
         <div
           style={{
@@ -729,7 +729,7 @@ function AuraMock() {
             marginTop: 6,
           }}
         >
-          → aplicó política Fonasa · leyó horario Dra. Meza
+          → leyó tu catálogo · revisó el horario de la Dra. Meza
         </div>
       </div>
     </MockCard>
