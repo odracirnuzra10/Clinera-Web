@@ -86,8 +86,8 @@
 
 .toc {
   position: sticky;
-  top: 108px;
-  max-height: calc(100vh - 140px);
+  top: calc(108px + var(--marco, 0px));
+  max-height: calc(100vh - 140px - 2 * var(--marco, 0px));
   overflow-y: auto;
 }
 

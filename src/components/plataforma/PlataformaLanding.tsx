@@ -70,9 +70,10 @@ function Hero() {
     <section className={styles.hero}>
       <div className={styles.heroGrid}>
         <div className={styles.heroCopy}>
-          <span className={styles.eyebrow}>Para clínicas estéticas con equipo, alto volumen o varias sedes</span>
+          <span className={styles.eyebrow}>Con equipo, alto volumen o varias sedes</span>
           <h1>
-            Toda tu clínica estética, en un mismo sistema con IA.
+            Para clínicas estéticas
+            <span>Toda tu clínica, en un mismo sistema con IA.</span>
           </h1>
           <strong className={styles.enterpriseThesis}>
             Mucho más que un chatbot: el sistema por el que opera tu clínica, con la potencia

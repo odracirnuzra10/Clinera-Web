@@ -41,3 +41,21 @@ body:has(> .marco) {
   :root:has(.marco) { --marco: 0px; background: none; }
   .marco { display: none; }
 }
+
+/* Titulares del sitio: la misma letra de la portada en todas las páginas con marco. Las hojas y estilos propios de cada
+   página definen tamaño y color; acá solo va la familia, el peso y el aire entre letras. */
+:root:has(.marco) :is(main, header, section, article) :is(h1, h2, h3) {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;
+  letter-spacing: -0.01em !important;
+  word-spacing: 0.05em;
+}
+:root:has(.marco) :is(main, header, section, article) :is(h1, h2) {
+  font-weight: 800 !important;
+}
+/* Los títulos con tamaño fijo en el propio elemento (sin clase) no se adaptan solos al celular. */
+@media (max-width: 640px) {
+  :root:has(.marco) main h1:not([class]) {
+    font-size: clamp(32px, 9.4vw, 44px) !important;
+    line-height: 1.08 !important;
+  }
+}

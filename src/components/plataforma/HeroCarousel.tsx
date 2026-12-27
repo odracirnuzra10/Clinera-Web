@@ -270,7 +270,7 @@ function IntelligenceView({ run }: { run: number }) {
         <div className={styles.bars}>
           <div><span>Rejuvenecimiento</span><b><i style={{ width: "100%" }} /></b><small>$1.840.000</small></div>
           <div><span>Depilación láser</span><b><i style={{ width: "62%" }} /></b><small>$1.140.000</small></div>
-          <div><span>Limpieza facial</span><b><i style={{ width: "34%" }} /></b><small>$620.000</small></div>
+          <div><span>HIFU</span><b><i style={{ width: "34%" }} /></b><small>$620.000</small></div>
         </div>
       </div>
 

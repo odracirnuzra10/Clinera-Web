@@ -306,11 +306,11 @@ function HeroMockup() {
         </div>
         <div style={{ padding: 18, display: "flex", flexDirection: "column", gap: 2 }}>
           {[
-            { t: "09:00", n: "Limpieza facial · Javiera S.", d: "Confirmada · 8:12 am" },
-            { t: "10:00", n: "Consulta nueva · Carla V.", d: "Agendada por AURA · hace 2 min", aura: true },
-            { t: "11:30", n: "Control · Matías Ríos", d: "Confirmada · ayer" },
+            { t: "09:00", n: "HIFU · Javiera S.", d: "Confirmada · 8:12 am" },
+            { t: "10:00", n: "Radiesse · Carla V.", d: "Agendada por AURA · hace 2 min", aura: true },
+            { t: "11:30", n: "Endoláser · Matías Ríos", d: "Confirmada · ayer" },
             { t: "12:30", n: "—", d: "Disponible", free: true },
-            { t: "14:00", n: "Primera vez · Ana Méndez", d: "Confirmada · recordatorio 24h enviado" },
+            { t: "14:00", n: "Sculptra · Ana Méndez", d: "Confirmada · recordatorio 24h enviado" },
           ].map((r, i) => (
             <div
               key={i}

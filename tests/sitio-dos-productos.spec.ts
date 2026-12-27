@@ -38,9 +38,9 @@ test.describe("sitio de dos productos", () => {
     await expect(page.locator("body")).not.toContainText("PENDIENTE");
   });
 
-  test("/funciones es Vortex y no promete integraciones con agendas de terceros", async ({ page }) => {
+  test("/funciones le habla a clínicas estéticas y no promete integraciones con agendas de terceros", async ({ page }) => {
     await page.goto("/funciones", { waitUntil: "domcontentloaded" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Vortex");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("clínica estética");
     await expect(page.locator("main")).not.toContainText(/AgendaPro, Medilink|Sincroniza con Google Calendar|LangChain/);
     await expect(page.locator("main")).toContainText("Clinera Intelligence");
   });

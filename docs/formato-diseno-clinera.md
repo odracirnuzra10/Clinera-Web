@@ -16,6 +16,7 @@ formato de referencia para páginas, landings y piezas de redes de Clinera. Se u
   - El menú y los botones fijos van dentro del panel: suman `var(--marco)` a su distancia del borde. Una sola barra de
     desplazamiento. Código: `src/components/marco/`; las rutas internas que no lo llevan están en `rutas.ts`.
   - En posts, láminas y otras piezas: grosor 2,2 % del ancho de la pieza y radio 1,6 %.
+- Todas las páginas con marco usan Plus Jakarta Sans en los títulos (regla en `Marco.css`).
 - Interletrado con tildes: más cerrado que −0,01 em, la l y la í de «clínica» se ven montadas. Vale para todos los títulos.
 - Botón principal en píldora con el degradado y chip «GRATIS». Secundario blanco con borde.
 

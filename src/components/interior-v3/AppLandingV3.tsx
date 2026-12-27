@@ -342,7 +342,7 @@ function PhoneMockup() {
         </div>
         {/* agenda */}
         <div style={{ padding: "14px 14px 20px", display: "flex", flexDirection: "column", gap: 9 }}>
-          {cita("09:30", "Dra. Javiera Solís", "Limpieza facial profunda", "Confirmada", "#EDF3EC", "#3F7A4E")}
+          {cita("09:30", "Dra. Javiera Solís", "HIFU facial", "Confirmada", "#EDF3EC", "#3F7A4E")}
           {cita("11:00", "Tomás Errázuriz", "Control post-tratamiento", "En camino", "#E1F3FE", "#0B72A8")}
           {cita("12:15", "Sofía Paredes", "Consulta dermatología", "Pendiente", "#FBF3DB", "#9A7B15")}
           <div style={{ marginTop: 4, display: "flex", gap: 10, alignItems: "center", padding: "11px 13px", borderRadius: 13, background: "#111", color: "#fff" }}>

@@ -548,11 +548,11 @@ function MockCard({ children }: { children: ReactNode }) {
 
 function AgendaMock() {
   const rows = [
-    { t: "08:30", n: "Limpieza · Andrea V.", tag: "Confirmada" },
-    { t: "10:00", n: "Consulta nueva · Carla V.", tag: "AURA", aura: true },
-    { t: "11:30", n: "Control · Matías R.", tag: "Confirmada" },
+    { t: "08:30", n: "HIFU · Andrea V.", tag: "Confirmada" },
+    { t: "10:00", n: "Radiesse · Carla V.", tag: "AURA", aura: true },
+    { t: "11:30", n: "Endoláser · Matías R.", tag: "Confirmada" },
     { t: "13:00", n: "—", tag: "Bloqueo almuerzo", block: true },
-    { t: "15:00", n: "Primera vez · Ana M.", tag: "Pagado", paid: true, aura: true },
+    { t: "15:00", n: "Rinomodelación · Ana M.", tag: "Pagado", paid: true, aura: true },
   ];
   return (
     <MockCard>
@@ -888,7 +888,7 @@ function FichaMock() {
         }}
       >
         {[
-          { d: "14 Ago", t: "Limpieza facial", dr: "Dra. Meza", n: "Piel mixta, sin reacciones" },
+          { d: "14 Ago", t: "HIFU facial", dr: "Dra. Meza", n: "Buena tolerancia, sin reacciones" },
           { d: "02 Jul", t: "Consulta inicial", dr: "Dra. Meza", n: "Evaluación piel · plan 6 sesiones" },
           { d: "12 May", t: "Ácido hialurónico", dr: "Dr. Rojas", n: "Labio superior 0.5ml" },
         ].map((e, i) => (
