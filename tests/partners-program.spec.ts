@@ -73,7 +73,8 @@ test.describe("fuente de verdad del programa partner", () => {
     expect(PARTNERS_DOCTORS_CONVENIO.h2Accent).toBe("Postula.");
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/postulas acá/);
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/no es automático/i);
-    expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/Vertex/);
+    expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/Vertex 3 meses para 1 profesional/);
+    expect(CONVENIO_DOCTORES_BENEFICIOS[1].desc).toMatch(/para 1 profesional/);
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/30%/);
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/solo el bono/);
     expect(CONVENIO_DOCTORES_PLAN_NAME).toBe("Vertex");

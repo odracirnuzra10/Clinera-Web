@@ -36,7 +36,7 @@ export const CONVENIO_DOCTORES_PAGE = {
     eyebrow: "Convenio doctores",
     h1Before: "Ser partner médico",
     h1Accent: "de Clinera.",
-    lead: `Sitio web remodelado por nuestro equipo, Clinera ${CONVENIO_DOCTORES_PLAN_NAME} ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses, los mismos bonos por referido y ${CONVENIO_DOCTORES_PLAN_DESCUENTO_PCT}% de descuento después de esos ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses.`,
+    lead: `Sitio web remodelado por nuestro equipo, Clinera ${CONVENIO_DOCTORES_PLAN_NAME} ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses para 1 profesional, los mismos bonos por referido y ${CONVENIO_DOCTORES_PLAN_DESCUENTO_PCT}% de descuento después de esos ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses.`,
     vsPartner:
       "El programa partner es solo el bono. Acá se suma el sitio, Vertex y el 30%.",
     cta: "Ver requisitos",
