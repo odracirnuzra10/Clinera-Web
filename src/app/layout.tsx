@@ -14,8 +14,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { entityGraph } from "@/components/seo/schemas";
 const PRODUCT_DESCRIPTION = "La IA para clínicas estéticas: agenda, fichas y mensajes en un solo lugar. Prueba gratis sin tarjeta con un profesional. Con Vertex, la IA responde y agenda por WhatsApp.";
 
-/* Las barras del navegador del celular toman el color del marco. */
-export const viewport: Viewport = { themeColor: "#e9e7f1" };
+/* Las barras del navegador del celular, del color de la página. */
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.clinera.io"),

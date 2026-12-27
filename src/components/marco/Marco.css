@@ -1,48 +1,30 @@
-/* Marco del sitio (Ricardo, 27-dic-2026): borde lavanda parejo por los cuatro lados y el contenido en un panel blanco de
-   esquinas redondeadas. Medidas y reglas en docs/formato-diseno-clinera.md.
-   Es una capa fija que no recibe clics: la página sigue desplazándose sola, sin una segunda barra. Lo que va fijo o pegado
-   a un borde suma var(--marco); donde no hay marco, vale 0. */
+/* La página va a todo el ancho, sin marco (27-dic-2026). El lavanda queda en secciones puntuales, con .banda-lavanda y
+   .banda-panel. Reglas en docs/formato-diseno-clinera.md. */
 :root {
-  --marco: 0px;
-  --marco-radio: 0px;
-  --marco-color: #e9e7f1;
+  --lavanda: #e9e7f1;
 }
-:root:has(.marco) {
-  --marco: clamp(20px, 2.2vw, 36px);
-  --marco-radio: 24px;
-  background: var(--marco-color);
-  scroll-padding-top: var(--marco);
-}
-body:has(> .marco) {
+/* .marco no se ve: solo señala las páginas públicas, para los titulares de más abajo. */
+.marco { display: none; }
+
+/* Una sección en panel blanco redondeado sobre lavanda, de borde a borde. Una o dos por página, nunca seguidas. */
+.banda-lavanda {
   box-sizing: border-box;
-  min-height: 100svh;
-  padding: var(--marco);
+  margin-top: clamp(40px, 5vw, 80px);
+  padding: clamp(20px, 2.2vw, 36px);
+  background: var(--lavanda);
 }
-.marco {
-  position: fixed;
-  inset: var(--marco);
-  z-index: 55; /* sobre el menú y los botones flotantes (50), bajo las ventanas (60 y más) */
-  border-radius: var(--marco-radio);
-  box-shadow: 0 0 0 80px var(--marco-color);
-  pointer-events: none;
+.banda-panel {
+  box-sizing: border-box;
+  padding: clamp(56px, 6vw, 92px) clamp(24px, 4vw, 56px);
+  border-radius: 24px;
+  background: #fff;
 }
 @media (max-width: 900px) {
-  :root:has(.marco) {
-    --marco: 8px;
-    --marco-radio: 22px;
-  }
-}
-/* El registro en el celular es una pantalla fija que sigue al teclado: su marco lo dibuja CrearCuenta.module.css. */
-@media (max-width: 900px) {
-  body:has(> .marco):has([data-registro]) { padding: 0; }
-  body:has([data-registro]) > .marco { display: none; }
-}
-@media print {
-  :root:has(.marco) { --marco: 0px; background: none; }
-  .marco { display: none; }
+  .banda-lavanda { padding: 10px; }
+  .banda-panel { padding: 44px 18px 40px; border-radius: 22px; }
 }
 
-/* Titulares del sitio: la misma letra de la portada en todas las páginas con marco. Las hojas y estilos propios de cada
+/* Titulares del sitio: la misma letra de la portada en todas las páginas públicas. Las hojas y estilos propios de cada
    página definen tamaño y color; acá solo va la familia, el peso y el aire entre letras. */
 :root:has(.marco) :is(main, header, section, article) :is(h1, h2, h3) {
   font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif !important;

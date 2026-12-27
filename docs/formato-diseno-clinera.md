@@ -8,15 +8,12 @@ formato de referencia para páginas, landings y piezas de redes de Clinera. Se u
 - Fondo blanco puro, light-first. El oscuro solo en tarjetas puntuales.
 - Degradado azul → violeta → magenta (`#3B82F6 → #7C3AED → #D946EF`), siempre en degradado, nunca plano.
 - Tipografía: Plus Jakarta Sans 800 para titulares (interletrado −0,01 em, espacio entre palabras +0,05 em) y Geist Mono en mayúsculas para la metadata.
-- **Marco lavanda** (Ricardo, 27-dic-2026: «me gusta ese borde y me gustaría tenerlo igual en el home y en toda la página»):
-  el contenido va en un panel blanco de esquinas redondeadas sobre un borde parejo por los cuatro lados.
-  - Color: `#E9E7F1`, siempre plano.
-  - Computador: grosor 2,2 % del ancho (entre 20 y 36 px; 33 px en un MacBook de 1512) y radio 24 px.
-  - Celular (hasta 900 px): grosor 8 px y radio 22 px.
-  - El menú y los botones fijos van dentro del panel: suman `var(--marco)` a su distancia del borde. Una sola barra de
-    desplazamiento. Código: `src/components/marco/`; las rutas internas que no lo llevan están en `rutas.ts`.
-  - En posts, láminas y otras piezas: grosor 2,2 % del ancho de la pieza y radio 1,6 %.
-- Todas las páginas con marco usan Plus Jakarta Sans en los títulos (regla en `Marco.css`).
+- **La página va a todo el ancho, sin marco** (27-dic-2026): en todo el sitio se veía muy encuadrada.
+- **Banda lavanda** en una o dos secciones por página, nunca seguidas: `<div className="banda-lavanda"><div className="banda-panel">`.
+  Lavanda `#E9E7F1` plano de borde a borde y encima un panel blanco de radio 24 px (22 px en el celular). Código:
+  `src/components/marco/Marco.css`. Hoy la llevan «Funciones claves para clínicas estéticas» y el cierre de la portada.
+  - En posts, láminas y otras piezas el borde sigue: grosor 2,2 % del ancho de la pieza y radio 1,6 %.
+- Todas las páginas públicas usan Plus Jakarta Sans en los títulos (regla en `Marco.css`).
 - Interletrado con tildes: más cerrado que −0,01 em, la l y la í de «clínica» se ven montadas. Vale para todos los títulos.
 - Botón principal en píldora con el degradado; dice «Empieza gratis» en todo el sitio (`CtaPar.tsx`). Secundario blanco con borde.
 - Un solo encabezado para todas las páginas, el de la portada: Software, Planes, Blog, «Iniciar sesión» y «Empieza gratis».

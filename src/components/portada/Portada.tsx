@@ -11,6 +11,7 @@ import { CtaAsistencia, CtaRegistro, REGISTRO_PATH, estiloSecundario, registroHr
 import { Faq } from "@/components/home-v3/sections";
 import { CLINICAS_LOGOS } from "@/content/clinicas-logos";
 import { ANUAL_DESCUENTO, CLINICO_TODOS, INCLUYE_TODOS, PLANES_USUARIO, precioPorProfesional } from "@/content/planes-usuario";
+import FuncionesEstetica from "@/components/funciones-estetica/FuncionesEstetica";
 import { CTA_PORTADA, PARA_QUIEN, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO, type EscenaId } from "@/content/portada";
 import { ESCENAS, IconoCanal } from "./Escenas";
 import Plano, { MUNDO, PIEZAS, PISOS, Pieza } from "./Plano";
@@ -285,6 +286,8 @@ export default function Portada() {
 
       <Recorrido />
 
+      <FuncionesEstetica />
+
       <section className={s.preguntas} aria-labelledby="po-preg">
         <h2 id="po-preg" className={s.h2}>Pregúntale a tu clínica. <span className={s.grad}>Te responde con tus datos.</span></h2>
         <p className={s.bajada}>Clinera Intelligence viene en todos los planes. Estas respuestas son de ejemplo.</p>
@@ -313,7 +316,7 @@ export default function Portada() {
 
       <Planes />
       <Faq />
-      <Cierre />
+      <div className="banda-lavanda"><div className={`banda-panel ${s.final}`}><Cierre /></div></div>
     </div>
   );
 }

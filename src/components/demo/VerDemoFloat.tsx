@@ -35,7 +35,7 @@ export default function VerDemoFloat() {
         .ver-demo-float {
           position: fixed;
           z-index: 45;
-          left: calc(16px + var(--marco, 0px));
+          left: 16px;
           top: 50%;
           transform: translateY(-50%);
           display: inline-flex;

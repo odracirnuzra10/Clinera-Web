@@ -1,6 +1,7 @@
 // Portada (Ricardo, 24-dic-2026): hero con un solo botón, el día de la clínica sobre su plano, preguntas, video,
 // planes por profesional y cierre con el sitio web de la persona, que abre /crear-cuenta.
 import { expect, test } from "@playwright/test";
+import { FUNCIONES_ESTETICA } from "../src/content/funciones-estetica";
 import { PARA_QUIEN, RECORRIDO } from "../src/content/portada";
 
 test("conserva lo que posiciona: título, canonical, datos estructurados, encabezado y enlaces", async ({ page }) => {
@@ -137,4 +138,17 @@ test("en el celular el botón de la barra aparece cuando el del titular quedó a
   await expect(deLaBarra).toBeHidden();
   await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
   await expect(deLaBarra).toBeVisible();
+});
+
+test("las funciones claves separan lo disponible de lo que viene, y la página va sin marco", async ({ page }) => {
+  for (const ruta of ["/", "/funciones"]) {
+    await page.goto(ruta, { waitUntil: "domcontentloaded" });
+    const grupos = page.locator("[data-funciones-estetica] h3");
+    await expect(grupos).toHaveText(["Disponible hoy", "Muy pronto"]);
+    for (const lista of [true, false]) {
+      const titulos = page.locator(`[data-funciones-estetica] ${lista ? ":not([data-pronto])" : "[data-pronto]"} > ul h4`);
+      await expect(titulos).toHaveText(FUNCIONES_ESTETICA.filter((f) => f.lista === lista).map((f) => f.titulo));
+    }
+    await expect(page.locator("body > .marco")).toBeHidden();
+  }
 });

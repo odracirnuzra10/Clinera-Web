@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { llevaMarco } from "./rutas";
 
-/** Marco lavanda del sitio. Va en el layout raíz: la hoja Marco.css hace el resto. */
+/** Señala las páginas públicas para la hoja Marco.css: letra de los titulares y bandas lavanda. No se ve. */
 export default function Marco() {
   return llevaMarco(usePathname() ?? "/") ? <div className="marco" aria-hidden="true" /> : null;
 }

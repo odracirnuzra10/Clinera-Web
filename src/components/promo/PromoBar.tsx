@@ -34,10 +34,9 @@ export default function PromoBar() {
       }
       .promo-bar {
         position: fixed;
-        left: var(--marco, 0px);
-        right: var(--marco, 0px);
-        bottom: var(--marco, 0px);
-        border-radius: 0 0 var(--marco-radio, 0px) var(--marco-radio, 0px);
+        left: 0;
+        right: 0;
+        bottom: 0;
         z-index: 60;
         display: flex;
         align-items: center;

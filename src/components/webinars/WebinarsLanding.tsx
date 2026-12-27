@@ -84,7 +84,7 @@ function StickyCTA() {
         .webinars-sticky {
           position: fixed;
           left: 50%;
-          bottom: calc(24px + var(--marco, 0px));
+          bottom: 24px;
           transform: translateX(-50%);
           z-index: 60;
           display: inline-flex;
