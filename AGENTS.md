@@ -1119,7 +1119,7 @@ Rebeca). El kit es lo que se le manda al partner, no al prospecto.
 `/partners#convenio-doctores`, 3 pasos nombre/correo/motivo →
 `POST /api/convenio-doctores`). `/convenio-doctores` es el trato **una vez
 calificado**, no otro formulario. Beneficios (Ricardo, sep 2026): sitio web
-remodelado por el equipo; Clinera **Vortex 3 meses**; mismos bonos de
+remodelado por el equipo; Clinera **Vertex 3 meses**; mismos bonos de
 referido (US$ 150 / 200 / 400); **30% de descuento** después de esos 3 meses.
 Requisitos: usar Clinera activamente; recomendarla; asociar el perfil
 empresarial como `Partner de @clinera.io` (ejemplo: bio de KM Estética). El

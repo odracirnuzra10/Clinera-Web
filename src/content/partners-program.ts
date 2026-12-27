@@ -178,7 +178,7 @@ export const PARTNERS_FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "¿Hay un convenio si soy doctor?",
-    a: "Sí. El programa partner es solo el bono (US$ 150 / 400). El convenio suma sitio web remodelado, Clinera Vortex 3 meses, los mismos bonos y 30% de descuento después de esos 3 meses. La postulación es previa; /convenio-doctores es el trato una vez calificado.",
+    a: "Sí. El programa partner es solo el bono (US$ 150 / 400). El convenio suma sitio web remodelado, Clinera Vertex 3 meses, los mismos bonos y 30% de descuento después de esos 3 meses. La postulación es previa; /convenio-doctores es el trato una vez calificado.",
   },
 ];
 
@@ -194,12 +194,12 @@ export const PARTNERS_FINAL_CTA = {
 /**
  * Convenio para doctores ya calificados. La postulación es previa
  * (`/partners#convenio-doctores`). `/convenio-doctores` es el trato:
- * sitio remodelado, Vortex 3 meses, bonos y 30% después; a cambio usar
+ * sitio remodelado, Vertex 3 meses, bonos y 30% después; a cambio usar
  * Clinera, recomendarla y poner «Partner de @clinera.io» en el perfil.
  */
 export const CONVENIO_DOCTORES_SOFTWARE_MESES = 3;
 export const CONVENIO_DOCTORES_PLAN_DESCUENTO_PCT = 30;
-export const CONVENIO_DOCTORES_PLAN_NAME = "Vortex" as const;
+export const CONVENIO_DOCTORES_PLAN_NAME = "Vertex" as const;
 export const CONVENIO_DOCTORES_BIO_LINE = "Partner de @clinera.io" as const;
 export const PARTNERS_DOCTORS_EMAIL = PARTNERS_APPLY_EMAIL;
 export const PARTNERS_DOCTORS_API = "/api/convenio-doctores" as const;
@@ -216,7 +216,7 @@ export const CONVENIO_DOCTORES_REQUISITOS_HREF =
 
 /** Contraste en `/partners`: este programa es solo el bono. */
 export const PARTNERS_VS_DOCTORES = {
-  before: "Este programa es el bono al cierre. Si eres doctor y quieres sitio, Vortex 3 meses y 30%,",
+  before: "Este programa es el bono al cierre. Si eres doctor y quieres sitio, Vertex 3 meses y 30%,",
   link: "es el convenio doctores",
   href: CONVENIO_DOCTORES_PATH,
 } as const;
@@ -262,7 +262,7 @@ export const PARTNERS_DOCTORS_CONVENIO = {
   h2Accent: "Postula.",
   lead: `Sitio remodelado, Clinera ${CONVENIO_DOCTORES_PLAN_NAME} ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses, bonos por referido y ${CONVENIO_DOCTORES_PLAN_DESCUENTO_PCT}% después. El programa partner es solo el bono. Si eres doctor, postulas acá. No es automático: lo revisamos y te confirmamos.`,
   vsPartner:
-    "El programa partner es solo el bono. El convenio suma sitio, Vortex 3 meses y el 30%.",
+    "El programa partner es solo el bono. El convenio suma sitio, Vertex 3 meses y el 30%.",
   cta: "Postula",
   detalleCta: "Cómo funciona el convenio",
   detalleHref: CONVENIO_DOCTORES_PATH,
