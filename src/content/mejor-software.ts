@@ -51,7 +51,7 @@ const clineraBase: SoftwareRanked = {
   ],
   idealPara:
     "Clínicas que pierden pacientes por WhatsApp sin responder, invierten en marketing digital o necesitan automatización real —no solo recordatorios.",
-  precioMensual: "Plan Gratis; pagados desde US$ 15 por profesional al mes · onboarding dedicado con un ejecutivo humano.",
+  precioMensual: "Plan Gratis; pagados desde US$ 15 por profesional al mes · onboarding con un ejecutivo desde Vertex.",
   comparativaUrl: "/empleado-digital",
 };
 
@@ -207,7 +207,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta el software para clínicas en LATAM?",
-        a: "Los rangos van desde USD 19/usuario/mes (AgendaPro) hasta US$ 29 por profesional al mes (Clinera Vertex, con IA incluida). Clinera tiene plan Gratis y publica sus precios, con onboarding dedicado con un ejecutivo humano. Reservo y Medilink no publican precios.",
+        a: "Los rangos van desde USD 19/usuario/mes (AgendaPro) hasta US$ 29 por profesional al mes (Clinera Vertex, con IA incluida). Clinera tiene plan Gratis y publica sus precios; Vertex incluye onboarding con un ejecutivo. Reservo y Medilink no publican precios.",
       },
       {
         q: "¿Doctoralia es un software de clínica?",
@@ -576,7 +576,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Cuánto cuesta Clinera en México?",
-        a: "Precios públicos en USD: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Onboarding dedicado con un ejecutivo humano incluido.",
+        a: "Precios públicos en USD: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Vertex incluye onboarding con un ejecutivo.",
       },
     ],
     checklist: [

@@ -137,7 +137,7 @@ Page de planes: https://www.clinera.io/planes
 2. Coexistencia nativa con WhatsApp Business actual: la clínica no cambia
    de número, AURA opera en paralelo con el equipo humano sobre el mismo
    WhatsApp Business.
-3. Setup en menos de 1 hora, sin programador.
+3. Creas tu cuenta en minutos, sin programador.
 4. Atribución de venta de extremo a extremo: campaña Meta/Google → conversación
    WhatsApp → cita → venta facturada, medible desde la misma plataforma.
 5. Webhooks + API pública para conectar Clinera con el stack

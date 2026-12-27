@@ -70,11 +70,11 @@ const jsonLd = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "¿Tengo que parar de atender mientras migramos?",
+          name: "¿Tengo que parar de atender mientras me cambio?",
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "No. Importamos tu base en paralelo y hacemos el switch fuera de horario clínico. Cero downtime para el paciente.",
+              "No. Preparas Clinera en paralelo, sigues atendiendo con tu sistema actual y te cambias cuando estés listo.",
           },
         },
         {
@@ -83,7 +83,7 @@ const jsonLd = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Se importan tal cual están en Clinera con el mismo profesional, hora y servicio. Tus pacientes no notan nada.",
+              "Puedes cargarlas en tu agenda de Clinera antes de cambiarte. Si son muchas, solicita asistencia y vemos cómo traerlas.",
           },
         },
         {
@@ -101,7 +101,7 @@ const jsonLd = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "No. No hay costo de configuración ni de implementación: el primer cobro es el primer mes del plan (con onboarding dedicado con un ejecutivo humano que migra tus fichas clínicas, datos históricos, pacientes y tratamientos, configura tus agentes de IA, conecta tu WhatsApp Business, integra tu agenda y capacita a tu equipo). Quedas operando el mismo día.",
+              "No. Pagas solo la mensualidad de tu plan, y el plan Gratis no vence. Vertex incluye onboarding con un ejecutivo, y en clínicas grandes la migración de datos es asistida.",
           },
         },
         {
@@ -110,7 +110,7 @@ const jsonLd = {
           acceptedAnswer: {
             "@type": "Answer",
             text:
-              "Diagnóstico el día 1, importación durante la primera semana, go-live en menos de 1 hora. Para clínicas con +5.000 pacientes históricos puede tomar hasta 2 semanas.",
+              "Depende de cuántos pacientes e historial traigas. Crear la cuenta e importar tu catálogo toma minutos; con mucho historial puede tomar una o dos semanas.",
           },
         },
       ],

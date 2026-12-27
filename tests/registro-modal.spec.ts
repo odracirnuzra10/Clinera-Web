@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { planDeAlta } from "../src/lib/plan-de-alta";
 
-// Ricardo, 24-dic-2026: todo «Regístrate gratis» del sitio lleva al registro paso a paso, con su campaña y el plan que miraba.
+// Ricardo, 24-dic-2026: todo botón de registro del sitio lleva al registro paso a paso, con su campaña y el plan que miraba.
 test("los botones de registro del sitio llevan a /crear-cuenta con la campaña y el plan", async ({ page }) => {
   for (const ruta of ["/", "/planes", "/funciones"]) {
     await page.goto(`${ruta}?utm_source=prueba`, { waitUntil: "networkidle" });

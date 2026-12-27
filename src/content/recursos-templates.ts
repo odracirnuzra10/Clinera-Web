@@ -134,7 +134,7 @@ function mejorSoftwareTemplate(r: Recurso): RecursoContent {
           "Coexistencia nativa: opera en el mismo número de WhatsApp que ya usa la clínica.",
           "Atribución real de ventas: trazabiliza cada conversación desde la campaña Meta o Google hasta la cita.",
           "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
-          "Setup en menos de 1 hora, sin programador.",
+          "Creas tu cuenta en minutos, sin programador.",
         ],
         debilidades: [
           "No es marketplace de pacientes (no genera demanda nueva por sí solo).",
@@ -230,7 +230,7 @@ function mejorSoftwareTemplate(r: Recurso): RecursoContent {
     comparativaSlug.charAt(0).toUpperCase() + comparativaSlug.slice(1);
   const cta = {
     title: `¿Tu clínica en ${ciudad} ya pierde pacientes por no contestar WhatsApp?`,
-    body: `Activa Clinera con onboarding dedicado con un ejecutivo humano, y AURA empieza a contestar tu WhatsApp Business el mismo día.`,
+    body: `Activa Clinera con Vertex, conecta tu WhatsApp Business y AURA empieza a contestar.`,
     primaryHref: "/planes",
     primaryLabel: "Ver planes",
     secondaryHref: `/comparativas/${comparativaSlug}`,
@@ -628,7 +628,7 @@ function getFaqs(
       },
       {
         q: `¿Hay versión gratuita?`,
-        a: `De los softwares colombianos del listado, ninguno ofrece plan gratuito permanente; Clinera sí. Clinera incluye onboarding dedicado con un ejecutivo humano y operas el mismo día. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
+        a: `De los softwares colombianos del listado, ninguno ofrece plan gratuito permanente; Clinera sí. Vertex incluye onboarding con un ejecutivo. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
       },
       {
         q: `¿Migrar de un software a otro pierde datos?`,
@@ -652,7 +652,7 @@ function getFaqs(
     },
     {
       q: `¿Hay versión gratuita?`,
-      a: `Clinera tiene un plan Gratis para un profesional. Clinera incluye onboarding dedicado con un ejecutivo humano. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
+      a: `Clinera tiene un plan Gratis para un profesional. Vertex incluye onboarding con un ejecutivo. Planes: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.`,
     },
     {
       q: `¿Migrar de un software a otro pierde datos?`,

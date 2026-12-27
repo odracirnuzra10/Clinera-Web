@@ -1,7 +1,7 @@
 "use client";
 
 // Los dos únicos CTA del sitio (Ricardo, 7-nov-2026; reemplaza «Contratar Hex» + «Hablar con ventas» del 4-nov):
-// · Principal «Regístrate gratis», en degradado. Lleva a /crear-cuenta, el registro paso a paso (Ricardo, 24-dic-2026).
+// · Principal «Empieza gratis» en todo el sitio, igual que la portada (27-dic-2026; antes «Regístrate gratis»), en degradado. Lleva a /crear-cuenta, el registro paso a paso (Ricardo, 24-dic-2026).
 //   RegistroModal.tsx le suma la campaña y el plan que miraba. /prueba-gratis sigue viva para los anuncios que ya circulan.
 // · Secundario «Solicita asistencia» → el formulario de asistencia de /crear-cuenta (Ricardo, 25-dic-2026: «que envien una
 //   solicitud por correo y que llegue a mi»). Antes abría WhatsApp. Es un enlace de texto, no un botón:
@@ -13,7 +13,7 @@ import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type CSSProperties } from "react";
 import { GRAD } from "@/components/brand-v3/Brand";
 
-export const CTA_REGISTRO_LABEL = "Regístrate gratis";
+export const CTA_REGISTRO_LABEL = "Empieza gratis";
 export const CTA_ASISTENCIA_LABEL = "Solicita asistencia";
 export const REGISTRO_PATH = "/crear-cuenta";
 export const ASISTENCIA_URL = "/crear-cuenta?asistencia=1";
@@ -99,7 +99,7 @@ export function estiloEnlace(tam: Tam = "md", oscuro = false): CSSProperties {
   };
 }
 
-/** Botón principal: «Regístrate gratis» → /contrata. */
+/** Botón principal: «Empieza gratis» → /crear-cuenta. */
 export function CtaRegistro({
   tam = "md",
   corto = false,
@@ -109,7 +109,7 @@ export function CtaRegistro({
   texto,
 }: {
   tam?: Tam;
-  /** Texto propio del botón (el home dice «Crea tu cuenta GRATIS»). Por defecto, «Regístrate gratis». */
+  /** Texto propio del botón. Por defecto, «Empieza gratis». */
   texto?: string;
   /** Se conserva por compatibilidad: el texto ya es corto. */
   corto?: boolean;

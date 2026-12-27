@@ -20,12 +20,12 @@ test.describe("redirects a /hablar-con-ventas", () => {
 });
 
 test.describe("home", () => {
-  test("el Nav lleva «Regístrate gratis» a /crear-cuenta con la query y «Solicita asistencia» al formulario (25-dic-2026)", async ({ page }) => {
+  test("el menú lleva «Empieza gratis» a /crear-cuenta con la query, y «Solicita asistencia» queda en el pie (27-dic-2026)", async ({ page }) => {
     await page.goto("/?gclid=abc&plan=flux", { waitUntil: "domcontentloaded" });
     const registro = page.locator("header a[data-cta-registro]").first();
     // Sin `plan`: con esa clave /contrata abre el carrito de Flux.
     await expect(registro).toHaveAttribute("href", "/crear-cuenta?gclid=abc");
-    await expect(page.locator("header a[data-cta-asistencia]").first()).toHaveAttribute("href", "/crear-cuenta?asistencia=1");
+    await expect(page.locator("footer a[data-cta-asistencia]").first()).toHaveAttribute("href", "/crear-cuenta?asistencia=1");
   });
 
   test("hero del ecosistema y las dos opciones; el marketing de performance vive en /ecosistema", async ({ page }) => {

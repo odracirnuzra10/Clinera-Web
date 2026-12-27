@@ -645,7 +645,7 @@ export function MejorSoftwarePage({ ranking, pageUrl, breadcrumbLabel, parentLin
             }}
           >
             <h2
-              style={{
+              style={{ color: "#fff",
                 fontSize: 24,
                 fontWeight: 700,
                 letterSpacing: "-0.02em",

@@ -458,7 +458,7 @@ function PrensaCta() {
         />
         <div style={{ position: "relative" }}>
           <h2
-            style={{
+            style={{ color: "#fff",
               fontFamily: "Inter",
               fontSize: 30,
               fontWeight: 700,

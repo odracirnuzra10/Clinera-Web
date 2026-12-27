@@ -84,7 +84,7 @@ function DemoHero() {
           }}
         >
           La IA para clínicas estéticas{" "}
-          <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+          <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", whiteSpace: "nowrap" }}>
             en acción
           </span>
           .

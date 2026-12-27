@@ -64,7 +64,7 @@ export default function RoiSection() {
             color: "#0A0A0A",
           }}
         >
-          Crece sin <span style={{ color: "#7C3AED" }}>inflar tu planilla</span>.
+          Crece sin <span className="titulo-grad">inflar tu planilla</span>.
         </h2>
         <p
           style={{

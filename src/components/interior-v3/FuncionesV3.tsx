@@ -148,16 +148,16 @@ function Hero() {
             maxWidth: 920,
           }}
         >
-          Todo lo que hace Clinera en tu clínica estética{" "}
+          Toda tu clínica estética,{" "}
           <span
             style={{
               background: GRAD,
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
-              color: "transparent",
+              color: "transparent", whiteSpace: "nowrap",
             }}
           >
-            por ti
+            en un solo lugar
           </span>
           .
         </h1>

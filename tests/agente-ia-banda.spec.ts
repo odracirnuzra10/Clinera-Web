@@ -8,7 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const PAGINAS = [
-  // Ricardo, 7-nov-2026: la banda cierra con los dos CTA del sitio (el primero es «Regístrate gratis»).
+  // Ricardo, 7-nov-2026: la banda cierra con los dos CTA del sitio (el primero es «Empieza gratis»).
   { path: "/software-estetica", cta: /^\/crear-cuenta/ },
   { path: "/blog/mejores-software-clinicas-esteticas", cta: /^\/crear-cuenta/ },
 ];
@@ -30,7 +30,7 @@ test.describe("banda «Activa tu ecosistema»", () => {
     });
   }
 
-  test("«Regístrate gratis» conserva la query del anuncio", async ({ page }) => {
+  test("«Empieza gratis» conserva la query del anuncio", async ({ page }) => {
     await page.goto("/software-estetica?utm_source=google&gclid=abc", { waitUntil: "domcontentloaded" });
     // Tras hidratar: el servidor no conoce la query.
     await expect(page.locator("[data-agente-ia-banda] a[data-cta-registro]")).toHaveAttribute(

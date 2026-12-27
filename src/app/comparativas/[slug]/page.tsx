@@ -164,7 +164,7 @@ const competitors: Record<Slug, Competitor> = {
       "Webhooks y API pública (n8n, Make, Zapier) para conectar tus otras herramientas.",
       "Derivación automática a humano cuando la conversación lo requiere.",
       `Precios públicos desde US$ ${DESDE_USD} por profesional al mes.`,
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
       "Reducción típica de no-shows del 30% al 5-10% en el primer mes.",
     ],
     themWins: [
@@ -225,7 +225,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Soporte y onboarding",
         body:
-          "Clinera ofrece setup en menos de 1 hora, soporte en español y onboarding asistido por una persona. Reservo tiene equipo de soporte local en Chile con fama de responder bien, y es un estándar en varias redes de clínicas chilenas. Ambas empresas son sólidas en este aspecto.",
+          "En Clinera creas tu cuenta en minutos, con soporte en español y, desde Vertex, onboarding con un ejecutivo. Reservo tiene equipo de soporte local en Chile con fama de responder bien, y es un estándar en varias redes de clínicas chilenas. Ambas empresas son sólidas en este aspecto.",
       },
     ],
     faqs: [
@@ -277,7 +277,7 @@ const competitors: Record<Slug, Competitor> = {
       "Foco 100% clínico: ficha por especialidad, consentimientos, telemedicina.",
       `Planes publicados en la web (${PLANES_PROSA} al mes), sin cotización.`,
       "Integración MCP con cualquier stack existente.",
-      "Setup en menos de 1 hora y onboarding asistido por una persona.",
+      "Creas tu cuenta en minutos y, desde Vertex, tienes onboarding con un ejecutivo.",
     ],
     themWins: [
       "Escala enorme: 20.000+ negocios, 135.000+ profesionales, 100M+ citas históricas.",
@@ -337,7 +337,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Soporte y onboarding",
         body:
-          "AgendaPro tiene presencia corporativa enorme y equipo regional. Clinera apuesta por setup en menos de 1 hora y soporte en español con onboarding asistido por una persona.",
+          "AgendaPro tiene presencia corporativa enorme y equipo regional. En Clinera creas tu cuenta en minutos, con soporte en español y, desde Vertex, onboarding con un ejecutivo.",
       },
     ],
     faqs: [
@@ -393,7 +393,7 @@ const competitors: Record<Slug, Competitor> = {
       "Webhooks y API pública (n8n, Make, Zapier) para conectar tus otras herramientas.",
       "Precios públicos: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes.",
       "Contratación self-service sin cotización telefónica.",
-      "Setup en menos de 1 hora.",
+      "Creas tu cuenta en minutos.",
       "Derivación automática a humano con trazabilidad completa.",
     ],
     themWins: [
@@ -454,7 +454,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Soporte y onboarding",
         body:
-          "Medilink se pitchea como no-contrato, actualizaciones gratis y soporte local. Clinera ofrece setup en menos de 1 hora y onboarding asistido por una persona. Los dos son sólidos en este frente — la diferencia está en el modelo comercial (Medilink: contacto y cotización; Clinera: autoservicio con activación instantánea).",
+          "Medilink se pitchea como no-contrato, actualizaciones gratis y soporte local. En Clinera creas tu cuenta en minutos y, desde Vertex, tienes onboarding con un ejecutivo. Los dos son sólidos en este frente — la diferencia está en el modelo comercial (Medilink: contacto y cotización; Clinera: autoservicio con activación instantánea).",
       },
     ],
     faqs: [
@@ -580,7 +580,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Es difícil pasar de manual a Clinera?",
-        a: "No. Setup en menos de 1 hora, sin programador. Conectas WhatsApp, cargas tus servicios y horarios, y AURA empieza a responder. Si tienes datos en Excel, los subimos nosotros.",
+        a: "No. Creas tu cuenta en minutos, sin programador. Conectas WhatsApp, cargas tus servicios y horarios, y AURA empieza a responder. Si tienes datos en Excel, los subimos nosotros.",
       },
       {
         q: "¿Y si mi volumen es muy bajo? ¿Me sirve igual?",
@@ -616,7 +616,7 @@ const competitors: Record<Slug, Competitor> = {
       "Memoria contextual entre conversaciones (LangChain).",
       "Difusiones masivas de WhatsApp marketing desde el panel.",
       `Precios públicos desde US$ ${DESDE_USD} por profesional al mes.`,
-      "Setup en menos de 1 hora.",
+      "Creas tu cuenta en minutos.",
     ],
     themWins: [
       "Líder absoluto en dental LATAM con 15.000+ clientes — la marca y la confianza están consolidadas.",
@@ -672,7 +672,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y transparencia",
         body:
-          "Dentalink no publica precios — atiende por demo o cotización. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; con onboarding dedicado con un ejecutivo humano — operando el mismo día.",
+          "Dentalink no publica precios — atiende por demo o cotización. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; desde Vertex, con onboarding con un ejecutivo.",
       },
     ],
     faqs: [
@@ -719,7 +719,7 @@ const competitors: Record<Slug, Competitor> = {
       "Difusiones masivas de WhatsApp marketing desde el panel.",
       "Derivación automática a humano cuando la conversación lo requiere.",
       "Cobertura LATAM: CL, PE, CO, MX, AR, EC, UY, CR, PA.",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
     ],
     themWins: [
       "Telemedicina certificada por Fonasa — diferenciador fuerte para clínicas médicas chilenas.",
@@ -815,7 +815,7 @@ const competitors: Record<Slug, Competitor> = {
       "AURA: agente IA conversacional autónomo que cierra agendamientos por WhatsApp 24/7 (Medifolios tiene chatbot de tareas específicas, no agente).",
       "Coexistencia con WhatsApp Business — opera en el mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
       "Precios públicos en USD; migración ágil asistida por ingeniero (PMA).",
       "Memoria contextual LangChain entre conversaciones.",
       "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
@@ -832,7 +832,6 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Coexistencia con WhatsApp Business (mismo número)", clinera: "yes", them: "no", clineraHighlight: true },
       { feature: "Atribución de ventas a campañas Meta/Google", clinera: "yes", them: "no", clineraHighlight: true },
       { feature: "Memoria contextual entre conversaciones (LangChain)", clinera: "yes", them: "no", clineraHighlight: true },
-      { feature: "Setup en menos de 1 hora", clinera: "yes", them: "no" },
       { feature: "RIPS automáticos", clinera: "no", them: "yes" },
       { feature: "Facturación electrónica DIAN", clinera: "no", them: "yes" },
       { feature: "Módulo IPS alta complejidad", clinera: "partial", them: "yes" },
@@ -854,7 +853,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Precio y modelo comercial",
         body:
-          "Medifolios publica precios en COP con modelo anual decreciente: año 1 más caro (incluye onboarding), año 2+ baja considerablemente. Consultorio: $1.670.000 año 1 / $840.000 año 2+ (~USD 35/USD 17/mes). Clinera publica precios en USD con modelo mensual: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Incluye onboarding dedicado con un ejecutivo humano — operando el mismo día. Para clínicas que recién arrancan en digital, Medifolios año 1 es más caro upfront pero año 2+ se vuelve más barato. Clinera es predecible mes a mes sin compromiso.",
+          "Medifolios publica precios en COP con modelo anual decreciente: año 1 más caro (incluye onboarding), año 2+ baja considerablemente. Consultorio: $1.670.000 año 1 / $840.000 año 2+ (~USD 35/USD 17/mes). Clinera publica precios en USD con modelo mensual: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes. Vertex incluye onboarding con un ejecutivo. Para clínicas que recién arrancan en digital, Medifolios año 1 es más caro upfront pero año 2+ se vuelve más barato. Clinera es predecible mes a mes sin compromiso.",
       },
       {
         title: "Cómo decidir entre Medifolios y Clinera",
@@ -899,7 +898,7 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
       "Precios públicos en USD; migración ágil asistida por ingeniero (PMA).",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
     ],
     themWins: [
       "Colombiano nativo, RIPS y DIAN nativos sin parches.",
@@ -980,7 +979,7 @@ const competitors: Record<Slug, Competitor> = {
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
       "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
-      "Setup en menos de 1 hora, sin programador.",
+      "Creas tu cuenta en minutos, sin programador.",
       "Foco multi-vertical (dental, médico, estético, fisio, etc) sin sesgos.",
     ],
     themWins: [
@@ -1001,7 +1000,6 @@ const competitors: Record<Slug, Competitor> = {
       { feature: "Ficha clínica digital", clinera: "yes", them: "yes" },
       { feature: "Multi-vertical (dental, médico, estética)", clinera: "yes", them: "yes" },
       { feature: "Cobertura LATAM", clinera: "yes", them: "yes", themNote: "20+ países" },
-      { feature: "Setup en menos de 1 hora", clinera: "yes", them: "yes" },
       { feature: "Precios públicos", clinera: "yes", them: "yes" },
       { feature: "Plan desde", clinera: `Gratis; pagado, US$ ${DESDE_USD} por profesional`, them: "USD 0 (gratis) / USD 19/mes" },
       { feature: "Permanencia", clinera: "no", them: "no" },
@@ -1963,7 +1961,7 @@ export default async function ComparativaPage({
                 <span className="gt-neon">hoy</span>
               </h2>
               <p className="cta-final-dark__sub">
-                Onboarding asistido. Operando el mismo día. Simple.
+                Crea tu cuenta gratis y parte con tu agenda.
               </p>
               <div className="cta-final-dark__actions">
                 <CtaRegistro className="cta-final-dark__primary" />

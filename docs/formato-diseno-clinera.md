@@ -18,7 +18,10 @@ formato de referencia para páginas, landings y piezas de redes de Clinera. Se u
   - En posts, láminas y otras piezas: grosor 2,2 % del ancho de la pieza y radio 1,6 %.
 - Todas las páginas con marco usan Plus Jakarta Sans en los títulos (regla en `Marco.css`).
 - Interletrado con tildes: más cerrado que −0,01 em, la l y la í de «clínica» se ven montadas. Vale para todos los títulos.
-- Botón principal en píldora con el degradado y chip «GRATIS». Secundario blanco con borde.
+- Botón principal en píldora con el degradado; dice «Empieza gratis» en todo el sitio (`CtaPar.tsx`). Secundario blanco con borde.
+- Un solo encabezado para todas las páginas, el de la portada: Software, Planes, Blog, «Iniciar sesión» y «Empieza gratis».
+  «Solicita asistencia» va en el titular, en el menú del celular y en el pie, nunca en la barra.
+- La palabra destacada de un título usa la clase `titulo-grad` (o el mismo degradado), nunca un color plano.
 
 ## Lo que tomamos de heymark.ai
 1. **Trazo a mano que se dibuja solo**: un círculo con el degradado alrededor de la palabra clave del titular (SVG

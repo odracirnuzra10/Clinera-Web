@@ -423,7 +423,7 @@ function DownloadBand() {
         />
         <div style={{ position: "relative", display: "flex", gap: 40, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
           <div style={{ maxWidth: 460 }}>
-            <h2 style={{ fontFamily: "Inter", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "0 0 12px" }}>
+            <h2 style={{ color: "#fff", fontFamily: "Inter", fontSize: 32, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.1, margin: "0 0 12px" }}>
               Descarga Clinera 2.0
             </h2>
             <p style={{ fontFamily: "Inter", fontSize: 16.5, lineHeight: 1.6, color: "rgba(255,255,255,.72)", margin: "0 0 24px" }}>

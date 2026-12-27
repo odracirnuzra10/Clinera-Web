@@ -524,7 +524,7 @@ function FinalCta() {
         style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}
       >
         <h2
-          style={{
+          style={{ color: "#fff",
             fontSize: "clamp(24px, 3vw, 32px)",
             fontWeight: 700,
             letterSpacing: "-0.02em",

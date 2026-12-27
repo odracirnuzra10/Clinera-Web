@@ -15,7 +15,7 @@ export default function HeroEquipo() {
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
           <h1 id="empleado-digital-hero" className={styles.heroH1}>
-            Suma agentes de IA a tu <span style={{ color: "#7C3AED" }}>clínica estética</span>.
+            Suma agentes de IA a tu <span className="titulo-grad">clínica estética</span>.
           </h1>
 
           <p className={styles.heroSub}>

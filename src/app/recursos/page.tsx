@@ -211,6 +211,7 @@ export default function RecursosIndexPage() {
                       letterSpacing: "-0.02em",
                       margin: "0 0 8px",
                       lineHeight: 1.2,
+                      color: "#fff",
                     }}
                   >
                     ¿Cuánto pierde tu clínica por no-shows?

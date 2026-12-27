@@ -298,7 +298,7 @@ export default function RoiCalculator() {
           }}
         >
           <h2
-            style={{
+            style={{ color: "#fff",
               fontFamily: "Inter, system-ui, sans-serif",
               fontSize: 22,
               fontWeight: 700,

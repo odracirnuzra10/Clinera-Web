@@ -13,9 +13,9 @@
 .nav-v3[data-bajo] {
   box-shadow: 0 1px 0 #eeecea, 0 10px 24px -22px rgba(20, 12, 60, 0.45);
 }
-.nav-v3[data-simple],
-.nav-v3[data-simple] a,
-.nav-v3[data-simple] nav {
+.nav-v3,
+.nav-v3 a,
+.nav-v3 nav {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif !important;
 }
 .nav-v3 [data-cta-registro] {
@@ -147,7 +147,6 @@
   border-bottom: 1px solid #f3f2f0;
 }
 @media (max-width: 980px) {
-  .nav-v3-top, .nav-v3-top-wrap { display: none !important; }
   .nav-v3-links { display: none !important; }
   .nav-v3-actions { display: none !important; }
   .nav-v3-burger { display: inline-flex; }

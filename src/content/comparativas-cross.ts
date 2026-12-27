@@ -173,7 +173,6 @@ export const cruzadas: Record<string, Cruzada> = {
       { feature: "Atribución de ventas a campañas", A: "partial", B: "no", clinera: "yes" },
       { feature: "Difusiones masivas WhatsApp", A: "partial", B: "partial", clinera: "yes" },
       { feature: "Precios públicos en web", A: "yes", B: "no", clinera: "yes" },
-      { feature: "Setup en menos de 1 hora", A: "yes", B: "no", clinera: "yes" },
       { feature: "Plan inicial USD/mes", A: "$19/usuario", B: "consultar", clinera: "Gratis; Lux $15 y Vertex $29 por profesional" },
     ],
     dimensions: [
@@ -195,7 +194,7 @@ export const cruzadas: Record<string, Cruzada> = {
       {
         title: "Precio y transparencia",
         body:
-          "AgendaPro publica USD 19/usuario/mes. Medilink no publica precios — atiende por demo/cotización. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; con onboarding dedicado con un ejecutivo humano — operando el mismo día.",
+          "AgendaPro publica USD 19/usuario/mes. Medilink no publica precios — atiende por demo/cotización. Clinera publica Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; desde Vertex, con onboarding con un ejecutivo.",
       },
     ],
     faqs: [
@@ -647,7 +646,7 @@ cruzadas["dentalink-vs-reservo"] = {
     {
       title: "Precio y transparencia",
       body:
-        "Ni Dentalink ni Reservo publican precios — atienden por demo o cotización. Clinera publica sus precios: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; con onboarding dedicado con un ejecutivo humano — operando el mismo día.",
+        "Ni Dentalink ni Reservo publican precios — atienden por demo o cotización. Clinera publica sus precios: Gratis para un profesional, Lux US$ 15 y Vertex US$ 29 por profesional al mes; desde Vertex, con onboarding con un ejecutivo.",
     },
   ],
   faqs: [

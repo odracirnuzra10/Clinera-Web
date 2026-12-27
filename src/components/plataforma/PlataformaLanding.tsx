@@ -33,7 +33,7 @@ const MIGRATION_STEPS = [
 export const FAQ = [
   {
     q: "¿Se integra con Reservo, AgendaPro o Medilink?",
-    a: "No. Clinera opera sobre su propia agenda, ficha clínica y módulo de pagos — por eso migramos tus datos en el onboarding en vez de sincronizar dos sistemas. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier): lo vemos contigo en la videollamada.",
+    a: "No. Clinera opera sobre su propia agenda, ficha clínica y módulo de pagos — por eso migramos tus datos en el onboarding en vez de sincronizar dos sistemas. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier).",
   },
   {
     q: "¿Qué pasa con el software que usamos hoy y cómo validan la migración?",
@@ -41,7 +41,7 @@ export const FAQ = [
   },
   {
     q: "¿Cuánto demora la implementación y cuánto cuesta?",
-    a: "Depende del volumen de datos, las sedes y las integraciones; el alcance y el calendario quedan definidos antes de comenzar. El onboarding lo hace un ejecutivo humano dedicado, incluido en las dos opciones.",
+    a: "Depende del volumen de datos, las sedes y las integraciones; el alcance y el calendario quedan definidos antes de comenzar. Vertex incluye onboarding con un ejecutivo; para clínicas grandes, la migración de datos es asistida.",
   },
   {
     q: "¿Cómo protegen los datos de los pacientes?",
@@ -263,9 +263,9 @@ function FinalCta() {
         <div className={styles.finalMeta}>
           <span>Desde US$ 15 por profesional al mes</span>
           <i />
-          <span>Onboarding dedicado con un ejecutivo humano</span>
+          <span>Onboarding con un ejecutivo desde Vertex</span>
           <i />
-          <span>Migración gestionada</span>
+          <span>Migración asistida en clínicas grandes</span>
         </div>
       </div>
     </section>
