@@ -24,7 +24,7 @@ const PARTNERS = [
 ];
 
 const MIGRATION_STEPS = [
-  { number: "01", title: "Migramos", copy: "Pacientes, agendas y datos históricos desde tu sistema actual." },
+  { number: "01", title: "Importas", copy: "Pacientes y tratamientos desde una planilla. En clínicas grandes, la migración es asistida." },
   { number: "02", title: "Configuramos", copy: "Sedes, roles, precios, protocolos y automatizaciones." },
   { number: "03", title: "Capacitamos", copy: "Al equipo operativo y a quienes necesitan control gerencial." },
   { number: "04", title: "Entregamos", copy: "Validamos contigo y activamos una operación lista para trabajar." },
@@ -33,11 +33,11 @@ const MIGRATION_STEPS = [
 export const FAQ = [
   {
     q: "¿Se integra con Reservo, AgendaPro o Medilink?",
-    a: "No. Clinera opera sobre su propia agenda, ficha clínica y módulo de pagos — por eso migramos tus datos en el onboarding en vez de sincronizar dos sistemas. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier).",
+    a: "No. Clinera opera sobre su propia agenda, ficha clínica y módulo de pagos — por eso importas tus pacientes y tratamientos desde una planilla en vez de sincronizar dos sistemas. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier).",
   },
   {
     q: "¿Qué pasa con el software que usamos hoy y cómo validan la migración?",
-    a: "Revisamos tu sistema actual y definimos qué se migra antes de intervenir la operación. Mapeamos los datos, hacemos controles de integridad y validamos contigo las excepciones antes de la entrega.",
+    a: "Importas tus pacientes y tratamientos desde una planilla. En clínicas grandes, revisamos tu sistema actual y definimos qué se migra antes de intervenir la operación. Mapeamos los datos, hacemos controles de integridad y validamos contigo las excepciones antes de la entrega.",
   },
   {
     q: "¿Cuánto demora la implementación y cuánto cuesta?",
@@ -80,7 +80,7 @@ function Hero() {
             enterprise de las clínicas grandes al alcance de la tuya.
           </strong>
           <p>
-            Migramos tus datos, configuramos la operación y capacitamos a tu equipo.
+            Importa tus pacientes y tratamientos desde una planilla. En clínicas grandes, te asistimos con la migración.
           </p>
           <div className={styles.heroActions}>
             {/* Ricardo, 4-nov-2026: los dos CTA del sitio. */}
@@ -185,7 +185,7 @@ function Migration() {
           </div>
           <div>
             <p>
-              Nos hacemos cargo del cambio: migración validada, configuración, capacitación y entrega con
+              Importas tus pacientes y tratamientos desde una planilla. En clínicas grandes, la migración es asistida, con
               interrupción mínima.
             </p>
             <Link href="/migracion" className={styles.textLink}>Ver proceso de migración <Arrow /></Link>

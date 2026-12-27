@@ -328,7 +328,7 @@ export const PLANES2_FAQ = [
   },
   {
     q: "¿Se integra con mi software de agenda actual?",
-    a: "No. Clinera opera sobre su propia agenda, sus fichas clínicas y su módulo de pagos. En el onboarding migramos tus datos.",
+    a: "No. Clinera opera sobre su propia agenda, sus fichas clínicas y su módulo de pagos. Importas tus pacientes y tratamientos desde una planilla.",
   },
   {
     q: "¿Qué pasó con las llamadas con IA (CAMILA) y la fiscalización (LIA)?",

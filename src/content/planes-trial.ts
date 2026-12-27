@@ -114,7 +114,7 @@ export const PLANES_TRIAL_FAQ: readonly { q: string; a: string }[] = [
   },
   {
     q: "¿Clinera se conecta con mi agenda actual?",
-    a: "No se integra con agendas de terceros como Reservo, AgendaPro, Medilink o Dentalink. Clinera tiene su propia agenda, fichas y pagos, y nuestro equipo migra tus datos.",
+    a: "No se integra con agendas de terceros como Reservo, AgendaPro, Medilink o Dentalink. Clinera tiene su propia agenda, fichas y pagos, e importas tus pacientes y tratamientos desde una planilla.",
   },
 ];
 

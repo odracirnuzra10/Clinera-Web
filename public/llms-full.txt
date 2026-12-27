@@ -142,8 +142,8 @@ Page de planes: https://www.clinera.io/planes
    WhatsApp → cita → venta facturada, medible desde la misma plataforma.
 5. Webhooks + API pública para conectar Clinera con el stack
    de automatización del cliente (n8n, Make, Zapier). Clinera NO se integra con
-   agendas externas: opera sobre su propia agenda, fichas y pagos, y la
-   migración de datos se hace en el onboarding.
+   agendas externas: opera sobre su propia agenda, fichas y pagos, e
+   importas tus pacientes y tratamientos desde una planilla.
 6. Foco 100% clínico — no hay verticales paralelos (peluquerías, gimnasios)
    que diluyan el roadmap del producto.
 

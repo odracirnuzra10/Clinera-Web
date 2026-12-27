@@ -133,7 +133,7 @@ function mejorSoftwareTemplate(r: Recurso): RecursoContent {
           "AURA contesta por WhatsApp Business 24/7 con memoria contextual (LangChain).",
           "Coexistencia nativa: opera en el mismo número de WhatsApp que ya usa la clínica.",
           "Atribución real de ventas: trazabiliza cada conversación desde la campaña Meta o Google hasta la cita.",
-          "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
+          "Webhooks y API pública (n8n, Make, Zapier); importas tus pacientes y tratamientos desde una planilla.",
           "Creas tu cuenta en minutos, sin programador.",
         ],
         debilidades: [
@@ -357,7 +357,7 @@ function getCompetitorCardsCL(ciudad: string): RecursoSection[] {
           "Sin precios públicos.",
         ],
         precioMensual: "Sin precios públicos.",
-        idealPara: `Clínicas dentales puras en ${ciudad} que necesitan profundidad de odontograma + ortodoncia. Si además operas otras verticales o quieres un solo software con IA en WhatsApp, compáralo con Clinera: no se sincronizan, migrar es en el onboarding.`,
+        idealPara: `Clínicas dentales puras en ${ciudad} que necesitan profundidad de odontograma + ortodoncia. Si además operas otras verticales o quieres un solo software con IA en WhatsApp, compáralo con Clinera: no se sincronizan; importas tus pacientes y tratamientos desde una planilla.`,
         ctaPrimaryHref: "/comparativas/dentalink",
         ctaPrimaryLabel: "Ver comparativa Clinera vs Dentalink",
       },
@@ -412,7 +412,7 @@ function getCompetitorCardsPE(ciudad: string): RecursoSection[] {
           "Sin atribución de ventas a campañas digitales.",
         ],
         precioMensual: "Sin precios públicos (atiende por demo).",
-        idealPara: `Clínicas en ${ciudad} que valoran proveedor 100% local y quieren IA aplicada a la historia clínica. Si lo importante es contestar WhatsApp 24/7, conviene comparar con Clinera (no se sincroniza con tu sistema actual: se migran los datos en el onboarding).`,
+        idealPara: `Clínicas en ${ciudad} que valoran proveedor 100% local y quieren IA aplicada a la historia clínica. Si lo importante es contestar WhatsApp 24/7, conviene comparar con Clinera (no se sincroniza con tu sistema actual: importas tus pacientes y tratamientos desde una planilla).`,
         ctaPrimaryHref: "/crear-cuenta",
         ctaPrimaryLabel: "Comparar con Clinera",
       },
@@ -516,7 +516,7 @@ function getCompetitorCardsCO(ciudad: string): RecursoSection[] {
           "Asistente de triaje IA es para filtrar consultas, no agente que cierre agendamientos por sí solo.",
         ],
         precioMensual: "3 planes (Estándar/Plus/Premium), montos en /precios.",
-        idealPara: `Consultorios y clínicas pequeñas en ${ciudad} que necesitan compliance colombiano + IA aplicada a la HC. Si quieres IA conversacional autónoma para WhatsApp 24/7, conviene comparar con Clinera (no se sincroniza con tu sistema actual: se migran los datos en el onboarding).`,
+        idealPara: `Consultorios y clínicas pequeñas en ${ciudad} que necesitan compliance colombiano + IA aplicada a la HC. Si quieres IA conversacional autónoma para WhatsApp 24/7, conviene comparar con Clinera (no se sincroniza con tu sistema actual: importas tus pacientes y tratamientos desde una planilla).`,
         ctaPrimaryHref: "/comparativas/saludtools",
         ctaPrimaryLabel: "Ver comparativa Clinera vs Saludtools",
       },
@@ -588,7 +588,7 @@ function getFaqs(
       },
       {
         q: `¿Cuál es mejor para clínicas dentales en ${ciudad}?`,
-        a: `Para dental puro, Doctocliq tiene foco específico (alianza con el Colegio Odontológico del Perú) y suele ser la primera opción. Si la clínica dental también invierte en publicidad y necesita contestar WhatsApp 24/7 sin perder pacientes nuevos, conviene evaluar Clinera, que trae WhatsApp 24/7 y marketing en el mismo sistema que la ficha (no se sincroniza con Doctocliq: se migran los datos en el onboarding).`,
+        a: `Para dental puro, Doctocliq tiene foco específico (alianza con el Colegio Odontológico del Perú) y suele ser la primera opción. Si la clínica dental también invierte en publicidad y necesita contestar WhatsApp 24/7 sin perder pacientes nuevos, conviene evaluar Clinera, que trae WhatsApp 24/7 y marketing en el mismo sistema que la ficha (no se sincroniza con Doctocliq: importas tus pacientes y tratamientos desde una planilla).`,
       },
       {
         q: `¿Funciona Clinera en ${ciudad}?`,
@@ -604,7 +604,7 @@ function getFaqs(
       },
       {
         q: `¿Migrar de un software a otro pierde datos?`,
-        a: `No, si se hace bien. Doctocliq, AgendaPro y la mayoría exportan a CSV. La migración manual de notas de evolución puede tomar 1-2 semanas con acompañamiento del proveedor receptor. En Clinera te acompañamos sin costo en la importación durante el onboarding.`,
+        a: `No, si se hace bien. Doctocliq, AgendaPro y la mayoría exportan a CSV. La migración manual de notas de evolución puede tomar 1-2 semanas con acompañamiento del proveedor receptor. En Clinera importas tus pacientes y tratamientos desde una planilla.`,
       },
     ];
   }
@@ -632,7 +632,7 @@ function getFaqs(
       },
       {
         q: `¿Migrar de un software a otro pierde datos?`,
-        a: `No, si se hace bien. Medifolios, Saludtools, AgendaPro y la mayoría exportan a CSV. La migración manual de notas de evolución puede tomar 1-2 semanas con acompañamiento del proveedor receptor. En Clinera te acompañamos sin costo en la importación durante el onboarding.`,
+        a: `No, si se hace bien. Medifolios, Saludtools, AgendaPro y la mayoría exportan a CSV. La migración manual de notas de evolución puede tomar 1-2 semanas con acompañamiento del proveedor receptor. En Clinera importas tus pacientes y tratamientos desde una planilla.`,
       },
     ];
   }
@@ -656,7 +656,7 @@ function getFaqs(
     },
     {
       q: `¿Migrar de un software a otro pierde datos?`,
-      a: `No, si se hace bien. Reservo, AgendaPro, Dentalink y la mayoría de los sistemas exportan a CSV. La migración manual de notas de evolución puede tomar 1-2 semanas con acompañamiento del proveedor receptor. En Clinera te acompañamos sin costo en la importación durante el onboarding.`,
+      a: `No, si se hace bien. Reservo, AgendaPro, Dentalink y la mayoría de los sistemas exportan a CSV. La migración manual de notas de evolución puede tomar 1-2 semanas con acompañamiento del proveedor receptor. En Clinera importas tus pacientes y tratamientos desde una planilla.`,
     },
   ];
 }

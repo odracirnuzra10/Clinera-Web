@@ -131,7 +131,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Tengo que elegir solo uno?",
-        a: "Sí, es uno u otro. Clinera no se sincroniza con AgendaPro ni con Reservo: opera sobre su propia agenda, ficha y pagos, y migramos tus datos en el onboarding. Si ya invertiste mucho tiempo en tu sistema actual, compara con calma qué te falta hoy: WhatsApp 24/7 con IA y atribución de marketing son lo que Clinera trae en el mismo sistema.",
+        a: "Sí, es uno u otro. Clinera no se sincroniza con AgendaPro ni con Reservo: opera sobre su propia agenda, ficha y pagos, e importas tus pacientes y tratamientos desde una planilla. Si ya invertiste mucho tiempo en tu sistema actual, compara con calma qué te falta hoy: WhatsApp 24/7 con IA y atribución de marketing son lo que Clinera trae en el mismo sistema.",
       },
     ],
     publishedAt: "2026-04-25",
@@ -307,7 +307,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Puedo usar Clinera sin migrar de Reservo o Medilink?",
-        a: "No. Clinera no se sincroniza con Reservo, Medilink ni otras agendas de terceros: opera sobre su propia agenda, ficha y pagos. Migramos tus pacientes, fichas y agenda en el onboarding, incluso si tienes mucha data en tu software actual.",
+        a: "No. Clinera no se sincroniza con Reservo, Medilink ni otras agendas de terceros: opera sobre su propia agenda, ficha y pagos. Importas tus pacientes y tratamientos desde una planilla; en clínicas grandes, la migración de datos es asistida.",
       },
     ],
     publishedAt: "2026-04-25",
@@ -397,7 +397,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Puedo combinar AgendaPro o Doctocliq con Clinera?",
-        a: "No. Clinera no se sincroniza con AgendaPro ni con Doctocliq: opera sobre su propia agenda, ficha y pagos. Para usar AURA y la analítica de campañas, migras tus datos con acompañamiento en el onboarding.",
+        a: "No. Clinera no se sincroniza con AgendaPro ni con Doctocliq: opera sobre su propia agenda, ficha y pagos. Para usar AURA y la analítica de campañas, importas tus pacientes y tratamientos desde una planilla.",
       },
     ],
     publishedAt: "2026-04-25",
@@ -487,7 +487,7 @@ export const cruzadas: Record<string, Cruzada> = {
       },
       {
         q: "¿Puedo combinar Reservo o Doctocliq con Clinera?",
-        a: "No. Clinera no se sincroniza con Reservo ni con Doctocliq: opera sobre su propia agenda, ficha y pagos. Usar Clinera implica migrar tus datos, algo que hacemos en el onboarding.",
+        a: "No. Clinera no se sincroniza con Reservo ni con Doctocliq: opera sobre su propia agenda, ficha y pagos. Para usar Clinera, importas tus pacientes y tratamientos desde una planilla.",
       },
     ],
     publishedAt: "2026-04-25",
@@ -601,7 +601,7 @@ cruzadas["dentalink-vs-reservo"] = {
     A: "Dentalink es mejor si tu clínica es 100% dental y necesitas odontograma + ortodoncia + análisis IA de RX con la profundidad del líder vertical.",
     B: "Reservo es mejor si tu clínica mezcla dental con otras especialidades médicas y necesitas DTE chileno con ficha clínica multi-especialidad.",
     clinera:
-      "Clinera es mejor si tu cuello de botella son los WhatsApps sin responder. AURA atiende 24/7 sobre la propia agenda y ficha de Clinera; migramos tus datos en el onboarding.",
+      "Clinera es mejor si tu cuello de botella son los WhatsApps sin responder. AURA atiende 24/7 sobre la propia agenda y ficha de Clinera; importas tus pacientes y tratamientos desde una planilla.",
   },
   table: [
     { feature: "IA conversacional WhatsApp 24/7 (paciente real)", A: "yes", B: "no", clinera: "yes" },
@@ -664,7 +664,7 @@ cruzadas["dentalink-vs-reservo"] = {
     },
     {
       q: "¿Se puede usar Clinera con Dentalink o Reservo al mismo tiempo?",
-      a: "No. Clinera no se sincroniza con Dentalink ni con Reservo: opera sobre su propia agenda, ficha y pagos. Usar Clinera implica migrar tus datos (lo hacemos en el onboarding); no se usan en paralelo.",
+      a: "No. Clinera no se sincroniza con Dentalink ni con Reservo: opera sobre su propia agenda, ficha y pagos. Para usar Clinera, importas tus pacientes y tratamientos desde una planilla; no se usan en paralelo.",
     },
     {
       q: "¿Cuál es más caro?",
@@ -759,7 +759,7 @@ cruzadas["sacmed-vs-medilink"] = {
     },
     {
       q: "¿Puedo combinar Sacmed (telemedicina) + Clinera (WhatsApp)?",
-      a: "No. Clinera no se sincroniza con Sacmed: opera sobre su propia agenda, ficha y pagos. Si la telemedicina Fonasa y la receta QR son indispensables hoy, Sacmed las cubre; si lo es WhatsApp 24/7 con IA, Clinera, migrando tus datos en el onboarding.",
+      a: "No. Clinera no se sincroniza con Sacmed: opera sobre su propia agenda, ficha y pagos. Si la telemedicina Fonasa y la receta QR son indispensables hoy, Sacmed las cubre; si lo es WhatsApp 24/7 con IA, Clinera, donde importas tus pacientes y tratamientos desde una planilla.",
     },
   ],
   publishedAt: "2026-04-25",
@@ -782,7 +782,7 @@ cruzadas["dentalink-vs-sacmed"] = {
     A: "Dentalink es mejor si tu clínica es 100% odontológica — odontograma, periodontograma, ortodoncia y análisis IA de RX dentales.",
     B: "Sacmed es mejor si tu clínica es médica general (no dental) y necesitas telemedicina certificada por Fonasa con receta QR.",
     clinera:
-      "Clinera es mejor si tu clínica atiende dental + médico + estética (multi-vertical) o quieres IA WhatsApp 24/7 en el mismo sistema que la agenda y la ficha (migramos tus datos en el onboarding).",
+      "Clinera es mejor si tu clínica atiende dental + médico + estética (multi-vertical) o quieres IA WhatsApp 24/7 en el mismo sistema que la agenda y la ficha (importas tus pacientes y tratamientos desde una planilla).",
   },
   table: [
     { feature: "IA conversacional WhatsApp 24/7", A: "yes", B: "no", clinera: "yes" },
