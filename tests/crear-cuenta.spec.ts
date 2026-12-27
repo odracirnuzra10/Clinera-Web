@@ -303,6 +303,26 @@ test("la pantalla de la demo va en negro y las demás en blanco", async ({ page 
   expect(await fondo()).not.toContain("rgb(0, 0, 0)");
 });
 
+test("la demo parte en silencio, el botón le pone sonido sin reiniciar la espera y se calla al seguir", async ({ page }) => {
+  await page.route("**/api/registro-iniciado", (r) => r.fulfill({ json: { ok: true, codigo: "abc_123" } }));
+  await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+  await page.locator("[data-registro-sin-sitio]").click();
+  await dejarDatos(page);
+  const video = page.locator("[data-registro-demo]");
+  const sonido = page.locator("[data-registro-demo-sonido]");
+  const resta = async () => Number((await page.locator("[data-registro-demo-seguir]").innerText()).match(/\d+/)?.[0] ?? 0);
+  await expect(sonido).toHaveText("Activar sonido");
+  expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+  await expect.poll(resta).toBeLessThan(17);
+  await sonido.click();
+  await expect(sonido).toHaveAccessibleName("Silenciar");
+  expect(await video.evaluate((v: HTMLVideoElement) => !v.muted && v.currentTime < 3)).toBe(true);
+  expect(await resta()).toBeLessThan(17);
+  const elemento = await video.elementHandle();
+  await verDemo(page);
+  expect(await elemento!.evaluate((v) => (v as HTMLVideoElement).paused)).toBe(true);
+});
+
 test("en el celular cada pantalla cabe sin bajar, con lo legal a la vista en la primera", async ({ page }) => {
   await page.route("**/api/registro-iniciado", (r) => r.fulfill({ json: { ok: true, codigo: "abc_123" } }));
   for (const [width, height] of [[360, 560], [375, 553], [390, 664], [440, 757]]) {

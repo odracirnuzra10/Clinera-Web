@@ -15,7 +15,7 @@ export const PASOS_WEB = 3;
 export const DEMO_INICIO = {
   segundos: 20,
   obligatoria: true,
-  descripcion: "Demo sin sonido de 20 segundos. Escribes el sitio de tu clínica, ves cómo se vería tu agenda, conectas tus canales, configuras tus tratamientos y, con el plan Vertex, las instrucciones de tu agente. Al final llega un mensaje y la cita queda agendada.",
+  descripcion: "Demo de 20 segundos. Escribes el sitio de tu clínica, ves cómo se vería tu agenda, conectas tus canales, configuras tus tratamientos y, con el plan Vertex, las instrucciones de tu agente. Al final llega un mensaje y la cita queda agendada.",
 } as const;
 
 /** Las dos salidas del último paso (Ricardo, 25-dic-2026): cuenta gratis, el botón, o asistencia, un enlace.  */
