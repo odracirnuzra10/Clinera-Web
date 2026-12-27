@@ -757,7 +757,7 @@ function Body() {
             </tr>
             <tr>
               <td>Plantillas por especialidad</td>
-              <td>Dental, estética, médica general, kinesiología — no template único</td>
+              <td>Facial, corporal o la que uses — no template único</td>
             </tr>
             <tr>
               <td>Adjuntos (fotos, exámenes)</td>

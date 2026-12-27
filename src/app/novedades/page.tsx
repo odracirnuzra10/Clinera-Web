@@ -10,7 +10,7 @@ import { allPosts, getAllTags } from "@/content/posts";
 export const metadata: Metadata = {
   title: "Blog y novedades — Clinera",
   description:
-    "Lo nuevo de Clinera: estudios técnicos, guías de WhatsApp Business + IA, casos reales de clínicas LATAM y operaciones para clínicas médicas y estéticas.",
+    "Lo nuevo de Clinera: estudios técnicos, guías de WhatsApp Business + IA, casos reales y operaciones para clínicas estéticas de LATAM.",
   alternates: { canonical: "https://www.clinera.io/novedades" },
   openGraph: {
     type: "website",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Blog y novedades — Clinera",
-    description: "Estudios, guías y casos reales para clínicas LATAM.",
+    description: "Estudios, guías y casos reales para clínicas estéticas de LATAM.",
     images: ["/images/og-banner.png"],
   },
 };
@@ -79,7 +79,7 @@ export default async function NovedadesPage({
     name: "Blog Clinera",
     url: "https://www.clinera.io/novedades",
     description:
-      "Estudios técnicos, guías de WhatsApp + IA, casos reales y operaciones para clínicas LATAM.",
+      "Estudios técnicos, guías de WhatsApp + IA, casos reales y operaciones para clínicas estéticas de LATAM.",
     publisher: { "@id": "https://clinera.io/#organization" },
     blogPost: filtered.slice(0, 12).map((p) => ({
       "@type": "BlogPosting",

@@ -88,7 +88,7 @@ function DemoHero() {
             color: "#0A0A0A",
           }}
         >
-          Software médico con IA y agente IA para clínicas{" "}
+          La IA para clínicas estéticas{" "}
           <span style={{ background: GRAD, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
             en acción
           </span>
@@ -144,7 +144,7 @@ function VideoSection() {
               maxWidth: 760,
             }}
           >
-            Revisa cómo Clinera.io funciona como software médico con IA para clínicas, automatizando el agendamiento por WhatsApp, la gestión clínica y la atención comercial desde una sola plataforma.
+            Revisa cómo Clinera.io funciona en una clínica estética: agenda por WhatsApp, fichas y seguimiento de cada persona, desde una sola plataforma.
           </p>
         </div>
         <div
@@ -171,7 +171,7 @@ function VideoSection() {
             textAlign: "center",
           }}
         >
-          Este agente IA para clínicas ayuda a centros médicos, dentales y estéticos en LATAM a responder más rápido, confirmar citas y operar con un sistema de agendamiento inteligente que puede ser alternativa a AgendaPro, Dentalink, Medilink y DentalSoft.
+          AURA ayuda a clínicas estéticas de todos los tamaños, y a enfermeras, médicos y kinesiólogos que se dedican a la estética, a responder más rápido y confirmar citas. Es una alternativa a AgendaPro, Reservo y Medilink.
         </p>
       </div>
     </section>
@@ -250,7 +250,7 @@ function CapabilitiesSection() {
               margin: 0,
             }}
           >
-            El agente responde por WhatsApp con contexto, deriva cuando hace falta y mantiene la trazabilidad comercial y clínica en un CRM médico pensado para LATAM.
+            El agente responde por WhatsApp con contexto, deriva cuando hace falta y mantiene la trazabilidad comercial y clínica en un CRM pensado para clínicas estéticas de LATAM.
           </p>
         </article>
       </div>

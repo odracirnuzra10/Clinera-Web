@@ -252,7 +252,7 @@ function CompareSection() {
             Pagas USD 800+ por <span style={{ color: "#B91C1C" }}>2 herramientas</span> que no se hablan.
           </h2>
           <p style={{ fontFamily: "Inter", fontSize: 17, color: "#4B5563", margin: 0, maxWidth: 760, marginLeft: "auto", marginRight: "auto", lineHeight: 1.55 }}>
-            La agenda médica con API por su lado y el agente IA por otro. Dos suscripciones, datos
+            La agenda de tu clínica estética por su lado y el agente IA por otro. Dos suscripciones, datos
             partidos y nada que conecte el anuncio con la cita.
           </p>
         </div>

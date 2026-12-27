@@ -58,7 +58,7 @@ const CATEGORIES: Record<string, CategoryMeta> = {
     description:
       "Protocolos auditados para bajar el no-show del 30% al 8% en 90 días. Confirmaciones por WhatsApp, IA, penalizaciones, política de reagendamiento.",
     intro:
-      "Cómo reducir el no-show en clínicas estéticas y médicas con protocolos comprobados: WhatsApp, IA, política 24-2-0, recuperación automática.",
+      "Cómo reducir el no-show en clínicas estéticas con protocolos comprobados: WhatsApp, IA, política 24-2-0, recuperación automática.",
   },
   estrategia: {
     slug: "estrategia",

@@ -32,7 +32,7 @@ const appJsonLd = {
   operatingSystem: "iOS, Android",
   applicationCategory: "BusinessApplication",
   description:
-    "App de gestión clínica: agenda por sucursal, fichas de pacientes y mensajería con IA por WhatsApp para clínicas médicas y estéticas.",
+    "App de gestión clínica: agenda por sucursal, fichas de pacientes y mensajería con IA por WhatsApp para clínicas estéticas.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   publisher: { "@type": "Organization", name: "Clinera.io", url: "https://www.clinera.io" },
   downloadUrl: [

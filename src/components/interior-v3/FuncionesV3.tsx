@@ -132,23 +132,23 @@ function Hero() {
           >
             ✦
           </span>
-          Software para clínicas
+          Para clínicas estéticas
         </span>
 
         <h1
           className="reveal funciones-hero-title"
           style={{
             fontFamily: "Inter",
-            fontSize: 60,
+            fontSize: 56,
             fontWeight: 700,
-            letterSpacing: "-0.035em",
+            letterSpacing: "-0.03em",
             lineHeight: 1.04,
             margin: "22px auto 0",
             color: "#0A0A0A",
             maxWidth: 920,
           }}
         >
-          Todo lo que hace Clinera{" "}
+          Todo lo que hace Clinera en tu clínica estética{" "}
           <span
             style={{
               background: GRAD,
@@ -330,9 +330,9 @@ function FeaturesList() {
           num="04"
           eyebrow="Ficha clínica digital"
           title="Historial completo, accesible en segundos."
-          body="Campos personalizables por especialidad, evolución clínica ordenada en timeline, firma digital y adjuntos sin límite. Cumple Ley 19.628 y Ley 21.719 con cifrado en Google Cloud Platform, región Santiago de Chile — los datos clínicos residen en Chile."
+          body="Campos que armas a tu medida, desde rinomodelación hasta HIFU, evolución clínica ordenada en timeline, firma digital y adjuntos sin límite. Cumple Ley 19.628 y Ley 21.719 con cifrado en Google Cloud Platform, región Santiago de Chile — los datos clínicos residen en Chile."
           bullets={[
-            "Plantillas por especialidad (dental, estética, médica)",
+            "Plantillas editables para tus tratamientos",
             "Evolución clínica con timeline",
             "Consentimientos informados y firma digital",
             "Adjuntos ilimitados · Cifrado en reposo y tránsito",
