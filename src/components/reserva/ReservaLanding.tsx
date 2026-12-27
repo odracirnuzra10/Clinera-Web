@@ -194,7 +194,7 @@ export default function ReservaLanding() {
         style={{
           position: "fixed",
           left: "50%",
-          bottom: 28,
+          bottom: "calc(28px + var(--marco, 0px))",
           transform: "translateX(-50%)",
           zIndex: 60,
           display: "inline-flex",

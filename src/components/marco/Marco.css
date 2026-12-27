@@ -1,0 +1,43 @@
+/* Marco del sitio (Ricardo, 27-dic-2026): borde lavanda parejo por los cuatro lados y el contenido en un panel blanco de
+   esquinas redondeadas. Medidas y reglas en docs/formato-diseno-clinera.md.
+   Es una capa fija que no recibe clics: la página sigue desplazándose sola, sin una segunda barra. Lo que va fijo o pegado
+   a un borde suma var(--marco); donde no hay marco, vale 0. */
+:root {
+  --marco: 0px;
+  --marco-radio: 0px;
+  --marco-color: #e9e7f1;
+}
+:root:has(.marco) {
+  --marco: clamp(20px, 2.2vw, 36px);
+  --marco-radio: 24px;
+  background: var(--marco-color);
+  scroll-padding-top: var(--marco);
+}
+body:has(> .marco) {
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: var(--marco);
+}
+.marco {
+  position: fixed;
+  inset: var(--marco);
+  z-index: 55; /* sobre el menú y los botones flotantes (50), bajo las ventanas (60 y más) */
+  border-radius: var(--marco-radio);
+  box-shadow: 0 0 0 80px var(--marco-color);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  :root:has(.marco) {
+    --marco: 8px;
+    --marco-radio: 22px;
+  }
+}
+/* El registro en el celular es una pantalla fija que sigue al teclado: su marco lo dibuja CrearCuenta.module.css. */
+@media (max-width: 900px) {
+  body:has(> .marco):has([data-registro]) { padding: 0; }
+  body:has([data-registro]) > .marco { display: none; }
+}
+@media print {
+  :root:has(.marco) { --marco: 0px; background: none; }
+  .marco { display: none; }
+}

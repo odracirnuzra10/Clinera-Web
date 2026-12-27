@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./fonts.css";
 import "./globals.css";
+import "@/components/marco/Marco.css";
+import Marco from "@/components/marco/Marco";
 import Analytics from "@/components/Analytics";
 import EventosValor from "@/components/EventosValor";
 import StickyMobileCTA from "@/components/cro/StickyMobileCTA";
@@ -75,6 +77,9 @@ export const metadata: Metadata = {
   },
 };
 
+/* Las barras del navegador del celular toman el color del marco. */
+export const viewport: Viewport = { themeColor: "#e9e7f1" };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -101,6 +106,7 @@ export default function RootLayout({
 
         <PriceModalityProvider>{children}</PriceModalityProvider>
 
+        <Marco />
         <StickyMobileCTA />
         <RegistroModal />
 

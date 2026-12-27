@@ -115,8 +115,8 @@ export default function StickyMobileCTA() {
         .flota-cta {
           position: fixed;
           z-index: 50;
-          right: 24px;
-          bottom: 24px;
+          right: calc(24px + var(--marco, 0px));
+          bottom: calc(24px + var(--marco, 0px));
           width: 270px;
           background: #111318;
           color: #fff;
@@ -217,9 +217,9 @@ export default function StickyMobileCTA() {
         }
         @media (max-width: 768px) {
           .flota-cta {
-            left: 12px;
-            right: 12px;
-            bottom: calc(12px + env(safe-area-inset-bottom));
+            left: calc(12px + var(--marco, 0px));
+            right: calc(12px + var(--marco, 0px));
+            bottom: calc(12px + var(--marco, 0px) + env(safe-area-inset-bottom));
             width: auto;
           }
           .flota-cab {
