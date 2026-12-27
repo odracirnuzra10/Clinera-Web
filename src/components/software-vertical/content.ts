@@ -81,7 +81,7 @@ export type SoftwareVerticalContent = {
 const PRICE_FAQ = `Prueba gratis sin tarjeta con un profesional. Con pago mensual, Lux cuesta US$ ${lux.mensualUsd} y Vertex US$ ${vertex.mensualUsd} por profesional al mes. Vertex incluye el agente IA. Para clínicas grandes hay precios por volumen.`;
 
 const INTEGRATION_FAQ =
-  "No. Clinera no se sincroniza con Reservo, AgendaPro, Medilink ni Dentalink: opera sobre su propia agenda, ficha clínica y módulo de pagos, y migramos tus datos en el onboarding. Vertex incluye automatizaciones y webhooks.";
+  "No. Clinera no se sincroniza con Reservo, AgendaPro, Medilink ni Dentalink: opera sobre su propia agenda, ficha clínica y módulo de pagos, e importas tus pacientes y tratamientos desde una planilla. Vertex incluye automatizaciones y webhooks.";
 
 export const MEDICO: SoftwareVerticalContent = {
   slug: "software-medico",
@@ -96,7 +96,7 @@ export const MEDICO: SoftwareVerticalContent = {
   h1Rest: " que atiende, agenda y ordena toda tu clínica",
   thesis:
     "No es un chatbot: es el sistema con el que opera tu consultorio. Agenda, ficha clínica editable, agente IA por WhatsApp y Clinera Intelligence en un solo lugar.",
-  sub: `Prueba gratis sin tarjeta. Migramos tus datos en el onboarding. Con Vertex, la IA agenda por ti.`,
+  sub: `Prueba gratis sin tarjeta. Importa tus pacientes y tratamientos desde una planilla. Con Vertex, la IA agenda por ti.`,
   heroViews: ["ficha", "aura", "intelligence"],
   includesH2: "Qué incluye el software clínico",
   includes: [
@@ -181,7 +181,7 @@ export const MEDICO: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Software médico para clínicas: agenda, ficha clínica y agente IA",
-    description: `Software médico para clínicas: agenda, ficha clínica editable y agente IA por WhatsApp. Prueba gratis sin tarjeta. Sin integrar agendas de terceros: migramos tus datos.`,
+    description: `Software médico para clínicas: agenda, ficha clínica editable y agente IA por WhatsApp. Prueba gratis sin tarjeta. Importa tus pacientes desde una planilla.`,
     keywords: [
       "software médico",
       "software clínico",
@@ -208,7 +208,7 @@ export const DENTAL: SoftwareVerticalContent = {
   h1Rest: " que llena tus sillones y ordena tu clínica",
   thesis:
     "Agenda, odontograma FDI, ficha del paciente y un agente IA que confirma por WhatsApp. Clinera es el software con el que opera la clínica dental — no un bot al lado de Dentalink.",
-  sub: `Prueba gratis sin tarjeta. Odontograma por pieza y cara, presupuesto por WhatsApp. Migración en el onboarding.`,
+  sub: `Prueba gratis sin tarjeta. Odontograma por pieza y cara, presupuesto por WhatsApp. Importa tus pacientes y tratamientos desde una planilla.`,
   heroViews: ["odonto", "ficha", "aura", "intelligence"],
   includesH2: "Qué incluye el software para clínicas dentales",
   includes: [
@@ -268,7 +268,7 @@ export const DENTAL: SoftwareVerticalContent = {
     },
     {
       q: "¿Reemplaza a Dentalink?",
-      a: "Si operas la clínica en un solo software —agenda, odontograma FDI, WhatsApp con IA y ficha— sí: migramos en el onboarding y no sincronizamos dos sistemas. Si tu prioridad es periodontograma u ortodoncia a nivel de sistema 100% dental, lee la comparativa honesta en https://www.clinera.io/comparativas/dentalink.",
+      a: "Si operas la clínica en un solo software —agenda, odontograma FDI, WhatsApp con IA y ficha— sí: importas tus pacientes y tratamientos desde una planilla y no sincronizas dos sistemas. Si tu prioridad es periodontograma u ortodoncia a nivel de sistema 100% dental, lee la comparativa honesta en https://www.clinera.io/comparativas/dentalink.",
     },
     {
       q: "¿Se integra con la agenda que usamos hoy?",
@@ -288,12 +288,12 @@ export const DENTAL: SoftwareVerticalContent = {
     },
     {
       q: "¿Cómo es la implementación y la migración?",
-      a: `Onboarding asistido: importamos pacientes, tratamientos y agenda. No hay sincronización permanente con Dentalink ni con otras agendas: operas en Clinera.`,
+      a: `Importas tus pacientes y tratamientos desde una planilla. En clínicas grandes, la migración de datos es asistida. No hay sincronización permanente con Dentalink ni con otras agendas: operas en Clinera.`,
     },
   ],
   meta: {
     title: "Software dental para clínicas: agenda, odontograma y agente IA",
-    description: `Software dental para clínicas: agenda, odontograma FDI y agente IA por WhatsApp. Prueba gratis sin tarjeta. Migración en el onboarding, sin integrar agendas de terceros.`,
+    description: `Software dental para clínicas: agenda, odontograma FDI y agente IA por WhatsApp. Prueba gratis sin tarjeta. Importa tus pacientes desde una planilla.`,
     keywords: [
       "software dental",
       "software para clínicas dentales",
@@ -317,7 +317,7 @@ export const ESTETICA: SoftwareVerticalContent = {
   h1Accent: "software para clínicas estéticas",
   h1Rest: " que agenda, ficha y confirma por WhatsApp",
   thesis:
-    "Clinera es un software para clínicas estéticas con agenda, ficha clínica editable con consentimientos y fotos del paciente, y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding.",
+    "Clinera es un software para clínicas estéticas con agenda, ficha clínica editable con consentimientos y fotos del paciente, y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: importas tus pacientes y tratamientos desde una planilla.",
   sub: `Para clínicas de todos los tamaños, y para enfermeras, médicos y kinesiólogos dedicados a la estética. Prueba gratis sin tarjeta. Con Vertex, la IA agenda por ti.`,
   heroViews: ["aura", "ficha", "intelligence"],
   includesH2: "Qué incluye el software para clínicas estéticas",
@@ -382,7 +382,7 @@ export const ESTETICA: SoftwareVerticalContent = {
     },
     {
       q: "¿Reemplaza a AgendaPro o a Reservo?",
-      a: "Si quieres operar la clínica en un solo software —agenda, ficha, WhatsApp con IA y CRM— sí: migramos tus datos en el onboarding. Si tu negocio mezcla estética con spa o peluquería y necesitas apps nativas para todo, revisa la comparativa honesta en https://www.clinera.io/comparativas/agendapro.",
+      a: "Si quieres operar la clínica en un solo software —agenda, ficha, WhatsApp con IA y CRM— sí: importas tus pacientes y tratamientos desde una planilla. Si tu negocio mezcla estética con spa o peluquería y necesitas apps nativas para todo, revisa la comparativa honesta en https://www.clinera.io/comparativas/agendapro.",
     },
     {
       q: "¿Se integra con la agenda que usamos hoy?",
@@ -403,7 +403,7 @@ export const ESTETICA: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Software para clínicas estéticas: agenda, ficha y agente IA",
-    description: `Software para clínicas estéticas: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos, sin integrar agendas de terceros.`,
+    description: `Software para clínicas estéticas: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Importa tus pacientes desde una planilla.`,
     keywords: [
       "software para clínicas estéticas",
       "software clínica estética",
@@ -530,7 +530,7 @@ export const CLINICAS: SoftwareVerticalContent = {
   h1Accent: "software para clínicas",
   h1Rest: " estéticas que agenda, ficha y atiende tu WhatsApp con IA",
   thesis:
-    "Clinera es el software, o programa de gestión, con el que opera una clínica estética de cualquier tamaño: agenda por profesional, ficha clínica electrónica, módulo de pagos, CRM y un agente de IA (AURA) que atiende y agenda por WhatsApp 24/7. Migramos tus datos en el onboarding.",
+    "Clinera es el software, o programa de gestión, con el que opera una clínica estética de cualquier tamaño: agenda por profesional, ficha clínica electrónica, módulo de pagos, CRM y un agente de IA (AURA) que atiende y agenda por WhatsApp 24/7. Importa tus pacientes y tratamientos desde una planilla.",
   sub: `Prueba gratis sin tarjeta. Un solo sistema de gestión, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
   heroViews: ["ficha", "aura", "intelligence"],
   includesH2: "Qué incluye un programa de gestión para clínicas",
@@ -567,7 +567,7 @@ export const CLINICAS: SoftwareVerticalContent = {
     bullets: [
       "Agenda, ficha, pagos y CRM en el mismo sistema",
       "WhatsApp con IA conectado a la agenda real del equipo",
-      "Migración de tus datos incluida en el onboarding",
+      "Importa tus pacientes y tratamientos desde una planilla",
     ],
   },
   aura: {
@@ -614,7 +614,7 @@ export const CLINICAS: SoftwareVerticalContent = {
   ],
   meta: {
     title: "Software para clínicas estéticas: agenda, ficha y agente IA",
-    description: `Software y programa de gestión para clínicas estéticas: agenda, ficha clínica electrónica, pagos, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos.`,
+    description: `Software y programa de gestión para clínicas estéticas: agenda, ficha clínica electrónica, pagos, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Importa tus pacientes desde una planilla.`,
     keywords: [
       "software para clínicas",
       "software para clínicas estéticas",
@@ -902,7 +902,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
       bullets: [
         "Agenda, ficha, pagos y CRM en el mismo sistema",
         "WhatsApp con IA conectado a tu agenda real",
-        "Migración de tus datos incluida en el onboarding",
+        "Importa tus pacientes y tratamientos desde una planilla",
       ],
     },
     aura: {
@@ -945,7 +945,7 @@ function especialidad(o: EspecialidadOpts): SoftwareVerticalContent {
     ],
     meta: {
       title: `Software para ${o.profesional}: agenda, ficha y agente IA`,
-      description: `Software para ${o.profesional}: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Migramos tus datos.`,
+      description: `Software para ${o.profesional}: agenda, ficha clínica, CRM y agente IA que agenda por WhatsApp 24/7. Prueba gratis sin tarjeta. Importa tus pacientes desde una planilla.`,
       keywords: o.keywords,
     },
   };
@@ -960,7 +960,7 @@ export const KINESIOLOGIA = especialidad({
   accent: "software para kinesiólogos",
   tratamiento: "sesiones de kinesiología y estética corporal",
   thesis:
-    "Clinera es un software para kinesiólogos, también los que se dedican a la estética corporal, con agenda por profesional, ficha clínica para seguir cada sesión, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding, sin integrar agendas de terceros.",
+    "Clinera es un software para kinesiólogos, también los que se dedican a la estética corporal, con agenda por profesional, ficha clínica para seguir cada sesión, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: importas tus pacientes y tratamientos desde una planilla, sin integrar agendas de terceros.",
   keywords: ["software para kinesiólogos", "software kinesiología estética", "software kinesiología", "agenda para kinesiólogos", "ficha clínica kinesiología", "programa para centro de kinesiología"],
 });
 
@@ -973,7 +973,7 @@ export const PSICOLOGIA = especialidad({
   accent: "software para psicólogos",
   tratamiento: "sesiones de terapia",
   thesis:
-    "Clinera es un software para psicólogos con agenda por profesional, ficha clínica para llevar el historial de cada paciente y sus sesiones, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding, sin integrar agendas de terceros.",
+    "Clinera es un software para psicólogos con agenda por profesional, ficha clínica para llevar el historial de cada paciente y sus sesiones, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: importas tus pacientes y tratamientos desde una planilla, sin integrar agendas de terceros.",
   keywords: ["software para psicólogos", "software psicología", "agenda para psicólogos", "ficha clínica psicología", "programa para consulta psicológica"],
 });
 
@@ -986,7 +986,7 @@ export const NUTRICION = especialidad({
   accent: "software para nutricionistas",
   tratamiento: "consultas y controles",
   thesis:
-    "Clinera es un software para nutricionistas con agenda por profesional, ficha clínica para seguir las consultas y controles de cada paciente, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding, sin integrar agendas de terceros.",
+    "Clinera es un software para nutricionistas con agenda por profesional, ficha clínica para seguir las consultas y controles de cada paciente, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: importas tus pacientes y tratamientos desde una planilla, sin integrar agendas de terceros.",
   keywords: ["software para nutricionistas", "software nutrición", "agenda para nutricionistas", "ficha clínica nutrición", "programa para consulta de nutrición"],
 });
 
@@ -999,6 +999,6 @@ export const PODOLOGIA = especialidad({
   accent: "software para podólogos",
   tratamiento: "atenciones y controles",
   thesis:
-    "Clinera es un software para podólogos con agenda por profesional, ficha clínica para seguir las atenciones y controles de cada paciente, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding, sin integrar agendas de terceros.",
+    "Clinera es un software para podólogos con agenda por profesional, ficha clínica para seguir las atenciones y controles de cada paciente, pagos y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: importas tus pacientes y tratamientos desde una planilla, sin integrar agendas de terceros.",
   keywords: ["software para podólogos", "software podología", "agenda para podólogos", "ficha clínica podología", "programa para centro de podología"],
 });

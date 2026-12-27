@@ -1081,8 +1081,8 @@ function FinalCTA(): ReactNode {
               maxWidth: 600,
             }}
           >
-            Clinera AURA cumple Ley 20.584, integra agenda + WhatsApp + IA y migra tus fichas
-            actuales sin parar de atender. Diagnóstico de 30 min, sin compromiso.
+            Clinera AURA cumple Ley 20.584, integra agenda + WhatsApp + IA y te deja importar
+            tus pacientes y tratamientos desde una planilla.
           </p>
           <CtaPar centrado oscuro style={{ marginTop: 8 }} />
         </div>

@@ -231,7 +231,7 @@ const competitors: Record<Slug, Competitor> = {
     faqs: [
       {
         q: "¿Puedo migrar mis datos desde Reservo a Clinera?",
-        a: "Sí. Clinera exporta pacientes, agenda y fichas desde Reservo vía API o CSV. Te acompañamos en la migración sin costo durante el onboarding.",
+        a: "Sí. Exportas tus pacientes y tratamientos desde Reservo y los importas en Clinera desde una planilla. En clínicas grandes, la migración de datos es asistida.",
       },
       {
         q: "¿Reservo tiene IA conversacional como AURA?",
@@ -239,7 +239,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Puedo mantener Reservo y sumar Clinera solo para la IA?",
-        a: "No. Clinera no se sincroniza con Reservo: opera sobre su propia agenda, ficha clínica y módulo de pagos, así que usarla implica migrar tus datos, algo que hacemos en el onboarding.",
+        a: "No. Clinera no se sincroniza con Reservo: opera sobre su propia agenda, ficha clínica y módulo de pagos, así que para usarla importas tus pacientes y tratamientos desde una planilla.",
       },
       {
         q: "¿Cuánto cuesta Reservo vs Clinera?",
@@ -343,11 +343,11 @@ const competitors: Record<Slug, Competitor> = {
     faqs: [
       {
         q: "¿Clinera se integra con la agenda de AgendaPro?",
-        a: "No. Clinera no se sincroniza con AgendaPro ni con otras agendas de terceros: opera sobre su propia agenda, ficha clínica y módulo de pagos, y migramos tus datos en el onboarding. Para conectar otras herramientas están los Webhooks y la API pública (n8n, Make, Zapier).",
+        a: "No. Clinera no se sincroniza con AgendaPro ni con otras agendas de terceros: opera sobre su propia agenda, ficha clínica y módulo de pagos, e importas tus pacientes y tratamientos desde una planilla. Para conectar otras herramientas están los Webhooks y la API pública (n8n, Make, Zapier).",
       },
       {
         q: "¿Puedo migrar de AgendaPro a Clinera?",
-        a: "Sí. Exportamos tus pacientes y agenda vía API o CSV, y migramos conversaciones recientes de WhatsApp para que AURA arranque con contexto. Sin costo durante el onboarding.",
+        a: "Sí. Exportas tus pacientes y tratamientos desde AgendaPro y los importas en Clinera desde una planilla. En clínicas grandes, la migración de datos es asistida.",
       },
       {
         q: "¿Julia (AgendaPro) y AURA (Clinera) hacen lo mismo?",
@@ -374,9 +374,9 @@ const competitors: Record<Slug, Competitor> = {
     title: "Alternativa a Medilink: Clinera vs Medilink para clínicas (2026)",
     metaTitle: "Clinera vs Medilink 2026: alternativa a Medilink",
     metaDescription:
-      `Clinera vs Medilink: agente IA que agenda por WhatsApp 24/7, ficha clínica personalizable, precios públicos desde US$ ${DESDE_USD} por profesional al mes y migración de tus datos.`,
+      `Clinera vs Medilink: agente IA que agenda por WhatsApp 24/7, ficha clínica personalizable, precios públicos desde US$ ${DESDE_USD} por profesional al mes e importación desde una planilla.`,
     intro:
-      `Clinera es una alternativa a Medilink si quieres un agente de IA que ya agenda por WhatsApp 24/7, con precios públicos desde US$ ${DESDE_USD} por profesional al mes y migración de tus datos en el onboarding. Medilink conviene si necesitas llamadas telefónicas con IA o integraciones con BSale, Nubox y Kame. Esta es la comparativa honesta.`,
+      `Clinera es una alternativa a Medilink si quieres un agente de IA que ya agenda por WhatsApp 24/7, con precios públicos desde US$ ${DESDE_USD} por profesional al mes e importación de pacientes y tratamientos desde una planilla. Medilink conviene si necesitas llamadas telefónicas con IA o integraciones con BSale, Nubox y Kame. Esta es la comparativa honesta.`,
     tldr: {
       clinera:
         `Clinera es mejor si quieres IA conversacional que YA está operando en producción, con coexistencia con WhatsApp Business, difusiones masivas, landing pages de conversión y atribución de ventas — todo en un mismo panel. Precios desde US$ ${DESDE_USD} por profesional al mes.`,
@@ -460,11 +460,11 @@ const competitors: Record<Slug, Competitor> = {
     faqs: [
       {
         q: "¿Clinera se integra con la agenda de Medilink?",
-        a: "No. Clinera no se sincroniza con Medilink: opera sobre su propia agenda, ficha clínica y módulo de pagos, y migramos tus datos en el onboarding. Quien necesita integración nativa con BSale, Nubox o Kame hoy está mejor servido por Medilink.",
+        a: "No. Clinera no se sincroniza con Medilink: opera sobre su propia agenda, ficha clínica y módulo de pagos, e importas tus pacientes y tratamientos desde una planilla. Quien necesita integración nativa con BSale, Nubox o Kame hoy está mejor servido por Medilink.",
       },
       {
         q: "¿Puedo migrar de Medilink a Clinera?",
-        a: "Sí. Exportamos pacientes y fichas desde Medilink vía CSV/API. La mayoría de los datos críticos (paciente, historial, agenda) se mueven sin fricción durante el onboarding.",
+        a: "Sí. Exportas tus pacientes y tratamientos desde Medilink y los importas en Clinera desde una planilla. En clínicas grandes, la migración de datos es asistida.",
       },
       {
         q: "¿Cuál IA es más inteligente: AURA o Contact Center IA de Medilink?",
@@ -604,14 +604,14 @@ const competitors: Record<Slug, Competitor> = {
       "Dentalink es el software dental más usado en LATAM (15.000+ clientes), 100% vertical en odontología, con odontograma maduro, agenda y asistente IA propio. Clinera es agnóstico de vertical, con AURA atendiendo WhatsApp 24/7 sobre su propia agenda y ficha. Comparativa honesta para una clínica que considera ambos.",
     tldr: {
       clinera:
-        "Clinera es mejor si tu clínica atiende más de una vertical (estética + odontología, médico + dental, etc.) y quieres un solo software con agente IA por WhatsApp; migramos tus datos en el onboarding.",
+        "Clinera es mejor si tu clínica atiende más de una vertical (estética + odontología, médico + dental, etc.) y quieres un solo software con agente IA por WhatsApp; importas tus pacientes y tratamientos desde una planilla.",
       them:
         "Dentalink es mejor si tu clínica es 100% odontológica y necesitas odontograma + periodontograma + módulo de ortodoncia con la profundidad que solo da un sistema vertical especializado.",
     },
     clineraWins: [
       "Agnóstico de vertical: si abres una sucursal estética junto a la dental, Clinera la cubre sin pagar otro software.",
       "AURA opera por WhatsApp Business con coexistencia (mismo número que ya usa tu clínica).",
-      "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
+      "Webhooks y API pública (n8n, Make, Zapier); importas tus pacientes y tratamientos desde una planilla.",
       "Atribución real de ventas a campañas Meta y Google Ads — Dentalink no tiene panel de marketing.",
       "Memoria contextual entre conversaciones (LangChain).",
       "Difusiones masivas de WhatsApp marketing desde el panel.",
@@ -678,7 +678,7 @@ const competitors: Record<Slug, Competitor> = {
     faqs: [
       {
         q: "¿Puedo usar Clinera sin migrar de Dentalink?",
-        a: "No. Clinera no se sincroniza con Dentalink: opera sobre su propia agenda, ficha y pagos, así que usarla implica migrar tus datos (lo hacemos en el onboarding). Si necesitas periodontograma u ortodoncia con la profundidad de Dentalink, conviene quedarte en Dentalink.",
+        a: "No. Clinera no se sincroniza con Dentalink: opera sobre su propia agenda, ficha y pagos, así que para usarla importas tus pacientes y tratamientos desde una planilla. Si necesitas periodontograma u ortodoncia con la profundidad de Dentalink, conviene quedarte en Dentalink.",
       },
       {
         q: "¿Dentalink es solo para clínicas dentales?",
@@ -714,7 +714,7 @@ const competitors: Record<Slug, Competitor> = {
     clineraWins: [
       "AURA, agente IA conversacional que atiende WhatsApp 24/7 con memoria contextual.",
       "Coexistencia con WhatsApp Business (mismo número que ya usa tu clínica).",
-      "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
+      "Webhooks y API pública (n8n, Make, Zapier); importas tus pacientes y tratamientos desde una planilla.",
       "Atribución real de ventas a campañas Meta y Google Ads.",
       "Difusiones masivas de WhatsApp marketing desde el panel.",
       "Derivación automática a humano cuando la conversación lo requiere.",
@@ -779,7 +779,7 @@ const competitors: Record<Slug, Competitor> = {
     faqs: [
       {
         q: "¿Puedo usar Clinera sin migrar de Sacmed?",
-        a: "No. Clinera no se sincroniza con Sacmed: opera sobre su propia agenda, ficha y pagos, así que usarla implica migrar tus datos (lo hacemos en el onboarding). Si la telemedicina certificada por Fonasa y la receta electrónica QR son indispensables hoy, Sacmed las cubre y conviene quedarte en Sacmed.",
+        a: "No. Clinera no se sincroniza con Sacmed: opera sobre su propia agenda, ficha y pagos, así que para usarla importas tus pacientes y tratamientos desde una planilla. Si la telemedicina certificada por Fonasa y la receta electrónica QR son indispensables hoy, Sacmed las cubre y conviene quedarte en Sacmed.",
       },
       {
         q: "¿Sacmed tiene IA conversacional como AURA?",
@@ -816,9 +816,9 @@ const competitors: Record<Slug, Competitor> = {
       "Coexistencia con WhatsApp Business — opera en el mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Creas tu cuenta en minutos, sin programador.",
-      "Precios públicos en USD; migración ágil asistida por ingeniero (PMA).",
+      "Precios públicos en USD por profesional al mes.",
       "Memoria contextual LangChain entre conversaciones.",
-      "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
+      "Webhooks y API pública (n8n, Make, Zapier); importas tus pacientes y tratamientos desde una planilla.",
     ],
     themWins: [
       "Líder colombiano con 13 años: conoce profundamente el mercado regulado local.",
@@ -858,7 +858,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Cómo decidir entre Medifolios y Clinera",
         body:
-          "Clinera no se sincroniza con Medifolios: opera sobre su propia agenda, ficha y pagos, y migramos tus datos en el onboarding. Si tu IPS necesita RIPS, DIAN y MinSalud como sistema autoritativo, Medifolios es la opción. Si el problema es contestar WhatsApp 24/7 y atribuir cada cita a su campaña, Clinera lo resuelve con todo en un mismo sistema.",      },
+          "Clinera no se sincroniza con Medifolios: opera sobre su propia agenda, ficha y pagos, e importas tus pacientes y tratamientos desde una planilla. Si tu IPS necesita RIPS, DIAN y MinSalud como sistema autoritativo, Medifolios es la opción. Si el problema es contestar WhatsApp 24/7 y atribuir cada cita a su campaña, Clinera lo resuelve con todo en un mismo sistema.",      },
     ],
     faqs: [
       {
@@ -871,7 +871,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Pierdo mis datos si migro de Medifolios a Clinera?",
-        a: "No: Medifolios exporta a CSV y el acompañamiento de migración es parte del onboarding, sin costo adicional. Clinera no se sincroniza con Medifolios, así que migrar significa pasar a operar en Clinera. Para RIPS/DIAN, el sistema autoritativo sigue siendo Medifolios (o equivalente).",
+        a: "No: Medifolios exporta a CSV y en Clinera importas tus pacientes y tratamientos desde una planilla. Clinera no se sincroniza con Medifolios, así que migrar significa pasar a operar en Clinera. Para RIPS/DIAN, el sistema autoritativo sigue siendo Medifolios (o equivalente).",
       },
       {
         q: "¿En qué ciudades de Colombia opera Clinera hoy?",
@@ -897,7 +897,7 @@ const competitors: Record<Slug, Competitor> = {
       "Coexistencia con WhatsApp Business — mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
-      "Precios públicos en USD; migración ágil asistida por ingeniero (PMA).",
+      "Precios públicos en USD por profesional al mes.",
       "Creas tu cuenta en minutos, sin programador.",
     ],
     themWins: [
@@ -939,7 +939,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Cómo decidir entre Saludtools y Clinera",
         body:
-          "Clinera no se sincroniza con Saludtools: opera sobre su propia agenda, ficha y pagos, y migramos tus datos en el onboarding. Si te cierra el módulo clínico/RIPS/DIAN de Saludtools (HC, RIPS, DIAN, IA de dictado en Premium), ese es tu sistema. Si el cuello de botella es contestar WhatsApp con AURA y atribuir cada cita a su campaña, Clinera lo trae en el mismo sistema que la ficha.",
+          "Clinera no se sincroniza con Saludtools: opera sobre su propia agenda, ficha y pagos, e importas tus pacientes y tratamientos desde una planilla. Si te cierra el módulo clínico/RIPS/DIAN de Saludtools (HC, RIPS, DIAN, IA de dictado en Premium), ese es tu sistema. Si el cuello de botella es contestar WhatsApp con AURA y atribuir cada cita a su campaña, Clinera lo trae en el mismo sistema que la ficha.",
       },
     ],
     faqs: [
@@ -978,7 +978,7 @@ const competitors: Record<Slug, Competitor> = {
       "Coexistencia con WhatsApp Business — opera en el mismo número que ya usa la clínica.",
       "Atribución end-to-end campaña Meta/Google → conversación → cita → venta.",
       "Memoria contextual LangChain entre conversaciones.",
-      "Webhooks y API pública (n8n, Make, Zapier); migración de tus datos asistida en el onboarding.",
+      "Webhooks y API pública (n8n, Make, Zapier); importas tus pacientes y tratamientos desde una planilla.",
       "Creas tu cuenta en minutos, sin programador.",
       "Foco multi-vertical (dental, médico, estético, fisio, etc) sin sesgos.",
     ],
@@ -1018,7 +1018,7 @@ const competitors: Record<Slug, Competitor> = {
       {
         title: "Cómo decidir entre Doctocliq y Clinera",
         body:
-          "Clinera no se sincroniza con Doctocliq: opera sobre su propia agenda, ficha y pagos, y migramos tus datos en el onboarding. Si Doctocliq te cierra por su precio para la capa básica, es una buena entrada. Cuando necesitas escalar con AURA en WhatsApp, atribución de marketing y difusiones, el paso es migrar a Clinera, donde todo vive en el mismo sistema.",
+          "Clinera no se sincroniza con Doctocliq: opera sobre su propia agenda, ficha y pagos, e importas tus pacientes y tratamientos desde una planilla. Si Doctocliq te cierra por su precio para la capa básica, es una buena entrada. Cuando necesitas escalar con AURA en WhatsApp, atribución de marketing y difusiones, el paso es migrar a Clinera, donde todo vive en el mismo sistema.",
       },
     ],
     faqs: [
@@ -1036,7 +1036,7 @@ const competitors: Record<Slug, Competitor> = {
       },
       {
         q: "¿Puedo migrar mis datos de Doctocliq a Clinera?",
-        a: "Sí, Doctocliq exporta a CSV. La migración manual de pacientes y agenda toma 1-2 horas con acompañamiento de Clinera, sin costo adicional (incluido en el onboarding asistido).",      },
+        a: "Sí, Doctocliq exporta a CSV. En Clinera importas tus pacientes y tratamientos desde una planilla.",      },
     ],
   },
 };

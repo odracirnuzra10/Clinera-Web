@@ -199,7 +199,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Clinera reemplaza a Reservo o AgendaPro?",
-        a: "Clinera opera sobre su propia agenda, ficha y pagos — no se integra permanentemente con agendas de terceros. La migración de datos se hace en el onboarding. Si ya tienes Reservo o AgendaPro y quieres mantenerlos, la decisión es migrar la operación o evaluar si el cuello de botella justifica el cambio.",
+        a: "Clinera opera sobre su propia agenda, ficha y pagos — no se integra permanentemente con agendas de terceros. Importas tus pacientes y tratamientos desde una planilla. Si ya tienes Reservo o AgendaPro y quieres mantenerlos, la decisión es migrar la operación o evaluar si el cuello de botella justifica el cambio.",
       },
       {
         q: "¿Qué software tiene IA para WhatsApp en LATAM?",
@@ -818,7 +818,7 @@ export const RANKINGS: Record<PaisSlug, RankingPais> = {
       },
       {
         q: "¿Se integra con la agenda que usamos hoy?",
-        a: "No. Clinera no se sincroniza con otras agendas: opera sobre su propia agenda, ficha clínica y módulo de pagos, y migramos tus datos en el onboarding. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier): lo vemos contigo en la videollamada.",
+        a: "No. Clinera no se sincroniza con otras agendas: opera sobre su propia agenda, ficha clínica y módulo de pagos, e importas tus pacientes y tratamientos desde una planilla. Para conectar otras herramientas hay Webhooks y API pública (n8n, Make, Zapier).",
       },
       {
         q: "¿Cuánto cuesta el software para clínicas en Perú?",

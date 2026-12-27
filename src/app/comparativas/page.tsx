@@ -44,7 +44,7 @@ const FAQ_HUB = [
   },
   {
     q: "¿Clinera se conecta con Reservo, AgendaPro o Medilink?",
-    a: "No. Clinera opera sobre su propia agenda, ficha clínica y pagos, y migramos tus datos en el onboarding. Para conectar otras herramientas tiene Webhooks y API pública (n8n, Make, Zapier).",
+    a: "No. Clinera opera sobre su propia agenda, ficha clínica y pagos, e importas tus pacientes y tratamientos desde una planilla. Para conectar otras herramientas tiene Webhooks y API pública (n8n, Make, Zapier).",
   },
 ];
 
@@ -114,7 +114,7 @@ const items = [
     headline: "¿Dentalink o Clinera?",
     bullets: [
       "Dentalink: líder dental LATAM (15.000+ clientes), 100% odontología con odontograma + ortodoncia + IA dental.",
-      "Clinera: para clínicas estéticas, AURA WhatsApp 24/7 sobre su propia agenda y ficha; migramos tus datos.",
+      "Clinera: para clínicas estéticas, AURA WhatsApp 24/7 sobre su propia agenda y ficha; importas tus pacientes y tratamientos desde una planilla.",
       "Si tu clínica también atiende otra vertical, Clinera la cubre sin pagar dos sistemas.",
     ],
   },
