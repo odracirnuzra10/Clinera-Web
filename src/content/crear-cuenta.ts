@@ -2,7 +2,7 @@
 // «Crear mi cuenta» → sitio web → lo que encontramos → sus datos (quedan guardados) → demo de 20 s → vista previa de los pasos → activar la cuenta Gratis en app.clinera.io.
 // Planes y precios salen de planes-usuario.ts. Los pasos describen lo que la app pide hoy: si cambia allá, cambia acá.
 
-import { PLANES_USUARIO, precioPorProfesional } from "@/content/planes-usuario";
+import { PLANES_USUARIO } from "@/content/planes-usuario";
 
 const plan = (id: "gratis" | "lux" | "vertex") => PLANES_USUARIO.find((p) => p.id === id)!;
 export const GRATIS = plan("gratis");
@@ -40,13 +40,3 @@ export const EN_LA_APP = [
 ] as const;
 
 export const TEN_A_MANO = "el celular con el WhatsApp de tu clínica, tus tratamientos con su precio y tu horario.";
-
-export const FAQ_CREAR_CUENTA: { q: string; a: string }[] = [
-  { q: "¿Necesito tarjeta?", a: "No. La cuenta Gratis se crea sin tarjeta y no vence." },
-  {
-    q: "¿Cuándo pago?",
-    a: `Cuando sumas profesionales o quieres que la IA agende. ${LUX.nombre} cuesta US$ ${LUX.mensualUsd} y ${VERTEX.nombre} US$ ${VERTEX.mensualUsd} por profesional al mes, o US$ ${precioPorProfesional(LUX.mensualUsd!, true)} y US$ ${precioPorProfesional(VERTEX.mensualUsd!, true)} con pago anual. Recepción y administración no pagan.`,
-  },
-  { q: "¿Tengo que hablar con alguien?", a: "No. Creas la cuenta y la configuras tú. Si prefieres ayuda, solicita asistencia y te respondemos por correo." },
-  { q: "¿Qué hacen con mi sitio web?", a: "Leemos lo que ya está publicado, solo para mostrarte cómo te ayuda Clinera." },
-];

@@ -11,7 +11,7 @@ import { useSearch } from "@/components/cta/CtaPar";
 import { campaign, cookie, cuerpoLead, PREFIJOS, sha256, urlAlta, type Datos } from "@/components/registro/RegistroModal";
 import type { MotivoSinFicha, RespuestaLectura } from "@/app/api/leer-sitio/route";
 import { IconoCanal } from "@/components/portada/Escenas";
-import { EN_LA_APP, FAQ_CREAR_CUENTA, LUX, OPCIONES, PASOS_WEB, TEN_A_MANO, VERTEX, VISTA_PREVIA } from "@/content/crear-cuenta";
+import { EN_LA_APP, LUX, OPCIONES, PASOS_WEB, TEN_A_MANO, VERTEX, VISTA_PREVIA } from "@/content/crear-cuenta";
 import { dispararEventoValor } from "@/lib/eventosValor";
 import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
@@ -201,6 +201,7 @@ export default function CrearCuenta() {
     visto.current.desde = performance.now();
     setPaso(p);
     window.scrollTo({ top: 0 });
+    if (raiz.current?.parentElement) raiz.current.parentElement.scrollTop = 0;
     raiz.current?.focus({ preventScroll: true });
     if (p === "vista") medir("registro_vista_previa");
     else medir("registro_paso", { paso: NUMERO[p] });
@@ -655,9 +656,9 @@ export default function CrearCuenta() {
                       placeholder="Cuéntanos de tu clínica, qué quieres resolver y en qué necesitas ayuda." />
                   </label>
                   {campoNombre}
-                  {campoCelular}
-                  {campoCorreo}
                   {campoClinica}
+                  {campoCorreo}
+                  {campoCelular}
                   {error && <p className={s.error} role="alert" data-registro-error>{error}</p>}
                   </div>
                   <button type="button" className={`${s.boton} ${s.sigueCel}`} onClick={seguirMotivo} disabled={enviando} data-registro-motivo-seguir>{enviando ? "Enviando…" : "Siguiente"}</button>
@@ -678,13 +679,14 @@ export default function CrearCuenta() {
               </div>
             )}
             {(paso === "sitio" || paso === "hallazgo" || paso === "activar") && <Ayuda pedir={pedirAsistencia} />}
-            {/* En el celular las preguntas de abajo no se muestran: lo legal queda a la vista aquí. */}
+            {/* Lo legal, a la vista en la primera pantalla: aquí en el celular, y junto al avance en el computador. */}
             {paso === "sitio" && <p className={s.legal} data-registro-legal><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link></p>}
           </div>
           <div className={s.avance}>
             <p>{paso === "demo" ? "Demo de 20 segundos" : paso === "vista" ? "Vista previa" : paso === "activar" ? "Último paso" : `Paso ${NUMERO[paso]} de ${PASOS_WEB}`}</p>
             <span role="presentation">{[1, 2, 3].map((x) => <i key={x} data-on={x <= NUMERO[paso] || undefined} />)}</span>
-            {paso !== "sitio" && <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
+            {paso === "sitio" ? <p className={s.legalPie} data-registro-legal-pie><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link></p>
+              : <button type="button" className={s.enlace} onClick={() => history.back()}>Atrás</button>}
           </div>
         </main>
 
@@ -728,14 +730,6 @@ export default function CrearCuenta() {
           )}
         </aside>
       </div>
-
-      {paso === "sitio" && (
-        <section className={s.preguntas} aria-labelledby="cc-faq">
-          <h2 id="cc-faq">Antes de empezar</h2>
-          <dl>{FAQ_CREAR_CUENTA.map((f) => <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>)}</dl>
-          <p><Link href="/planes">Ver los planes</Link><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link></p>
-        </section>
-      )}
     </div>
   );
 }
