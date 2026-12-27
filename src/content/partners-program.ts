@@ -178,7 +178,7 @@ export const PARTNERS_FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "¿Hay un convenio si soy doctor?",
-    a: "Sí. El programa partner es solo el bono (US$ 150 / 400). El convenio suma sitio web remodelado, Clinera Vertex 3 meses, los mismos bonos y 30% de descuento después de esos 3 meses. La postulación es previa; /convenio-doctores es el trato una vez calificado.",
+    a: "Sí. El programa partner es solo el bono (US$ 150 / 400). El convenio suma sitio web remodelado, Clinera Vertex 3 meses para 1 profesional, los mismos bonos y 30% de descuento después de esos 3 meses. La postulación es previa; /convenio-doctores es el trato una vez calificado.",
   },
 ];
 
@@ -228,7 +228,7 @@ export const CONVENIO_DOCTORES_BENEFICIOS = [
   },
   {
     title: `Clinera ${CONVENIO_DOCTORES_PLAN_NAME} 3 meses`,
-    desc: `Usas el plan ${CONVENIO_DOCTORES_PLAN_NAME} gratis los primeros ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses.`,
+    desc: `Usas el plan ${CONVENIO_DOCTORES_PLAN_NAME} gratis los primeros ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses, para 1 profesional.`,
   },
   {
     title: "Bonos por referido",
@@ -260,7 +260,7 @@ export const PARTNERS_DOCTORS_CONVENIO = {
   eyebrow: "Convenio doctores",
   h2Before: "Si eres doctor.",
   h2Accent: "Postula.",
-  lead: `Sitio remodelado, Clinera ${CONVENIO_DOCTORES_PLAN_NAME} ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses, bonos por referido y ${CONVENIO_DOCTORES_PLAN_DESCUENTO_PCT}% después. El programa partner es solo el bono. Si eres doctor, postulas acá. No es automático: lo revisamos y te confirmamos.`,
+  lead: `Sitio remodelado, Clinera ${CONVENIO_DOCTORES_PLAN_NAME} ${CONVENIO_DOCTORES_SOFTWARE_MESES} meses para 1 profesional, bonos por referido y ${CONVENIO_DOCTORES_PLAN_DESCUENTO_PCT}% después. El programa partner es solo el bono. Si eres doctor, postulas acá. No es automático: lo revisamos y te confirmamos.`,
   vsPartner:
     "El programa partner es solo el bono. El convenio suma sitio, Vertex 3 meses y el 30%.",
   cta: "Postula",
