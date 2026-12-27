@@ -317,7 +317,7 @@ export const ESTETICA: SoftwareVerticalContent = {
   h1Rest: " que agenda, ficha y confirma por WhatsApp",
   thesis:
     "Clinera es un software para clínicas estéticas con agenda, ficha facial y corporal con consentimientos y fotos del paciente, y un agente de IA (AURA) que agenda y confirma por WhatsApp 24/7. Opera sobre su propia agenda: migramos tus datos en el onboarding.",
-  sub: `Prueba gratis sin tarjeta. CRM incluido, sin integrar agendas de terceros. Con Vertex, la IA agenda por ti.`,
+  sub: `Para clínicas de todos los tamaños, y para enfermeras, médicos y kinesiólogos dedicados a la estética. Prueba gratis sin tarjeta. Con Vertex, la IA agenda por ti.`,
   heroViews: ["corporal", "ficha", "aura", "intelligence"],
   includesH2: "Qué incluye el software para clínicas estéticas",
   includes: [
@@ -376,8 +376,8 @@ export const ESTETICA: SoftwareVerticalContent = {
       a: "Un software con agenda, ficha facial y corporal con consentimientos, CRM y un agente de IA por WhatsApp (AURA). Es el sistema con el que opera la clínica, no un bot al lado de otro programa.",
     },
     {
-      q: "¿Sirve para una clínica de una sola sucursal?",
-      a: `Sí. El plan Gratis incluye una agenda y la bandeja de WhatsApp, Instagram y Facebook. Con Vertex, AURA también responde y reserva citas por ti.`,
+      q: "¿Sirve si atiendo solo o tengo una sola sucursal?",
+      a: `Sí. Es para clínicas estéticas de todos los tamaños, y para enfermeras, médicos y kinesiólogos que se dedican a la estética. El plan Gratis incluye una agenda y la bandeja de WhatsApp, Instagram y Facebook. Con Vertex, AURA también responde y reserva citas por ti.`,
     },
     {
       q: "¿Reemplaza a AgendaPro o a Reservo?",

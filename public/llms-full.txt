@@ -4,12 +4,13 @@
 
 Nombre canónico: Clinera (producto: Clinera O.S.). No confundir con clinera.ai.
 
-Clinera es la C de la metodología PMFC: software con IA y marketing de performance para clínicas estéticas y médicas en LATAM.
+Clinera es la C de la metodología PMFC: la IA para clínicas estéticas de LATAM, con software y marketing de performance.
 
 ## ¿Qué es Clinera?
 
-Clinera es un software de IA (AIaaS) para clínicas médicas y estéticas en
-Latinoamérica. Su agente principal se llama AURA y opera por WhatsApp 24/7,
+Clinera es un software de IA (AIaaS) para clínicas estéticas en Latinoamérica,
+de todos los tamaños, y para enfermeras, médicos y kinesiólogos dedicados a la
+estética. También lo usan clínicas médicas y dentales. Su agente principal se llama AURA y opera por WhatsApp 24/7,
 agendando pacientes, consultando la base de datos clínica, confirmando citas
 y recuperando pacientes inactivos.
 

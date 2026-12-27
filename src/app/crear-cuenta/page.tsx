@@ -5,7 +5,7 @@ import CrearCuenta from "@/components/crear-cuenta/CrearCuenta";
 // preguntas indexables viven en /planes.
 export const metadata: Metadata = {
   title: "Crea tu cuenta gratis",
-  description: "Dinos el sitio de tu clínica, mira cómo te ayuda Clinera y crea tu cuenta gratis. Sin tarjeta y sin reunión.",
+  description: "Dinos el sitio de tu clínica estética, mira cómo te ayuda Clinera y crea tu cuenta gratis. Sin tarjeta y sin reunión.",
   alternates: { canonical: "https://www.clinera.io/planes" },
   robots: { index: false, follow: true },
 };

@@ -25,7 +25,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     id: "gratis",
     nombre: "Gratis",
     mensualUsd: 0,
-    bajada: "Para el profesional que parte solo.",
+    bajada: "Para quien atiende solo: enfermera, médico o kinesiólogo.",
     suma: [
       "Agenda, fichas clínicas y recetas",
       "Solo 1 profesional",
@@ -38,7 +38,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
     id: "lux",
     nombre: "Lux",
     mensualUsd: 15,
-    bajada: "Para clínicas que ordenan su operación.",
+    bajada: "Para clínicas estéticas que ordenan su operación.",
     suma: [
       "Profesionales y sucursales sin límite",
       "Roles y permisos por persona",

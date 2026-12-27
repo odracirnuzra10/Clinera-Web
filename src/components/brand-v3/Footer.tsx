@@ -12,10 +12,8 @@ const cols: Col[] = [
   {
     t: "Producto",
     l: [
-      ["Software médico", "/software-medico"],
-      ["Software dental", "/software-dental"],
-      ["Software estético", "/software-estetica"],
-      ["Software para clínicas", "/software-para-clinicas"],
+      ["Software para clínicas estéticas", "/software-estetica"],
+      ["Todas las especialidades", "/software-para-clinicas"],
       ["Agendamiento por WhatsApp", "/agendamiento-whatsapp-ia"],
       ["Software", "/funciones"],
       ["Planes", "/planes"],
@@ -84,7 +82,7 @@ export default function FooterV3() {
         <div className="footer-v3-marca">
           <Wordmark size={22} />
           <p className="footer-v3-frase">
-            Metodología PMFC: propuesta de valor, marketing, framework comercial y Clinera, el software con IA. Para clínicas que quieren más rentabilidad, no solo más pacientes.
+            La IA para clínicas estéticas: agenda, fichas, mensajes y ventas en un solo lugar. Para clínicas de todos los tamaños y profesionales de la estética.
           </p>
           <div className="footer-v3-cta">
             <CtaPar tam="sm" apilado />

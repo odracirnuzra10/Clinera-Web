@@ -78,6 +78,7 @@ export const clineraOrgNode = {
   areaServed: [...AREA_SERVED],
   sameAs: [...SAME_AS],
   knowsAbout: [
+    "software para clínicas estéticas",
     "empleado digital",
     "agendamiento con IA",
     "ficha clínica electrónica",
@@ -116,7 +117,7 @@ export const softwareSchema = {
   name: PRODUCT_NAME,
   alternateName: ENTITY_NAME,
   applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Medical Practice Management",
+  applicationSubCategory: "Aesthetic Clinic Management",
   operatingSystem: "Web, iOS, Android",
   description: HOME_META_DESCRIPTION,
   url: SITE_URL,

@@ -5,7 +5,7 @@ import { IconoCanal } from "@/components/portada/Escenas";
 import { VISTA_PREVIA } from "@/content/crear-cuenta";
 import s from "./CrearCuenta.module.css";
 
-const DE_EJEMPLO = ["Evaluación", "Control", "Limpieza"];
+const DE_EJEMPLO = ["Rinomodelación", "HIFU", "Endoláser"];
 const DURACIONES = ["30 min", "45 min", "60 min"];
 const Listo = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500" /></svg>;
 

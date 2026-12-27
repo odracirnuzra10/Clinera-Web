@@ -1921,6 +1921,14 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
   mismo orden. `/api/recorrido/comprobar` es para que n8n confirme la firma antes de crear una fila. Probar con `?utm_source=prueba`.
 - Guardianes: `tests/crear-cuenta.spec.ts`, `tests/ficha-clinica.spec.ts`, `tests/registro-modal.spec.ts`, `tests/recorrido.spec.ts`.
 
+# A quién le habla el sitio (Ricardo, 27-dic-2026)
+
+**«La IA para clínicas estéticas».** Clínicas estéticas de todos los tamaños, y enfermeras, médicos y kinesiólogos que se dedican a la estética, también si trabajan solos.
+- Portada, registro, planes, menú, pie, entidad (`entidad.ts`) y `llms.txt` dicen eso. Los ejemplos son de estética facial y corporal.
+- `/software-medico`, `/software-dental` y las de otras especialidades **siguen en línea y en el sitemap**: salieron del pie y se llega por `/software-para-clinicas`. No redirigirlas sin mirar antes cuántas visitas traen.
+- Nada que excluya a los clientes médicos o dentales. Sus logos siguen en `/planes` y `/plataforma`; la portada muestra los de estética (`otra: true` en `clinicas-logos.ts` los deja fuera).
+- **Los tratamientos precargados no se ofrecen todavía.**
+
 # La portada (`/`) desde el 24-dic-2026
 
 `src/components/portada/`: hero con **un solo botón** («Empieza gratis»), «El día de tu clínica», preguntas a la
@@ -1932,7 +1940,7 @@ clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y ci
 - **La IA se nombra solo «con Vertex»**: la cuenta Gratis no la trae.
 - **Precios desde `planes-usuario.ts`**, nunca escritos a mano. La calculadora vive en `/planes`.
 - **Logos:** solo los de `clinicas-logos.ts`, clínicas reales. CNN queda como enlace.
-- **SEO:** `page.tsx` conserva título, descripción, canonical, JSON-LD, frase de entidad y FAQ. El H1 no cambió.
+- **SEO:** `page.tsx` conserva título, descripción, canonical, JSON-LD, frase de entidad y FAQ. El H1 es «La IA para clínicas estéticas.» (27-dic-2026).
 - `NavV3 simple` es el menú de la portada: sin barra superior, «Iniciar sesión» y un botón. «Solicita asistencia» sigue en planes, cierre y pie.
 - Guardián: `tests/portada.spec.ts`.
 

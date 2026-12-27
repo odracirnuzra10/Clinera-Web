@@ -124,7 +124,7 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
           <h2 className={s.titulo}>Planes <span className={s.grad}>por profesional</span></h2>
           <p className={s.bajada}>Empieza gratis con una agenda. Solo pagas por quienes atienden. Recepción y administración no pagan.</p>
         </> : <>
-        <p className={s.kicker}>Planes · por profesional</p>
+        <p className={s.kicker}>Clínicas estéticas · planes por profesional</p>
         <h1 className={s.titulo}>Paga por quien atiende. La recepción no paga.</h1>
         <p className={s.bajada}>
           Empieza con una agenda, fichas clínicas y recetas para un profesional, gratis para siempre.

@@ -1,4 +1,6 @@
-// Las pantallas del recorrido: datos de ejemplo. Lo que solo hace la IA va rotulado «Con Vertex».
+// Las pantallas del recorrido: datos de ejemplo. Los tratamientos los dio Ricardo (27-dic-2026). Radiesse y Sculptra son marcas
+// de terceros: solo como dato dentro de una agenda o ficha, sin logos ni dar a entender un convenio.
+// Lo que solo hace la IA va rotulado «Con Vertex».
 import type { EscenaId } from "@/content/portada";
 import s from "./Portada.module.css";
 
@@ -19,7 +21,7 @@ export const ESCENAS: Record<EscenaId, React.ReactNode> = {
   mensaje: (
     <div className={s.fono}>
       <p className={s.fonoHora}>23:40</p>
-      <p className={s.burbuja} data-de="paciente">Hola! ¿Cuánto vale el Facial 360? ¿Tienen hora esta semana?</p>
+      <p className={s.burbuja} data-de="paciente">Hola! ¿Cuánto vale la rinomodelación? ¿Tienen hora esta semana?</p>
     </div>
   ),
   respuesta: (
@@ -39,9 +41,9 @@ export const ESCENAS: Record<EscenaId, React.ReactNode> = {
       <p className={s.barra}><b>Agenda</b><span>Dra. Paz</span></p>
       <div className={s.semana}>
         {["Mié 13", "Jue 14", "Vie 15"].map((d) => <b key={d}>{d}</b>)}
-        <i style={{ gridArea: "2/1" }} data-c="azul">10:00 Control</i><i style={{ gridArea: "3/3" }} data-c="rosa">12:00 Peeling</i>
-        <i style={{ gridArea: "4/1" }} data-c="rosa">15:00 Láser</i><i style={{ gridArea: "2/3" }} data-c="azul">10:30 Botox</i>
-        <i style={{ gridArea: "4/2" }} data-nueva>16:30 Valentina R.<small>Facial 360, box 1</small></i>
+        <i style={{ gridArea: "2/1" }} data-c="azul">10:00 HIFU</i><i style={{ gridArea: "3/3" }} data-c="rosa">12:00 Sculptra</i>
+        <i style={{ gridArea: "4/1" }} data-c="rosa">15:00 Endoláser</i><i style={{ gridArea: "2/3" }} data-c="azul">10:30 Radiesse</i>
+        <i style={{ gridArea: "4/2" }} data-nueva>16:30 Valentina R.<small>Rinomodelación</small></i>
       </div>
     </>
   ),
@@ -62,7 +64,7 @@ export const ESCENAS: Record<EscenaId, React.ReactNode> = {
   ficha: (
     <>
       <p className={s.barra}><b>Ficha clínica</b><span>Valentina R.</span></p>
-      <dl className={s.ficha}><div><dt>Antecedentes</dt><dd>Sin alergias. Botox hace 8 meses.</dd></div><div><dt>Consentimiento</dt><dd>Firmado</dd></div><div><dt>Hoy</dt><dd>Evaluación Facial 360. Plan de 3 sesiones.</dd></div></dl>
+      <dl className={s.ficha}><div><dt>Antecedentes</dt><dd>Sin alergias. Radiesse hace 8 meses.</dd></div><div><dt>Consentimiento</dt><dd>Firmado</dd></div><div><dt>Hoy</dt><dd>Evaluación para rinomodelación. Control en 15 días.</dd></div></dl>
     </>
   ),
   numeros: (
