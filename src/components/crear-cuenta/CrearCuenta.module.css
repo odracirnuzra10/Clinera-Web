@@ -250,6 +250,7 @@
   .trae{gap:8px}
   .trae li{font-size:16px}
   .trae i{width:34px;height:34px;border-radius:11px}
+  .trae .canales svg{width:12px;height:12px}
   .ayudas{gap:7px;font-size:15px;line-height:1.4}
   .panel>.nota{display:none}
 }
