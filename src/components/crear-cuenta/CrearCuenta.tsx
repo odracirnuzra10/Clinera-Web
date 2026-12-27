@@ -551,7 +551,7 @@ export default function CrearCuenta() {
           <div ref={raiz} tabIndex={-1} className={s.paso} key={paso}>
             {paso === "sitio" && (
               <>
-                <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica.</span></h1>
+                <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica estética.</span></h1>
                 <p className={s.bajada}>Dinos tu sitio web y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
                 {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
                 <form className={s.formulario} onSubmit={enviar} noValidate>
@@ -562,7 +562,7 @@ export default function CrearCuenta() {
                         autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={290} readOnly={leyendo} />
                     </span>
                   </label>
-                  <Muestra><Agenda nombre="Tu clínica" tratamientos={["Evaluación", "Control", "Limpieza"]} equipo={["Dra. Paz", "Dr. Ruiz"]} leyendo={leyendo} /></Muestra>
+                  <Muestra><Agenda nombre="Tu clínica" tratamientos={["Radiesse", "HIFU", "Sculptra", "Endoláser"]} equipo={["Dra. Paz", "Enf. Soto"]} leyendo={leyendo} /></Muestra>
                   </div>
                   <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>
                 </form>
@@ -692,7 +692,7 @@ export default function CrearCuenta() {
           {paso === "sitio" && (
             <>
               <Globo>{leyendo ? "Estoy leyendo tu sitio. Busco tus tratamientos, tus sedes y quién atiende." : "Hola. Con tu sitio te muestro tu agenda, con tus tratamientos."}</Globo>
-              <Agenda nombre="Tu clínica" tratamientos={["Evaluación", "Control", "Limpieza"]} equipo={["Dra. Paz", "Dr. Ruiz"]} leyendo={leyendo} />
+              <Agenda nombre="Tu clínica" tratamientos={["Radiesse", "HIFU", "Sculptra", "Endoláser"]} equipo={["Dra. Paz", "Enf. Soto"]} leyendo={leyendo} />
               <ul className={s.trae}>
                 <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg></i>Agenda, fichas clínicas y recetas</li>
                 <li><i className={s.canales}><IconoCanal c="wa" /><IconoCanal c="ig" /><IconoCanal c="fb" /></i>Todos tus mensajes en una bandeja</li>
@@ -722,7 +722,7 @@ export default function CrearCuenta() {
           {paso === "asistencia" && (
             <>
               <Globo>{ficha ? "Esto ya lo sabemos de tu clínica. No tienes que repetirlo." : "Así se ve la agenda de una clínica en Clinera."}</Globo>
-              <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : ["Evaluación", "Control", "Limpieza"]} equipo={equipo ? ficha!.equipo.map((x) => x.valor) : ["Tu equipo"]} />
+              <Agenda nombre={clinica} leyendo={false} tratamientos={n ? ficha!.tratamientos.map((x) => x.valor) : ["Radiesse", "HIFU", "Sculptra", "Endoláser"]} equipo={equipo ? ficha!.equipo.map((x) => x.valor) : ["Tu equipo"]} />
               {sitioReal && <p className={s.mano}><b>Tu sitio:</b> {sitioReal}</p>}
             </>
           )}

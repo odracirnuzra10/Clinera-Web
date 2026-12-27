@@ -109,7 +109,7 @@ export default function NavV3({ simple = false }: NavV3Props) {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span>Atendiendo clínicas en Chile, México y toda LATAM</span>
+            <span>La IA para clínicas estéticas en Chile, México y toda LATAM</span>
           </div>
           <div style={{ display: "flex", gap: 22, alignItems: "center" }}>
             <Link href="/ayuda" style={{ color: "#6B7280", textDecoration: "none" }}>

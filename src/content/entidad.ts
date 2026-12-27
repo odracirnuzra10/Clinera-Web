@@ -27,7 +27,7 @@ export const KATHERINE_PERSON_ID = "https://kmestetica.cl/fundador/#person";
 
 /** description del nodo Organization en JSON-LD (grafo AEO). */
 export const ORG_SCHEMA_DESCRIPTION =
-  "Plataforma de IA para clínicas médicas y estéticas en Latinoamérica";
+  "La IA para clínicas estéticas en Latinoamérica";
 
 export const ENTITY_NAME = "Clinera";
 export const PRODUCT_NAME = "Clinera O.S.";
@@ -38,16 +38,16 @@ export const FOUNDING_DATE = "2025";
 
 /** ≤ 25 palabras. No cambiar sin actualizar schema + llms.txt + llms-full.txt. */
 export const ENTITY_PHRASE =
-  "Clinera es la C de la metodología PMFC: software con IA y marketing de performance para clínicas estéticas y médicas en LATAM.";
+  "Clinera es la C de la metodología PMFC: la IA para clínicas estéticas de LATAM, con software y marketing de performance.";
 
 export const ENTITY_DESCRIPTION =
-  "Software con IA y marketing de performance para clínicas estéticas y médicas en LATAM. Campañas que traen pacientes y AURA, el agente de IA que los responde, agenda y confirma por WhatsApp, integrado a agenda, ficha clínica y ventas.";
+  "La IA para clínicas estéticas de LATAM: software y marketing de performance. Campañas que traen pacientes y AURA, el agente de IA que los responde, agenda y confirma por WhatsApp, integrado a agenda, ficha clínica y ventas.";
 
 export const DISAMBIGUATING_DESCRIPTION =
   "Empresa chilena de software para clínicas en Latinoamérica (clinera.io). No relacionada con clinera.ai.";
 
 export const HOME_META_DESCRIPTION =
-  "Clinera O.S. es el software para clínicas estéticas: ficha médica y estética facial y corporal, evoluciones, presupuestos, ventas y tratamientos precargados. Con IA opcional que atiende tu WhatsApp y agenda por ti.";
+  "La IA para clínicas estéticas: agenda, fichas, consentimientos y WhatsApp en un solo lugar. Para clínicas de todo tamaño y profesionales de la estética. Empieza gratis.";
 
 export const MARKETS = [
   "Chile",

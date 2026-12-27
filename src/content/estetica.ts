@@ -60,10 +60,10 @@ export const ESTETICA_BLOQUES: BloqueEstetica[] = [
   },
   {
     id: "tratamientos",
-    meta: "Tratamientos precargados",
-    titulo: "Tu catálogo de estética, listo desde el día uno",
+    meta: "Tratamientos",
+    titulo: "Tu catálogo de estética, facial y corporal",
     texto:
-      "Los tratamientos de estética facial y corporal ya vienen cargados. Ajustas precios, duración y profesionales, y AURA los ofrece por WhatsApp.",
+      "Cargas tus tratamientos con su precio, duración y profesional, y AURA los ofrece por WhatsApp.",
     puntos: TRATAMIENTOS_PRECARGADOS.map((t) => t.nombre),
   },
 ];
@@ -103,7 +103,7 @@ export const ESTETICA_LP_FAQ = [
   },
   {
     q: "¿Tengo que cargar todos mis tratamientos?",
-    a: "No. Los tratamientos de estética facial y corporal, como Sculptra, Radiesse, Endoláser y Rinolips, vienen cargados. Tú ajustas precios, duraciones y quién los realiza.",
+    a: "Sí, con su precio, su duración y quién los realiza. En la cuenta Gratis lo haces tú, paso a paso.",
   },
   {
     q: "¿Se conecta con Reservo o AgendaPro?",

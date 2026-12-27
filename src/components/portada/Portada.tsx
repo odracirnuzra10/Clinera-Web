@@ -11,7 +11,7 @@ import { CtaAsistencia, CtaRegistro, REGISTRO_PATH, estiloSecundario, registroHr
 import { Faq } from "@/components/home-v3/sections";
 import { CLINICAS_LOGOS } from "@/content/clinicas-logos";
 import { ANUAL_DESCUENTO, CLINICO_TODOS, INCLUYE_TODOS, PLANES_USUARIO, precioPorProfesional } from "@/content/planes-usuario";
-import { CTA_PORTADA, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO, type EscenaId } from "@/content/portada";
+import { CTA_PORTADA, PARA_QUIEN, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO, type EscenaId } from "@/content/portada";
 import { ESCENAS, IconoCanal } from "./Escenas";
 import Plano, { MUNDO, PIEZAS, PISOS, Pieza } from "./Plano";
 import s from "./Portada.module.css";
@@ -270,7 +270,7 @@ export default function Portada() {
   return (
     <div className={s.page} data-portada>
       <section className={s.hero} data-home2="hero">
-        <h1 className={s.h1}>De WhatsApp a <span className={s.subrayado}><span className={s.grad}>tu agenda médica.</span>
+        <h1 className={s.h1}>La IA para <span className={s.subrayado}><span className={s.grad}>clínicas estéticas.</span>
           <svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="po-t"><stop offset="0" stopColor="#3B82F6" /><stop offset=".5" stopColor="#7C3AED" /><stop offset="1" stopColor="#D946EF" /></linearGradient></defs><path pathLength={100} d="M4 15C60 7 150 3 296 8" stroke="url(#po-t)" /></svg></span>
         </h1>
         <p className={s.canales} role="img" aria-label="WhatsApp, Instagram y Facebook, directo a tu agenda">
@@ -278,8 +278,9 @@ export default function Portada() {
           <svg className={s.flecha} viewBox="0 0 64 24" aria-hidden="true"><path d="M3 15C18 4 38 4 58 12M50 5l9 7-10 5" /></svg>
           <i><svg viewBox="0 0 24 24" aria-hidden="true" className={s.cal}><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4M8.5 15l2.3 2.2 4.4-4.6" /></svg></i>
         </p>
-        <p className={s.sub}>Citas, fichas y mensajes en un solo lugar. Lo lleva tu equipo o, con Vertex, la IA responde y agenda.</p>
+        <p className={s.sub}>De WhatsApp a tu agenda, con citas, fichas y mensajes en un solo lugar. Lo lleva tu equipo o, con Vertex, la IA responde y agenda.</p>
         <CtaRegistro texto={CTA_PORTADA} datos={{ "data-plan-elegido": "gratis", "data-home2-registro": "hero" }} className={s.boton} style={{ minHeight: 58, padding: "0 34px", fontSize: 18 }} />
+        <p className={s.quien}>{PARA_QUIEN}</p>
       </section>
 
       <Recorrido />
@@ -302,7 +303,7 @@ export default function Portada() {
           <figcaption>Dra. María del Valle. Concepción, Los Ángeles y Chillán</figcaption>
         </figure>
         <ul className={s.logos} data-home2="marcas" aria-label="Clínicas que usan Clinera">
-          {CLINICAS_LOGOS.map((l) => (
+          {CLINICAS_LOGOS.filter((l) => !("otra" in l)).map((l) => (
             // eslint-disable-next-line @next/next/no-img-element
             <li key={l.src}><img src={l.src} alt={l.alt} loading="lazy" /></li>
           ))}

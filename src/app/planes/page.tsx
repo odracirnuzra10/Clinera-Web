@@ -7,12 +7,13 @@ import { PageUpdated } from "@/components/seo/PageUpdated";
 import { faqSchema, orgSchema, softwareOffers, webPageSchema } from "@/components/seo/schemas";
 import { SITE_URL } from "@/content/entidad";
 import { faqPlanesUsuario, PLANES_USUARIO } from "@/content/planes-usuario";
+import { VIEWPORT_MARCO } from "@/components/marco/viewport";
 
 // /planes (Ricardo, 14-dic-2026): el catálogo por profesional que estaba en /planes2.
 // Gratis · Lux · Vertex · Clínicas grandes. /planes2 redirige acá.
 const lux = PLANES_USUARIO.find((p) => p.id === "lux")!;
 const vertex = PLANES_USUARIO.find((p) => p.id === "vertex")!;
-const TITLE = "Planes por profesional: Gratis, Lux y Vertex";
+const TITLE = "Planes para clínicas estéticas: Gratis, Lux y Vertex";
 const DESCRIPTION = `Paga por cada profesional que atiende. La recepción no paga. El plan Gratis es para siempre, con 1 profesional. Lux US$ ${lux.mensualUsd} y Vertex US$ ${vertex.mensualUsd} por profesional al mes.`;
 
 const planesSchema = {
@@ -21,6 +22,8 @@ const planesSchema = {
   "@id": `${SITE_URL}/#software`,
   offers: softwareOffers,
 };
+
+export const viewport = VIEWPORT_MARCO;
 
 export const metadata: Metadata = {
   title: TITLE,

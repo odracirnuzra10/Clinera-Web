@@ -20,6 +20,9 @@ import {
   HOME_META_DESCRIPTION,
   PRODUCT_NAME,
 } from "@/content/entidad";
+import { VIEWPORT_MARCO } from "@/components/marco/viewport";
+
+export const viewport = VIEWPORT_MARCO;
 
 export const metadata: Metadata = {
   title: { absolute: `${PRODUCT_NAME} | Software para clínicas estéticas` },
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.clinera.io/" },
   openGraph: {
     url: "https://www.clinera.io/",
-    title: `${PRODUCT_NAME} — el software que entiende tu clínica estética`,
+    title: `${PRODUCT_NAME} — la IA para clínicas estéticas`,
     description: HOME_META_DESCRIPTION,
   },
 };

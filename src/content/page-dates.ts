@@ -8,13 +8,13 @@ export const PAGE_DATES: Record<
   string,
   { published: string; modified: string }
 > = {
-  "/": { published: "2025-01-01", modified: "2026-12-24" },
+  "/": { published: "2025-01-01", modified: "2026-12-27" },
   "/plataforma": { published: "2025-06-01", modified: "2026-09-03" },
-  "/planes": { published: "2025-06-01", modified: "2026-12-14" },
+  "/planes": { published: "2025-06-01", modified: "2026-12-27" },
   "/empleado-digital": { published: "2026-04-01", modified: "2026-09-03" },
   "/software-medico": { published: "2026-08-01", modified: "2026-08-26" },
   "/software-dental": { published: "2026-08-01", modified: "2026-08-26" },
-  "/software-estetica": { published: "2026-10-01", modified: "2026-10-01" },
+  "/software-estetica": { published: "2026-10-01", modified: "2026-12-27" },
   "/software-para-clinicas": { published: "2026-10-15", modified: "2026-10-15" },
   "/recordatorios-citas-whatsapp": { published: "2026-10-15", modified: "2026-10-15" },
   "/crm-para-clinicas": { published: "2026-10-15", modified: "2026-10-15" },

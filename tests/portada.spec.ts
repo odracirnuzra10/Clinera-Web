@@ -1,7 +1,7 @@
 // Portada (Ricardo, 24-dic-2026): hero con un solo botón, el día de la clínica sobre su plano, preguntas, video,
 // planes por profesional y cierre con el sitio web de la persona, que abre /crear-cuenta.
 import { expect, test } from "@playwright/test";
-import { RECORRIDO } from "../src/content/portada";
+import { PARA_QUIEN, RECORRIDO } from "../src/content/portada";
 
 test("conserva lo que posiciona: título, canonical, datos estructurados, encabezado y enlaces", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -9,12 +9,17 @@ test("conserva lo que posiciona: título, canonical, datos estructurados, encabe
   await expect(page.locator('meta[name="robots"][content*="noindex"]')).toHaveCount(0);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https:\/\/www\.clinera\.io\/?$/);
   await expect(page.locator('script[type="application/ld+json"]').first()).toBeAttached();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("De WhatsApp a tu agenda médica.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("La IA para clínicas estéticas.");
   await expect(page.locator("#faq")).toHaveCount(1);
   await expect(page.locator("footer")).toHaveCount(1);
   await expect(page.locator('main a[href="/planes"]').first()).toBeAttached();
   const logos = page.locator('[data-home2="marcas"]');
   await expect(logos.locator('img[alt="Método Hebe"]')).toBeAttached();
+  await expect(page.locator("main")).toContainText(PARA_QUIEN);
+  // La portada muestra solo clínicas de estética; las demás siguen en /planes y /plataforma.
+  await expect(logos).not.toContainText(/Dental/);
+  await expect(logos.locator('img[alt*="Dental"]')).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/precargad/i);
   await expect(page.locator("main")).not.toContainText(/7 días|Xcale|Flux|Vortex|AgendaPro|Reservo|Medilink/);
 });
 

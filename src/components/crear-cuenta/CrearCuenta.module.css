@@ -6,13 +6,13 @@
 .page :is(h1,h2,p,ul,ol,dl,dd){margin:0}
 .page :is(ul,ol){padding:0;list-style:none}
 .grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.partida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:100svh;padding:12px;box-sizing:border-box}
+.partida{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);min-height:calc(100svh - 2*var(--marco,0px));padding:12px;box-sizing:border-box}
 .lado{display:flex;flex-direction:column;padding:8px clamp(16px,3vw,44px) 14px;min-width:0}
 .cab{display:flex;align-items:center;justify-content:space-between;min-height:52px}
 .cab a:first-child{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .paso{width:100%;max-width:440px;margin:auto;padding:36px 0;outline:0;text-align:center;animation:entra .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.titulo{font-size:clamp(34px,3.5vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+.titulo{font-size:clamp(34px,3.5vw,50px);line-height:1.05;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;text-wrap:balance}
 /* La letra en degradado se pinta solo dentro de su caja: sin esto se corta la cola de la «g». */
 .titulo .grad{padding-bottom:.16em;margin-bottom:-.16em}
 .bajada{margin-top:14px!important;font-size:18px;line-height:1.5;color:var(--ink2);text-wrap:balance}
@@ -113,7 +113,7 @@
 /* La demo de 20 segundos, sola en la pantalla. */
 .partida[data-demo]{grid-template-columns:minmax(0,1fr)}
 .partida[data-demo] .panel{display:none}
-.partida[data-demo] .paso{max-width:min(860px,calc((100svh - 330px)*1.78));padding:18px 0}
+.partida[data-demo] .paso{max-width:min(860px,calc((100svh - 330px - 2*var(--marco,0px))*1.78));padding:18px 0}
 .partida[data-demo] .boton{display:block;max-width:440px;margin-inline:auto}
 .demo{position:relative;margin:22px 0 20px}
 .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:24px;background:#F6F4FE url(/videos/demo-inicio.webp) center/cover no-repeat;box-shadow:0 0 0 1px rgba(40,20,90,.08)}
@@ -173,7 +173,7 @@
 .mano b{color:var(--ink)}
 
 .preguntas{max-width:760px;margin:0 auto;padding:88px 24px 60px}
-.preguntas h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.04em;margin-bottom:22px}
+.preguntas h2{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-.01em;word-spacing:.05em;margin-bottom:22px}
 .preguntas dl div{padding:20px 0;border-top:1px solid var(--line)}
 .preguntas dt{font-size:18px;font-weight:700}
 .preguntas dd{margin-top:6px;font-size:16.5px;line-height:1.55;color:var(--ink2)}
@@ -183,11 +183,14 @@
 /* En el celular cada paso es una pantalla: título, contenido y botón a la vista, sin bajar (Ricardo, 25-dic-2026).
    `--alto` es lo que queda a la vista, también con el teclado abierto (useAlto). Lo que está en `.medio` cede el espacio que falte. */
 @media (max-width:900px){
-  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:min(var(--alto,100svh),100svh);overflow:hidden}
+  /* El marco lo pone la propia pantalla (Marco.css apaga la capa fija aquí): así sigue parejo con el teclado abierto. */
+  .page{position:fixed;top:var(--arriba,0);left:0;right:0;height:min(var(--alto,100svh),100svh);overflow:hidden;padding:var(--marco,0px);box-sizing:border-box}
+  .page,.page[data-registro="demo"]{background:var(--marco-color,#fff)}
   .legal{display:flex;justify-content:center;gap:26px;font-size:13.5px}
   .legal a{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;color:var(--ink3);text-decoration:underline;text-decoration-color:#D5D7E0;text-underline-offset:3px}
-  .partida{display:block;height:100%;min-height:0;padding:0}
-  .lado{height:100%;box-sizing:border-box;padding:0 18px calc(10px + env(safe-area-inset-bottom))}
+  .partida{display:block;height:100%;min-height:0;padding:0;border-radius:var(--marco-radio,0px);overflow:hidden;background:#fff}
+  .partida[data-demo]{background:#000}
+  .lado{height:100%;box-sizing:border-box;padding:0 14px max(10px,env(safe-area-inset-bottom) - var(--marco,0px))}
   .panel,.preguntas,.avance{display:none}
   .cab{flex:none;min-height:48px}
   .cab .enlace{font-size:14.5px}
@@ -200,7 +203,7 @@
   .paso{flex:1 1 0;min-height:0;display:flex;flex-direction:column;max-width:460px;margin:0 auto;padding:16px 0 0;box-sizing:border-box}
   .paso>*{flex:none}
   .medio{flex:1 1 0!important;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-  .titulo{font-size:clamp(25px,7.6vw,34px);line-height:1.08}
+  .titulo{font-size:clamp(24px,7.2vw,32px);line-height:1.08}
   .titulo .grad{display:inline-block;white-space:nowrap}
   .bajada{margin-top:8px!important;font-size:16.5px;line-height:1.4}
   .boton,.botonClaro{min-height:52px;padding:8px 16px;font-size:17.5px}
@@ -213,8 +216,8 @@
   .partida[data-demo] .paso{max-width:460px;padding:16px 0 0}
   .demo{display:grid;grid-template-rows:minmax(0,1fr);place-items:center;margin:12px 0;overflow:hidden}
   /* Crece con el alto que haya, sin pasar el ancho: así no se corta ni deja bandas. */
-  .demo video{width:auto;height:100%;max-height:calc((min(100vw,496px) - 36px)*1.25);aspect-ratio:4/5;border-radius:18px;background-image:url(/videos/demo-inicio-movil.webp)}
-  .demo[data-imagen] img{height:100%;max-height:calc((min(100vw,496px) - 36px)*1.25);border-radius:18px}
+  .demo video{width:auto;height:100%;max-height:calc((min(100vw - 2*var(--marco,0px),488px) - 28px)*1.25);aspect-ratio:4/5;border-radius:18px;background-image:url(/videos/demo-inicio-movil.webp)}
+  .demo[data-imagen] img{height:100%;max-height:calc((min(100vw - 2*var(--marco,0px),488px) - 28px)*1.25);border-radius:18px}
   .demo button{right:8px;bottom:8px}
   .demo .sonido{left:50%;right:auto}
 
@@ -361,7 +364,7 @@
 /* Pantallas bajas: 360 × 640 con las barras del navegador, por ejemplo. */
 @media (max-width:900px) and (max-height:600px){
   .paso,.partida[data-demo] .paso{padding-top:10px}
-  .titulo{font-size:clamp(23px,6.8vw,30px)}
+  .titulo{font-size:clamp(22px,6.4vw,28px)}
   .bajada{margin-top:6px!important;font-size:15.5px}
   .vistaCel{margin:8px 0 10px}
   .vistaCel>.escena{padding:12px}

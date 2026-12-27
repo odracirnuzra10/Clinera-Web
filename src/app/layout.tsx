@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./fonts.css";
 import "./globals.css";
+import "@/components/marco/Marco.css";
+import Marco from "@/components/marco/Marco";
 import Analytics from "@/components/Analytics";
 import EventosValor from "@/components/EventosValor";
 import StickyMobileCTA from "@/components/cro/StickyMobileCTA";
@@ -10,12 +12,12 @@ import { PriceModalityProvider } from "@/components/pricing/PriceModalityProvide
 import SkipLink from "@/components/SkipLink";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { entityGraph } from "@/components/seo/schemas";
-const PRODUCT_DESCRIPTION = "Agenda, fichas y mensajes en un solo lugar. Prueba gratis sin tarjeta con un profesional. Con Vertex, la IA responde y agenda por WhatsApp.";
+const PRODUCT_DESCRIPTION = "La IA para clínicas estéticas: agenda, fichas y mensajes en un solo lugar. Prueba gratis sin tarjeta con un profesional. Con Vertex, la IA responde y agenda por WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.clinera.io"),
   title: {
-    default: "Clinera | Metodología PMFC y software con IA para clínicas",
+    default: "Clinera | La IA para clínicas estéticas",
     template: "%s | Clinera",
   },
   description:
@@ -27,7 +29,8 @@ export const metadata: Metadata = {
     "inteligencia artificial clinica",
     "agenda medica",
     "ficha clinica digital",
-    "software estetica",
+    "software para clínicas estéticas",
+    "IA para clínicas estéticas",
     "clinera",
   ],
   authors: [{ name: "Clinera" }],
@@ -38,7 +41,7 @@ export const metadata: Metadata = {
     locale: "es_CL",
     url: "https://www.clinera.io",
     siteName: "Clinera",
-    title: "Clinera | Metodología PMFC y software con IA para clínicas",
+    title: "Clinera | La IA para clínicas estéticas",
     description:
       PRODUCT_DESCRIPTION,
     images: [
@@ -46,13 +49,13 @@ export const metadata: Metadata = {
         url: "/images/og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Clinera — metodología PMFC y software con IA para clínicas",
+        alt: "Clinera, la IA para clínicas estéticas",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Clinera | Metodología PMFC y software con IA para clínicas",
+    title: "Clinera | La IA para clínicas estéticas",
     description:
       PRODUCT_DESCRIPTION,
     images: ["/images/og-banner.png"],
@@ -100,6 +103,7 @@ export default function RootLayout({
 
         <PriceModalityProvider>{children}</PriceModalityProvider>
 
+        <Marco />
         <StickyMobileCTA />
         <RegistroModal />
 

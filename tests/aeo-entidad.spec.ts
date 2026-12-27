@@ -44,7 +44,7 @@ test.describe("AEO: entidad, schema e higiene", () => {
       "Nombre canónico: Clinera (producto: Clinera O.S.). No confundir con clinera.ai.",
     );
     expect(llms).toContain(
-      "Clinera es la C de la metodología PMFC: software con IA y marketing de performance para clínicas estéticas y médicas en LATAM.",
+      "Clinera es la C de la metodología PMFC: la IA para clínicas estéticas de LATAM, con software y marketing de performance.",
     );
     expect(llms).toContain("https://www.clinera.io/efectividad");
     expect(llms).toContain("Brasil no está");
