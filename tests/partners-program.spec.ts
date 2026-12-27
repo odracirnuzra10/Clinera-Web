@@ -73,14 +73,14 @@ test.describe("fuente de verdad del programa partner", () => {
     expect(PARTNERS_DOCTORS_CONVENIO.h2Accent).toBe("Postula.");
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/postulas acá/);
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/no es automático/i);
-    expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/Vortex/);
+    expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/Vertex/);
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/30%/);
     expect(PARTNERS_DOCTORS_CONVENIO.lead).toMatch(/solo el bono/);
-    expect(CONVENIO_DOCTORES_PLAN_NAME).toBe("Vortex");
+    expect(CONVENIO_DOCTORES_PLAN_NAME).toBe("Vertex");
     expect(CONVENIO_DOCTORES_BIO_LINE).toBe("Partner de @clinera.io");
     expect(CONVENIO_DOCTORES_BENEFICIOS.map((p) => p.title)).toEqual([
       "Sitio web remodelado",
-      "Clinera Vortex 3 meses",
+      "Clinera Vertex 3 meses",
       "Bonos por referido",
       "30% después de 3 meses",
     ]);
@@ -164,7 +164,7 @@ test.describe("landing /partners", () => {
     expect(body).toMatch(/solo el bono/i);
     expect(body).toMatch(/No es automático/);
     expect(body).toMatch(/Sitio web remodelado/);
-    expect(body).toMatch(/Vortex/);
+    expect(body).toMatch(/Vertex/);
 
     const apply = page.getByRole("link", { name: /Aplicar al programa/ }).first();
     await expect(apply).toHaveAttribute("href", PARTNERS_CTA_HREF);
@@ -188,7 +188,7 @@ test.describe("landing /partners", () => {
     const block = page.locator("#convenio-doctores");
     await expect(block.getByRole("heading", { level: 2 })).toContainText("Postula");
     await expect(block).toContainText("Sitio web remodelado");
-    await expect(block).toContainText("Clinera Vortex 3 meses");
+    await expect(block).toContainText("Clinera Vertex 3 meses");
     await expect(block).toContainText("Bonos por referido");
     await expect(block).toContainText("30% después de 3 meses");
     await expect(block).toContainText("No es automático");
@@ -252,7 +252,7 @@ test.describe("landing /partners", () => {
     await expect(page.locator("body")).not.toContainText("15%");
     await expect(page.locator("body")).not.toContainText("4 historias al mes");
     await expect(page.locator("#convenio-doctores")).toContainText("partner médico");
-    await expect(page.locator("#convenio-doctores")).toContainText("Vortex");
+    await expect(page.locator("#convenio-doctores")).toContainText("Vertex");
     await expect(page.locator("#convenio-doctores")).toContainText("3 meses");
     await expect(page.locator("#convenio-doctores")).toContainText("30%");
     await expect(page.locator("#convenio-doctores")).toContainText("US$ 150");
@@ -361,7 +361,7 @@ test.describe("página /convenio-doctores", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("partner médico");
     await expect(page.getByRole("heading", { name: /Cuatro cosas/i })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Sitio web remodelado" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Clinera Vortex 3 meses" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Clinera Vertex 3 meses" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Bonos por referido" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "30% después de 3 meses" })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Tres cosas/i })).toBeVisible();
