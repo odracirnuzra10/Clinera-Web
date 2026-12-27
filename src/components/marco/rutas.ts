@@ -1,6 +1,6 @@
-/** Rutas sin marco: herramientas internas, láminas a pantalla completa, documentos para firmar y páginas de otras marcas. */
-const SIN_MARCO = ["/26mayo", "/admin", "/agenda-google", "/bloqueos", "/conectar-whatsapp", "/contrata", "/firma", "/go", "/guia-whatsapp", "/p", "/partner", "/reserva-tu-hora", "/speech", "/super-promo", "/triage", "/vision-2027"];
+/** Rutas que ya llevan el marco. Al pasar otra página al diseño nuevo, se suma acá. */
+const CON_MARCO = ["/", "/crear-cuenta", "/planes"];
 
 export function llevaMarco(ruta: string): boolean {
-  return !SIN_MARCO.some((r) => ruta === r || ruta.startsWith(r + "/"));
+  return CON_MARCO.includes(ruta.replace(/(.)\/$/, "$1"));
 }
