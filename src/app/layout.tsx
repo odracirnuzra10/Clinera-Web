@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import "./fonts.css";
 import "./globals.css";
 import "@/components/marco/Marco.css";
@@ -76,9 +76,6 @@ export const metadata: Metadata = {
     },
   },
 };
-
-/* Las barras del navegador del celular toman el color del marco. */
-export const viewport: Viewport = { themeColor: "#e9e7f1" };
 
 export default function RootLayout({
   children,

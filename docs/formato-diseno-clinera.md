@@ -7,7 +7,7 @@ formato de referencia para páginas, landings y piezas de redes de Clinera. Se u
 ## Lo nuestro (no se negocia)
 - Fondo blanco puro, light-first. El oscuro solo en tarjetas puntuales.
 - Degradado azul → violeta → magenta (`#3B82F6 → #7C3AED → #D946EF`), siempre en degradado, nunca plano.
-- Tipografía: Plus Jakarta Sans 800 para titulares (interletrado −0,03 em o más abierto) y Geist Mono en mayúsculas para la metadata.
+- Tipografía: Plus Jakarta Sans 800 para titulares (interletrado −0,01 em, espacio entre palabras +0,05 em) y Geist Mono en mayúsculas para la metadata.
 - **Marco lavanda** (Ricardo, 27-dic-2026: «me gusta ese borde y me gustaría tenerlo igual en el home y en toda la página»):
   el contenido va en un panel blanco de esquinas redondeadas sobre un borde parejo por los cuatro lados.
   - Color: `#E9E7F1`, siempre plano.
@@ -16,7 +16,7 @@ formato de referencia para páginas, landings y piezas de redes de Clinera. Se u
   - El menú y los botones fijos van dentro del panel: suman `var(--marco)` a su distancia del borde. Una sola barra de
     desplazamiento. Código: `src/components/marco/`; las rutas que lo llevan están en `rutas.ts`.
   - En posts, láminas y otras piezas: grosor 2,2 % del ancho de la pieza y radio 1,6 %.
-- Interletrado con tildes: en «clínicas estéticas» las letras se montan bajo −0,02 em. El titular va a −0,018 em.
+- Interletrado con tildes: más cerrado que −0,01 em, la l y la í de «clínica» se ven montadas. Vale para todos los títulos.
 - Botón principal en píldora con el degradado y chip «GRATIS». Secundario blanco con borde.
 
 ## Lo que tomamos de heymark.ai

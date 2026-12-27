@@ -9,7 +9,7 @@
 /* ---------- Hero ---------- */
 .hero{text-align:center;max-width:760px;margin:0 auto 36px}
 .kicker{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6D28D9;margin:0 0 14px}
-.titulo{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.022em;margin:0 0 16px;text-wrap:balance}
+.titulo{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;margin:0 0 16px;text-wrap:balance}
 .bajada{font-size:17px;line-height:1.55;color:#4B5563;margin:0 auto 28px;max-width:40em;text-wrap:pretty}
 .toggle{display:inline-flex;gap:4px;padding:4px;border:1px solid #E5E7EB;border-radius:999px;background:#F9FAFB}
 .toggle button{font:inherit;font-size:15px;font-weight:500;min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:#4B5563;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
@@ -24,7 +24,7 @@
   display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);column-gap:28px;row-gap:14px;align-items:center}
 .clinicoCabeza{min-width:0}
 .clinicoKicker{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#6D28D9;margin:0 0 6px}
-.clinicoTit{font-size:clamp(20px,2.4vw,24px);line-height:1.15;font-weight:800;letter-spacing:-.022em;margin:0;text-wrap:balance}
+.clinicoTit{font-size:clamp(20px,2.4vw,24px);line-height:1.15;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;margin:0;text-wrap:balance}
 .grad{background:linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .clinicoLista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
 .clinicoLista li{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;line-height:1.3;color:#0A0A0A;background:#F9FAFB;border:1px solid #F3F4F6;border-radius:10px;padding:11px 14px;min-width:0}
@@ -49,8 +49,8 @@
 .precio{display:flex;flex-direction:column;gap:2px}
 .montoFila{display:flex;align-items:baseline;gap:4px;line-height:1}
 .moneda{font-size:16px;font-weight:700;color:#6B7280;letter-spacing:-.01em}
-.monto{font-size:40px;font-weight:800;letter-spacing:-.022em;font-variant-numeric:tabular-nums}
-.montoTexto{font-size:28px;font-weight:800;letter-spacing:-.022em;line-height:40px}
+.monto{font-size:40px;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;font-variant-numeric:tabular-nums}
+.montoTexto{font-size:28px;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;line-height:40px}
 .unidad{font-size:13px;color:#6B7280}
 .nota{font-size:13px;color:#6B7280;margin:8px 0 18px;min-height:18px}
 .nota s{color:#9CA3AF;text-decoration-thickness:1px}
@@ -81,12 +81,12 @@
 .logosGrid img:hover{opacity:1}
 
 /* ---------- Calculadora ---------- */
-.secTit{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 10px;letter-spacing:-.022em}
+.secTit{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:0 0 10px;letter-spacing:-.01em;word-spacing:.05em}
 .calc{margin-top:56px;border:1px solid #E5E7EB;border-radius:20px;padding:32px 28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 40px;align-items:center}
 .calcIzq{min-width:0}
 .calcTexto{font-size:15px;color:#4B5563;line-height:1.5;margin:0 0 22px}
 .calcLabel{display:block;font-size:13px;font-weight:600;letter-spacing:.02em;color:#6B7280;margin-bottom:2px}
-.calcN{font-size:44px;font-weight:800;letter-spacing:-.022em;line-height:1;margin:0 0 14px;font-variant-numeric:tabular-nums}
+.calcN{font-size:44px;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;line-height:1;margin:0 0 14px;font-variant-numeric:tabular-nums}
 .rango{width:100%;accent-color:#7C3AED;height:32px;font-size:16px;margin:0;cursor:pointer}
 .rango:focus-visible{outline:2px solid #2563EB;outline-offset:4px;border-radius:4px}
 .rangoMarcas{display:flex;justify-content:space-between;font-size:12px;color:#9CA3AF;margin-top:2px;font-variant-numeric:tabular-nums}
@@ -96,7 +96,7 @@
   background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#3B82F6 0%,#7C3AED 50%,#D946EF 100%) border-box}
 .calcPlan{font-size:13px;font-weight:600;color:#4B5563;display:flex;align-items:center;gap:8px}
 .calcRec{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6D28D9;background:#F3E8FF;border-radius:999px;padding:2px 8px}
-.calcMonto{font-size:30px;font-weight:800;letter-spacing:-.022em;line-height:1.1;font-variant-numeric:tabular-nums}
+.calcMonto{font-size:30px;font-weight:800;letter-spacing:-.01em;word-spacing:.05em;line-height:1.1;font-variant-numeric:tabular-nums}
 .calcDetalle{font-size:13px;color:#6B7280}
 .calcAviso{margin:4px 2px 0;font-size:13px;color:#6B7280;line-height:1.45;transition:color .15s}
 .calcAvisoOn{color:#6D28D9;font-weight:600}
@@ -110,7 +110,7 @@
 
 /* ---------- Cierre ---------- */
 .cierre{margin-top:72px;text-align:center;padding:40px 24px;border-radius:24px;background:#F9FAFB;border:1px solid #F3F4F6}
-.cierreTit{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.022em;margin:0 0 8px;text-wrap:balance}
+.cierreTit{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em;word-spacing:.05em;margin:0 0 8px;text-wrap:balance}
 .cierreTexto{font-size:16px;color:#4B5563;margin:0 auto 24px;max-width:34em}
 
 /* ---------- Responsive ---------- */

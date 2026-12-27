@@ -20,6 +20,9 @@ import {
   HOME_META_DESCRIPTION,
   PRODUCT_NAME,
 } from "@/content/entidad";
+import { VIEWPORT_MARCO } from "@/components/marco/viewport";
+
+export const viewport = VIEWPORT_MARCO;
 
 export const metadata: Metadata = {
   title: { absolute: `${PRODUCT_NAME} | Software para clínicas estéticas` },
