@@ -72,7 +72,7 @@ function Hero() {
         <div className={styles.heroCopy}>
           <span className={styles.eyebrow}>Con equipo, alto volumen o varias sedes</span>
           <h1>
-            Para clínicas estéticas
+            Para clínicas estéticas:{" "}
             <span>Toda tu clínica, en un mismo sistema con IA.</span>
           </h1>
           <strong className={styles.enterpriseThesis}>
