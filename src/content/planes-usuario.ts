@@ -76,7 +76,7 @@ export const PLANES_USUARIO: PlanUsuario[] = [
  * Lo clínico que trae todo plan, también Gratis (Ricardo, 4-dic-2026: más énfasis en lo médico).
  * Va arriba de las tarjetas, una sola vez. Solo funciones que ya existen; no agregar sin confirmar.
  */
-export const CLINICO_TODOS = ["Agenda por profesional", "Fichas clínicas editables", "Recetas", "Consentimientos informados"];
+export const CLINICO_TODOS = ["Agenda por profesional", "Fichas clínicas editables", "Ficha facial", "Ficha corporal", "Recetas", "Consentimientos informados"];
 
 /** El resto de lo que trae todo plan. Va bajo lo clínico, en una línea. */
 export const INCLUYE_TODOS = ["Clinera Intelligence: ventas y agenda al día", "Cobros y pagos", "Datos alojados en Chile"];

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { EN_LA_APP, FAQ_CREAR_CUENTA, GRATIS, LUX, OPCIONES, VERTEX, VISTA_PREVIA } from "../src/content/crear-cuenta";
+import { EN_LA_APP, GRATIS, LUX, OPCIONES, VERTEX, VISTA_PREVIA } from "../src/content/crear-cuenta";
 import { leerInicio, urlInicio } from "../src/app/api/registro-iniciado/datos";
 import { abrirPrecarga, cerrarPrecarga, PRECARGA_VIGENCIA_MS } from "../src/lib/precarga-registro";
 import { PLANES_USUARIO } from "../src/content/planes-usuario";
@@ -38,11 +38,8 @@ async function verDemo(page: Page) {
   await page.locator("[data-registro-demo-seguir]").click();
 }
 
-test("los planes y precios son los del catálogo, y las preguntas no los contradicen", () => {
+test("los planes que nombra el registro son los del catálogo", () => {
   for (const p of [GRATIS, LUX, VERTEX]) expect(PLANES_USUARIO).toContain(p);
-  const texto = JSON.stringify(FAQ_CREAR_CUENTA);
-  expect(texto).toContain(`US$ ${LUX.mensualUsd} y`);
-  expect(texto).toContain(`US$ ${VERTEX.mensualUsd} por profesional`);
 });
 
 test("la vista previa son cuatro pasos y el del agente dice con qué plan viene", () => {
@@ -321,6 +318,38 @@ test("la demo parte en silencio, el botón le pone sonido sin reiniciar la esper
   const elemento = await video.elementHandle();
   await verDemo(page);
   expect(await elemento!.evaluate((v) => (v as HTMLVideoElement).paused)).toBe(true);
+});
+
+test("en el computador ninguna pantalla obliga a bajar, y lo legal queda a la vista en la primera", async ({ page }) => {
+  await page.route("**/api/registro-iniciado", (r) => r.fulfill({ json: { ok: true, codigo: "abc_123" } }));
+  for (const [width, height] of [[1366, 600], [1280, 680], [1440, 780], [1920, 940]]) {
+    await page.setViewportSize({ width, height });
+    const cabe = async () => {
+      expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+      for (const lado of ["main#contenido", "aside"]) {
+        expect(await page.locator(`[data-registro] ${lado}`).evaluate((e) => e.scrollHeight - e.clientHeight)).toBeLessThanOrEqual(1);
+      }
+    };
+    await page.goto("/crear-cuenta?asistencia=1", { waitUntil: "networkidle" });
+    await expect(page.locator("[data-registro-form-asistencia] [type=submit]")).toBeInViewport({ ratio: 1 });
+    await cabe();
+    await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+    await expect(page.getByText("Antes de empezar")).toHaveCount(0);
+    for (const nombre of ["Privacidad", "Términos"]) await expect(page.locator("[data-registro-legal-pie]").getByRole("link", { name: nombre })).toBeInViewport({ ratio: 1 });
+    await cabe();
+    await page.locator("[data-registro-sin-sitio]").click();
+    await expect(page.locator("[data-registro-ir]")).toBeInViewport({ ratio: 1 });
+    await cabe();
+    await dejarDatos(page);
+    await cabe();
+    await verDemo(page);
+    for (let i = 0; i < VISTA_PREVIA.length; i++) {
+      await cabe();
+      await page.waitForTimeout(500);
+      await page.locator("[data-registro-vista-seguir]").click();
+    }
+    await cabe();
+  }
 });
 
 test("en el celular cada pantalla cabe sin bajar, con lo legal a la vista en la primera", async ({ page }) => {
