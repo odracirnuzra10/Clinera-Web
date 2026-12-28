@@ -1910,7 +1910,7 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
   aviso de los datos) ocupa en el celular el espacio hasta el botón (`Muestra`): no dejar huecos. Al sumar o alargar un texto, volver a medir desde 360×560. Privacidad y Términos van en la primera.
 - Textos en `src/content/crear-cuenta.ts`; planes y precios salen de `planes-usuario.ts`. Los pasos describen lo que la app pide hoy.
 - **Lectura del sitio:** `POST /api/leer-sitio`, portada más cuatro páginas. `comprobar` (`src/lib/ficha-clinica.ts`) bota todo lo que
-  la IA diga y no esté escrito en esas páginas: no aflojar esa regla. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
+  la IA diga y no esté escrito en esas páginas: no aflojar esa regla. En «Atienden» va solo quien trata pacientes (`losQueAtienden`): un dueño, fundador o gerente queda fuera salvo que el sitio diga que atiende. Si no se puede leer, la persona sigue igual. Queda 1 h en memoria, no en una base.
   Los topes viven en memoria: el techo de gasto es el límite de la llave en la consola de Anthropic.
 - **No prometer que lo leído queda cargado:** hoy la app solo recibe la campaña (y el código de precarga, cuando lo lea). La persona escribe los datos de su clínica allá.
 - **Medición:** `RegistroIniciado` (pixel y CAPI, sin valor) al terminar los 4 pasos y seguir a crear la cuenta, una vez por visita, con la huella de correo y celular; quien solo deja sus datos queda guardado y no sale a Meta, `SolicitaAsistencia` al quedar guardada la solicitud (nunca `Lead`), `registro_sitio` / `registro_paso` /

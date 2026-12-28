@@ -1,6 +1,6 @@
 // Lectura del sitio de la clínica (paso 1 de /crear-cuenta): qué páginas se leen y que nada inventado llegue a pantalla.
 import { expect, test } from "@playwright/test";
-import { comprobar, enlazaWhatsapp, paginasParaLeer, proponerSinIa, sirve } from "../src/lib/ficha-clinica";
+import { comprobar, enlazaWhatsapp, losQueAtienden, paginasParaLeer, proponerSinIa, sirve } from "../src/lib/ficha-clinica";
 import { extraerTexto } from "../src/lib/verificar-sitio";
 
 test("lee la portada más las páginas de tratamientos, equipo y sedes del mismo sitio", () => {
@@ -37,6 +37,15 @@ test("descarta lo que la IA dijo y el sitio no dice, y guarda de qué página sa
   expect(f.equipo).toEqual([{ valor: "Dra. Carla Mendieta", pagina: "https://c.cl/equipo" }]);
   expect(sirve(f)).toBe(true);
   expect(sirve(comprobar({ nombre: "Otra", categorias: [], tratamientos: [], sedes: [], equipo: [] }, leidas, false))).toBe(false);
+});
+
+test("un dueño que no atiende no aparece como profesional; una fundadora que atiende sí", () => {
+  const equipo = losQueAtienden([
+    { nombre: "Tomás Errázuriz", rol: "Fundador y director", atiende: false },
+    { nombre: "Dra. Carla Mendieta", rol: "Médica estética", atiende: true },
+    { nombre: "Sofía Paredes", rol: "Fundadora, realiza los procedimientos", atiende: true },
+  ]);
+  expect(equipo).toEqual(["Dra. Carla Mendieta", "Sofía Paredes"]);
 });
 
 test("no corta palabras con tildes escritas como entidades y reconoce el enlace a WhatsApp", () => {

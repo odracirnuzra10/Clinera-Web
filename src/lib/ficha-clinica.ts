@@ -43,6 +43,14 @@ export type FichaClinica = {
 /** Lo que devuelve la IA, sin comprobar. */
 export type Propuesta = { nombre: string; categorias: string[]; tratamientos: string[]; sedes: string[]; equipo: string[] };
 
+/** Cada persona que nombra el sitio, como la entrega la IA: con lo que el sitio dice de ella, para no dar por profesional a quien solo dirige. */
+export type Persona = { nombre: string; rol: string; atiende: boolean };
+
+/** Solo quienes atienden pacientes. Un dueño o fundador queda fuera salvo que el sitio diga que atiende. */
+export function losQueAtienden(personas: Persona[]): string[] {
+  return personas.filter((p) => p.atiende).map((p) => p.nombre);
+}
+
 export type PaginaLeida = { url: string; texto: string };
 
 /** Portada más cuatro. */
