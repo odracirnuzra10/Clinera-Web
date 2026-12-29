@@ -300,10 +300,11 @@ export default function Portada() {
         <video className={s.video} src="/videos/clinera-30.mp4#t=0.1" controls playsInline preload="metadata" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA.">
           <track kind="captions" src="/videos/clinera-30.es.vtt" srcLang="es" label="Español" />
         </video>
+        <h2 className={`${s.h2} ${s.citaTitulo}`}>Así trabajan las clínicas <span className={s.grad}>que usan Clinera.</span></h2>
         <figure className={s.cita}>
-          <Image src="/kimi/maria-del-valle.webp" alt="" width={64} height={64} />
+          <Image src="/kimi/maria-del-valle-grande.webp" alt="Dra. María del Valle" width={880} height={1100} sizes="(max-width: 600px) 100vw, 560px" />
           <blockquote>«Crecí de 1 a 3 sucursales sin pagar de más gracias al ecosistema Clinera»</blockquote>
-          <figcaption>Dra. María del Valle. Concepción, Los Ángeles y Chillán</figcaption>
+          <figcaption><b>Dra. María del Valle</b>Especialista en estética. Concepción, Los Ángeles y Chillán</figcaption>
         </figure>
         <ul className={s.logos} data-home2="marcas" aria-label="Clínicas que usan Clinera">
           {CLINICAS_LOGOS.filter((l) => !("otra" in l)).map((l) => (
