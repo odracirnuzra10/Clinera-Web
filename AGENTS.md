@@ -1939,6 +1939,7 @@ clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y ci
   Las pantallas de cada pieza están en `Escenas.tsx`; son de ejemplo. Un paso nuevo pide su texto en `RECORRIDO`, su pieza en `PIEZAS` y su escena.
 - **La IA se nombra solo «con Vertex»**: la cuenta Gratis no la trae.
 - **Precios desde `planes-usuario.ts`**, nunca escritos a mano. La calculadora vive en `/planes`.
+- **Testimonio (Ricardo, 29-dic-2026):** foto grande y frase debajo, bajo el video de 30 s. Solo clientes reales, con foto y frase autorizadas por Ricardo antes de subirlas: este repo es público.
 - **Logos:** solo los de `clinicas-logos.ts`, clínicas reales. CNN queda como enlace.
 - **SEO:** `page.tsx` conserva título, descripción, canonical, JSON-LD, frase de entidad y FAQ. El H1 es «La IA para clínicas estéticas.» (27-dic-2026).
 - `NavV3 simple` es el menú de la portada: sin barra superior, «Iniciar sesión» y un botón. «Solicita asistencia» sigue en planes, cierre y pie.
