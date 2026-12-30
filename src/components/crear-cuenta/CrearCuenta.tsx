@@ -599,7 +599,7 @@ export default function CrearCuenta() {
             {paso === "sitio" && (
               <>
                 <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica estética.</span></h1>
-                <p className={s.bajada}>Dinos tu sitio web o tu Instagram y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
+                <p className={s.bajada}>{tipoSitio === "instagram" ? "Deja tu Instagram y sigue directo a tus datos. Sin reunión y sin tarjeta." : "Dinos tu sitio web y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta."}</p>
                 {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
                 <form className={s.formulario} onSubmit={enviar} noValidate>
                   <div className={`${s.campos} ${s.medio}`}>
@@ -752,7 +752,7 @@ export default function CrearCuenta() {
         <aside className={s.panel} data-vista={paso === "vista" || undefined} aria-label="Cómo se ve Clinera">
           {paso === "sitio" && (
             <>
-              <Globo>{leyendo ? "Estoy leyendo tu sitio. Busco tus tratamientos, tus sedes y quién atiende." : "Hola. Con tu sitio te muestro tu agenda, con tus tratamientos."}</Globo>
+              <Globo>{leyendo ? "Estoy leyendo tu sitio. Busco tus tratamientos, tus sedes y quién atiende." : tipoSitio === "instagram" ? "Hola. Con tu Instagram seguimos directo a tus datos. Esta es una agenda de ejemplo." : "Hola. Con tu sitio te muestro tu agenda, con tus tratamientos."}</Globo>
               <Agenda nombre="Tu clínica" tratamientos={["Radiesse", "HIFU", "Sculptra", "Endoláser"]} equipo={["Dra. Paz", "Enf. Soto"]} leyendo={leyendo} />
               <ul className={s.trae}>
                 <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg></i>Agenda, fichas clínicas y recetas</li>
