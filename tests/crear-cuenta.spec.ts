@@ -168,6 +168,29 @@ test("sin sitio, o si no se deja leer, la persona llega igual a su cuenta", asyn
   await expect(page.locator("[data-registro-activar]")).toBeEnabled();
 });
 
+test("con un Instagram no se lee nada: va a sus datos y se guarda la dirección (29-dic-2026)", async ({ page }) => {
+  let leidas = 0;
+  const inicios: Record<string, string>[] = [];
+  await page.route("**/api/leer-sitio", (r) => { leidas++; return r.fulfill({ json: { ok: false, motivo: "red_social" } }); });
+  await page.route("**/api/registro-iniciado", (r) => { inicios.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true } }); });
+  await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+  await expect(page.locator("[data-registro-sin-sitio]")).toHaveText("No tengo sitio ni Instagram");
+  // Botón «Instagram» (30-dic-2026): el campo pasa a «@» y no se lee nada.
+  await page.locator("[data-registro-tipo-sitio]").getByRole("button", { name: "Instagram" }).click();
+  await expect(page.locator("[data-registro-tipo-sitio]").getByRole("button", { name: "Instagram" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("El Instagram de tu clínica").fill("@ClinicaAurora");
+  await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
+  await dejarDatos(page);
+  expect(leidas).toBe(0);
+  await expect.poll(() => inicios.length).toBeGreaterThan(0);
+  expect(inicios[0].sitio_web).toBe("https://instagram.com/clinicaaurora");
+  // Otra red social no pasa.
+  await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
+  await page.getByLabel("El sitio de tu clínica").fill("facebook.com/aurora");
+  await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
+  await expect(page.locator("[data-registro-aviso]")).toHaveText("Escribe tu sitio web o tu Instagram. Otras redes no sirven aquí.");
+});
+
 test("se puede solicitar asistencia: queda como lead, con lo respondido y su campaña, y la cuenta va con los mismos datos", async ({ page }) => {
   let destino = "";
   const leads: Record<string, string>[] = [];

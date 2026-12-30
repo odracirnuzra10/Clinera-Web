@@ -141,3 +141,40 @@ export function pareceClinica(texto: string): boolean {
   const hits = new Set((texto.match(PALABRAS_CLINICA) ?? []).map((s) => s.toLowerCase()));
   return hits.size >= 2;
 }
+
+// ============================================================================
+// Sitio web o Instagram (Ricardo, 29-dic-2026): uno de los dos es obligatorio en /hablar-con-ventas,
+// para leer el negocio y escribirle un correo con más detalle. Se guarda como dirección en `sitio_web`
+// (Twenty: sitioWeb), así la ficha de Leads la muestra como enlace.
+// ============================================================================
+export type Presencia = { ok: true; url: string; tipo: "web" | "instagram" } | { ok: false; error: string };
+
+export const MENSAJE_PRESENCIA = {
+  vacio: "Escribe el sitio web o el Instagram de tu clínica.",
+  formato: "Escribe tu sitio (www.tuclinica.cl) o tu Instagram (@tuclinica).",
+  otra_red: "Escribe tu sitio web o tu Instagram. Otras redes no sirven aquí.",
+};
+
+const USUARIO_IG = /^[a-z0-9._]{1,30}$/i;
+
+/** «@tuclinica», «instagram.com/tuclinica» o un sitio web → dirección https, o el error para mostrar. */
+export function sitioOInstagram(valor: string): Presencia {
+  const v = valor.trim();
+  if (!v) return { ok: false, error: MENSAJE_PRESENCIA.vacio };
+  if (v.startsWith("@")) {
+    const u = v.slice(1);
+    return USUARIO_IG.test(u) && !/^\.|\.$|\.\./.test(u)
+      ? { ok: true, url: `https://instagram.com/${u.toLowerCase()}`, tipo: "instagram" }
+      : { ok: false, error: MENSAJE_PRESENCIA.formato };
+  }
+  const ig = v.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/([^/?#\s]+)\/?(?:[?#].*)?$/i);
+  if (ig) {
+    const u = ig[1];
+    return USUARIO_IG.test(u) && !["p", "reel", "reels", "explore", "stories"].includes(u.toLowerCase())
+      ? { ok: true, url: `https://instagram.com/${u.toLowerCase()}`, tipo: "instagram" }
+      : { ok: false, error: MENSAJE_PRESENCIA.formato };
+  }
+  const r = normalizarSitio(v);
+  if ("motivo" in r) return { ok: false, error: r.motivo === "red_social" && !/instagram/i.test(v) ? MENSAJE_PRESENCIA.otra_red : MENSAJE_PRESENCIA.formato };
+  return { ok: true, url: r.url, tipo: "web" };
+}

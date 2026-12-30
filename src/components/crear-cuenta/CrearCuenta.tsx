@@ -17,7 +17,7 @@ import type { FichaClinica } from "@/lib/ficha-clinica";
 import { shouldInitMetaPixel } from "@/lib/metaEvents";
 import { FONO, FONO_AYUDA, FONO_EJEMPLO, fonoOk, limitarFono } from "@/lib/registro-fono";
 import { anotar, despedir, recorrer, tropiezo, visitaActual, type CampoError, type PasoRecorrido } from "@/lib/recorrido";
-import { conPrefijo, PREFIJO_SITIO, restoSitio, sinWww, sitioVacio } from "@/lib/verificar-sitio";
+import { conPrefijo, PREFIJO_SITIO, restoSitio, sinWww, sitioOInstagram, sitioVacio } from "@/lib/verificar-sitio";
 import DemoInicio, { type FinDemo } from "./DemoInicio";
 import { useAlto } from "./useAlto";
 import { EscenaVista } from "./VistaPrevia";
@@ -29,7 +29,7 @@ const NUMERO: Record<Paso, number> = { sitio: 1, hallazgo: 2, datos: 3, demo: 3,
 
 const AVISO_LECTURA: Record<MotivoSinFicha, string> = {
   formato: "Escribe el sitio completo, por ejemplo www.tuclinica.cl.",
-  red_social: "Eso es una red social. Escribe tu sitio web, o sigue sin sitio.",
+  red_social: "Escribe tu sitio web o tu Instagram. Otras redes no sirven aquí.",
   no_existe: "No pudimos abrir ese sitio. Revisa que esté bien escrito, o sigue sin sitio.",
   sin_leer: "No pudimos leer tu sitio. Sigue con tus datos.",
   tope: "Por hoy no podemos leer más sitios. Sigue con tus datos.",
@@ -44,6 +44,21 @@ const ESPERA_CODIGO_MS = 2_500;
 const ENTRE_PASOS_MS = 450;
 const ULTIMO = VISTA_PREVIA.length - 1;
 /** En el celular, cuánto del recorrido lleva: una pantalla por paso, contando las de la vista previa. */
+/** Ricardo, 29-dic-2026: «exigir el sitio web o por defecto el Instagram». Con `true` se va «No tengo sitio ni Instagram» y uno
+ *  de los dos es obligatorio. Con `false` sigue la salida sin sitio (7 de 11 cuentas del 26 al 29-dic vinieron por ahí). */
+const SITIO_OBLIGATORIO = false;
+
+const AVISO_INSTAGRAM = {
+  vacio: "Escribe el usuario de Instagram de tu clínica.",
+  formato: "Escribe tu usuario de Instagram, por ejemplo @tuclinica.",
+};
+
+/** Un Instagram no se deja leer sin iniciar sesión: se guarda como dirección y la persona sigue a sus datos. */
+function instagramDe(escrito: string): string | null {
+  const r = sitioOInstagram(restoSitio(escrito));
+  return r.ok && r.tipo === "instagram" ? r.url : null;
+}
+
 const PANTALLA: Record<Paso, number> = { sitio: 1, hallazgo: 2, datos: 3, demo: 4, vista: 5, activar: 6 + ULTIMO, asistencia: 6 + ULTIMO };
 const PANTALLAS = PANTALLA.activar;
 /** Los tratamientos que caben en el celular sin bajar. El resto se cuenta. */
@@ -123,6 +138,8 @@ export default function CrearCuenta() {
   const [pedido, setPaso] = useState<Paso>("sitio");
   /** Lo que va después de «www.». */
   const [sitio, setSitio] = useState("");
+  /** Ricardo, 30-dic-2026: «que sea mas facil como un boton instagram o web». */
+  const [tipoSitio, setTipoSitio] = useState<"web" | "instagram">("web");
   const [leyendo, setLeyendo] = useState(false);
   const [aviso, setAviso] = useState("");
   const [ficha, setFicha] = useState<FichaClinica | null>(null);
@@ -224,13 +241,33 @@ export default function CrearCuenta() {
 
   function enviar(e: FormEvent) {
     e.preventDefault();
+    if (tipoSitio === "instagram") {
+      const v = sitio.trim().replace(/^@+/, "");
+      const r = sitioOInstagram(/instagram\.com/i.test(v) ? v : `@${v}`);
+      if (r.ok && r.tipo === "instagram") return conInstagram(r.url);
+      setAviso(v ? AVISO_INSTAGRAM.formato : AVISO_INSTAGRAM.vacio);
+      tropiezo("sitio");
+      campoSitio.current?.focus();
+      return;
+    }
     if (sitioVacio(conPrefijo(sitio))) {
       setAviso(AVISO_LECTURA.formato);
       tropiezo("sitio");
       campoSitio.current?.focus();
       return;
     }
+    const ig = instagramDe(sitio);
+    if (ig) return conInstagram(ig);
     void leer(conPrefijo(sitio));
+  }
+
+  function conInstagram(url: string) {
+    setAviso("");
+    setFicha(null);
+    setSitioReal(url);
+    medir("registro_sitio", { resultado: "instagram" });
+    anotar({ sitio: "instagram" });
+    pedirDatos();
   }
 
   async function leer(valor: string) {
@@ -281,8 +318,17 @@ export default function CrearCuenta() {
     if (!deLaPortada || sitioVacio(deLaPortada) || partio.current) return;
     partio.current = true;
      
-    setSitio(restoSitio(deLaPortada));
-    void leer(conPrefijo(deLaPortada));
+    const ig = instagramDe(deLaPortada);
+    if (ig) {
+      // La portada trae un Instagram: el botón queda en «Instagram», como si lo hubiera elegido.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setTipoSitio("instagram");
+      setSitio(ig.replace(/^https:\/\/instagram\.com\//, ""));
+      conInstagram(ig);
+    } else {
+      setSitio(restoSitio(deLaPortada));
+      void leer(conPrefijo(deLaPortada));
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [search]);
 
@@ -553,21 +599,34 @@ export default function CrearCuenta() {
             {paso === "sitio" && (
               <>
                 <h1 className={s.titulo}>Crea la cuenta gratis <span className={s.grad}>de tu clínica estética.</span></h1>
-                <p className={s.bajada}>Dinos tu sitio web y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
+                <p className={s.bajada}>Dinos tu sitio web o tu Instagram y te mostramos cómo se vería en Clinera. Sin reunión y sin tarjeta.</p>
                 {aviso && <p className={s.aviso} role="alert" data-registro-aviso>{aviso}</p>}
                 <form className={s.formulario} onSubmit={enviar} noValidate>
                   <div className={`${s.campos} ${s.medio}`}>
-                  <label className={s.campo}>El sitio de tu clínica
-                    <span className={s.sitio}><b>{PREFIJO_SITIO}</b>
-                      <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(restoSitio(e.target.value))} placeholder="tuclinica.cl" inputMode="url" autoCapitalize="none"
-                        autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={290} readOnly={leyendo} />
+                  <div className={s.tipoSitio} role="group" aria-label="Qué tiene tu clínica" data-registro-tipo-sitio>
+                    {([["web", "Sitio web"], ["instagram", "Instagram"]] as const).map(([t, n]) => (
+                      <button key={t} type="button" aria-pressed={tipoSitio === t} disabled={leyendo}
+                        onClick={() => { if (tipoSitio === t) return; setTipoSitio(t); setSitio(""); setAviso(""); campoSitio.current?.focus(); }}>
+                        {t === "instagram" ? <IconoCanal c="ig" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5M12 3.5c-2.4 2.3-3.6 5.1-3.6 8.5s1.2 6.2 3.6 8.5" /></svg>}{n}
+                      </button>
+                    ))}
+                  </div>
+                  <label className={s.campo}>{tipoSitio === "instagram" ? "El Instagram de tu clínica" : "El sitio de tu clínica"}
+                    <span className={s.sitio}><b>{tipoSitio === "instagram" ? "@" : PREFIJO_SITIO}</b>
+                      {tipoSitio === "instagram" ? (
+                        <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(e.target.value.replace(/^\s*@+/, "").trimStart())} placeholder="tuclinica" inputMode="text" autoCapitalize="none"
+                          autoCorrect="off" spellCheck={false} autoComplete="off" required maxLength={120} data-registro-instagram />
+                      ) : (
+                        <input ref={campoSitio} value={sitio} onChange={(e) => setSitio(restoSitio(e.target.value))} placeholder="tuclinica.cl" inputMode="url" autoCapitalize="none"
+                          autoCorrect="off" spellCheck={false} autoComplete="url" required maxLength={290} readOnly={leyendo} />
+                      )}
                     </span>
                   </label>
                   <Muestra><Agenda nombre="Tu clínica" tratamientos={["Radiesse", "HIFU", "Sculptra", "Endoláser"]} equipo={["Dra. Paz", "Enf. Soto"]} leyendo={leyendo} /></Muestra>
                   </div>
                   <button type="submit" className={s.boton} disabled={leyendo}>{leyendo ? "Leyendo tu sitio…" : "Crear mi cuenta"}</button>
                 </form>
-                <button type="button" className={s.enlace} data-registro-sin-sitio onClick={seguirSinSitio}>{leyendo ? "No esperar" : "No tengo sitio web"}</button>
+                {(leyendo || !SITIO_OBLIGATORIO) && <button type="button" className={s.enlace} data-registro-sin-sitio onClick={seguirSinSitio}>{leyendo ? "No esperar" : "No tengo sitio ni Instagram"}</button>}
               </>
             )}
 
