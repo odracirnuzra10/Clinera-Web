@@ -175,8 +175,10 @@ test("con un Instagram no se lee nada: va a sus datos y se guarda la dirección 
   await page.route("**/api/registro-iniciado", (r) => { inicios.push(r.request().postDataJSON()); return r.fulfill({ json: { ok: true } }); });
   await page.goto("/crear-cuenta", { waitUntil: "networkidle" });
   await expect(page.locator("[data-registro-sin-sitio]")).toHaveText("No tengo sitio ni Instagram");
-  const campo = page.getByLabel("El sitio de tu clínica");
-  await campo.fill("@ClinicaAurora");
+  // Botón «Instagram» (30-dic-2026): el campo pasa a «@» y no se lee nada.
+  await page.locator("[data-registro-tipo-sitio]").getByRole("button", { name: "Instagram" }).click();
+  await expect(page.locator("[data-registro-tipo-sitio]").getByRole("button", { name: "Instagram" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByLabel("El Instagram de tu clínica").fill("@ClinicaAurora");
   await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
   await dejarDatos(page);
   expect(leidas).toBe(0);
