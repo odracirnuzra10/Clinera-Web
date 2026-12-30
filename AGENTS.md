@@ -1935,8 +1935,8 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
 clínica, testimonio y logos, planes por profesional, FAQ y cierre con el sitio web de la persona. Reemplaza a `HomeNuevo.tsx`.
 - **La demo de 20 s va solo en `/crear-cuenta`** (Ricardo, 26-dic-2026): en la portada se veía dos veces el mismo video.
 - **La animación de 30 s, muda, va arriba en `/planes`, no aquí** (Ricardo, 30-dic-2026: en la portada repetía el recorrido por el plano). `src/components/video-dia/` y
-  `public/videos/dia-clinica*`. Usa el dibujo de `Plano.tsx` y casi nada de la app, para que no quede viejo cuando cambie la interfaz. Está dibujada con código: si cambian
-  los planes o los pasos, se rehace. `clinera-30.mp4` lo siguen usando las landings HTML (`public/js/video-registro.js`): no borrarlo. Guardián: `tests/planes2.spec.ts`.
+  `public/videos/dia-clinica-volumen*`: la clínica con volumen (Ricardo, 30-dic-2026); `dia-clinica*` sin «volumen» es la versión plana, guardada y sin uso. Muestra casi
+  nada de la app, para que no quede vieja cuando cambie la interfaz. Está hecha con código: si cambian los planes o los pasos, se rehace. `clinera-30.mp4` lo siguen usando las landings HTML (`public/js/video-registro.js`): no borrarlo. Guardián: `tests/planes2.spec.ts`.
 - En el celular el botón de la barra aparece cuando el del titular quedó atrás (`data-lejos` en `Nav.tsx`), para no ver dos iguales juntos.
 - **El plano ilustrado** (`Plano.tsx`) es dibujo propio en SVG. Con el scroll, la cámara va a la pieza de cada paso y se dibuja el camino.
   Las pantallas de cada pieza están en `Escenas.tsx`; son de ejemplo. Un paso nuevo pide su texto en `RECORRIDO`, su pieza en `PIEZAS` y su escena.

@@ -167,7 +167,7 @@ test.describe("/planes", () => {
   });
 
   test("el video del día parte solo al llegar, sin sonido, con su versión para cada pantalla y su botón", async ({ page }) => {
-    for (const [width, height, archivo] of [[390, 844, "dia-clinica-movil.mp4"], [1440, 900, "dia-clinica.mp4"]] as const) {
+    for (const [width, height, archivo] of [[390, 844, "dia-clinica-volumen-movil.mp4"], [1440, 900, "dia-clinica-volumen.mp4"]] as const) {
       await page.setViewportSize({ width, height });
       await page.goto("/planes", { waitUntil: "load" });
       const caja = page.locator("[data-video-dia]");
