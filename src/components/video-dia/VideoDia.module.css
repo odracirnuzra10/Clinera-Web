@@ -1,0 +1,14 @@
+/* Animación de 30 s de /planes. La imagen queda debajo del video: es lo que se ve antes de partir y si el teléfono no lo deja partir.
+   Los controles van bajo el video, no encima: así no tapan el dibujo ni el botón del último cuadro. */
+.dia{position:relative;max-width:1100px;margin:0 auto}
+.dia img,.dia video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:22px;box-shadow:0 0 0 1px #E7E8EF}
+/* Fondo blanco: si giran la tableta a mitad del video, no se asoma la imagen de atrás. */
+.dia video{position:absolute;inset:0 0 auto;background:#fff;opacity:0}
+.dia[data-estado=anda] video,.dia[data-estado=pausa] video,.dia[data-estado=fin] video{opacity:1}
+.dia button{display:flex;align-items:center;gap:8px;min-height:44px;margin:12px auto 0;padding:0 18px 0 13px;border:0;border-radius:14px;background:#F2F2F7;color:#0B0B12;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.dia button svg{width:20px;height:20px;fill:#7C3AED}
+.dia button:focus-visible{outline:2.5px solid #2563EB;outline-offset:3px}
+@media (max-width:900px){
+  .dia{max-width:460px}
+  .dia img,.dia video{aspect-ratio:4/5}
+}

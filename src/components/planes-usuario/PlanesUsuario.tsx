@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import CtaPar, { CtaAsistencia, CtaRegistro, estiloSecundario } from "@/components/cta/CtaPar";
 import { CLINICAS_LOGOS, CLINICAS_LOGOS_TITULO } from "@/content/clinicas-logos";
+import VideoDia from "@/components/video-dia/VideoDia";
 import {
   ANUAL_DESCUENTO,
   CLINICO_TODOS,
@@ -130,12 +131,18 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
           Empieza con una agenda, fichas clínicas y recetas para un profesional, gratis para siempre.
           Si necesitas más agendas, paga solo por quienes atienden.
         </p>
-        <div data-hero-registro style={{ marginBottom: 24 }}>
+        <div data-hero-registro>
           <CtaRegistro texto="Prueba gratis sin tarjeta" datos={{ "data-plan-elegido": "gratis" }} />
         </div>
         </>}
-        {selector}
+        {portada && selector}
       </header>
+
+      {/* Ricardo, 30-dic-2026: el video va aquí arriba, con los planes debajo; en la portada repetía la animación del recorrido. */}
+      {!portada && <section className={s.video} aria-labelledby="video-tit">
+        <h2 id="video-tit" className={s.videoTit}>Mira una cita, de principio a fin, en 30 segundos.</h2>
+        <VideoDia />
+      </section>}
 
       {!portada && <section className={s.clinico} data-clinico-todos aria-labelledby="clinico-tit">
         <div className={s.clinicoCabeza}>
@@ -159,6 +166,7 @@ export default function PlanesUsuario({ portada = false }: { portada?: boolean }
         </ul>
       </section>}
 
+      {!portada && <div className={s.periodo}>{selector}</div>}
       <section className={s.grid} aria-label="Planes">
         {PLANES_USUARIO.map((p) => (
           <article key={p.id} data-plan-card={p.id} className={`${s.card} ${p.recomendado ? s.recomendado : ""}`}>
