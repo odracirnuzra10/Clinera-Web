@@ -3,10 +3,11 @@
 
 import { expect, type Locator, type Page } from "@playwright/test";
 
-/** Paso 3: todo lo de la clínica (desde el 28-oct-2026 ya no se pide web ni Instagram). */
+/** Paso 3: todo lo de la clínica (desde el 29-dic-2026 vuelve, obligatorio, el sitio web o el Instagram). */
 export async function llenarClinica(page: Page, clinica = "[E2E TEST] Clínica", root: Page | Locator = page) {
   await root.getByLabel("Nombre de tu clínica").fill(clinica);
   await root.getByLabel("Ubicación").fill("Santiago");
+  await root.getByLabel("Sitio web o Instagram").fill("@e2eclinica");
   await root.getByLabel("Profesionales de tu clínica").selectOption("4_6");
   await root.getByLabel("Conversaciones al mes").selectOption("100_300");
   await root.getByLabel("Pacientes al mes").selectOption("50_150");

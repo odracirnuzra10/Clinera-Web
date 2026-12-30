@@ -18,6 +18,8 @@
 //           Ricardo, 28-oct-2026: se sacaron web e Instagram y la verificación por IA; la
 //           verificación es manual (la hace el closer) y el lead viaja con
 //           `sitio_web_estado: "manual"` (Twenty: «Verificación manual», etapa Nuevo).
+//           Ricardo, 29-dic-2026: vuelve, obligatorio, «Sitio web o Instagram» (uno de los dos),
+//           para leer el negocio y filtrar a los más serios. Sin verificación por IA al enviar.
 //   Paso 4  elige tu horario: calendario nativo de Clinera (`StepClineraScheduler`) →
 //           Schedule + MQL (US$ 10)
 //
@@ -63,6 +65,7 @@ import {
 import { trackPixel } from "@/lib/tracking";
 import { OFERTA_ESTETICA, type OfertaId } from "@/content/oferta-estetica";
 import { zonaMostrada } from "@/lib/timezone";
+import { sitioOInstagram } from "@/lib/verificar-sitio";
 import base from "@/components/estetica/EsteticaAdsLanding.module.css";
 import styles from "./AgendaWizard.module.css";
 
@@ -160,6 +163,7 @@ export default function AgendaWizard({
   const [conversaciones, setConversaciones] = useState("");
   const [pacientes, setPacientes] = useState("");
   const [necesidad, setNecesidad] = useState("");
+  const [presencia, setPresencia] = useState("");
   const [intentado, setIntentado] = useState(false);
   const [leadCtx, setLeadCtx] = useState<{ eventId: string; leadSource: string } | null>(null);
   const [booking, setBooking] = useState<CalBooking | null>(null);
@@ -186,8 +190,9 @@ export default function AgendaWizard({
   const personalesOk = nombreOk && phoneOk && emailOk;
   const ubicacionOk = ubicacion.trim().length >= 2;
   const necesidadOk = necesidad.trim().length >= 5;
+  const sitioIg = sitioOInstagram(presencia);
   const datosOk =
-    clinicaOk && ubicacionOk && !!profesionales && !!conversaciones && !!pacientes && necesidadOk;
+    clinicaOk && ubicacionOk && sitioIg.ok && !!profesionales && !!conversaciones && !!pacientes && necesidadOk;
   const rule = reglaTelefono(prefix);
 
   const form: Form = {
@@ -198,7 +203,7 @@ export default function AgendaWizard({
     prefix,
     phone: digitos,
     email,
-    website: "",
+    website: sitioIg.ok ? sitioIg.url : "",
     sitioEstado: "manual",
     city: ubicacion.trim(),
     pais: paisDePrefijo(prefix),
@@ -222,6 +227,7 @@ export default function AgendaWizard({
   function errorDatos(): string {
     if (!clinicaOk) return "Escribe el nombre de tu clínica.";
     if (!ubicacionOk) return "Escribe dónde está tu clínica.";
+    if (!sitioIg.ok) return sitioIg.error;
     if (!profesionales) return "Elige cuántos profesionales tiene tu clínica.";
     if (!conversaciones) return "Elige cuántas conversaciones recibes al mes.";
     if (!pacientes) return "Elige cuántos pacientes atiendes al mes.";
@@ -474,6 +480,9 @@ export default function AgendaWizard({
                         <input id="ag-ubicacion" className={base.input} value={ubicacion} onChange={(e) => setUbicacion(e.target.value)} autoComplete="address-level2" placeholder="Ciudad o comuna" aria-invalid={intentado && !ubicacionOk} />
                       </div>
                     </div>
+
+                    <label className={base.label} htmlFor="ag-presencia">Sitio web o Instagram</label>
+                    <input id="ag-presencia" className={base.input} value={presencia} onChange={(e) => setPresencia(e.target.value)} inputMode="url" autoCapitalize="none" autoCorrect="off" spellCheck={false} placeholder="www.tuclinica.cl o @tuclinica" aria-invalid={intentado && !sitioIg.ok} data-presencia={sitioIg.ok ? sitioIg.tipo : undefined} />
 
                     <div className={styles.fila3}>
                       <div>

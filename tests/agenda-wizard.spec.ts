@@ -96,6 +96,14 @@ test("wizard: boleta «Quiero ahorrar» → tus datos → tu clínica (CRM + Lea
   await page.getByLabel("Nombre de tu clínica").fill("[E2E TEST] Clínica");
   await page.getByLabel("Ubicación").fill("Santiago");
   await page.getByRole("button", { name: /Elegir mi hora/ }).click();
+  // Sitio web o Instagram, obligatorio (29-dic-2026): acepta @usuario y rechaza otras redes.
+  await expect(page.getByText("Escribe el sitio web o el Instagram de tu clínica.")).toBeVisible();
+  await page.getByLabel("Sitio web o Instagram").fill("facebook.com/clinica");
+  await page.getByRole("button", { name: /Elegir mi hora/ }).click();
+  await expect(page.getByText("Escribe tu sitio web o tu Instagram. Otras redes no sirven aquí.")).toBeVisible();
+  await page.getByLabel("Sitio web o Instagram").fill("@e2eclinica");
+  await expect(page.getByLabel("Sitio web o Instagram")).toHaveAttribute("data-presencia", "instagram");
+  await page.getByRole("button", { name: /Elegir mi hora/ }).click();
   await expect(page.getByText("Elige cuántos profesionales tiene tu clínica.")).toBeVisible();
   await llenarClinica(page);
   await page.getByLabel("¿Qué necesitas?").fill("");
@@ -108,8 +116,7 @@ test("wizard: boleta «Quiero ahorrar» → tus datos → tu clínica (CRM + Lea
   expect(capi.filter((c) => c.event_name === "Lead")).toHaveLength(0);
 
   await llenarClinica(page);
-  // Sin web ni Instagram (28-oct-2026): antes del calendario se confirma clínica y ubicación.
-  await expect(page.getByLabel(/Sitio web/)).toHaveCount(0);
+  // Antes del calendario se confirma clínica y ubicación (28-oct-2026).
   await expect(page.locator("[data-canal]")).toHaveCount(0);
   await page.getByRole("button", { name: /Elegir mi hora/ }).click();
   const confirma = page.locator("[data-confirmar-clinica]");
@@ -144,6 +151,7 @@ test("wizard: boleta «Quiero ahorrar» → tus datos → tu clínica (CRM + Lea
   expect(contactos[0].necesidad).toBe("[E2E TEST] Llenar la agenda de la tarde");
   expect(contactos[0].fuente).toContain("/hablar-con-ventas");
   expect(contactos[0].sitio_web_estado).toBe("manual"); // lo verifica el closer (28-oct-2026)
+  expect(contactos[0].sitio_web).toBe("https://instagram.com/e2eclinica"); // 29-dic-2026
 });
 
 test("?servicio= ya no cambia el flujo: siempre parte en los datos", async ({ page }) => {
