@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PACK_CREDITOS_USUARIO, precioPorProfesional, textoPackCreditosUsuario } from "../src/content/planes-usuario";
+import { PACK_CREDITOS_USUARIO, PLANES_USUARIO, precioPorProfesional, textoPackCreditosUsuario } from "../src/content/planes-usuario";
 
 // /planes (Ricardo, 14-dic-2026): el catálogo por profesional que estaba en /planes2.
 // Solo pagan los profesionales con agenda (confirmado por Ricardo, 25-nov). Se indexa.
@@ -8,6 +8,13 @@ test.describe("/planes", () => {
   test("anual = 20 % menos, redondeado", () => {
     expect(precioPorProfesional(29, true)).toBe(23);
     expect(precioPorProfesional(29, false)).toBe(29);
+  });
+
+  // El titular dice «Menos de US$ 1 al día por profesional»: vale para todos los planes con precio, también mes a mes.
+  test("ningún plan llega a US$ 1 al día por profesional", async ({ page }) => {
+    for (const p of PLANES_USUARIO) if (p.mensualUsd) expect((p.mensualUsd * 12) / 365).toBeLessThan(1);
+    await page.goto("/planes", { waitUntil: "load" });
+    await expect(page.locator("#planes-tit")).toHaveText(/Menos de US\$ 1 al día\s*por profesional\./);
   });
 
   test("cuatro planes por profesional, toggle anual/mensual y se indexa en /planes", async ({ page }) => {
@@ -63,17 +70,18 @@ test.describe("/planes", () => {
   });
 
   // Rediseño (dic-2026): tarjetas alineadas fila por fila, un solo CTA con degradado, prueba social y cierre.
-  test("las cuatro tarjetas alinean precio y botón, y solo Vertex lleva el degradado", async ({ page }) => {
+  test("las tres tarjetas alinean precio y botón, y solo Vertex lleva el degradado", async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.goto("/planes", { waitUntil: "load" });
     const cards = page.locator("[data-plan-card]");
     await expect(cards).toHaveCount(4);
+    // Clínicas grandes va aparte, en una franja debajo (30-dic-2026).
     const ys = async (sel: string) => {
       const out: number[] = [];
-      for (let i = 0; i < 4; i++) out.push((await cards.nth(i).locator(sel).first().boundingBox())!.y);
+      for (let i = 0; i < 3; i++) out.push((await cards.nth(i).locator(sel).first().boundingBox())!.y);
       return out;
     };
-    for (const sel of ["[data-precio]", "a[data-cta-registro], a[data-cta-asistencia]"]) {
+    for (const sel of ["[data-precio]", "a[data-cta-registro]"]) {
       const y = await ys(sel);
       for (const v of y) expect(Math.abs(v - y[0])).toBeLessThanOrEqual(1);
     }
@@ -84,7 +92,7 @@ test.describe("/planes", () => {
     expect(await fondo('[data-plan-card="lux"] a[data-cta-registro]')).toBe("none");
     expect(await fondo('[data-plan-card="gratis"] a[data-cta-registro]')).toBe("none");
     // Ricardo, 13-dic-2026: no hay prueba de 7 días. Los tres planes de registro dicen «Empieza gratis».
-    await expect(page.locator("[data-hero-registro]")).toContainText("Prueba gratis sin tarjeta");
+    await expect(page.locator("[data-hero-registro]")).toContainText("Empieza gratis");
     await expect(page.locator("main")).not.toContainText(/7 días|prueba gratis de 7|Prueba 7/i);
     for (const id of ["gratis", "lux", "vertex"]) {
       await expect(page.locator(`[data-plan-card="${id}"] a[data-cta-registro]`)).toHaveText("Empieza gratis");
@@ -92,7 +100,7 @@ test.describe("/planes", () => {
     await expect(page.locator("main")).toContainText("Gratis para siempre");
     await expect(page.locator("main")).toContainText("plan de pago");
     // Prueba social (logos reales) y cierre con los dos CTA del sitio.
-    await expect(page.locator("[data-clinicas-logos] img")).toHaveCount(10);
+    await expect(page.locator("[data-clinicas-logos] [data-logos] img")).toHaveCount(10);
     await expect(page.locator('section[aria-labelledby="cierre-tit"] [data-cta-par]')).toBeVisible();
     // La calculadora avisa cuando conviene Clínicas grandes.
     const rango = page.locator("#calc-prof");

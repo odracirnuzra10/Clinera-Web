@@ -28,7 +28,7 @@ test.describe("planes vigentes: Vortex · Ecosistema", () => {
   test("/planes: Gratis, Lux y Vertex, sin Flux, Hex ni Xcale", async ({ page }) => {
     await page.goto("/planes?utm_source=google", { waitUntil: "domcontentloaded" });
     await expect(page.locator("[data-plan-card]")).toHaveCount(4);
-    await expect(page.locator("h1")).toContainText("Paga por quien atiende");
+    await expect(page.locator("h1")).toContainText("Toda tu clínica estética");
     for (const id of ["gratis", "lux", "vertex"]) {
       const card = page.locator(`[data-plan-card="${id}"]`);
       await expect(card.locator("a[data-cta-registro]")).toHaveText("Empieza gratis");
