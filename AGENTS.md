@@ -1622,6 +1622,9 @@ mismo SHA; la vista previa del mismo árbol también había compilado en `cliner
 build, así que la causa no está confirmada. **Se puede ver sin acceso a Vercel:** `GET /repos/{repo}/commits/{sha}/status`
 en GitHub trae el resultado de cada proyecto. Mientras falla, clinera.io sigue en la versión anterior.
 
+Otra vez el 30-dic-2026 con el merge #567. Desde ese día nadie usa `next/font/google`: las páginas de partners eran las únicas
+y ahora toman JetBrains Mono de `src/app/fonts.css` (Outfit no se alcanzaba a ver: `partners.css` ya la pisaba con Inter). **No volver a importarlo.**
+
 # Prueba social del inicio: probada y retirada (Ricardo, 11-nov-2026)
 
 El mismo día se puso y se sacó una píldora verde «La IA atiende 21.000 conversaciones y agenda 2.100 citas al
