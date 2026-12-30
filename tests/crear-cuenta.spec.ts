@@ -178,6 +178,8 @@ test("con un Instagram no se lee nada: va a sus datos y se guarda la dirección 
   // Botón «Instagram» (30-dic-2026): el campo pasa a «@» y no se lee nada.
   await page.locator("[data-registro-tipo-sitio]").getByRole("button", { name: "Instagram" }).click();
   await expect(page.locator("[data-registro-tipo-sitio]").getByRole("button", { name: "Instagram" })).toHaveAttribute("aria-pressed", "true");
+  // Con Instagram no se promete una agenda propia: no se lee nada (30-dic-2026).
+  await expect(page.getByText("Deja tu Instagram y sigue directo a tus datos.")).toBeVisible();
   await page.getByLabel("El Instagram de tu clínica").fill("@ClinicaAurora");
   await page.locator("form").getByRole("button", { name: "Crear mi cuenta" }).click();
   await dejarDatos(page);
