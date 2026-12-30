@@ -1986,3 +1986,11 @@ Guía de pantallas cortas: conectar WhatsApp pide un Facebook con acceso total a
 - No pide datos ni suma pasos al registro. `noindex`, en `robots-txt.ts`, fuera del sitemap y sin la barra fija (`StickyMobileCTA`).
 - Cada pantalla cabe sin desplazarse desde 320×568: al alargar un texto, volver a medirlo.
 - Mide `guia_whatsapp` en dataLayer (pantalla y quién administra el Facebook). Falta su etiqueta en Tag Manager.
+
+# `/planes` es una landing (Ricardo, 30-dic-2026)
+
+`src/components/planes-landing/`: titular de valor → video de 30 s → lo que trae todo plan → planes → soporte dedicado → calculadora → testimonio y logos → preguntas → cierre.
+- **El video arriba y los planes abajo**, a todo el ancho y con poco texto. Precios, planes, adicionales y preguntas salen de `planes-usuario.ts`, nunca escritos a mano.
+- **«Menos de US$ 1 al día por profesional»** es cuenta, no promesa: Vertex mes a mes son US$ 29 × 12 / 365 = US$ 0,95. Si sube un precio, `tests/planes2.spec.ts` avisa.
+- **Soporte dedicado:** recomendado con la primera suscripción; es el único link de pago de la página.
+- `PlanesUsuario` sigue vivo solo con `portada`, en `/demo` y `/plataforma`.

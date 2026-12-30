@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NavV3 from "@/components/brand-v3/Nav";
 import FooterV3 from "@/components/brand-v3/Footer";
-import PlanesUsuario from "@/components/planes-usuario/PlanesUsuario";
+import PlanesLanding from "@/components/planes-landing/PlanesLanding";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageUpdated } from "@/components/seo/PageUpdated";
 import { faqSchema, orgSchema, softwareOffers, webPageSchema } from "@/components/seo/schemas";
@@ -48,7 +48,7 @@ export default function PlanesPage() {
       />
       {/* Sin paddingTop: NavV3 es sticky y ocupa su alto en el flujo. */}
       <main style={{ background: "#fff" }}>
-        <PlanesUsuario />
+        <PlanesLanding />
         <PageUpdated path="/planes" />
       </main>
       <FooterV3 />
