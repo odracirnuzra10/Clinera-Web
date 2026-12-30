@@ -166,8 +166,8 @@ test.describe("/planes", () => {
     expect(ancho).toBeLessThanOrEqual(390);
   });
 
-  test("el video del día parte solo al llegar, sin sonido, con su versión para cada pantalla y su botón", async ({ page }) => {
-    for (const [width, height, archivo] of [[390, 844, "dia-clinica-volumen-movil.mp4"], [1440, 900, "dia-clinica-volumen.mp4"]] as const) {
+  test("el video del día parte solo al llegar, en silencio, y suena desde el principio al activar el sonido", async ({ page }) => {
+    for (const [width, height, archivo] of [[390, 844, "dia-clinica-voz-movil.mp4"], [1440, 900, "dia-clinica-voz.mp4"]] as const) {
       await page.setViewportSize({ width, height });
       await page.goto("/planes", { waitUntil: "load" });
       const caja = page.locator("[data-video-dia]");
@@ -177,8 +177,14 @@ test.describe("/planes", () => {
       await caja.evaluate((el) => el.scrollIntoView({ block: "center" }));
       await expect(video).toHaveAttribute("src", `/videos/${archivo}`);
       expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
-      await expect(caja.getByRole("button")).toBeInViewport();
-      expect((await caja.getByRole("button").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      for (const boton of await caja.getByRole("button").all()) {
+        await expect(boton).toBeInViewport();
+        expect((await boton.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      }
+      await caja.getByRole("button", { name: "Activar sonido" }).click();
+      expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(false);
+      await caja.getByRole("button", { name: "Silenciar" }).click();
+      expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     }
   });
