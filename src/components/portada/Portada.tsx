@@ -15,6 +15,7 @@ import FuncionesEstetica from "@/components/funciones-estetica/FuncionesEstetica
 import { CTA_PORTADA, PARA_QUIEN, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO, type EscenaId } from "@/content/portada";
 import { ESCENAS, IconoCanal } from "./Escenas";
 import Plano, { MUNDO, PIEZAS, PISOS, Pieza } from "./Plano";
+import VideoDia from "./VideoDia";
 import s from "./Portada.module.css";
 
 const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -296,10 +297,8 @@ export default function Portada() {
 
       <section className={s.accion} aria-labelledby="po-video">
         <h2 id="po-video" className={s.h2}>Mira Clinera en acción</h2>
-        <p className={s.bajada}>El recorrido por dentro en 30 segundos.</p>
-        <video className={s.video} src="/videos/clinera-30.mp4#t=0.1" controls playsInline preload="metadata" aria-label="Demo de Clinera con datos simulados. Inicio, mensajes, agenda, fichas, equipo, ventas e IA.">
-          <track kind="captions" src="/videos/clinera-30.es.vtt" srcLang="es" label="Español" />
-        </video>
+        <p className={s.bajada}>Una cita, de principio a fin, en 30 segundos.</p>
+        <VideoDia />
         <h2 className={`${s.h2} ${s.citaTitulo}`}>Así trabajan las clínicas <span className={s.grad}>que usan Clinera.</span></h2>
         <figure className={s.cita}>
           <Image src="/kimi/maria-del-valle-grande.webp" alt="Dra. María del Valle" width={880} height={1100} sizes="(max-width: 600px) 100vw, 560px" />

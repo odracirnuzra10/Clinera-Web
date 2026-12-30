@@ -37,6 +37,24 @@ test("el hero tiene un solo botón, se ve sin bajar y no lleva la demo, que va e
   }
 });
 
+test("el video del día parte solo al llegar, sin sonido, con su versión para cada pantalla y su botón", async ({ page }) => {
+  for (const [width, height, archivo] of [[390, 844, "dia-clinica-movil.mp4"], [1440, 900, "dia-clinica.mp4"]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "load" });
+    const caja = page.locator("[data-video-dia]");
+    const video = caja.locator("video");
+    // No se pide hasta llegar: la portada no carga el video de quien no baja.
+    await expect(video).not.toHaveAttribute("src", /./);
+    await video.scrollIntoViewIfNeeded();
+    await caja.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(video).toHaveAttribute("src", `/videos/${archivo}`);
+    expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+    await expect(caja.getByRole("button")).toBeInViewport();
+    expect((await caja.getByRole("button").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+});
+
 test("en computador, el recorrido muestra la pantalla de cada paso", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 844 });
   await page.goto("/", { waitUntil: "networkidle" });
