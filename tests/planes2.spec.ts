@@ -157,4 +157,21 @@ test.describe("/planes", () => {
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(ancho).toBeLessThanOrEqual(390);
   });
+
+  test("el video del día parte solo al llegar, sin sonido, con su versión para cada pantalla y su botón", async ({ page }) => {
+    for (const [width, height, archivo] of [[390, 844, "dia-clinica-movil.mp4"], [1440, 900, "dia-clinica.mp4"]] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto("/planes", { waitUntil: "load" });
+      const caja = page.locator("[data-video-dia]");
+      const video = caja.locator("video");
+      // Va arriba de los planes (Ricardo, 30-dic-2026).
+      expect((await caja.boundingBox())!.y).toBeLessThan((await page.locator("[data-plan-card]").first().boundingBox())!.y);
+      await caja.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      await expect(video).toHaveAttribute("src", `/videos/${archivo}`);
+      expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
+      await expect(caja.getByRole("button")).toBeInViewport();
+      expect((await caja.getByRole("button").boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    }
+  });
 });

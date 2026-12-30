@@ -31,26 +31,10 @@ test("el hero tiene un solo botón, se ve sin bajar y no lleva la demo, que va e
     await expect(page.locator('[data-home2="hero"] a')).toHaveCount(1);
     await expect(page.locator("[data-home2-registro]")).toBeInViewport({ ratio: 1 });
     await expect(page.locator('[data-home2="hero"] video, [data-home2="demo-registro"]')).toHaveCount(0);
+    // Ricardo, 30-dic-2026: ningún video en la portada; el del día va en /planes.
+    await expect(page.locator("main video")).toHaveCount(0);
     // En el celular no hay hueco: se asoma lo que sigue.
     if (width === 390) await expect(page.locator("#po-como")).toBeInViewport();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
-  }
-});
-
-test("el video del día parte solo al llegar, sin sonido, con su versión para cada pantalla y su botón", async ({ page }) => {
-  for (const [width, height, archivo] of [[390, 844, "dia-clinica-movil.mp4"], [1440, 900, "dia-clinica.mp4"]] as const) {
-    await page.setViewportSize({ width, height });
-    await page.goto("/", { waitUntil: "load" });
-    const caja = page.locator("[data-video-dia]");
-    const video = caja.locator("video");
-    // No se pide hasta llegar: la portada no carga el video de quien no baja.
-    await expect(video).not.toHaveAttribute("src", /./);
-    await video.scrollIntoViewIfNeeded();
-    await caja.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(video).toHaveAttribute("src", `/videos/${archivo}`);
-    expect(await video.evaluate((v: HTMLVideoElement) => v.muted)).toBe(true);
-    await expect(caja.getByRole("button")).toBeInViewport();
-    expect((await caja.getByRole("button").boundingBox())!.height).toBeGreaterThanOrEqual(44);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });

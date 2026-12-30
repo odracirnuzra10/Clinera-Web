@@ -1,11 +1,11 @@
 "use client";
 
 // El día de una clínica, en 30 segundos y sin sonido (Ricardo, 30-dic-2026). Dibujado con el mismo plano de Plano.tsx y casi sin
-// pantallas de la app, para que no quede viejo cuando cambie la interfaz. Reemplaza aquí al video que mostraba la app por dentro.
+// pantallas de la app, para que no quede viejo cuando cambie la interfaz. Va arriba en /planes: en la portada repetía el recorrido por el plano.
 // Parte solo al llegar a él y se queda en el último cuadro. Con menos movimiento, ahorro de datos o batería baja queda la imagen con su botón.
 
 import { useEffect, useRef, useState } from "react";
-import s from "./Portada.module.css";
+import s from "./VideoDia.module.css";
 
 const CELULAR = "(max-width: 900px)";
 const DESCRIPCION =
@@ -52,7 +52,7 @@ export default function VideoDia() {
       <picture>
         <source media={CELULAR} srcSet="/videos/dia-clinica-movil.webp" width={864} height={1080} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/videos/dia-clinica.webp" alt="" width={1600} height={900} loading="lazy" decoding="async" />
+        <img src="/videos/dia-clinica.webp" alt="" width={1600} height={900} decoding="async" />
       </picture>
       <video ref={video} muted playsInline preload="none" disablePictureInPicture aria-label={DESCRIPCION}
         onPlaying={() => setEstado("anda")} onPause={(e) => setEstado(e.currentTarget.ended ? "fin" : "pausa")}

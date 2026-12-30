@@ -1,7 +1,7 @@
 "use client";
 
 // Portada (Ricardo, 24-dic-2026): titular grande y un solo botón → recorrido de una cita por el plano de la clínica →
-// pregúntale a tu clínica → video → planes → cierre con el sitio de la persona. Reemplaza a HomeNuevo.
+// pregúntale a tu clínica → testimonio y logos → planes → cierre con el sitio de la persona. Reemplaza a HomeNuevo.
 // Todo el texto va en el HTML; el movimiento es solo mejora y respeta prefers-reduced-motion.
 
 import Image from "next/image";
@@ -15,7 +15,6 @@ import FuncionesEstetica from "@/components/funciones-estetica/FuncionesEstetica
 import { CTA_PORTADA, PARA_QUIEN, PREGUNTAS_CLINICA, RECORRIDO, SITIOS_EJEMPLO, type EscenaId } from "@/content/portada";
 import { ESCENAS, IconoCanal } from "./Escenas";
 import Plano, { MUNDO, PIEZAS, PISOS, Pieza } from "./Plano";
-import VideoDia from "./VideoDia";
 import s from "./Portada.module.css";
 
 const quieto = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -295,11 +294,8 @@ export default function Portada() {
         <div className={s.oscuras}>{PREGUNTAS_CLINICA.map((p, i) => <Pregunta key={p.pregunta} p={p} i={i} />)}</div>
       </section>
 
-      <section className={s.accion} aria-labelledby="po-video">
-        <h2 id="po-video" className={s.h2}>Mira Clinera en acción</h2>
-        <p className={s.bajada}>Una cita, de principio a fin, en 30 segundos.</p>
-        <VideoDia />
-        <h2 className={`${s.h2} ${s.citaTitulo}`}>Así trabajan las clínicas <span className={s.grad}>que usan Clinera.</span></h2>
+      <section className={s.accion} aria-labelledby="po-clinicas">
+        <h2 id="po-clinicas" className={s.h2}>Así trabajan las clínicas <span className={s.grad}>que usan Clinera.</span></h2>
         <figure className={s.cita}>
           <Image src="/kimi/maria-del-valle-grande.webp" alt="Dra. María del Valle" width={880} height={1100} sizes="(max-width: 600px) 100vw, 560px" />
           <blockquote>«Crecí de 1 a 3 sucursales sin pagar de más gracias al ecosistema Clinera»</blockquote>

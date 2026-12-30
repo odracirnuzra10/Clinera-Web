@@ -1932,17 +1932,17 @@ y fbc. La otra salida es «Solicita asistencia», un enlace que manda el lead po
 # La portada (`/`) desde el 24-dic-2026
 
 `src/components/portada/`: hero con **un solo botón** («Empieza gratis»), «El día de tu clínica», preguntas a la
-clínica, video de 30 s con testimonio y logos, planes por profesional, FAQ y cierre con el sitio web de la persona. Reemplaza a `HomeNuevo.tsx`.
-- **La demo de 20 s va solo en `/crear-cuenta`** (Ricardo, 26-dic-2026): en la portada se veía dos veces el mismo video. El de más abajo es otro (ver la línea siguiente).
-- **«Mira Clinera en acción» es una animación de 30 s, muda** (Ricardo, 30-dic-2026): `VideoDia.tsx` y `public/videos/dia-clinica*`. Usa el dibujo de `Plano.tsx`
-  y casi nada de la app, para que no quede viejo cuando cambie la interfaz. Está dibujada con código: si cambian los planes o los pasos, se rehace. `clinera-30.mp4` ya no
-  va en la portada, pero lo siguen usando las landings HTML (`public/js/video-registro.js`): no borrarlo.
+clínica, testimonio y logos, planes por profesional, FAQ y cierre con el sitio web de la persona. Reemplaza a `HomeNuevo.tsx`.
+- **La demo de 20 s va solo en `/crear-cuenta`** (Ricardo, 26-dic-2026): en la portada se veía dos veces el mismo video.
+- **La animación de 30 s, muda, va arriba en `/planes`, no aquí** (Ricardo, 30-dic-2026: en la portada repetía el recorrido por el plano). `src/components/video-dia/` y
+  `public/videos/dia-clinica*`. Usa el dibujo de `Plano.tsx` y casi nada de la app, para que no quede viejo cuando cambie la interfaz. Está dibujada con código: si cambian
+  los planes o los pasos, se rehace. `clinera-30.mp4` lo siguen usando las landings HTML (`public/js/video-registro.js`): no borrarlo. Guardián: `tests/planes2.spec.ts`.
 - En el celular el botón de la barra aparece cuando el del titular quedó atrás (`data-lejos` en `Nav.tsx`), para no ver dos iguales juntos.
 - **El plano ilustrado** (`Plano.tsx`) es dibujo propio en SVG. Con el scroll, la cámara va a la pieza de cada paso y se dibuja el camino.
   Las pantallas de cada pieza están en `Escenas.tsx`; son de ejemplo. Un paso nuevo pide su texto en `RECORRIDO`, su pieza en `PIEZAS` y su escena.
 - **La IA se nombra solo «con Vertex»**: la cuenta Gratis no la trae.
 - **Precios desde `planes-usuario.ts`**, nunca escritos a mano. La calculadora vive en `/planes`.
-- **Testimonio (Ricardo, 29-dic-2026):** foto grande y frase debajo, bajo el video de 30 s. Solo clientes reales, con foto y frase autorizadas por Ricardo antes de subirlas: este repo es público.
+- **Testimonio (Ricardo, 29-dic-2026):** foto grande y frase debajo. Solo clientes reales, con foto y frase autorizadas por Ricardo antes de subirlas: este repo es público.
 - **Logos:** solo los de `clinicas-logos.ts`, clínicas reales. CNN queda como enlace.
 - **SEO:** `page.tsx` conserva título, descripción, canonical, JSON-LD, frase de entidad y FAQ. El H1 es «La IA para clínicas estéticas.» (27-dic-2026).
 - `NavV3 simple` es el menú de la portada: sin barra superior, «Iniciar sesión» y un botón. «Solicita asistencia» sigue en planes, cierre y pie.
